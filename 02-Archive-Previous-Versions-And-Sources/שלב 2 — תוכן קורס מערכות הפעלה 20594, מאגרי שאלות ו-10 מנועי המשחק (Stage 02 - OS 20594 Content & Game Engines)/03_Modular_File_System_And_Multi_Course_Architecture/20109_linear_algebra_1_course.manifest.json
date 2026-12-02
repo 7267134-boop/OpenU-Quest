@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "1.0.0",
+  "courseId": "20109_linear_algebra_1",
+  "courseNumber": "20109",
+  "title": "אלגברה לינארית 1 (Linear Algebra I)",
+  "institution": "האוניברסיטה הפתוחה",
+  "author": "יאיר קורצמן",
+  "driveRootUrl": "https://drive.google.com/drive/folders/1_hyh-kPP-MavudNDidLCqfJ4lTv7orKq",
+  "summaryPortalDriveUrl": "https://drive.google.com/file/d/1JMkj86nZZd3fnuqOS1SsyEEM3T0lcqKq/view?usp=drivesdk",
+  "worlds": [
+    {
+      "worldId": 1,
+      "chapterId": 1,
+      "questId": "ch01_linear_equations",
+      "questFile": "/courses/20109_linear_algebra_1/quests/ch01_linear_equations.quest.json",
+      "title": "עולם 1: מערכות משוואות לינאריות ודירוג גאוס",
+      "bossTitle": "שומר הקנוניזציה של גאוס-ז'ורדן",
+      "subchapterIds": [
+        "1.1",
+        "1.2",
+        "1.3"
+      ]
+    },
+    {
+      "worldId": 2,
+      "chapterId": 2,
+      "questId": "ch02_fields_complex",
+      "questFile": "/courses/20109_linear_algebra_1/quests/ch02_fields_complex.quest.json",
+      "title": "עולם 2: שדות ומספרים מרוכבים",
+      "bossTitle": "אדון שורשי היחידה ומשפט דה-מואבר",
+      "subchapterIds": [
+        "2.1",
+        "2.2",
+        "2.3"
+      ]
+    },
+    {
+      "worldId": 3,
+      "chapterId": 3,
+      "questId": "ch03_matrices",
+      "questFile": "/courses/20109_linear_algebra_1/quests/ch03_matrices.quest.json",
+      "title": "עולם 3: אלגברת מטריצות ומטריצות הפיכות",
+      "bossTitle": "טיטאן המטריצות האלמנטריות",
+      "subchapterIds": [
+        "3.1",
+        "3.2",
+        "3.3"
+      ]
+    },
+    {
+      "worldId": 4,
+      "chapterId": 4,
+      "questId": "ch04_vector_spaces",
+      "questFile": "/courses/20109_linear_algebra_1/quests/ch04_vector_spaces.quest.json",
+      "title": "עולם 4: מרחבים וקטוריים ותתי-מרחבים",
+      "bossTitle": "ארכיטקט הצירופים הלינאריים",
+      "subchapterIds": [
+        "4.1",
+        "4.2",
+        "4.3"
+      ]
+    }
+  ]
+}

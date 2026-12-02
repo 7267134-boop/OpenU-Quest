@@ -1,0 +1,506 @@
+{
+  "schemaVersion": "2.0.0",
+  "moduleId": "openu_quest_characters_v2",
+  "strictTerminology": "תהליכונים (Threads)",
+  "characters": {
+    "kernel_fox": {
+      "id": "kernel_fox",
+      "nameHe": "קֶרְנֶל",
+      "titleHe": "המנטור הראשי של האפליקציה",
+      "palette": {
+        "primary": "#f97316",
+        "secondary": "#312e81",
+        "accent": "#0ea5e9",
+        "furLight": "#fff7ed"
+      },
+      "signatureGear": [
+        "אוזניות קרנל",
+        "משקפי טרמינל עגולים",
+        "זנב מתנופף"
+      ],
+      "assignedChapters": [
+        1,
+        4,
+        5
+      ],
+      "portraitAsset": "user_uploaded_files/ttl=63d/tool_generated/watermarked_img_13468641257216705673.jpg"
+    },
+    "alice_thread": {
+      "id": "alice_thread",
+      "nameHe": "אליס",
+      "titleHe": "מומחית המהירות, המקביליות ותהליכונים",
+      "palette": {
+        "primary": "#0d9488",
+        "secondary": "#22d3ee",
+        "accent": "#4f46e5",
+        "furLight": "#fed7aa"
+      },
+      "signatureGear": [
+        "סיכת ברק טורקיז",
+        "קפוצ׳ון מקביליות",
+        "שעון קוונטום"
+      ],
+      "assignedChapters": [
+        2,
+        8
+      ],
+      "portraitAsset": "user_uploaded_files/ttl=63d/tool_generated/watermarked_img_216728664387630254.jpg"
+    },
+    "banker_dijkstra": {
+      "id": "banker_dijkstra",
+      "nameHe": "הבנקאי",
+      "titleHe": "שומר הזיכרון, ה-MMU ואלגוריתם הבנקאי",
+      "palette": {
+        "primary": "#b45309",
+        "secondary": "#10b981",
+        "accent": "#fbbf24",
+        "furLight": "#fef3c7"
+      },
+      "signatureGear": [
+        "מונוקל מוזהב",
+        "פנקס משאבים ירוק",
+        "כובע פרופסור ופפיון"
+      ],
+      "assignedChapters": [
+        3,
+        6
+      ],
+      "portraitAsset": "user_uploaded_files/ttl=63d/tool_generated/watermarked_img_7634249337149642229.jpg"
+    },
+    "root_guardian": {
+      "id": "root_guardian",
+      "nameHe": "מפקדת Root",
+      "titleHe": "שומרת ההגנה, ACL/C-Lists, xv6 ו-Docker",
+      "palette": {
+        "primary": "#334155",
+        "secondary": "#10b981",
+        "accent": "#38bdf8",
+        "furLight": "#e2e8f0"
+      },
+      "signatureGear": [
+        "מגן קריפטוגרפי זוהר",
+        "קסדת Kernel",
+        "נוצת סייבר ירוקה"
+      ],
+      "assignedChapters": [
+        7,
+        9,
+        10
+      ],
+      "portraitAsset": "user_uploaded_files/ttl=63d/tool_generated/watermarked_img_5919766286101492120.jpg"
+    },
+    "glitch_bug": {
+      "id": "glitch_bug",
+      "nameHe": "גליץ׳",
+      "titleHe": "נבל הבאגים, Race Conditions ו-Deadlocks",
+      "palette": {
+        "primary": "#be123c",
+        "secondary": "#7e22ce",
+        "accent": "#fde047",
+        "furLight": "#fbcfe8"
+      },
+      "signatureGear": [
+        "אנטנות חשמליות",
+        "כנפי חיפושית סגולות",
+        "חיוך שובב"
+      ],
+      "assignedChapters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "portraitAsset": "user_uploaded_files/ttl=63d/tool_generated/watermarked_img_13298290661332288677.jpg"
+    }
+  },
+  "states": [
+    {
+      "id": "idle",
+      "labelHe": "מנוחה אוטונומית",
+      "desc": "נשימת Sine-wave, מצמוץ טבעי ותזוזת אוזניים/אנטנות"
+    },
+    {
+      "id": "happy_jump",
+      "labelHe": "קפיצת שמחה",
+      "desc": "קפיצת 60fps מעלה עם ידיים מונפות וחיוך רחב"
+    },
+    {
+      "id": "proud_cheer",
+      "labelHe": "עידוד גאה",
+      "desc": "התמתחות גאה, ניצוצות הצלחה והרמת יד מנצחת"
+    },
+    {
+      "id": "thinking",
+      "labelHe": "חשיבה עמוקה",
+      "desc": "הטיית ראש, מבט מעלה וגבה מורמת בניתוח אלגוריתם"
+    },
+    {
+      "id": "oops_sympathy",
+      "labelHe": "אופס אמפתי",
+      "desc": "כיווץ כתפיים עדין ומבט מעודד אחרי טעות"
+    },
+    {
+      "id": "mind_blown",
+      "labelHe": "התפוצצות תובנה",
+      "desc": "עיניים פעורות, פה פעור בהפתעה ורעידת תובנה"
+    },
+    {
+      "id": "streak_fire",
+      "labelHe": "אש רצף!",
+      "desc": "הילה לוהטת סביב הדמות ונחישות בעיניים"
+    },
+    {
+      "id": "speaking",
+      "labelHe": "דיבור (8 Visemes)",
+      "desc": "החלפת 8 צורות פה בקצב הדיבור בעברית"
+    },
+    {
+      "id": "boss_taunt",
+      "labelHe": "התגרות בוס",
+      "desc": "עיניים מלוכסנות, חיוך נבלי והנפת זרועות"
+    },
+    {
+      "id": "boss_hit",
+      "labelHe": "פגיעה בבוס!",
+      "desc": "רעידת פגיעה אופקית, עיני X והבזק אדום"
+    },
+    {
+      "id": "boss_defeated",
+      "labelHe": "בוס הובס",
+      "desc": "הסתחררות והיעלמות בענן באגים מנוצח"
+    },
+    {
+      "id": "celebrate_trophy",
+      "labelHe": "חגיגת גביע",
+      "desc": "הנפת זרועות גבוהה עם גביע זהב וקונפטי"
+    }
+  ],
+  "visemes": [
+    {
+      "id": "V0_rest",
+      "label": "מנוחה / סגור",
+      "path": "M42,66 Q50,70 58,66",
+      "fill": "none"
+    },
+    {
+      "id": "V1_open_ah",
+      "label": "אה (A)",
+      "path": "M42,64 Q50,62 58,64 Q58,76 50,76 Q42,76 42,64 Z",
+      "fill": "#ef4444"
+    },
+    {
+      "id": "V2_wide_ee",
+      "label": "אי (E/I)",
+      "path": "M39,65 Q50,63 61,65 Q60,71 50,71 Q40,71 39,65 Z",
+      "fill": "#ffffff"
+    },
+    {
+      "id": "V3_round_oh",
+      "label": "או (O)",
+      "path": "M45,63 A5,6 0 1,1 44.9,63 Z",
+      "fill": "#991b1b"
+    },
+    {
+      "id": "V4_tight_oo",
+      "label": "אוּ (U)",
+      "path": "M47,64 A3,3.5 0 1,1 46.9,64 Z",
+      "fill": "#7f1d1d"
+    },
+    {
+      "id": "V5_fv",
+      "label": "פ/ו (F/V)",
+      "path": "M41,65 Q50,66 59,65 L57,68 L43,68 Z",
+      "fill": "#ffffff"
+    },
+    {
+      "id": "V6_mbp",
+      "label": "מ/ב/פ (M/B/P)",
+      "path": "M41,66 L59,66",
+      "fill": "none"
+    },
+    {
+      "id": "V7_smile_ch",
+      "label": "צ/ש (CH/SH)",
+      "path": "M40,64 Q50,73 60,64 Z",
+      "fill": "#ffffff"
+    }
+  ],
+  "worldMentors": {
+    "1": "kernel_fox",
+    "2": "alice_thread",
+    "3": "banker_dijkstra",
+    "4": "kernel_fox",
+    "5": "kernel_fox",
+    "6": "banker_dijkstra",
+    "7": "root_guardian",
+    "8": "alice_thread",
+    "9": "root_guardian",
+    "10": "root_guardian"
+  },
+  "cutscenes": {
+    "cutscene_welcome": {
+      "id": "cutscene_welcome",
+      "titleHe": "ברוכים הבאים למסע הקרנל!",
+      "durationMs": 4200,
+      "skippable": true,
+      "cast": [
+        "kernel_fox"
+      ],
+      "beats": [
+        {
+          "tMs": 0,
+          "charId": "kernel_fox",
+          "state": "happy_jump",
+          "textHe": "היי! אני קֶרְנֶל, והיום אנחנו הופכים את מערכות ההפעלה למשחק חי!"
+        },
+        {
+          "tMs": 1400,
+          "charId": "kernel_fox",
+          "state": "speaking",
+          "textHe": "כל תת-פרק מוסבר בגובה העיניים, ואז מתרגלים ישר מול הקרנל והתהליכונים."
+        },
+        {
+          "tMs": 2800,
+          "charId": "kernel_fox",
+          "state": "proud_cheer",
+          "textHe": "מוכן לשבור את המלכודות של גליץ׳? בוא נצא לדרך! 🚀"
+        }
+      ]
+    },
+    "cutscene_boss_intro": {
+      "id": "cutscene_boss_intro",
+      "titleHe": "התראה! גליץ׳ פורץ למערכת!",
+      "durationMs": 4400,
+      "skippable": true,
+      "cast": [
+        "glitch_bug",
+        "mentor"
+      ],
+      "beats": [
+        {
+          "tMs": 0,
+          "charId": "glitch_bug",
+          "state": "boss_taunt",
+          "textHe": "חחח! אני גליץ׳! נעלתי את כל המשאבים של עולם {worldId} במעגל המתנה!"
+        },
+        {
+          "tMs": 1500,
+          "charId": "mentor",
+          "state": "streak_fire",
+          "textHe": "לא כל כך מהר, גליץ׳! המנטור והסטודנט כבר בדרך לשבור את המנעולים שלך!"
+        },
+        {
+          "tMs": 3000,
+          "charId": "glitch_bug",
+          "state": "boss_taunt",
+          "textHe": "בואו נראה אתכם עוברים את קרב הבוס של פרק {worldId}! ⚔️"
+        }
+      ]
+    },
+    "cutscene_chapter_victory": {
+      "id": "cutscene_chapter_victory",
+      "titleHe": "ניצחון! עולם {worldId} שוחרר!",
+      "durationMs": 4200,
+      "skippable": true,
+      "cast": [
+        "mentor",
+        "glitch_bug"
+      ],
+      "beats": [
+        {
+          "tMs": 0,
+          "charId": "glitch_bug",
+          "state": "boss_defeated",
+          "textHe": "לאאא!! כל התהליכונים השתחררו והזיכרון נקי! אני נעלם..."
+        },
+        {
+          "tMs": 1400,
+          "charId": "mentor",
+          "state": "celebrate_trophy",
+          "textHe": "אלוף! שחררת את עולם {worldId} בצורה מבריקה! 🏆"
+        },
+        {
+          "tMs": 2800,
+          "charId": "mentor",
+          "state": "proud_cheer",
+          "textHe": "הגביע וה-XP שלך נרשמו בפרופיל. מוכן לאתגר הבא? ⭐"
+        }
+      ]
+    }
+  },
+  "dialogues": {
+    "kernel_fox": {
+      "answer:correct": [
+        "בול בפוני! הקרנל מאשר את הפעולה ב-0ms ⚡",
+        "מדויק להפליא! ביט ה-Mode עבר חלק בלי שום Trap מיותר.",
+        "עבודה נקייה! הלוואי שכל קריאות המערכת היו כל כך מדויקות.",
+        "הזיכרון והדיסק מודים לך — תשובה של אלופים!"
+      ],
+      "answer:wrong": [
+        "אופס, פספוס קטן! בוא נבדוק את עקרון הקרנל וננסה שוב 💡",
+        "לא נורא בכלל — גם מפתחי לינוקס נופלים ב-Page Fault מדי פעם.",
+        "כמעט! שים לב להבדל הדק בין User Mode ל-Kernel Mode."
+      ],
+      "combo_5": [
+        "חמישה ברצף! הקצב שלך מהיר יותר מ-TLB Hit 🔥",
+        "קומבו x5! המעבד רותח מרוב הצלחות!"
+      ],
+      "boss:hit": [
+        "פגיעה ישירה! גליץ׳ איבד אחיזה בבקר ה-I/O!",
+        "המשך כך! עוד פקודת kernel אחת ואנחנו שוברים את הבאג!"
+      ],
+      "return_after_absence": [
+        "התגעגעתי! כל הדפים שמרנו לך ב-Swap — בוא נחזיר אותם ל-RAM!",
+        "ברוך השב למסע הקרנל! הרצף שלך מחכה להמריא מחדש."
+      ],
+      "tip_for_chapter_1": "טיפ פרק 1: קריאת מערכת היא הדרך הבטוחה היחידה של תוכנית משתמש לבקש שירות מהקרנל דרך TRAP.",
+      "tip_for_chapter_2": "טיפ פרק 2: זכור את ההבדל — תהליכונים חולקים Heap ו-Code, אבל לכל תהליכון יש Stack ו-PC פרטיים!",
+      "tip_for_chapter_3": "טיפ פרק 3: בדפדוף טהור אין שברור חיצוני — יש רק שברור פנימי בדף האחרון.",
+      "tip_for_chapter_4": "טיפ פרק 4: שם הקובץ יושב בספרייה, לא ב-I-Node! קובץ נמחק באמת רק כשמונה הקישורים מתאפס.",
+      "tip_for_chapter_5": "טיפ פרק 5: ב-MMIO חובה לבטל Caching על דפי הבקר, אחרת המעבד יקרא סטטוס ישן מה-L1!",
+      "tip_for_chapter_6": "טיפ פרק 6: במערכת עם מופעים מרובים, מעגל בגרף RAG הוא תנאי הכרחי אך לא מספיק לקיפאון.",
+      "tip_for_chapter_7": "טיפ פרק 7: לפי פופק וגולדברג, וירטואליזציית Trap-and-Emulate עובדת רק כשכל פקודה רגישה היא גם חסויה.",
+      "tip_for_chapter_8": "טיפ פרק 8: מנעול TTAS קורא קודם מהמטמון המקומי ומונע סערת Invalidations על האפיק.",
+      "tip_for_chapter_9": "טיפ פרק 9: File Descriptor ב-UNIX הוא בעצם Capability (C-List) שנבדק רק בזמן open().",
+      "tip_for_chapter_10": "טיפ פרק 10: ב-xv6, לפני סריקת טבלת התהליכים חובה לנעול את ptable.lock כדי למנוע Race Condition."
+    },
+    "alice_thread": {
+      "answer:correct": [
+        "ספרינט מושלם! שתי ליבות במקביל לא היו עושות את זה מהר יותר 🏃‍♀️⚡",
+        "בול! תזמון מדויק שחוסך החלפות הקשר מיותרות.",
+        "מעולה! כל התהליכונים נכנסו לקטע הקריטי בסדר מופתי."
+      ],
+      "answer:wrong": [
+        "רגע, קרתה פה תאונת סנכרון! בואי נבדוק את הסמפור מחדש.",
+        "אופס — תהליכון א' עקף את תהליכון ב'! ננסה לתזמן שוב."
+      ],
+      "combo_5": [
+        "קומבו 5! המהירות שלך שוברת את חוק אמדאהל! ⚡",
+        "מקביליות של 100%! אפילו מתזמן ה-SRTF מתרשם."
+      ],
+      "boss:hit": [
+        "פגענו בגליץ׳! Race Condition נוטרל בזמן אמת!",
+        "בום! הגנה אטומית עם CAS שברה את המלכודת של גליץ׳!"
+      ],
+      "return_after_absence": [
+        "התעוררנו ממצב Blocked ישר לתור ה-Ready! בוא נרוץ!",
+        "אליס כאן ומוכנה לקוונטום הבא — קדימה!"
+      ],
+      "tip_for_chapter_1": "טיפ של אליס (פרק 1): החלפת הקשר שומרת אוגרים ב-PCB — זה הלב של ריבוי המשימות.",
+      "tip_for_chapter_2": "טיפ של אליס (פרק 2): ב-ULT חסימה של תהליכון אחד עוצרת את כל התהליך, בניגוד ל-KLT!",
+      "tip_for_chapter_3": "טיפ של אליס (פרק 3): מנגנון Copy-on-Write (COW) מאפשר ל-fork() להשתכפל במהירות הבזק.",
+      "tip_for_chapter_4": "טיפ של אליס (פרק 4): קישור סימבולי יכול לחצות מחיצות, קישור קשיח מוגבל לאותה מערכת קבצים.",
+      "tip_for_chapter_5": "טיפ של אליס (פרק 5): בקר DMA מעביר בלוק שלם של 4KB ל-RAM ומרים פסיקה אחת בלבד בסוף!",
+      "tip_for_chapter_6": "טיפ של אליס (פרק 6): Livelock צורך 100% CPU בסימטריה — Random Backoff שובר אותו מיד!",
+      "tip_for_chapter_7": "טיפ של אליס (פרק 7): ב-vCPU עלולים לסבול מ-Lock Holder Preemption כשמתזמן המארח משהה מחזיק Spinlock.",
+      "tip_for_chapter_8": "טיפ של אליס (פרק 8): Gang Scheduling מתזמן את כל תהליכוני התהליך יחד על ליבות שונות!",
+      "tip_for_chapter_9": "טיפ של אליס (פרק 9): ביט SETUID משנה את ה-Effective UID בזמן exec() לצורך גישה מבוקרת.",
+      "tip_for_chapter_10": "טיפ של אליס (פרק 10): ב-Docker, תהליכים בקונטיינרים שונים מבודדים דרך PID Namespaces."
+    },
+    "banker_dijkstra": {
+      "answer:correct": [
+        "חישוב בנקאי מופתי! המאזן נשאר במצב בטוח (Safe State) 🦉",
+        "מדויק! וקטור ה-Work עודכן והסדרה הבטוחה הושלמה.",
+        "יופי של דיוק מתמטי! אף דף לא פונה בטעות מה-RAM."
+      ],
+      "answer:wrong": [
+        "זהירות! האישור הזה היה מכניס אותנו למצב Unsafe. נחשב שוב!",
+        "הלוואה מסוכנת — בדוק שוב שמתקיים Need_i ≤ Available."
+      ],
+      "combo_5": [
+        "חמש עסקאות בטוחות ברצף! הכספת נעולה ומאובטחת 🏆",
+        "קומבו x5! דייקסטרה בעצמו היה חותם על המטריצה שלך."
+      ],
+      "boss:hit": [
+        "שברנו את מעגל ההמתנה! גליץ׳ נחסם על סף הכספת!",
+        "פגיעה מדויקת! רדוקציית הגרף חשפה את המלכודת של גליץ׳."
+      ],
+      "return_after_absence": [
+        "פנקס המשאבים פתוח ומעודכן — בוא נמשיך מהמקום שבו עצרנו.",
+        "שמח שחזרת! ה-TLB כבר חם ומוכן לתרגום הכתובות."
+      ],
+      "tip_for_chapter_1": "טיפ הבנקאי (פרק 1): ה-MMU מתרגם כתובות וירטואליות לפיזיות בכל גישה לזיכרון.",
+      "tip_for_chapter_2": "טיפ הבנקאי (פרק 2): אלגוריתם SJF ממזער זמן המתנה ממוצע אך עלול להרעיב עבודות ארוכות.",
+      "tip_for_chapter_3": "טיפ הבנקאי (פרק 3): נוסחת ה-EMAT משקללת פגיעה ב-TLB (גישה אחת לנתון) מול החטאה.",
+      "tip_for_chapter_4": "טיפ הבנקאי (פרק 4): ב-I-Node עם בלוק 4KB ומצביע 4B, נכנסים בדיוק 1,024 מצביעים בכל בלוק עקיף.",
+      "tip_for_chapter_5": "טיפ הבנקאי (פרק 5): RAID 5 מפזר פאריטי על פני כל הדיסקים ומספק יתירות לכשל של דיסק בודד.",
+      "tip_for_chapter_6": "טיפ הבנקאי (פרק 6): מצב לא-בטוח (Unsafe) אינו קיפאון בהווה — הוא רק אובדן הערובה לעתיד!",
+      "tip_for_chapter_7": "טיפ הבנקאי (פרק 7): Extended Page Tables (EPT) מבצעים תרגום דו-ממדי בחומרה (GVA → GPA → HPA).",
+      "tip_for_chapter_8": "טיפ הבנקאי (פרק 8): כדי למנוע False Sharing, מיישרים משתנים של ליבות שונות ל-Cache Lines נפרדים (64B).",
+      "tip_for_chapter_9": "טיפ הבנקאי (פרק 9): במטריצת הגישה, ACL שומר עמודות אצל האובייקט ו-C-List שומר שורות אצל התהליך.",
+      "tip_for_chapter_10": "טיפ הבנקאי (פרק 10): cgroups מגבילים משאבים כמו CPU וזיכרון לקונטיינרים בלי ליצור VM נפרד."
+    },
+    "root_guardian": {
+      "answer:correct": [
+        "הרשאה אושרה! המגן הקריפטוגרפי מאשר גישה חוקית 🛡️",
+        "בידוד מושלם! אף תהליך לא חצה את גבולות תחום ההגנה שלו.",
+        "פקודת קרנל מדויקת! הקונטיינר וה-Namespace נעולים הרמטית."
+      ],
+      "answer:wrong": [
+        "גישה נדחתה (Permission Denied)! בדוק את ה-Effective UID ואת חוקי ה-ACL.",
+        "זהירות מפני זליגת הרשאות — בואי נבחן שוב את מנגנון ההגנה."
+      ],
+      "combo_5": [
+        "חומת ההגנה עומדת איתנה עם 5 הצלחות רצופות! 🛡️⚡",
+        "קומבו x5! הרשאה מזערית (POLP) מבוצעת בשלמות."
+      ],
+      "boss:hit": [
+        "המגן הדף את המתקפה של גליץ׳! הקרנל מאובטח!",
+        "פגיעה ישירה בבאג! גליץ׳ גורש ממרחב ה-Kernel!"
+      ],
+      "return_after_absence": [
+        "מפקדת Root בעמדה. בוא נמשיך לבצר את הקרנל!",
+        "שלום חייל! טבלת ההרשאות מוכנה למשימה הבאה."
+      ],
+      "tip_for_chapter_1": "טיפ מפקדת Root (פרק 1): המיקרו-קרנל מצמצם קוד במצב מיוחס ומשפר בידוד תקלות.",
+      "tip_for_chapter_2": "טיפ מפקדת Root (פרק 2): תהליך זומבי מחזיק עדיין רשומה ב-PCB עד שהורהו קורא ל-wait().",
+      "tip_for_chapter_3": "טיפ מפקדת Root (פרק 3): ביטי Protection ב-PTE אוכפים R/W/X בחומרה בכל גישה לדף.",
+      "tip_for_chapter_4": "טיפ מפקדת Root (פרק 4): Journaling מגן על מערכת הקבצים מפני קריסות פתאומיות בעזרת יומן כתיבות.",
+      "tip_for_chapter_5": "טיפ מפקדת Root (פרק 5): דרייבר ההתקן הוא השכבה היחידה שמכירה את אוגרי החומרה הספציפיים.",
+      "tip_for_chapter_6": "טיפ מפקדת Root (פרק 6): נעילה בסדר מספרי עולה (min לפני max) מבטיחה שאין מעגל המתנה.",
+      "tip_for_chapter_7": "טיפ מפקדת Root (פרק 7): ב-Intel VT-x פקודות רגישות של האורח גורמות ל-VM Exit מבוקר אל ה-Hypervisor.",
+      "tip_for_chapter_8": "טיפ מפקדת Root (פרק 8): ב-SMP הקרנל רץ במקביל על כל הליבות ומוגן ע\"י Spinlocks עדינים.",
+      "tip_for_chapter_9": "טיפ מפקדת Root (פרק 9): קל לבטל הרשאה ב-ACL, אך קל יותר להאציל הרשאה ב-C-List!",
+      "tip_for_chapter_10": "טיפ מפקדת Root (פרק 10): ב-OverlayFS של Docker, עריכת קובץ משכבת הבסיס מפעילה Copy-Up ל-upperdir."
+    },
+    "glitch_bug": {
+      "answer:correct": [
+        "אוף!! איך ידעת לעקוף את מלכודת הקרנל שלי?! 🪲",
+        "לא פייר! תיקנת את הסדר של המנעולים לפני שסגרתי מעגל!"
+      ],
+      "answer:wrong": [
+        "חחח! נתקעתם אצלי בקיפאון! חכו לי כאן עד האתחול הבא 😈",
+        "יש! עוד Page Fault ואני מטביע את הזיכרון ב-Thrashing!"
+      ],
+      "combo_5": [
+        "הצילו!! חמש תשובות רצופות בלי אף באג?! אני מתכווץ!!",
+        "די כבר עם הדיוק הזה, אני מאבד את כל ה-Race Conditions שלי!"
+      ],
+      "boss:hit": [
+        "אאוץ׳!! זה פגע ישירות באנטנות שלי!! 💥",
+        "איי!! מי נתן לך גישה ל-Kernel Mode?!"
+      ],
+      "return_after_absence": [
+        "חזרתם?! כבר תכננתי למלא לכם את טבלת התהליכים ב-fork()...",
+        "אוי לא, הלומד החרוץ חזר. גליץ׳ בכוננות ספיגה!"
+      ],
+      "tip_for_chapter_1": "סוד של גליץ׳ (פרק 1): אני מת על תוכניות שמנסות להריץ פקודות חסויות ב-User Mode — ישר TRAP!",
+      "tip_for_chapter_2": "סוד של גליץ׳ (פרק 2): תנו לי שתי החלפות הקשר בלי Mutex ותראו איזה Race Condition יפה!",
+      "tip_for_chapter_3": "סוד של גליץ׳ (פרק 3): אין כמו להפוך את כל ביטי ה-Present ל-0 כדי לחגוג Page Fault!",
+      "tip_for_chapter_4": "סוד של גליץ׳ (פרק 4): מחקתם את הקובץ המקורי והשארתם Soft Link? קיבלתם Dangling Link!",
+      "tip_for_chapter_5": "סוד של גליץ׳ (פרק 5): תשכחו לבטל Cache על MMIO ואני אגרום למעבד לקרוא נתונים מהעבר!",
+      "tip_for_chapter_6": "סוד של גליץ׳ (פרק 6): תנעלו A לפני B בתהליכון אחד ו-B לפני A בשני — קיפאון מובטח!",
+      "tip_for_chapter_7": "סוד של גליץ׳ (פרק 7): ב-x86 ישן פקודת POPF שקטה היא החלום הרטוב של כל באג.",
+      "tip_for_chapter_8": "סוד של גליץ׳ (פרק 8): שימו שני מונים של ליבות שונות באותו בלוק 64B ותיהנו מ-False Sharing!",
+      "tip_for_chapter_9": "סוד של גליץ׳ (פרק 9): Confused Deputy קורה כשמשרת מורשה מבצע פעולה אסורה בשם לקוח!",
+      "tip_for_chapter_10": "סוד של גליץ׳ (פרק 10): אם שוכחים לשחרר מנעול ב-mount_nsleave, כל ה-mounttest קורס!"
+    }
+  },
+  "totalDialoguesCount": 106
+}

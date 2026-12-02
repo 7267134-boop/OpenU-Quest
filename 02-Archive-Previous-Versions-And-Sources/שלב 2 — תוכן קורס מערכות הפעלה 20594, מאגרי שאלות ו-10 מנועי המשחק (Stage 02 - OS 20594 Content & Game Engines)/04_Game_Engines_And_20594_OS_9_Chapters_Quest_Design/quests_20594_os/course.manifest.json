@@ -1,0 +1,194 @@
+{
+  "schemaVersion": "1.0.0",
+  "courseId": "20594_os",
+  "courseNumber": "20594",
+  "institution": "האוניברסיטה הפתוחה (The Open University of Israel)",
+  "title": "מערכות הפעלה (20594)",
+  "author": "Yair Kurtzman",
+  "architectureFolderUrl": "https://drive.google.com/drive/folders/19IxyRujuvgQVQZVzlheq4JhBPjT8U0Z0",
+  "folder04Url": "https://drive.google.com/drive/folders/1oF0FNoqnhZ8Lt5w11riMUaRdgv8CiVdC",
+  "summaryPortalFolderUrl": "https://drive.google.com/drive/folders/1RTh8SyJMJSy-u4TE5mxwvg-lj1Rt7qaH",
+  "totalWorlds": 10,
+  "totalSubchapters": 42,
+  "totalGameEngines": 11,
+  "banks": {
+    "flashcardsDeck": "banks/flashcards.deck.json",
+    "examsMcqBank": "banks/exams_mcq.bank.json",
+    "ch10FlashcardsDeck": "banks/ch10_flashcards_fsrs.deck.json"
+  },
+  "worlds": [
+    {
+      "chapterId": 1,
+      "questFile": "quests/ch01_intro.quest.json",
+      "title": "עולם 1: מבוא למערכות הפעלה",
+      "subtitle": "מכונה מדומה, מנהל משאבים, אוגרים, פסיקות, מצבי מעבד וקריאות מערכת",
+      "themeColor": "#0284c7",
+      "bossTitle": "שומר טבעת האפס (The Ring-0 Guardian)",
+      "sourceHtmlFile": "chapter_1.html",
+      "sourceDriveUrl": "https://drive.google.com/file/d/1RqIGdrAACVUlX5ZWtKe7rNN2ZBC9yLTL/view?usp=drivesdk",
+      "subchaptersCount": 4,
+      "subchapterIds": [
+        "1.1",
+        "1.2",
+        "1.3",
+        "1.4"
+      ]
+    },
+    {
+      "chapterId": 2,
+      "questFile": "quests/ch02_processes.quest.json",
+      "title": "עולם 2: מעבד, תהליכים, תהליכונים וסנכרון",
+      "subtitle": "מודל 5 המצבים, PCB, תהליכונים (ULT/KLT), מרוצי תהליכים, מנעולים ותזמון מעבד",
+      "themeColor": "#4f46e5",
+      "bossTitle": "אדון הקטע הקריטי (Lord of the Race Condition)",
+      "sourceHtmlFile": "chapter_2.html",
+      "sourceDriveUrl": "https://drive.google.com/file/d/1FXKwh4ibIu3CttTJSF_x_5lf46yTJM2H/view?usp=drivesdk",
+      "subchaptersCount": 5,
+      "subchapterIds": [
+        "2.1",
+        "2.2",
+        "2.3",
+        "2.4",
+        "2.5"
+      ]
+    },
+    {
+      "chapterId": 3,
+      "questFile": "quests/ch03_memory.quest.json",
+      "title": "עולם 3: ניהול זיכרון",
+      "subtitle": "אוגרי Base/Limit, זיכרון וירטואלי, דפדוף, MMU, TLB ואלגוריתמי החלפת דפים",
+      "themeColor": "#0d9488",
+      "bossTitle": "טיטאן פסיקות הדף (The Thrashing Titan)",
+      "sourceHtmlFile": "chapter_3.html",
+      "sourceDriveUrl": "https://drive.google.com/file/d/1tE0qpMhcgJFh7T_0ncKKK6kfY1YlZ1ej/view?usp=drivesdk",
+      "subchaptersCount": 5,
+      "subchapterIds": [
+        "3.1",
+        "3.2",
+        "3.3",
+        "3.4",
+        "3.5"
+      ]
+    },
+    {
+      "chapterId": 4,
+      "questFile": "quests/ch04_filesystems.quest.json",
+      "title": "עולם 4: מערכות קבצים",
+      "subtitle": "ספריות, קישורים קשיחים וסימבוליים, FAT, צמתי מידע (I-Nodes) ו-Journaling",
+      "themeColor": "#d97706",
+      "bossTitle": "ארכיטקט הצמתים העקיפים (The Triple-Indirect Archon)",
+      "sourceHtmlFile": "chapter_4.html",
+      "sourceDriveUrl": "https://drive.google.com/file/d/1V5cNrdyd4kQgQe6Ko0WqdfRAhwjbaa9D/view?usp=drivesdk",
+      "subchaptersCount": 3,
+      "subchapterIds": [
+        "4.1",
+        "4.2",
+        "4.3"
+      ]
+    },
+    {
+      "chapterId": 5,
+      "questFile": "quests/ch05_io.quest.json",
+      "title": "עולם 5: קלט/פלט (I/O) ודיסקים",
+      "subtitle": "MMIO, דגימה מול פסיקות מול DMA, שכבות ה-I/O, תזמון זרוע דיסק ו-RAID",
+      "themeColor": "#0891b2",
+      "bossTitle": "קפטן זרוע הדיסק ומערכי ה-RAID",
+      "sourceHtmlFile": "chapter_5.html",
+      "sourceDriveUrl": "https://drive.google.com/file/d/1nDmb9gfC7XF3aLSEW6mJdpmZri5NLtPq/view?usp=drivesdk",
+      "subchaptersCount": 4,
+      "subchapterIds": [
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4"
+      ]
+    },
+    {
+      "chapterId": 6,
+      "questFile": "quests/ch06_deadlock.quest.json",
+      "title": "עולם 6: קיפאון (Deadlock) והרעבה",
+      "subtitle": "4 תנאי קופמן, גרפי הקצאת משאבים (RAG), אלגוריתם הבנקאי, מניעה והרעבה",
+      "themeColor": "#e11d48",
+      "bossTitle": "דרקון ההמתנה המעגלית של קופמן (Coffman's Dragon)",
+      "sourceHtmlFile": "chapter_6.html",
+      "sourceDriveUrl": "https://drive.google.com/file/d/1PkSek7xxawWmn_nLWAbva0hZZfmSdOK-/view?usp=drivesdk",
+      "subchaptersCount": 4,
+      "subchapterIds": [
+        "6.1",
+        "6.2",
+        "6.3",
+        "6.4"
+      ]
+    },
+    {
+      "chapterId": 7,
+      "questFile": "quests/ch07_virtualization.quest.json",
+      "title": "עולם 7: וירטואליזציה וענן",
+      "subtitle": "Hypervisor Type 1/2, משפט פופק וגולדברג, Trap-and-Emulate, פארא-וירטואליזציה ו-EPT",
+      "themeColor": "#7c3aed",
+      "bossTitle": "אדון ה-Hypervisor וטבעת הצללים",
+      "sourceHtmlFile": "chapter_7.html",
+      "sourceDriveUrl": "https://drive.google.com/file/d/1THLFCxV_NoVgs4xkCeoi3M6OQ7ngkwbt/view?usp=drivesdk",
+      "subchaptersCount": 3,
+      "subchapterIds": [
+        "7.1",
+        "7.2",
+        "7.3"
+      ]
+    },
+    {
+      "chapterId": 8,
+      "questFile": "quests/ch08_multiprocessors.quest.json",
+      "title": "עולם 8: מערכות מרובות מעבדים",
+      "subtitle": "UMA מול NUMA, קוהרנטיות מטמון (MESI), שיתוף כוזב, SMP, TTAS ו-Gang Scheduling",
+      "themeColor": "#059669",
+      "bossTitle": "סינדיקט 64 הליבות (The 64-Core Bus Saturator)",
+      "sourceHtmlFile": "chapter_8.html",
+      "sourceDriveUrl": "https://drive.google.com/file/d/1E-J8PhEv90IP0RV_4XI7rruM7iRGkQ9O/view?usp=drivesdk",
+      "subchaptersCount": 3,
+      "subchapterIds": [
+        "8.1",
+        "8.2",
+        "8.3"
+      ]
+    },
+    {
+      "chapterId": 9,
+      "questFile": "quests/ch09_10_security_linux.quest.json",
+      "title": "עולם 9: מנגנוני הגנה, לינוקס, xv6 וקונטיינרים",
+      "subtitle": "עקרון ההרשאה המזערית, SETUID, מטריצת גישה, ACL מול C-Lists, קריאות מערכת ב-xv6 ו-Docker",
+      "themeColor": "#1e293b",
+      "bossTitle": "אדריכל הגרעין העליון (The Grand Kernel Master of 20594)",
+      "sourceHtmlFile": "chapter_9.html & chapter_10.html",
+      "sourceDriveUrl": "https://drive.google.com/file/d/10WUwMeHDSBlpgVopI0Osf9zbIPL5QRwm/view?usp=drivesdk",
+      "subchaptersCount": 4,
+      "subchapterIds": [
+        "9.1",
+        "9.2",
+        "9.3",
+        "9.4"
+      ]
+    },
+    {
+      "chapterId": 10,
+      "questFile": "quests/ch10_full_mobile_unit.bundle.json",
+      "title": "עולם 10: לינוקס, xv6, ממ\"נים 11–13 ו-Docker",
+      "subtitle": "הפצות לינוקס ו-FHS, טרמינל וצינורות, קריאות מערכת ב-xv6 (ממ\"ן 11), PID Namespace (ממ\"ן 12), Mount Namespace ו-mnt_ns.c (ממ\"ן 13) ו-Docker OverlayFS",
+      "themeColor": "#0f766e",
+      "bossTitle": "אדריכל הקרנל של xv6 והקונטיינרים (F10 Architect)",
+      "sourceHtmlFile": "chapter_10.html & full_summary.html",
+      "sourceDriveUrl": "https://drive.google.com/file/d/1x1CmX2SS7qjTbuptMH2yAEV2YLEBcjD8/view?usp=drivesdk",
+      "subchaptersCount": 7,
+      "subchapterIds": [
+        "10.1",
+        "10.2",
+        "10.3",
+        "10.4",
+        "10.5",
+        "10.6",
+        "10.7"
+      ],
+      "finaleGameEngine": "F10_Xv6SyscallAndContainerArchitect"
+    }
+  ]
+}

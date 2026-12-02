@@ -1,0 +1,66 @@
+{
+  "wave": "9.0.0",
+  "agentId": "w9_02",
+  "namespace": "window.OpenU.Wave9.AcademicAccuracyAuditor",
+  "status": "READY_FOR_INTEGRATION",
+  "producedFiles": [
+    {
+      "filename": "w9_02_academic_accuracy_patches.bundle.json",
+      "role": "bundle",
+      "targetIntegrationSlot": "window.OpenU.Wave9.AcademicAccuracyAuditor.setBundle"
+    },
+    {
+      "filename": "w9_02_curriculum_gap_and_accuracy_report.md",
+      "role": "report",
+      "targetIntegrationSlot": "docs/audit/wave9_academic_accuracy"
+    },
+    {
+      "filename": "w9_02_academic_accuracy_auditor.module.js",
+      "role": "module",
+      "targetIntegrationSlot": "window.OpenU.Wave9.AcademicAccuracyAuditor"
+    },
+    {
+      "filename": "w9_02_handoff_manifest.json",
+      "role": "report",
+      "targetIntegrationSlot": "wave9_integrator_manifest_registry"
+    }
+  ],
+  "replacesOrExtendsWave8": [
+    "w8_07_dialogues_ch01_to_ch05.bundle.json (additive academic enrichments)",
+    "w8_08_dialogues_ch06_to_ch10.bundle.json (30 BiDi title fixes + additive academic enrichments)",
+    "w8_09_master_questions_and_36_exams.bundle.json (28 taxonomy fixes + 15 gap-fill MCQs covering all 61 subchapters)"
+  ],
+  "goBeyondUpgrades": [
+    "40 OpenU 20594 Exam Trap Cards (4 per chapter across Chapters 1–10) with instant exam recognition cues",
+    "18-edge Cross-Chapter Concept Graph linking OS topics across Chapters 1–10",
+    "15 verified 4-option gap-fill MCQs bringing subchapter question coverage from 46/61 (75.4%) to 61/61 (100%)",
+    "Runtime Wave9Contract module (w9_02_academic_accuracy_auditor.module.js) with non-destructive patch appliers and interactive Exam Traps / Concept Graph UI"
+  ],
+  "qaChecksPassed": {
+    "passed": 8,
+    "failed": 0,
+    "notes": "Verified JSON schema, node --check on JS module, 100% strict Threads Hebrew terminology (0 violations), zero dynamic code evaluation, 0 CDN links, 0 broken examSessions36 refs, 61/61 subchapter coverage after patch."
+  },
+  "crossAgentNotes": [
+    {
+      "targetAgent": "w9_01",
+      "severity": "CRITICAL",
+      "note": "48 exam_date_mcq questions in w8_09_master_questions_and_36_exams.bundle.json have generic placeholder option texts ('אפשרות א'', 'אפשרות ב'', 'אפשרות ג'', 'אפשרות ד'') because their actual option texts were left glued inside the 'prompt' field. All 48 IDs are listed in w9_02_academic_accuracy_patches.bundle.json under placeholderOptionAuditIds."
+    },
+    {
+      "targetAgent": "w9_03",
+      "severity": "MEDIUM",
+      "note": "30/33 subchapter titles in w8_08_dialogues_ch06_to_ch10.bundle.json had unwrapped English terms (patched in w808BidiTitlePatches). Also add pronunciation lexicon entries for newly enriched terms: Hoare, Mesa, BusRd, BusRdX, Ambient Authority, trapret, namex, PLE."
+    },
+    {
+      "targetAgent": "w9_09",
+      "severity": "HIGH",
+      "note": "Apply chapterSubchapterTaxonomyFixes (28 questions) and missingSubchapterMcqAdditions (15 questions) before computing the 10-chapter Exam Readiness Radar so Chapters 1, 5, 6, 7, 9, and 10 reflect accurate question counts and 61/61 subchapter coverage."
+    },
+    {
+      "targetAgent": "w9_10",
+      "severity": "HIGH",
+      "note": "In build_flagship_v9.py Step 3, invoke applyPatchesToQuestions() and applyPatchesToDialogues() (or apply w9_02_academic_accuracy_patches.bundle.json directly in Python) right after Agent 01's MCQ patch and before Agent 03's dialogue polish."
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "wave": "9.0.0",
+  "agentId": "w9_01",
+  "title": "OpenU Quest v8.2 -> v9.0 Master Bug Audit, American MCQ Root-Cause Analysis & Runtime Fix Report",
+  "auditedBaseline": {
+    "appHtml": "OpenU_Quest_v8_Flagship_Master_App.html (1vVWHPkpj722JS-BZqO2SssASRRaX5GBT, 7,225,918 bytes)",
+    "pedagogyModule": "w8_09_pedagogy_fsrs_and_questions_engine.module.js (1y3AMe40Kagw5ZS4IekQYelGh3PYDjEyJ, 90,660 bytes)",
+    "questionsBundle": "w8_09_master_questions_and_36_exams.bundle.json (13zC-M_SRcMn4_dUAHpbyq6UdY-nDps37, 4,176,500 bytes)",
+    "dialogueModule": "w8_02_cumulative_dialogue_feed_player_v82.module.js (1bCI5sGKeba34rTdt6JaJcdRSkF35_uuD, 74,992 bytes)",
+    "shellModule": "w8_01_core_shell_map_and_transitions.module.js (1OfARrYXNGkQLTxeNzIpWqUwQ2S5mYOSY, 305,286 bytes)"
+  },
+  "dataIntegrityAudit": {
+    "osQuestionsBankTotal": 258,
+    "osQuestionTypes": {
+      "mcq_animated": 233,
+      "code_trace": 5,
+      "bucket_sort": 6,
+      "sequence_order": 4,
+      "pair_match": 7,
+      "fill_tap": 3
+    },
+    "otherCoursesQuestionsTotal": 11,
+    "examSessions36Total": 36,
+    "schemaAnomaliesFound": 0,
+    "brokenExamMcqRefs": 0,
+    "normalizedMcqsExposedInHub": 241,
+    "placeholderExamMcqsRepaired": 48,
+    "wrongExamAnswerKeysCorrected": 23
+  },
+  "verifiedBugsAndFixes": [
+    {
+      "bugId": "BUG-01",
+      "severity": "CRITICAL",
+      "category": "MCQ_VISIBILITY_AND_CSS",
+      "symptom": "Questions and American MCQ options render as raw unstyled browser buttons (background: rgba(0,0,0,0), padding: 0px) with no option hierarchy, no correct/wrong color cues, and broken Night Mode contrast.",
+      "rootCause": "w8_09_pedagogy_fsrs_and_questions_engine.module.js injects 0 <style> blocks, and build_flagship_v82.py contains 0 CSS rules for .w8-arena-card, .w8-options-col, .w8-opt-btn, .w8-opt-btn.is-correct, .w8-opt-btn.is-wrong, .w8-prompt-bubble, or .w8-feedback-box.",
+      "fixAppliedInW901": "Injects comprehensive responsive Day/Night CSS (#w9-01-mcq-and-bugfix-styles) styling both w9-mcq-hub and all legacy w8_09 arena classes, preserving #ffffff !important on all canvases.",
+      "status": "FIXED_AND_VERIFIED"
+    },
+    {
+      "bugId": "BUG-02",
+      "severity": "CRITICAL",
+      "category": "MCQ_AND_36_EXAMS_UNREACHABLE",
+      "symptom": "Clicking '📝 בחינות' opens only a 5-question practice slice starting with a bucket_sort task; 220+ American MCQs and all 36 official OpenU exam sessions are completely unreachable.",
+      "rootCause": "build_flagship_v82.py hardcodes PedagogyAndQuestions.mount(el, { mode: 'practice', ... }), which runs buildTopicArenaSession() slicing 2 Dino + 2 Yossi + 1 parametric, and never renders a selector for osQuestionsBank or examSessions36.",
+      "fixAppliedInW901": "Upgrades PedagogyAndQuestions.mount() to render the 4-tab Wave 9 MCQ & 36-Exams Hub: (1) All 241 OS MCQs with chapter filter (1-10) & live keyword search, (2) All 36 Official OpenU Exam Sessions with Practice & Timed Exam modes, (3) Classic Mixed Arena, (4) Weakness Rescue.",
+      "status": "FIXED_AND_VERIFIED"
+    },
+    {
+      "bugId": "BUG-03",
+      "severity": "CRITICAL",
+      "category": "PARAMETER_CONTRACT_MISMATCH",
+      "symptom": "Opening practice from any chapter or course always loads Chapter 1 of Course 20594.",
+      "rootCause": "build_flagship_v82.py passes { subchapterId, courseId } while w8_09 buildTopicArenaSession() reads { chapterId, courseNumber }.",
+      "fixAppliedInW901": "Wraps buildTopicArenaSession() and mount() to normalize courseId -> courseNumber and parse chapterId from subchapterId automatically.",
+      "status": "FIXED_AND_VERIFIED"
+    },
+    {
+      "bugId": "BUG-04",
+      "severity": "CRITICAL",
+      "category": "MAP_NODE_ROUTING",
+      "symptom": "Clicking any of the 20 chapter exam/review circles on the map (1.E-10.E, 1.M-10.M) fails to open questions and falls back to subchapter 1.1 dialogue.",
+      "rootCause": "openNode() in build_flagship_v82.py only checks /^(\\d+)\\.F$/i for games and falls through to subchaptersIndex[id] || subchaptersIndex['1.1'] for *.E and *.M nodes.",
+      "fixAppliedInW901": "Subscribes to EventBus 'node:open' for /^(\\d+)\\.[EM]$/i and mounts that exact chapter's American MCQs cleanly inside #w8-stage-overlay.",
+      "status": "FIXED_AND_VERIFIED"
+    },
+    {
+      "bugId": "BUG-05",
+      "severity": "CRITICAL",
+      "category": "MODULE_INTEGRATION_GAP",
+      "symptom": "w8_02_cumulative_dialogue_feed_player_v82 cannot hand off topic questions to w8_09.",
+      "rootCause": "w8_02 checks typeof OpenU.Wave8.PedagogyAndQuestions.mountQuestions === 'function', which does not exist on w8_09 (only mount() exists).",
+      "fixAppliedInW901": "Adds PedagogyAndQuestions.mountQuestions(containerEl, opts) adapter supporting async Gzip/Blob module hydration.",
+      "status": "FIXED_AND_VERIFIED"
+    },
+    {
+      "bugId": "BUG-06",
+      "severity": "HIGH",
+      "category": "ASYNC_HYDRATION_RACE",
+      "symptom": "Synchronous patches at </body> can miss w8_09 when modules load asynchronously via Gzip DecompressionStream Blob URLs.",
+      "rootCause": "build_flagship_v82.py decompresses and injects module <script> tags asynchronously.",
+      "fixAppliedInW901": "Implemented re-entrant per-patch flags and a bounded 120ms auto-clearing hydration poller so patches attach immediately once Wave8.PedagogyAndQuestions loads.",
+      "status": "FIXED_AND_VERIFIED"
+    },
+    {
+      "bugId": "BUG-07",
+      "severity": "HIGH",
+      "category": "CONSOLE_INTERVENTION_ERRORS",
+      "symptom": "Chrome logs SEVERE intervention errors ('Blocked call to navigator.vibrate because user hasn't tapped on the frame').",
+      "rootCause": "Unconditional navigator.vibrate() calls prior to real user gesture activation.",
+      "fixAppliedInW901": "Wraps navigator.vibrate() with a gesture-gated safeVibrate guard checking userActivation.hasBeenActive and pointerdown/keydown.",
+      "status": "FIXED_AND_VERIFIED"
+    },
+    {
+      "bugId": "BUG-08",
+      "severity": "HIGH",
+      "category": "MCQ_PEDAGOGICAL_UX",
+      "symptom": "Inconsistent Hebrew option letters (some questions had duplicate or missing א/ב/ג/ד) and only clicked option explanation was shown.",
+      "rootCause": "renderMcqAnimated() rendered opt.text verbatim without stripping/normalizing Hebrew option prefixes or displaying all distractor explanations.",
+      "fixAppliedInW901": "Normalizes options/choices/answers, renders clean א/ב/ג/ד tactile badges without duplication, and shows full per-distractor breakdown + generalExplanation + hint toggle.",
+      "status": "FIXED_AND_VERIFIED"
+    },
+    {
+      "bugId": "BUG-09",
+      "severity": "MEDIUM",
+      "category": "NAVIGATION_AND_RESILIENCE",
+      "symptom": "No Escape key close handler for #w8-stage-overlay and no Error Boundary recovery when a module throws during mount.",
+      "rootCause": "openStage() catches exceptions into a dead-end static text string without retry or health logging, and lacks Escape key binding.",
+      "fixAppliedInW901": "Added Escape-key close + zero-leak cleanup() + Go-Beyond Self-Healing Error Boundary (runWithErrorBoundary & renderErrorRecovery).",
+      "status": "FIXED_AND_VERIFIED"
+    },
+    {
+      "bugId": "BUG-10-WAVE9-AUDIT-UPGRADE",
+      "severity": "CRITICAL",
+      "title": "48 Exam-Date MCQs Had Placeholder Options ('אפשרות א'-ד'), Leaked Answer Spoilers in Prompt, and 23 Wrong Hardcoded Answer Keys",
+      "rootCause": "In w8_09_master_questions_and_36_exams.bundle.json, 48 exam_date_mcq items had their 4 Hebrew options and full solution ('הפתרון המלא: התשובה הנכונה היא...') glued inside prompt, placeholder strings in options[], and isCorrect hardcoded to option 'a' even when the true answer was ב'/ג'/ד' (23/48 wrong keys).",
+      "fixApplied": "Added repairEmbeddedExamMcq() inside normalizeMcqQuestion() and exposed it on window.OpenU.Wave9.RuntimeBugfixAndMCQPatch so all 48/48 exam MCQs are cleanly split into stem, 4 real Hebrew options, true correctIndex parsed from solution text, and spoiler-free post-answer explanation."
+    }
+  ],
+  "targetedPatchInstructionsForAgent10": {
+    "loadOrder": "Load w9_01_runtime_bugfixes_and_mcq_patch.module.js right after Wave 8.2 modules hydrate (or anywhere in <body> — async hydration poller handles both) and call window.OpenU.Wave9.RuntimeBugfixAndMCQPatch.init({ eventBus: Bus }).",
+    "w8_09_optionalSourceFix": "Normalize params.courseId -> courseNumber and params.subchapterId -> chapterId inside buildTopicArenaSession(), and expose mountQuestions() alias.",
+    "w8_02_optionalSourceFix": "No breaking change needed once w9_01 attaches PedagogyAndQuestions.mountQuestions().",
+    "build_flagship_v9_openNode": "Route /^(\\d+)\\.[EM]$/i explicitly to window.OpenU.Wave9.RuntimeBugfixAndMCQPatch.mount(el, { mode: 'exam_node', chapterId: chNum, initialTab: 'mcqs' })."
+  },
+  "qaVerificationSummary": {
+    "nodeCheck": "PASS",
+    "owaspAndMetaTextAudit": "PASS (0 eval, 0 new Function, 0 CDN, 0 forbidden meta-text, 0 חוטי ליבה)",
+    "headlessChromiumViewports": [
+      "360x800 (0 overflow)",
+      "390x844 (0 overflow)",
+      "412x915 (0 overflow)",
+      "768x1024 (0 overflow)"
+    ],
+    "nightModeVerified": true,
+    "severeConsoleErrors": 0,
+    "memoryLeakCheckAfterCleanup": "PASS (0 activeRafs, 0 activeIntervals, 0 activeTimeouts, 0 activeListeners)"
+  }
+}

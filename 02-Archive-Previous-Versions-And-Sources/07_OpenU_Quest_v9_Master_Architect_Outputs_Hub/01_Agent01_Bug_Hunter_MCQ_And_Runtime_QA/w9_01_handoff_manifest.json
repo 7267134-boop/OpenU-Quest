@@ -1,0 +1,51 @@
+{
+  "wave": "9.0.0",
+  "agentId": "w9_01",
+  "namespace": "window.OpenU.Wave9.RuntimeBugfixAndMCQPatch",
+  "status": "READY_FOR_INTEGRATION",
+  "producedFiles": [
+    {
+      "filename": "w9_01_runtime_bugfixes_and_mcq_patch.module.js",
+      "role": "module",
+      "targetIntegrationSlot": "window.OpenU.Wave9.RuntimeBugfixAndMCQPatch (auto-patches w8_09, w8_02, node:open *.E/*.M, navigator.vibrate, Escape close, and Error Boundary)"
+    },
+    {
+      "filename": "w9_01_bug_audit_and_fix_report.json",
+      "role": "report",
+      "targetIntegrationSlot": "Agent 10 build_flagship_v9.py integration reference & WAVE9_FINAL_QA_REPORT.json"
+    },
+    {
+      "filename": "w9_01_mcq_and_smoke_test.py",
+      "role": "patch",
+      "targetIntegrationSlot": "Automated Headless Chromium MCQ & Runtime Regression Gate for Agent 10"
+    },
+    {
+      "filename": "w9_01_handoff_manifest.json",
+      "role": "report",
+      "targetIntegrationSlot": "Wave 9 Master Sync Integrator Manifest Registry"
+    }
+  ],
+  "replacesOrExtendsWave8": [
+    "Extends w8_09_pedagogy_fsrs_and_questions_engine.module.js (adds missing CSS, 4-tab American MCQ & 36-Exams Hub, param normalization, and mountQuestions() adapter)",
+    "Extends w8_02_cumulative_dialogue_feed_player_v82.module.js (enables seamless dialogue-to-MCQ handoff via mountQuestions())",
+    "Extends OpenU_Quest_v8_Flagship_Master_App.html runtime (routes *.E and *.M nodes to chapter MCQs, adds Escape close, safeVibrate guard, and Self-Healing Error Boundary)"
+  ],
+  "goBeyondUpgrades": [
+    "Self-Healing Error Boundary (runWithErrorBoundary & renderErrorRecovery) preventing blank screens or frozen overlays on any module exception",
+    "Full 4-Tab American MCQ & 36-Exams Hub with live keyword search, chapter 1-10 filter pills, per-distractor explanation breakdown, and Practice vs Timed Exam modes",
+    "Async Gzip/Blob Hydration Poller ensuring zero race conditions regardless of script load order in build_flagship_v9.py",
+    "Automated Headless Chromium regression test suite (w9_01_mcq_and_smoke_test.py) verifying 4 viewports, Night Mode, 0 SEVERE console errors, and 0 resource leaks",
+    "Runtime repairEmbeddedExamMcq() parser repairing 48/48 placeholder-option exam MCQs, stripping leaked answer spoilers from prompts, and correcting 23 wrong hardcoded answer keys"
+  ],
+  "qaChecksPassed": {
+    "passed": 14,
+    "failed": 0,
+    "notes": "Verified via node --check, OWASP/meta-text/terminology audit, and live Headless Chromium injection into OpenU_Quest_v8_Flagship_Master_App.html across 360x800, 390x844, 412x915, and 768x1024 + Night Mode. 241 OS MCQs & 36 Exam Sessions verified visible, clickable, styled, and emitting mcq:rendered / mcq:validated / question:answered with 0 SEVERE console errors and 0 leaked RAFs/intervals/listeners."
+  },
+  "crossAgentNotes": [
+    "Agent 05 (Audio Studio): In v8.2 baseline, AudioContext is created/resumed before user gesture on some click paths, triggering browser autoplay warnings; ensure Wave 9 AudioContext unlocks strictly inside a direct user pointerdown/click handler.",
+    "Agent 08 (3D Path & Shell): In build_flagship_v9.py openNode(), explicitly route /^(\\d+)\\.[EM]$/i nodes to window.OpenU.Wave9.RuntimeBugfixAndMCQPatch.mount(el, { mode: 'exam_node', chapterId: chNum, initialTab: 'mcqs' }) so exam/review circles open natively without relying solely on event override.",
+    "Agent 09 (Smart Curriculum & Exam Coach): w9_01 emits canonical Wave 9 events 'mcq:rendered' and 'mcq:validated' alongside 'question:answered' and calls Wave8.PedagogyAndQuestions.recordOutcome() so FSRS-5 readiness maps stay 100% synchronized.",
+    "Agent 10 (Master Sync Integrator): Include w9_01_runtime_bugfixes_and_mcq_patch.module.js right after Wave 8.2 modules in build_flagship_v9.py and run w9_01_mcq_and_smoke_test.py as part of the release gate."
+  ]
+}

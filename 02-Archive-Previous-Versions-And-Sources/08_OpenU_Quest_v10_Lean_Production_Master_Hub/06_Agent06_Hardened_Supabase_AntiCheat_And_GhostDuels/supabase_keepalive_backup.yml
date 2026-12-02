@@ -1,0 +1,101 @@
+# ============================================================================
+# OpenU Quest v10.0 — Supabase Free Tier Keep-Alive & Weekly Encrypted Backup
+# File: .github/workflows/supabase_keepalive_backup.yml
+# Purpose:
+#  1. Runs twice weekly (Mon & Thu at 03:17 UTC) so Supabase Free Tier NEVER
+#     hits the 7-day inactivity auto-pause threshold.
+#  2. Executes authenticated `health_check` RPC (verifying DB read/write).
+#  3. Performs compressed PostgreSQL logical backup (`pg_dump --format=custom`)
+#     with SHA-256 checksum and 30-day GitHub Artifact retention.
+#
+# Required GitHub Repository Secrets:
+#  - SUPABASE_URL              (e.g. https://<project-ref>.supabase.co)
+#  - SUPABASE_SERVICE_ROLE_KEY (used strictly server-side in Actions, NEVER in client)
+#  - SUPABASE_DB_URL           (PostgreSQL connection URI for pg_dump)
+# ============================================================================
+
+name: OpenU Quest — Supabase Keep-Alive & Weekly Backup
+
+on:
+  schedule:
+    # Twice weekly (Monday & Thursday at 03:17 UTC) — guaranteed < 7-day pause window
+    - cron: '17 3 * * 1,4'
+  workflow_dispatch:
+    inputs:
+      run_backup:
+        description: 'Force immediate pg_dump backup in addition to keep-alive ping'
+        required: false
+        default: 'true'
+
+permissions:
+  contents: read
+
+jobs:
+  keepalive-and-backup:
+    name: Keep-Alive Health Check & pg_dump Backup
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: 1. Supabase Free-Tier Keep-Alive RPC Ping
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${SUPABASE_URL:-}" ] || [ -z "${SUPABASE_SERVICE_ROLE_KEY:-}" ]; then
+            echo "::error::Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY secret."
+            exit 1
+          fi
+
+          HTTP_CODE=$(curl -sS -o /tmp/health_resp.json -w "%{http_code}" \
+            -X POST "${SUPABASE_URL}/rest/v1/rpc/health_check" \
+            -H "apikey: ${SUPABASE_SERVICE_ROLE_KEY}" \
+            -H "Authorization: Bearer ${SUPABASE_SERVICE_ROLE_KEY}" \
+            -H "Content-Type: application/json" \
+            -d '{"p_source":"github_actions_cron"}')
+
+          echo "Health-Check HTTP Status: ${HTTP_CODE}"
+          cat /tmp/health_resp.json
+          echo ""
+          if [ "${HTTP_CODE}" -ne 200 ]; then
+            echo "::error::Supabase health_check RPC failed with HTTP ${HTTP_CODE}"
+            exit 1
+          fi
+
+      - name: 2. Install PostgreSQL 16 Client (for pg_dump)
+        if: github.event.schedule == '17 3 * * 1' || github.event.inputs.run_backup == 'true' || github.event_name == 'workflow_dispatch'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-client
+
+      - name: 3. Run Compressed pg_dump & SHA-256 Verification
+        if: github.event.schedule == '17 3 * * 1' || github.event.inputs.run_backup == 'true' || github.event_name == 'workflow_dispatch'
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          set -euo pipefail
+          mkdir -p backups
+          STAMP=$(date -u +"%Y%m%d_%H%M%SZ")
+          DUMP_FILE="backups/openu_quest_v10_${STAMP}.dump"
+
+          pg_dump "${SUPABASE_DB_URL}" \
+            --format=custom \
+            --compress=9 \
+            --no-owner \
+            --no-privileges \
+            --schema=public \
+            --file="${DUMP_FILE}"
+
+          sha256sum "${DUMP_FILE}" > "${DUMP_FILE}.sha256"
+          ls -lh backups/
+          cat "${DUMP_FILE}.sha256"
+
+      - name: 4. Upload Verified Weekly Backup Artifact (30-Day Retention)
+        if: github.event.schedule == '17 3 * * 1' || github.event.inputs.run_backup == 'true' || github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: openu-quest-supabase-backup-${{ github.run_id }}
+          path: backups/
+          retention-days: 30
+          if-no-files-found: error

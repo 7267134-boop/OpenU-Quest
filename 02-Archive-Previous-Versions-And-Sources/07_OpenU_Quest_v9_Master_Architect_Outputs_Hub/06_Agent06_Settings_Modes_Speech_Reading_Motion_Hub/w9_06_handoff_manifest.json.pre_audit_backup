@@ -1,0 +1,63 @@
+{
+  "wave": "9.0.0",
+  "agentId": "w9_06",
+  "namespace": "window.OpenU.Wave9.SettingsAndModesHub",
+  "status": "READY_FOR_INTEGRATION",
+  "producedFiles": [
+    {
+      "filename": "w9_06_settings_modes_and_preferences_hub.module.js",
+      "role": "module",
+      "targetIntegrationSlot": "wave9_settings_and_modes_hub"
+    },
+    {
+      "filename": "w9_06_settings_schema_and_presets.json",
+      "role": "bundle",
+      "targetIntegrationSlot": "wave9_settings_schema_and_presets"
+    },
+    {
+      "filename": "w9_06_settings_hub_interactive_showcase.html",
+      "role": "demo",
+      "targetIntegrationSlot": "standalone_qa_showcase"
+    },
+    {
+      "filename": "w9_06_handoff_manifest.json",
+      "role": "report",
+      "targetIntegrationSlot": "agent10_manifest_registry"
+    }
+  ],
+  "replacesOrExtendsWave8": [
+    "Extends window.OpenU.Wave8 with backward-compatible alias window.OpenU.Wave8.SettingsHub",
+    "Bridges directly into window.OpenU.Wave8.DynamicWorldBackdrop (setThemeMode, setWeatherEnabled)",
+    "Provides unified CSS custom properties (--ou-font-scale, --ou-line-height, --ou-text-stream-ms, --ou-speech-rate, --ou-master-vol, --ou-voices-vol, --ou-music-vol, --ou-sfx-vol) and body mode classes for all Wave 8/9 modules"
+  ],
+  "goBeyondUpgrades": [
+    "4 One-Click Smart Presets (deep_relaxed, exam_sprint, quiet_library, full_arcade) with instant EventBus broadcast",
+    "Triple-fallback offline persistence (IndexedDB -> Safe localStorage -> In-Memory) for crash-proof execution in Android WebView and sandboxed iframes",
+    "Live Typography & White-Surface Simulation Preview Card inside the Settings Drawer",
+    "In-page JSON Export/Import preferences backup and in-page Reset-to-Defaults confirmation without browser alert/confirm dialogs",
+    "One-hand mobile mode (ou-one-hand-mode) shifting floating quick-settings dock for thumb reach"
+  ],
+  "qaChecksPassed": {
+    "passed": 27,
+    "failed": 0,
+    "notes": "Verified node --check, JSON schema, Wave9Contract (version, agentId, init, mount, cleanup, getHealthStatus), EventBus emissions (settings:changed, voice:rateChanged, db:sync), OWASP (0 eval/new Function/CDN), 5 viewports (360x800, 390x844, 412x915, 768x1024, 1280x900) + Day/Night/High-Contrast modes with 0 horizontal overflow, white-surface preservation (rgb(255,255,255)), 0 meta-labels, strict תהליכונים terminology, BiDi isolation, and leak-free cleanup()."
+  },
+  "crossAgentNotes": [
+    {
+      "targetAgent": "w9_05",
+      "note": "Subscribe to EventBus 'settings:changed' (payload.effectiveAudio: {master, voices, music, sfx, mutedAll}) and 'voice:rateChanged' (payload: {rate, characterPauseMs, autoRead, microVideoNarration}) to sync Master Bus volumes and speechSynthesis rate live."
+    },
+    {
+      "targetAgent": "w9_07",
+      "note": "Subscribe to 'voice:rateChanged' and read settings.microVideoNarration and settings.speechRate to calibrate adaptive micro-video step timing."
+    },
+    {
+      "targetAgent": "w9_08",
+      "note": "Listen to 'settings:changed' for settings.motionLevel, settings.backdropParticles, settings.backdropParallax, and body.ou-motion-reduced to toggle 3D path animations and parallax smoothly."
+    },
+    {
+      "targetAgent": "w9_10",
+      "note": "Mount window.OpenU.Wave9.SettingsAndModesHub.init() before audio/video/dialogue modules and call mount(topbarSettingsSlotEl, { showQuickDock: true }) so all Wave 9 modules receive initial persisted preferences."
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "wave": "9.0.0",
+  "agentId": "w9_09",
+  "namespace": "window.OpenU.Wave9.SmartCurriculumAndExamCoach",
+  "status": "READY_FOR_INTEGRATION",
+  "producedFiles": [
+    {
+      "filename": "w9_09_smart_curriculum_exam_coach.module.js",
+      "role": "module",
+      "targetIntegrationSlot": "window.OpenU.Wave9.SmartCurriculumAndExamCoach"
+    },
+    {
+      "filename": "w9_09_study_plans_and_mastery_rules.bundle.json",
+      "role": "bundle",
+      "targetIntegrationSlot": "appContext.studyPlansAndMasteryBundle"
+    },
+    {
+      "filename": "w9_09_exam_coach_studio_demo.html",
+      "role": "demo",
+      "targetIntegrationSlot": "standalone_qa_and_canvas_preview"
+    },
+    {
+      "filename": "w9_09_handoff_manifest.json",
+      "role": "report",
+      "targetIntegrationSlot": "agent10_integrator_manifest"
+    }
+  ],
+  "replacesOrExtendsWave8": [
+    "Extends w8_09_master_questions_and_36_exams.bundle.json with Adaptive Study Planner, 14-day Exam Sprint, 36-Exam Practice/Timed Simulator, and Academic Heatmap",
+    "Syncs cleanly with w8_13_databases_local_and_competitive_sync.module.js via EventBus (xp:gained, db:sync, coach:planUpdated, question:answered)"
+  ],
+  "goBeyondUpgrades": [
+    "10-Chapter Academic Heatmap (Green >=80%, Amber 55-79%, Red <55%) with 1-tap chapter rescue drills",
+    "Live Canvas 2D Exam Readiness Gauge predicting final score vs customizable personal target grade",
+    "Instant Mistake Repair Loop ('תקן את הטעויות שלי עכשיו') right from the post-exam diagnostic report",
+    "Full 7-course support (20594, 20109, 20474, 20551, 20940, 20905, 20906) and 6 Coach Achievements synced to the 6-tier League system",
+    "Live mcq:validated EventBus ingestion from Agent 01 + getMasteryMap() export feeding Agent 08 3D Mastery Crowns"
+  ],
+  "qaChecksPassed": {
+    "passed": 30,
+    "failed": 0,
+    "notes": "Verified in Headless Chromium across 5 viewports (360x800 to 1024x768) + Night Mode white canvas gauge, node --check, check_web_app.py, 19-weight FSRS-5 math, 36-exam selector, timed exam report, 0 console errors, 0 visible meta-jargon."
+  },
+  "crossAgentNotes": [
+    "Agent 10: Pass w8_09_master_questions_and_36_exams.bundle.json.osQuestionsBank and w9_09_study_plans_and_mastery_rules.bundle.json into SmartCurriculumAndExamCoach.init({ bundle, questionsBank }).",
+    "Agent 01/08: Coach emits EventBus 'node:open' and 'video:play' when user launches a daily mission item so the main map/video player can jump directly to that chapter."
+  ]
+}

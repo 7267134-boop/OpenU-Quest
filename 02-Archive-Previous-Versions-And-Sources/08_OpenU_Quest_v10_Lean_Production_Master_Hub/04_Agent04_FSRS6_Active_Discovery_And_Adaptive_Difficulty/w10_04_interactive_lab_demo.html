@@ -1,0 +1,3273 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenU Quest — מעבדת זיכרון חכם, גילוי אקטיבי והתאמת קושי (20594)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, #f0f9ff 0%, #f8fafc 50%, #eef2ff 100%);
+      color: #0f172a;
+      min-height: 100vh;
+    }
+    .top {
+      background: #ffffff;
+      border-bottom: 2px solid #e2e8f0;
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+    .top-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    h1 { margin: 0; font-size: 18px; font-weight: 900; }
+    .sub { margin: 2px 0 0; font-size: 12.5px; font-weight: 700; color: #475569; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tab {
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .tab.active { background: #0284c7; color: #ffffff; border-color: #0369a1; }
+    .wrap { max-width: 1120px; margin: 18px auto 36px; padding: 0 16px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      margin-bottom: 16px;
+    }
+    .ch-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .ch-btn {
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      border-radius: 10px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .ch-btn.active { background: #4f46e5; color: #ffffff; border-color: #4338ca; }
+    .prompt-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .p-chip {
+      border: 1.5px solid #bae6fd;
+      background: #f0f9ff;
+      color: #0369a1;
+      border-radius: 10px;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .p-chip.active { background: #0284c7; color: #ffffff; }
+    .canvas-box {
+      background-color: #ffffff !important;
+      color: #0f172a !important;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+    canvas { display: block; width: 100%; height: auto; background-color: #ffffff !important; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .btn {
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #cbd5e1;
+    }
+    .btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #cbd5e1; }
+    .btn-again { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+    .btn-hard { background: #fef3c7; border-color: #d97706; color: #92400e; }
+    .btn-good { background: #dcfce7; border-color: #16a34a; color: #166534; }
+    .btn-easy { background: #e0f2fe; border-color: #0284c7; color: #075985; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 10px; }
+    .kpi { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 10px 12px; text-align: center; }
+    .kpi-v { font-size: 20px; font-weight: 900; color: #0284c7; }
+    .kpi-l { font-size: 12px; font-weight: 700; color: #475569; margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <div>
+        <h1>OpenU Quest — מעבדת הזיכרון החכם והגילוי האקטיבי (20594)</h1>
+        <p class="sub">65 אתגרי חיזוי לפני סימולציות בכל 61 תתי-הפרקים • תזמון חזרות מותאם אישית • התאמת קושי חיה</p>
+      </div>
+      <div class="tabs">
+        <button type="button" class="tab active" data-tab="discovery">גילוי אקטיבי (65)</button>
+        <button type="button" class="tab" data-tab="memory">עקומת זיכרון ותזמון</button>
+        <button type="button" class="tab" data-tab="adaptive">התאמת קושי חיה</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel active" id="tab-discovery">
+      <div class="card">
+        <div class="ch-row" id="chRow"></div>
+        <div class="prompt-strip" id="promptStrip"></div>
+        <div id="discoveryMount"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="tab-memory">
+      <div class="card">
+        <h3 style="margin:0 0 6px;font-size:16px;font-weight:900;">סימולטור עקומת זיכרון ותזמון חזרות</h3>
+        <p style="margin:0 0 10px;font-size:13px;color:#475569;font-weight:600;">דרגו כרטיסייה כדי לראות בזמן אמת איך יציבות הזיכרון, רמת הקושי ומרווח החזרה הבא מתעדכנים.</p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-again" data-rate="1">שוב (שכחתי)</button>
+          <button type="button" class="btn btn-hard" data-rate="2">קשה</button>
+          <button type="button" class="btn btn-good" data-rate="3">טוב</button>
+          <button type="button" class="btn btn-easy" data-rate="4">קל מאוד</button>
+          <button type="button" class="btn" id="resetCardBtn">איפוס כרטיסייה</button>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-v" id="kpiS">0.0</div><div class="kpi-l">יציבות זיכרון (ימים)</div></div>
+          <div class="kpi"><div class="kpi-v" id="kpiD">5.0</div><div class="kpi-l">רמת קושי (1–10)</div></div>
+          <div class="kpi"><div class="kpi-v" id="kpiIvl">0</div><div class="kpi-l">ימים לחזרה הבאה</div></div>
+          <div class="kpi"><div class="kpi-v" id="kpiReps">0</div><div class="kpi-l">חזרות שביצעתם</div></div>
+        </div>
+        <div class="canvas-box">
+          <canvas id="curveCanvas" width="760" height="290"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="tab-adaptive">
+      <div class="card">
+        <h3 style="margin:0 0 6px;font-size:16px;font-weight:900;">מנוע התאמת קושי אישית (דינו מול פרופ' יוסי)</h3>
+        <p style="margin:0 0 10px;font-size:13px;color:#475569;font-weight:600;">סמנו תשובות נכונות או שגויות וראו איך המערכת מכוונת את השאלה הבאה לאזור האתגר המיטבי שלכם.</p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-good" id="simCorrectFast">עניתי נכון ומהר (5 שנ')</button>
+          <button type="button" class="btn btn-hard" id="simCorrectSlow">עניתי נכון אחרי חשיבה (26 שנ')</button>
+          <button type="button" class="btn btn-again" id="simWrong">טעיתי בשאלה</button>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-v" id="adTheta">0.00</div><div class="kpi-l">מדד שליטה אישי</div></div>
+          <div class="kpi"><div class="kpi-v" id="adDino">-</div><div class="kpi-l">בחירת דינו (חימום)</div></div>
+          <div class="kpi"><div class="kpi-v" id="adYossi">-</div><div class="kpi-l">בחירת פרופ' יוסי (מבחן)</div></div>
+          <div class="kpi"><div class="kpi-v" id="adStreak">0</div><div class="kpi-l">רצף תשובות נכונות</div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script id="promptsData" type="application/json">{
+  "schemaVersion": "10.0.0-agent04-active-discovery",
+  "wave": "10.0.0",
+  "agentId": "w10_04",
+  "courseId": "20594",
+  "totalPrompts": 65,
+  "uniqueSubchaptersCovered": 61,
+  "prompts": [
+    {
+      "promptId": "ad_1_1",
+      "chapterNumber": 1,
+      "subchapterId": "1.1",
+      "simId": "sim_1_1_layers",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "לפני שנפעיל את הסימולציה: אם נסיר את שכבת הגרעין ונאפשר לשתי תוכניות לכתוב ישירות לאותו אזור ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">RAM</span>, מה יקרה ראשון?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "התוכניות ירוצו פי 2 מהר יותר בלי בעיות",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "אחת התוכניות תשחית את הזיכרון של השנייה והמערכת תקרוס",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "המעבד ייצור אוטומטית מערכת קבצים",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "רבים חושבים שהחומרה לבדה יודעת להפריד בין תוכניות, אך ללא ניהול הגרעין אין בידוד.",
+      "revealAfterSimHe": "בסימולציה תראו איך שכבת הגרעין חוצצת בין התוכניות לחומרה ומונעת דריסת זיכרון!",
+      "simulationHookHe": "לחצו על 'כבה הגנת גרעין' וצפו בהתנגשות הכתיבה לזיכרון."
+    },
+    {
+      "promptId": "ad_1_2",
+      "chapterNumber": 1,
+      "subchapterId": "1.2",
+      "simId": "sim_1_2_cpu_util",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "אם תהליך בודד ממתין לקלט/פלט ב-80% מזמנו (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">p = 0.8</span>), מה יקרה לניצולת המעבד כשנעלה מ-1 ל-4 תהליכים בזיכרון?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "תוכפל בדיוק פי 4 ל-80%",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "תעלה מ-20% לכ-59% בלבד (גידול פוחת)",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "תישאר 20% כי יש רק מעבד אחד",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "האינטואיציה הלינארית מנחשת פי 4 (80%), אך ההסתברות שכולם ממתינים היא 0.8^4 ≈ 0.41.",
+      "revealAfterSimHe": "לפי <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">1 - p^n</span>, הניצולת קופצת מ-20% ל-59% — בדקו זאת עכשיו בסליידר התהליכים!",
+      "simulationHookHe": "הזיזו את סליידר מספר התהליכים מ-1 ל-4 ועקבו אחר עקומת הניצולת."
+    },
+    {
+      "promptId": "ad_1_3",
+      "chapterNumber": 1,
+      "subchapterId": "1.3",
+      "simId": "sim_1_3_fetch_decode",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "אם מגיעה פסיקת חומרה (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">IRQ</span>) בדיוק באמצע פקודת חיבור ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">ALU</span>, מתי המעבד יעצור לטפל בה?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "מיידית באמצע החיבור וימחק את האוגרים",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "רק בסיום ביצוע הפקודה הנוכחית ולפני ה-Fetch הבא",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "רק לאחר סיום כל התוכנית",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "סטודנטים חוששים שפסיקה קוטעת פקודת מכונה חצי-מבוצעת, אך בדיקת IRQ מתבצעת בין פקודות.",
+      "revealAfterSimHe": "המעבד משלים את הפקודה הנוכחית, שומר PC ו-PSW על המחסנית וקופץ לווקטור הפסיקה!",
+      "simulationHookHe": "לחצו 'שלח פסיקת מקלדת' באמצע שלב Execute וצפו ברגע המעבר."
+    },
+    {
+      "promptId": "ad_1_4",
+      "chapterNumber": 1,
+      "subchapterId": "1.4",
+      "simId": "sim_1_4_os_zoo",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "במערכת זמן-אמת קשיחה (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Hard Real-Time</span>) כמו בקר בלמים ברכב, מה יקרה אם משימה תאחר ב-2 מילישניות בלבד?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "המערכת תתאושש מעצמה בלי השפעה",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "זה נחשב לכשל מערכת מוחלט",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "המערכת תעבור למצב אצווה",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "בניגוד לווידאו או אודיו (Soft Real-Time), בזמן-אמת קשיח איחור קטן פוסל את התוצאה כולה.",
+      "revealAfterSimHe": "בסימולציה תראו את ההבדל בין פספוס Deadline בנגן וידאו לבין בקר בלמים!",
+      "simulationHookHe": "העלו את העומס ב-10% והשוו בין תגובת נגן המוזיקה לבקר הבלמים."
+    },
+    {
+      "promptId": "ad_1_5",
+      "chapterNumber": 1,
+      "subchapterId": "1.5",
+      "simId": "sim_1_5_posix_pipes",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "כאשר מחברים שתי פקודות בצינור <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">ls | grep os</span> ופקודת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">ls</span> מייצרת פלט מהר יותר מש-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">grep</span> קוראת, מה יקרה?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "הנתונים העודפים יאבדו",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "הגרעין ישהה זמנית את תהליך הכתיבה כשהבאפר של הצינור מלא",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "שתי הפקודות יקרסו",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "רבים שוכחים שצינור POSIX הוא באפר מוגבל-גודל בגרעין עם סנכרון אוטומטי.",
+      "revealAfterSimHe": "תראו בסימולציה איך הצינור משהה את הכותב עד שהקורא מפנה מקום בבאפר!",
+      "simulationHookHe": "הגבירו את קצב הכותב בצינור וצפו בבאפר מתמלא ונחסם."
+    },
+    {
+      "promptId": "ad_1_6",
+      "chapterNumber": 1,
+      "subchapterId": "1.6",
+      "simId": "sim_1_6_trap_11steps",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "רגע לפני קריאת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">read(fd, buf, n)</span>: מה הופך בפועל את המעבד ממצב משתמש למצב גרעין?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "הקריאה לפונקציית C בשם read",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "פקודת החומרה TRAP שמחליפה את ביט המצב ב-PSW",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "העברת הפרמטר fd באוגר",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "הפונקציה read() בספריית C עדיין רצה במצב משתמש — רק פקודת TRAP עוברת את השער.",
+      "revealAfterSimHe": "בסימולציה תראו את 11 השלבים ואיך פקודת TRAP הופכת את ביט המצב מ-1 ל-0!",
+      "simulationHookHe": "לחצו 'צעד הבא' עד שלב 5 ועקבו אחר שינוי הצבע של ביט המצב."
+    },
+    {
+      "promptId": "ad_1_7",
+      "chapterNumber": 1,
+      "subchapterId": "1.7",
+      "simId": "sim_1_7_monolithic_minix",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "אם דרייבר של מדפסת קורס פתאום בגלל באג מצביע, מה יקרה בקרנל מונוליטי לעומת מיקרו-קרנל <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">MINIX 3</span>?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "בשניהם המחשב יקרוס מיד",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "במונוליטי המערכת כולה קורסת; ב-MINIX 3 רק הדרייבר נופל ומאותחל מחדש",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "במיקרו-קרנל המערכת קורסת מהר יותר",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "במונוליטי הדרייבר רץ ב-Ring 0 ולכן שגיאה בו מפילה את הגרעין כולו.",
+      "revealAfterSimHe": "הפילו את דרייבר המדפסת בסימולציה וצפו בשרת התחייה של MINIX 3 מחזיר אותו לחיים!",
+      "simulationHookHe": "לחצו 'הזרק תקלה בדרייבר' בשתי הארכיטקטורות והשוו."
+    },
+    {
+      "promptId": "ad_2_1",
+      "chapterNumber": 2,
+      "subchapterId": "2.1",
+      "simId": "sim_2_1_context_switch",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "אם נקצר את קוונטום ההחלפה של המעבד ל-1 מילישנייה בזמן שכל החלפת הקשר לוקחת 0.5 מילישנייה, מה יקרה לתפוקת המעבד?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "התוכניות יסיימו מהר יותר כי כולם מקבלים תור מהר",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "שליש מזמן המעבד יתבזבז על תקורת החלפת הקשר בלי להריץ קוד משתמש",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "תקורת החלפת ההקשר תיעלם",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "קוונטום קצר מדי נותן תחושת תגובה מהירה אך שוחק דרמטית את היעילות האמיתית.",
+      "revealAfterSimHe": "שימו לב בסימולציה לפסים האדומים של תקורת ה-PCB כשהקוונטום קטן מדי!",
+      "simulationHookHe": "הורידו את סליידר הקוונטום למינימום ועקבו אחר אחוז התקורה."
+    },
+    {
+      "promptId": "ad_2_2",
+      "chapterNumber": 2,
+      "subchapterId": "2.2",
+      "simId": "sim_2_2_ult_vs_klt",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "יש לנו תהליך עם 3 תהליכוני משתמש (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">ULT</span>). תהליכון 1 מבצע קריאת דיסק חוסמת. מה יקרה לתהליכונים 2 ו-3?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "ימשיכו לרוץ כרגיל כי הם תהליכונים נפרדים",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "ייחסמו מיד יחד עם תהליכון 1 כי הגרעין רואה רק תהליך אחד",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "יעברו אוטומטית לליבה אחרת",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "בגלל שהגרעין לא מודע לקיומם של תהליכוני ULT, הוא משהה את התהליך כולו!",
+      "revealAfterSimHe": "בסימולציה תראו את ההבדל החד: ב-ULT כולם נעצרים, וב-KLT תהליכונים 2 ו-3 ממשיכים לרוץ!",
+      "simulationHookHe": "לחצו 'קריאת דיסק חוסמת ב-T1' והשוו בין מצב ULT למצב KLT."
+    },
+    {
+      "promptId": "ad_2_3",
+      "chapterNumber": 2,
+      "subchapterId": "2.3",
+      "simId": "sim_2_3_race_peterson",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "שני תהליכונים מריצים במקביל <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">count = count + 1</span> כשהערך ההתחלתי הוא 5 (בלי נעילה). מהו הערך המפתיע שעלול להישמר בסוף?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "תמיד 7 כי בוצעו שתי הוספות",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "6 בלבד — כי שני התהליכונים קראו 5 לפני שמישהו כתב חזרה",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "5 כי המעבד יבטל את שתי הפעולות",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "שורת C אחת מתורגמת ל-3 פקודות מכונה (Load, Add, Store), והחלפת הקשר ביניהן מוחקת עדכון!",
+      "revealAfterSimHe": "תפסו את תנאי המרוץ על חם בסימולציה, ואז הפעילו את אלגוריתם פטרסון לראות איך הוא נפתר!",
+      "simulationHookHe": "הריצו 'ללא הגנה' וצפו בשני התהליכונים קוראים 5 במקביל."
+    },
+    {
+      "promptId": "ad_2_3_bonus",
+      "chapterNumber": 2,
+      "subchapterId": "2.3",
+      "simId": "sim_2_3_monitors_mesa",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "במוניטור בסמנטיקת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Mesa</span> (כמו ב-Java), אם נכתוב <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">if (empty) wait()</span> במקום <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">while (empty) wait()</span>, מה עלול לקרות?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "הקוד יהיה מהיר ובטוח יותר",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "תהליכון אחר עלול לרוקן את הבאפר לפני שהתהליכון שהוער יחזור לרוץ — ונקרא מבאפר ריק",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "המערכת תיכנס אוטומטית לסמנטיקת Hoare",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "בסמנטיקת Mesa, קריאה ל-signal() רק מעבירה לתור המוכנים ולא מעבירה שליטה מיידית!",
+      "revealAfterSimHe": "בסימולציה תראו את 'גניבת התנאי' בין רגע ה-signal לרגע החזרה לריצה — לכן חובה while!",
+      "simulationHookHe": "לחצו 'הכנס תהליכון עוקף' מיד אחרי signal() ובדקו את ההבדל בין if ל-while."
+    },
+    {
+      "promptId": "ad_2_4",
+      "chapterNumber": 2,
+      "subchapterId": "2.4",
+      "simId": "sim_2_4_scheduling",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "תהליך ארוך של 10ms כבר רץ 2ms, ובדיוק ברגע t=2 מגיע תהליך חדש של 3ms. מה יקרה בתזמון <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">SRTN</span>?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "התהליך הארוך יסיים קודם כי הוא כבר התחיל",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "התהליך הארוך יופקע מיד לטובת התהליך החדש (כי 3 < 8)",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "שניהם ירוצו ב-Round-Robin",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "ב-SRTN משווים תמיד את הזמן הנותר (8ms מול 3ms) ומבצעים הפקעה מיידית!",
+      "revealAfterSimHe": "בדקו בציר הגאנט בסימולציה איך ההפקעה מורידה את זמן הסבב הממוצע!",
+      "simulationHookHe": "עברו בין SJF (ללא הפקעה) ל-SRTN (עם הפקעה) והשוו את זמן ההמתנה הממוצע."
+    },
+    {
+      "promptId": "ad_2_5",
+      "chapterNumber": 2,
+      "subchapterId": "2.5",
+      "simId": "sim_2_5_philosophers",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "חמישה פילוסופים יושבים סביב שולחן. מה יקרה אם כל חמשתם ירימו בדיוק באותה שנייה את המזלג שמשמאלם?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "שניים יאכלו ושלושה ימתינו",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "כולם ייתקעו בקיפאון מלא לנצח כי אף מזלג ימני לא פנוי",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "הפילוסוף החמישי יאכל ראשון",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "הסימטריה המושלמת יוצרת מעגל המתנה סגור שבו כולם מחזיקים משאב אחד ומחכים לשני.",
+      "revealAfterSimHe": "הפכו את סדר הלקיחה של פילוסוף אחד בלבד בסימולציה וראו איך המעגל נשבר מיד!",
+      "simulationHookHe": "הריצו 'סימטרי' (קיפאון) ואז לחצו 'שבור סימטריה בפילוסוף 5'."
+    },
+    {
+      "promptId": "ad_3_1",
+      "chapterNumber": 3,
+      "subchapterId": "3.1",
+      "simId": "sim_3_1_base_limit",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "תהליך עם <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Base = 4000</span> ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Limit = 1000</span> מנסה לגשת לכתובת לוגית <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">1200</span>. מה תעשה החומרה?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "תיגש לכתובת הפיזית 5200",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "תקפיץ מיד פסיקת הגנה (Segfault) ותעצור את התהליך",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "תקצץ את הכתובת ל-1000",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "החומרה בודקת קודם שהכתובת הלוגית קטנה מ-Limit (1200 < 1000 שקר) עוד לפני החיבור ל-Base.",
+      "revealAfterSimHe": "בסימולציה תראו את שער ההשוואה ב-MMU מדליק נורה אדומה וחוסם את החריגה!",
+      "simulationHookHe": "הזינו כתובת לוגית 1200 ולחצו 'תרגם כתובת'."
+    },
+    {
+      "promptId": "ad_3_2",
+      "chapterNumber": 3,
+      "subchapterId": "3.2",
+      "simId": "sim_3_2_mmu_tlb",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "בכתובת וירטואלית של 16 ביט עם דפים בגודל 4KB (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">12</span> ביט להיסט), אם הכתובת היא <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">0x3042</span> ודף 3 ממופה למסגרת 9, מה תהיה הכתובת הפיזית?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "0x9042 — רק מספר הדף תורגם וההיסט 042 נשאר זהה",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "textHe": "0x9000 — ההיסט מתאפס",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "textHe": "0x3092 — המסגרת מחליפה את האמצע",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 0,
+      "counterIntuitiveTrapHe": "טעות נפוצה היא לנסות לשנות גם את ביטי ה-Offset, אך ההיסט בתוך הדף לעולם אינו משתנה.",
+      "revealAfterSimHe": "בדקו ב-MMU בסימולציה איך ה-Offset זורם ישירות ללא שינוי אל הכתובת הפיזית!",
+      "simulationHookHe": "שנו את מיפוי דף 3 למסגרת 9 ועקבו אחר קו ה-Offset."
+    },
+    {
+      "promptId": "ad_3_3",
+      "chapterNumber": 3,
+      "subchapterId": "3.3",
+      "simId": "sim_3_3_eat_tlb",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "אם חיפוש ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">TLB</span> לוקח <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">10ns</span> וגישה ל-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">RAM</span> לוקחת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">100ns</span>, כמה זמן לוקחת גישה לזיכרון במקרה של <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">TLB Miss</span> (טבלה חד-רמתית)?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "200ns (רק שתי גישות ל-RAM)",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "210ns (10ns בדיקת TLB + 100ns לטבלת הדפים + 100ns לנתון)",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "110ns",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "מלכודת מבחן קלאסית: שוכחים לכלול את זמן הבדיקה הכושלת ב-TLB (10ns) בתוך ה-Miss!",
+      "revealAfterSimHe": "הזיזו בסימולציה את אחוז הפגיעה ב-TLB וראו איך ה-10ns נספרים גם בפגיעה וגם בהחטאה!",
+      "simulationHookHe": "הורידו את שיעור הפגיעה ל-0% וצפו בחישוב ה-EAT המלא."
+    },
+    {
+      "promptId": "ad_3_4",
+      "chapterNumber": 3,
+      "subchapterId": "3.4",
+      "simId": "sim_3_4_wsclock",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "באלגוריתם <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">WSClock</span>, המחוג פוגש דף שגילו גדול מ-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">τ</span>, עם <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">R = 0</span> אך <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">M = 1</span> (מלוכלך). מה תעשה המערכת?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "תפנה אותו מיד בלי לשמור לדיסק",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "תתזמן כתיבה שלו לדיסק ברקע ותמשיך לסרוק בחיפוש אחר דף נקי",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "תאפס את גילו ותשאיר אותו",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "רבים חושבים שהתהליך נעצר ומחכה לדיסק מיד, אך WSClock מחפש קודם דף נקי לפינוי מיידי!",
+      "revealAfterSimHe": "סובבו את מחוג ה-WSClock בסימולציה וראו איך הוא שולח את הדף המלוכלך לכתיבה ומפנה את הנקי!",
+      "simulationHookHe": "לחצו 'סרוק דף לפינוי' על מסגרת עם R=0, M=1."
+    },
+    {
+      "promptId": "ad_3_4_bonus",
+      "chapterNumber": 3,
+      "subchapterId": "3.4",
+      "simId": "sim_3_4_belady",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "אם נגדיל את מספר מסגרות הזיכרון מ-3 ל-4 באלגוריתם <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">FIFO</span> על סדרת בלאדי, מה יקרה למספר פסיקות הדף?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "ירד בהכרח כי יש יותר זיכרון",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "דווקא יעלה מ-9 ל-10 פסיקות דף (אנומליית בלאדי)",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "יישאר בדיוק 9",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "האינטואיציה אומרת שיותר RAM תמיד עוזר — אך FIFO אינו אלגוריתם מחסנית ולכן חשוף לאנומליה!",
+      "revealAfterSimHe": "השוו בסימולציה בין 3 ל-4 מסגרות ב-FIFO ואז החליפו ל-LRU כדי לראות את ההבדל!",
+      "simulationHookHe": "הריצו את סדרת בלאדי ב-3 מסגרות ואז ב-4 מסגרות."
+    },
+    {
+      "promptId": "ad_3_5",
+      "chapterNumber": 3,
+      "subchapterId": "3.5",
+      "simId": "sim_3_5_thrashing",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "ניצולת המעבד צנחה פתאום ל-5% והדיסק עובד ב-100% בגלל <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Thrashing</span>. מה יקרה אם המתזמן יכניס עוד תהליכים לזיכרון כדי 'להעסיק את המעבד'?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "ניצולת המעבד תעלה בחזרה",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "המצב יחמיר עוד יותר כי לכל תהליך יישארו פחות מסגרות",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "פסיקות הדף ייפסקו",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "הכנסת עוד תהליכים במצב Thrashing שופכת שמן על המדורה — הפתרון הוא דווקא להשעות תהליך!",
+      "revealAfterSimHe": "לחצו בסימולציה על 'הוסף תהליך' ואז על 'השעה תהליך (Swap Out)' וראו את המעבד חוזר לחיים!",
+      "simulationHookHe": "נסו להוסיף תהליך בזמן Thrashing ואז השעו תהליך אחד."
+    },
+    {
+      "promptId": "ad_3_6",
+      "chapterNumber": 3,
+      "subchapterId": "3.6",
+      "simId": "sim_3_6_segmentation",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "מהו ההבדל החשוב ביותר מבחינת המתכנת בין דפדוף (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Paging</span>) לבין מקטעים (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Segmentation</span>)?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "דפדוף הוא חד-ממדי ושקוף למתכנת; מקטעים מספקים מרחבים דו-ממדיים לוגיים (קוד, מחסנית, טבלה) שגדלים בנפרד",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "textHe": "במקטעים אין שום קיטוע חיצוני",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "textHe": "בדפדוף חייבים להכריז מראש על גודל כל טבלה",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 0,
+      "counterIntuitiveTrapHe": "קל לבלבל בין שניהם: דפדוף פותר קיטוע חיצוני, ואילו מקטעים מאפשרים צמיחה עצמאית ושיתוף לוגי.",
+      "revealAfterSimHe": "בסימולציה תראו טבלת סמלים ומחסנית צומחות בנפרד בלי לדרוס זו את זו!",
+      "simulationHookHe": "הגדילו את מקטע המחסנית וראו שאין התנגשות עם מקטע הקוד."
+    },
+    {
+      "promptId": "ad_4_1",
+      "chapterNumber": 4,
+      "subchapterId": "4.1",
+      "simId": "sim_4_1_files_dirs",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "אם משנים את שמו של קובץ באמצעות <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">mv a.txt b.txt</span> באותה מחיצה, כמה בלוקי נתונים של הקובץ מועתקים בדיסק?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "כל בלוקי הקובץ מועתקים למקום חדש",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "אפס בלוקי נתונים — מעדכנים רק את רשומת הספרייה",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "חצי מהבלוקים",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "שינוי שם באותה מחיצה נוגע אך ורק בספרייה, כי השם אינו קשור למיקום הבלוקים.",
+      "revealAfterSimHe": "בדקו בסימולציה איך מספר ה-I-Node והבלוקים נשארים זהים לחלוטין אחרי mv!",
+      "simulationHookHe": "בצעו Rename לקובץ ועקבו אחר מונה גישות הדיסק."
+    },
+    {
+      "promptId": "ad_4_2",
+      "chapterNumber": 4,
+      "subchapterId": "4.2",
+      "simId": "sim_4_2_inode",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "במערכת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">I-Node</span> עם 12 מצביעים ישירים, בלוק של 4KB ומצביע של 4 בתים, כמה גישות דיסק נדרשות לקריאת בלוק מספר 15 (בהנחה שה-I-Node כבר ב-RAM)?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "גישה 1 (ישירה)",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "2 גישות (1 לבלוק העקיף הבודד + 1 לבלוק הנתונים)",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "3 גישות",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "בלוקים 0–11 הם ישירים; בלוק 15 כבר נמצא בתוך המצביע העקיף הבודד ולכן דורש קפיצה אחת נוספת!",
+      "revealAfterSimHe": "לחצו בסימולציה על בלוק 15 ועקבו אחר המסלול דרך הבלוק העקיף הבודד!",
+      "simulationHookHe": "בחרו 'קרא בלוק #15' וספרו את מספר החיצים לדיסק."
+    },
+    {
+      "promptId": "ad_4_3",
+      "chapterNumber": 4,
+      "subchapterId": "4.3",
+      "simId": "sim_4_3_three_tables",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "תהליך אב פותח קובץ, מבצע <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">fork()</span>, והבן קורא 100 בתים. מאיזו נקודה יקרא האב בקריאת ה-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">read()</span> הבאה שלו?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "מתחילת הקובץ (Offset 0)",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "מבית 100 — כי האב והבן חולקים את אותה רשומת SFT ואותו Offset",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "תתקבל שגיאת גישה",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "סטודנטים רבים חושבים שלכל תהליך יש Offset פרטי, אך ה-Offset נשמר ב-SFT המשותפת אחרי fork()!",
+      "revealAfterSimHe": "ראו בסימולציה את שני החיצים מ-FDT של האב והבן מצביעים לאותה רשומת SFT!",
+      "simulationHookHe": "השוו בין 'פתיחה לפני fork()' לבין 'שתי קריאות open() נפרדות'."
+    },
+    {
+      "promptId": "ad_4_4",
+      "chapterNumber": 4,
+      "subchapterId": "4.4",
+      "simId": "sim_4_4_disk_space",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "אם נגדיל את גודל הבלוק במערכת הקבצים מ-1KB ל-8KB, מה יקרה לקיטוע הפנימי ולמהירות הקריאה של קבצים גדולים?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "הקיטוע הפנימי יגדל (יותר מקום מבוזבז בסוף קבצים קטנים), אך מהירות הקריאה תעלה",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "textHe": "גם הקיטוע הפנימי יקטן וגם המהירות תעלה",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "textHe": "שניהם יקטנו",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 0,
+      "counterIntuitiveTrapHe": "זהו הטרייד-אוף הקלאסי בניהול שטח הדיסק: בלוק גדול = פחות Seek ויותר ביצועים, אך יותר בזבוז בסוף קובץ.",
+      "revealAfterSimHe": "שחקו בסליידר גודל הבלוק בסימולציה וראו את אחוז המקום המבוזבז מול מהירות הקריאה!",
+      "simulationHookHe": "העלו את גודל הבלוק מ-1KB ל-8KB והשוו את שני המדדים."
+    },
+    {
+      "promptId": "ad_4_5",
+      "chapterNumber": 4,
+      "subchapterId": "4.5",
+      "simId": "sim_4_5_journaling",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "נפל החשמל בדיוק באמצע מחיקת קובץ במערכת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">ext4</span> עם יומן (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Journaling</span>). מה תעשה המערכת בעלייה מחדש?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "תסרוק את כל הטרה-בייטים של הדיסק עם fsck במשך שעות",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "תריץ מחדש (Replay) רק את הטרנזקציות המושלמות מהיומן בתוך שניות",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "תפרמט את המחיצה",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "בזכות פעולות אידמפוטנטיות ביומן, ההתאוששות מהירה ושומרת על עקביות מלאה.",
+      "revealAfterSimHe": "לחצו בסימולציה על 'נתק חשמל!' וצפו ביומן משחזר את המערכת בשנייה!",
+      "simulationHookHe": "הפעילו מחיקת קובץ ולחצו 'הפסקת חשמל' באמצע הפעולה."
+    },
+    {
+      "promptId": "ad_5_1",
+      "chapterNumber": 5,
+      "subchapterId": "5.1",
+      "simId": "sim_5_1_dma",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "בקר <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">DMA</span> מעביר בלוק של 4,096 בתים מהדיסק ל-RAM. כמה פסיקות הוא ישלח למעבד?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "4,096 פסיקות (אחת לכל בית)",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "פסיקה אחת בודדת בסיום העברת כל הבלוק",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "אפס פסיקות",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "זהו כל הקסם של DMA: המעבד מתכנת פעם אחת, מתפנה לעבודה, ומקבל פסיקה אחת בסוף!",
+      "revealAfterSimHe": "צפו בסימולציה במעבד מריץ תהליכים אחרים בזמן שה-DMA גונב מחזורי אפיק ומעביר את הבלוק!",
+      "simulationHookHe": "השוו את עומס המעבד בין Programmed I/O לבין DMA."
+    },
+    {
+      "promptId": "ad_5_2",
+      "chapterNumber": 5,
+      "subchapterId": "5.2",
+      "simId": "sim_5_2_double_buffering",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "מדוע שימוש בבאפר כפול (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Double Buffering</span>) במרחב הגרעין פותר איבוד נתונים מרשת מהירה?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "כי הוא מכפיל את מהירות כרטיס הרשת",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "כי בזמן שבאפר אחד מועתק למרחב המשתמש, הבאפר השני ממשיך לקלוט מנות חדשות מהחומרה",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "כי הוא מבטל את הצורך בפסיקות",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "בבאפר יחיד, מנות שמגיעות בזמן ההעתקה נדרסות או נזרקות.",
+      "revealAfterSimHe": "צפו בסימולציה איך שני הבאפרים מתחלפים בתפקידים בלי לאבד אף מנה!",
+      "simulationHookHe": "עברו מ-'באפר יחיד' ל-'באפר כפול' והגבירו את קצב המנות."
+    },
+    {
+      "promptId": "ad_5_3",
+      "chapterNumber": 5,
+      "subchapterId": "5.3",
+      "simId": "sim_5_3_io_layers",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "איזו שכבה מ-4 שכבות תוכנת ה-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">I/O</span> אחראית להפוך בקשת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">read()</span> גנרית לפקודות אוגרים ספציפיות של דגם דיסק מסוים?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "מטפלי הפסיקות (Interrupt Handlers)",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "מנהל ההתקן (Device Driver)",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "ספריית המשתמש (User-Space Library)",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "רק הדרייבר מכיר את האוגרים הפיזיים של היצרן — השכבה שמעליו בלתי-תלויה בהתקן.",
+      "revealAfterSimHe": "עקבו בסימולציה אחר החבילה שיורדת דרך 4 השכבות עד אוגרי הבקר!",
+      "simulationHookHe": "שלחו בקשת קריאה ולחצו על שכבת הדרייבר."
+    },
+    {
+      "promptId": "ad_5_4",
+      "chapterNumber": 5,
+      "subchapterId": "5.4",
+      "simId": "sim_5_4_raid5_xor",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "במערך <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">RAID 5</span> של 4 דיסקים, דיסק 2 קרס לחלוטין. אם בלוקי הדיסקים התקינים הם <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">1010</span>, <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">0110</span> ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Parity = 1111</span>, מהו הבלוק ששוחזר?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "0011 (תוצאת XOR של שלושתם)",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "textHe": "1111 (העתק ישיר של ה-Parity)",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "textHe": "אי אפשר לשחזר בלי RAID 1",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 0,
+      "counterIntuitiveTrapHe": "1010 XOR 0110 = 1100; 1100 XOR 1111 = 0011! פעולת XOR הפיכה לחלוטין.",
+      "revealAfterSimHe": "נתקו את דיסק 2 בסימולציה וצפו בשחזור הביטים בזמן אמת בעזרת XOR!",
+      "simulationHookHe": "לחצו 'השבת דיסק D2' והפעילו שחזור XOR."
+    },
+    {
+      "promptId": "ad_5_5",
+      "chapterNumber": 5,
+      "subchapterId": "5.5",
+      "simId": "sim_5_5_clocks",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "כיצד מנהלת מערכת הפעלה מאות קוצבי זמן (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Timers</span>) במקביל כשיש בחומרה רק שעון פיזי אחד?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "יוצרת רשימת הפרשים ממוינת שבה כל צומת שומר רק את הזמן הנוסף מהקודם לו",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "textHe": "סורקת את כל מאות הקוצבים בכל פסיקת שעון",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "textHe": "מגבילה את המערכת לקוצב זמן אחד בלבד",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 0,
+      "counterIntuitiveTrapHe": "ברשימת הפרשים (Delta List), בכל פסיקת שעון מקטינים ב-1 רק את הראש — O(1)!",
+      "revealAfterSimHe": "בדקו בסימולציה איך בכל טיק של השעון רק המספר הראשון ברשימה יורד ב-1!",
+      "simulationHookHe": "הוסיפו 3 טיימרים והריצו את השעון צעד-אחר-צעד."
+    },
+    {
+      "promptId": "ad_6_1",
+      "chapterNumber": 6,
+      "subchapterId": "6.1",
+      "simId": "sim_6_1_resources",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "איזה משאב מבין השניים עלול לגרום לקיפאון (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Deadlock</span>) אמיתי — זיכרון RAM הניתן להפקעה לדיסק או צורב/מנעול כתיבה לא-ניתן-להפקעה?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "זיכרון RAM בלבד",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "משאב לא-ניתן-להפקעה (Non-Preemptable) כמו מנעול או מדפסת",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "שניהם באותה מידה",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "משאב שניתן להפקיע בבטחה (כמו CPU או RAM בדפדוף) אינו מאפשר קיפאון קבוע.",
+      "revealAfterSimHe": "בסימולציה תראו איך הפקעת RAM פותרת המתנה, בעוד מנעול בלתי-ממומש יוצר קיפאון!",
+      "simulationHookHe": "נסו להפקיע משאב מ-P1 בשני סוגי המשאבים."
+    },
+    {
+      "promptId": "ad_6_2",
+      "chapterNumber": 6,
+      "subchapterId": "6.2",
+      "simId": "sim_6_2_coffman_rag",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "בגרף הקצאת משאבים (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">RAG</span>) שבו יש 2 מופעים של <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">R1</span> ו-2 מופעים של <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">R2</span>, התגלה מעגל. האם יש בהכרח קיפאון?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "כן — מעגל ב-RAG תמיד פירושו קיפאון",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "לא בהכרח — בריבוי מופעים מעגל הוא תנאי הכרחי אך לא מספיק",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "אף פעם אין קיפאון כשיש 2 מופעים",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "מלכודת המבחן מספר 1 בפרק 6! תהליך שלישי שמחזיק במופע השני של R1 עשוי לסיים ולשחרר את המעגל.",
+      "revealAfterSimHe": "צפו בסימולציה בתהליך P3 מסיים ומשחרר את R1 כך שכל המעגל משתחרר!",
+      "simulationHookHe": "הוסיפו תהליך P3 שאינו ממתין לאף משאב והריצו את הגרף."
+    },
+    {
+      "promptId": "ad_6_3",
+      "chapterNumber": 6,
+      "subchapterId": "6.3",
+      "simId": "sim_6_3_ostrich",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "מדוע מערכות הפעלה מודרניות כמו Linux ו-Windows בוחרות ברוב המקרים ב'אלגוריתם בת היענה' (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Ostrich Algorithm</span>)?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "כי הן לא יודעות לזהות מעגלים בגרף",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "כי עלות מניעת קיפאון מתמדת יקרה מדי בביצועים לעומת נדירות הקיפאון",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "כי קיפאון לא יכול לקרות בלינוקס",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "זהו שיקול הנדסי-כלכלי: לא חוסמים ביצועים כל שנייה בגלל אירוע נדיר.",
+      "revealAfterSimHe": "בסימולציה השוו בין תקורת בדיקה בכל קריאת מערכת לבין גישת בת היענה!",
+      "simulationHookHe": "העבירו את המתג מ-'בנקאי בכל צעד' ל-'בת היענה' והשוו ביצועים."
+    },
+    {
+      "promptId": "ad_6_4",
+      "chapterNumber": 6,
+      "subchapterId": "6.4",
+      "simId": "sim_6_4_detection",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "באלגוריתם זיהוי קיפאון בריבוי מופעים, אם בסיום הלולאה נותרו שני תהליכים לא-מסומנים (שבקשתם <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">R_i > A</span>), מה המסקנה?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "המערכת רק במצב לא-בטוח אך אין קיפאון",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "שני התהליכים הללו נמצאים בוודאות בקיפאון פעיל כרגע",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "צריך להמתין עוד שנייה",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "להבדיל מהבנקאי (שבודק Max עתידי), זיהוי קיפאון בודק בקשות פעילות כרגע (R) ולכן לא-מסומן = קיפאון ודאי!",
+      "revealAfterSimHe": "הריצו את האלגוריתם בסימולציה וראו אילו תהליכים נצבעים באדום כתקועים!",
+      "simulationHookHe": "לחצו 'הרץ זיהוי קיפאון' ועקבו אחר עדכון וקטור A."
+    },
+    {
+      "promptId": "ad_6_5",
+      "chapterNumber": 6,
+      "subchapterId": "6.5",
+      "simId": "sim_6_5_banker",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "באלגוריתם הבנקאי, אם המערכת נכנסת למצב לא-בטוח (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Unsafe State</span>), האם קיפאון יתרחש בוודאות?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "כן — Unsafe ו-Deadlock הם אותו הדבר",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "לא בהכרח — קיפאון יקרה רק אם התהליכים אכן יבקשו את מלוא הדרישה המרבית שלהם",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "רק אם Available שווה ל-0",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "Unsafe אומר שאין ערובה למניעת קיפאון — אך תהליכים עשויים לסיים ולשחרר משאבים בלי לבקש את המקסימום.",
+      "revealAfterSimHe": "בסימולציה בדקו איך אישור בקשה שמובילה ל-Unsafe נדחה מראש ע\"י הבנקאי!",
+      "simulationHookHe": "אשרו בקשה מסוכנת ל-P0 וראו שאין עוד סדרה בטוחה."
+    },
+    {
+      "promptId": "ad_6_5_bonus",
+      "chapterNumber": 6,
+      "subchapterId": "6.5",
+      "simId": "sim_6_5_banker_trace",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "אם ל-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">P1</span> יש <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Allocation = 2</span>, <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Max = 5</span>, ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Available = 3</span>, מה יהיה ערך <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Work</span> מיד אחרי ש-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">P1</span> מסיים בבדיקת הבנקאי?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "Work = 5 (מחזיר את ה-Allocation = 2 אל Available = 3)",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "textHe": "Work = 8 (מוסיף את Max)",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "textHe": "Work = 0",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 0,
+      "counterIntuitiveTrapHe": "טעות חישוב נפוצה: מוסיפים ל-Work רק את ה-Allocation שכבר היה אצל P1, לא את Max!",
+      "revealAfterSimHe": "עקבו בסימולציה אחר ה-Work שגדל מ-3 ל-5 ומשחרר את שאר התהליכים!",
+      "simulationHookHe": "הריצו צעד ראשון על P1 ובדקו את הערך החדש של Work."
+    },
+    {
+      "promptId": "ad_6_6",
+      "chapterNumber": 6,
+      "subchapterId": "6.6",
+      "simId": "sim_6_6_prevention",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "אם נחייב כל תהליך לבקש משאבים רק לפי סדר עולה של מספרם הסידורי (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">R1 -> R2 -> R3</span>), איזה מ-4 תנאי קופמן נשבר?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "מניעה הדדית",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "החזקה והמתנה",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "textHe": "המתנה מעגלית (Circular Wait)",
+          "isCorrect": true
+        }
+      ],
+      "correctIndex": 2,
+      "counterIntuitiveTrapHe": "התהליך עדיין יכול להחזיק ב-R1 ולבקש את R2, אך מתמטית לא יכול להיסגר מעגל!",
+      "revealAfterSimHe": "נסו לסגור מעגל בסימולציה כשחוק המספור העולה מופעל — תראו שזה בלתי אפשרי!",
+      "simulationHookHe": "הפעילו 'אכוף סדר עולה' ונסו ליצור בקשה הפוכה."
+    },
+    {
+      "promptId": "ad_6_7",
+      "chapterNumber": 6,
+      "subchapterId": "6.7",
+      "simId": "sim_6_7_livelock",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "שני תהליכים מנסים לנעול שני מנעולים, ואם השני תפוס — שניהם משחררים ומנסים שוב בדיוק באותו קצב. איזו בעיה זו?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "Deadlock קלאסי (שניהם Blocked)",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "Livelock — שניהם צורכים 100% CPU בלי להתקדם",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "Starvation של תהליך שלישי",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "ב-Livelock אין חסימה — המעבד עובד קשה אך שני התהליכים רוקדים במקום!",
+      "revealAfterSimHe": "הפעילו 'השהיה אקראית (Random Backoff)' בסימולציה וראו איך שניהם עוברים מיד!",
+      "simulationHookHe": "לחצו 'הפעל Random Backoff' כדי לשבור את ה-Livelock."
+    },
+    {
+      "promptId": "ad_7_1",
+      "chapterNumber": 7,
+      "subchapterId": "7.1",
+      "simId": "sim_7_1_vmm_motivation",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "באיחוד 4 שרתים חצי-ריקים למכונות וירטואליות על שרת פיזי אחד, מהו התפקיד המרכזי של שכבת ה-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">VMM</span>?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "למחוק את מערכות ההפעלה האורחות",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "לרבב ולבודד את חומרת השרת כך שכל VM תרגיש שיש לה מחשב פיזי פרטי",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "למזג את כל ה-RAM ללא בידוד",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "VMM מעניק אשליית חומרה מלאה ובידוד תקלות בין מכונות על אותו ברזל.",
+      "revealAfterSimHe": "בסימולציה הפילו VM אחת וראו שהשלוש האחרות ממשיכות לעבוד ללא הפרעה!",
+      "simulationHookHe": "לחצו 'הפל VM #2' ובדקו את מצב שאר המכונות."
+    },
+    {
+      "promptId": "ad_7_2",
+      "chapterNumber": 7,
+      "subchapterId": "7.2",
+      "simId": "sim_7_2_popek_goldberg",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "בארכיטקטורת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">x86</span> ישנה, פקודת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">POPF</span> ב-Ring 1 הייתה רגישה אך לא חסויה (נכשלה בשקט ללא TRAP). מה הייתה המשמעות?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "Trap-and-Emulate עבד מהר יותר",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "ההיפרווייזור לא קיבל התראה ולא ידע שהאורח ניסה לשנות דגל פסיקות",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "המעבד עבר אוטומטית ל-VT-x",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "לפי פופק וגולדברג, אם פקודה רגישה לא מקפיצה TRAP — Trap-and-Emulate קלאסי נשבר!",
+      "revealAfterSimHe": "הריצו POPF בסימולציה וראו איך היא חומקת בשקט מהיפרווייזור ללא Binary Translation!",
+      "simulationHookHe": "שלחו פקודת POPF מ-Ring 1 וצפו בכשל השקט."
+    },
+    {
+      "promptId": "ad_7_3",
+      "chapterNumber": 7,
+      "subchapterId": "7.3",
+      "simId": "sim_7_3_type1_type2",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "מה ההבדל העיקרי בין <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Type 1 Hypervisor</span> (כמו ESXi) לבין <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Type 2</span> (כמו VirtualBox)?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "Type 1 רץ ישירות על החומרה; Type 2 רץ מעל מערכת הפעלה מארחת",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "textHe": "Type 2 תמיד מהיר יותר מ-Type 1",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "textHe": "Type 1 תומך רק במכונה אחת",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 0,
+      "counterIntuitiveTrapHe": "ב-Type 2 יש שכבת מערכת הפעלה מארחת נוספת שמוסיפה תקורה ב-I/O ותזמון.",
+      "revealAfterSimHe": "השוו בסימולציה את אורך מסלול בקשת הדיסק בין Type 1 ל-Type 2!",
+      "simulationHookHe": "שלחו בקשת קריאה בשני הסוגים וספרו את המעברים."
+    },
+    {
+      "promptId": "ad_7_4",
+      "chapterNumber": 7,
+      "subchapterId": "7.4",
+      "simId": "sim_7_4_vtx",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "עם <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Intel VT-x</span>, כאשר מערכת האורח ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">VMX Non-Root</span> מנסה לבצע פקודה רגישה, מה עושה החומרה?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "מריצה את הפקודה ישירות על החומרה הפיזית",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "שומרת מצב ב-VMCS ומבצעת VM Exit נקי אל ההיפרווייזור ב-VMX Root",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "מפעילה Binary Translation",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "VT-x פותר את בעיית x86 ברמת הסיליקון בלי צורך בשכתוב קוד בינארי!",
+      "revealAfterSimHe": "צפו בסימולציה בשמירת ה-VMCS ובמעבר VM Exit -> אמולציה -> VM Entry!",
+      "simulationHookHe": "הפעילו פעולה רגישה באורח ועקבו אחר מבנה ה-VMCS."
+    },
+    {
+      "promptId": "ad_7_5",
+      "chapterNumber": 7,
+      "subchapterId": "7.5",
+      "simId": "sim_7_5_paravirt",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "בפרא-וירטואליזציה (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Paravirtualization</span>), איך מערכת האורח מודיעה להיפרווייזור שהיא רוצה לשנות טבלת דפים?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "מבצעת פקודה אסורה ומחכה ל-TRAP",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "מבצעת קריאה יזומה ומודעת הנקראת Hypercall (בדומה ל-System Call)",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "כותבת ישירות לדיסק המארח",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "בפרא-וירטואליזציה קוד האורח שונה במודע כדי לשתף פעולה עם ההיפרווייזור דרך Hypercalls.",
+      "revealAfterSimHe": "בסימולציה השוו בין רצף של 5 VM Exits לבין Hypercall מאוגד אחד!",
+      "simulationHookHe": "לחצו 'אגד עדכוני דפים ל-Hypercall' והשוו את זמן הביצוע."
+    },
+    {
+      "promptId": "ad_7_6",
+      "chapterNumber": 7,
+      "subchapterId": "7.6",
+      "simId": "sim_7_6_ept_balloon",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "בהחטאת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">TLB</span> עם <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">EPT</span> (4 רמות באורח ו-4 במארח), כמה גישות לטבלאות דפים יידרשו במקרה הגרוע לפני הגישה לנתון?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "8 גישות (4 + 4)",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "16 גישות (4 × 4)",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "textHe": "24 גישות ((4+1)×(4+1) - 1)",
+          "isCorrect": true
+        }
+      ],
+      "correctIndex": 2,
+      "counterIntuitiveTrapHe": "כל אחד מ-4 צעדי האורח + הכתובת הסופית דורש הליכה מלאה ב-4 רמות המארח!",
+      "revealAfterSimHe": "צפו בסימולציה ברשת הדו-ממדית של ה-EPT סופרת את כל 24 הקפיצות!",
+      "simulationHookHe": "לחצו 'החטאת TLB ב-EPT' וספרו את תאי הרשת המוארים."
+    },
+    {
+      "promptId": "ad_7_7",
+      "chapterNumber": 7,
+      "subchapterId": "7.7",
+      "simId": "sim_7_7_virtio",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "מדוע כרטיס רשת וירטואלי מבוסס <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">VirtIO</span> מהיר בהרבה מאמולציה של כרטיס רשת ישן?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "כי VirtIO מוותר על הצפנת רשת",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "כי VirtIO מעביר חבילות ב-Ring Buffer משותף עם מינימום VM Exits",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "כי הוא עוקף את הזיכרון הראשי",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "באמולציה כל גישה לאוגר גורמת ל-VM Exit יקר; ב-VirtIO מאגדים עשרות מנות בזיכרון משותף.",
+      "revealAfterSimHe": "השוו בסימולציה את מונה ה-VM Exits לשנייה בין אמולציה ל-VirtIO!",
+      "simulationHookHe": "העבירו מ-'אמולציה מלאה' ל-'VirtIO Split-Driver'."
+    },
+    {
+      "promptId": "ad_7_8",
+      "chapterNumber": 7,
+      "subchapterId": "7.8",
+      "simId": "sim_7_8_lhp",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "במכונה וירטואלית עם 2 <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">vCPU</span>, <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">vCPU 0</span> תופס <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Spinlock</span> ומופקע מיד ע\"י ההיפרווייזור. מה יקרה ל-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">vCPU 1</span>?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "ייכנס מיד לקטע הקריטי",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "יסתובב בלולאת סרק ב-100% CPU כל הקוונטום שלו כי מחזיק המנעול ישן",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "ההיפרווייזור ישחרר את המנעול אוטומטית",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "זו בעיית Lock-Holder Preemption (LHP) — ההיפרווייזור לא רואה מנעולים פנימיים של האורח!",
+      "revealAfterSimHe": "הפעילו בסימולציה Co-Scheduling או PLE וראו איך בזבוז המעבד נעלם!",
+      "simulationHookHe": "הקפיאו את vCPU 0 בזמן אחיזת מנעול ואז הפעילו PLE."
+    },
+    {
+      "promptId": "ad_7_9",
+      "chapterNumber": 7,
+      "subchapterId": "7.9",
+      "simId": "sim_7_9_live_migration",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "בזמן <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Pre-Copy Live Migration</span>, אם מכונה וירטואלית משנה דפי זיכרון בקצב גבוה מאוד, מה עושה שלב ההעתקה האיטרטיבי?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "עוצר את המכונה מיד ל-10 דקות",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "מעתיק שוב ושוב רק את הדפים ששונו (Dirty) עד שנשארת קבוצה קטנה ל-Stop-and-Copy קצרצר",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "מוותר על הדפים ששונו",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "כך מצמצמים את זמן ההשבתה הנראה למשתמש לעשרות מילישניות בלבד!",
+      "revealAfterSimHe": "עקבו בסימולציה אחר דפי ה-Dirty שמתמעטים מסבב לסבב עד המעבר החלק!",
+      "simulationHookHe": "הריצו 'הגירה חיה' ועקבו אחר מונה ה-Downtime."
+    },
+    {
+      "promptId": "ad_7_10",
+      "chapterNumber": 7,
+      "subchapterId": "7.10",
+      "simId": "sim_7_10_containers",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "מכולת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Docker</span> מקבלת דגל <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">--cpus=0.2</span>. איזה מנגנון בגרעין לינוקס אוכף את התקרה הזו?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "PID Namespace",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "cgroups (Control Groups)",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "OverlayFS",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "זכרו את ההפרדה: Namespaces = מה רואים (בידוד); cgroups = כמה משאבים צורכים!",
+      "revealAfterSimHe": "בסימולציה הגבילו את ה-cgroup ל-20% וראו שהמכולה לא מרעיבה את המארח!",
+      "simulationHookHe": "שנו את תקרת ה-cgroup והריצו עומס CPU בתוך המכולה."
+    },
+    {
+      "promptId": "ad_8_1_1",
+      "chapterNumber": 8,
+      "subchapterId": "8.1.1",
+      "simId": "sim_8_1_mesi",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "בפרוטוקול <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">MESI</span>, ליבה 0 וליבה 1 מחזיקות שתיהן את המשתנה X במצב <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Shared</span>. ליבה 0 כותבת ערך חדש ל-X. מה קורה בליבה 1?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "נשארת Shared עם הערך הישן",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "מקבלת שידור BusRdX על האפיק ועוברת מיד למצב Invalid",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "עוברת למצב Exclusive",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "שידור ה-BusRdX (Read For Ownership) מבטיח שאף ליבה לא תקרא נתון מיושן!",
+      "revealAfterSimHe": "לחצו 'כתיבה מליבה 0' בסימולציה וצפו באות ה-BusRdX פוסל את השורה בליבה 1!",
+      "simulationHookHe": "הפעילו כתיבה ל-X מליבה 0 ועקבו אחר צבע שורת המטמון בליבה 1."
+    },
+    {
+      "promptId": "ad_8_1_2",
+      "chapterNumber": 8,
+      "subchapterId": "8.1.2",
+      "simId": "sim_8_2_smp_os",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "במערכת ריבוי מעבדים בתצורת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Master-Slave</span> מול <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">SMP</span>, מה יקרה כשנעלה מ-2 ליבות ל-16 ליבות עם הרבה קריאות מערכת?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "Master-Slave תאיץ פי 8",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "ליבת ה-Master תהפוך לצוואר בקבוק חמור כי רק היא מריצה את הגרעין",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "אין הבדל בין השתיים",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "ב-SMP כל ליבה יכולה להריץ את הגרעין במקביל (עם מנעולים עדינים על מבני הנתונים).",
+      "revealAfterSimHe": "בסימולציה השוו את תור הקריאות לגרעין ב-16 ליבות בין Master-Slave ל-SMP!",
+      "simulationHookHe": "העלו את מספר הליבות ל-16 והשוו את התפוקה."
+    },
+    {
+      "promptId": "ad_8_1_3",
+      "chapterNumber": 8,
+      "subchapterId": "8.1.3",
+      "simId": "sim_8_3_false_sharing",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "ליבה 0 מגדילה מיליון פעמים את <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">arr[0]</span> וליבה 1 מגדילה מיליון פעמים את <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">arr[1]</span> (שני משתנים שונים!). למה התוכנית איטית להחריד?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "כי אסור לשתי ליבות לגשת לאותו מערך",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "בגלל False Sharing — שניהם יושבים באותה שורת מטמון של 64B ועפים בפינג-פונג בין הליבות",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "כי אין מספיק RAM",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "גם כשלא חולקים משתנה לוגי, שיתוף של אותה שורת מטמון פיזית גורם לסופת Invalidations!",
+      "revealAfterSimHe": "לחצו 'הוסף Padding של 64B' בסימולציה וצפו בביצועים מזנקים פי 5!",
+      "simulationHookHe": "הפעילו ריפוד (Padding) בין arr[0] ל-arr[1] והשוו זמן ריצה."
+    },
+    {
+      "promptId": "ad_8_1_3_bonus",
+      "chapterNumber": 8,
+      "subchapterId": "8.1.3",
+      "simId": "sim_8_3_ttas_mcs",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "מדוע מנעול <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">TTAS</span> מפחית דרמטית את עומס האפיק לעומת מנעול <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">TAS</span> בזמן המתנה, ומה עדיין נשאר בעייתי בו ברגע השחרור?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "TTAS קורא מקומית במצב Shared בזמן המתנה, אך ברגע השחרור כל הליבות מתנפלות יחד (Thundering Herd)",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "textHe": "TTAS אינו עובד על יותר מ-2 ליבות",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "textHe": "TAS מהיר יותר מ-TTAS בריבוי ליבות",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 0,
+      "counterIntuitiveTrapHe": "ורק מנעול תור MCS פותר גם את ההתנפלות בשחרור ע\"י המתנה על דגל מקומי נפרד לכל ליבה!",
+      "revealAfterSimHe": "השוו בסימולציה את מד עומס האפיק בין TAS, TTAS ו-MCS עם 8 ליבות!",
+      "simulationHookHe": "עברו בין TAS -> TTAS -> MCS וצפו במד תעבורת האפיק."
+    },
+    {
+      "promptId": "ad_8_1_4",
+      "chapterNumber": 8,
+      "subchapterId": "8.1.4",
+      "simId": "sim_8_4_gang",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "תהליכון A ותהליכון B שולחים הודעות הלוך-ושוב כל 2ms. מה יקרה אם הם ירוצו בתזמון רגיל ללא <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Gang Scheduling</span>?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "יעבדו במקסימום מהירות",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "A ישלח הודעה ויתקע בהמתנה כי B בכלל לא מתוזמן כרגע על אף ליבה",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "שניהם יימחקו",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "בלי Gang Scheduling, חוסר התיאום גורם להמתנות ארוכות של קוונטומים שלמים על כל הודעה!",
+      "revealAfterSimHe": "הפעילו Gang Scheduling בסימולציה וראו את שניהם רצים יחד באותו חלון זמן!",
+      "simulationHookHe": "השוו את זמן הסיום עם ובלי Gang Scheduling."
+    },
+    {
+      "promptId": "ad_8_1_5",
+      "chapterNumber": 8,
+      "subchapterId": "8.1.5",
+      "simId": "sim_8_5_memory_barrier",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "בגלל <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Store Buffer</span> במעבדים מודרניים, אם ליבה 0 כותבת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">data = 42; ready = 1;</span> בלי <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Memory Barrier</span>, מה עלולה ליבה 1 לראות?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "תמיד תראה ready = 1 ו-data = 42",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "עלולה לראות ready = 1 לפני ש-data = 42 התפרסם ולקרוא ערך ישן!",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "המעבד יעצור אוטומטית את ליבה 1",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "סידור מחדש בחומרה עלול להפוך את סדר הנראות בין ליבות — לכן מנעולים כוללים Memory Fence!",
+      "revealAfterSimHe": "הכניסו Memory Barrier בסימולציה וראו את סדר הכתיבות נאכף במלואו!",
+      "simulationHookHe": "הריצו 'ללא Fence' ואז 'עם Memory Barrier'."
+    },
+    {
+      "promptId": "ad_9_2",
+      "chapterNumber": 9,
+      "subchapterId": "9.2",
+      "simId": "sim_9_2_pola",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "אפליקציית מחשבון פשוטה מבקשת הרשאת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">root</span> מלאה במערכת. איזה עקרון אבטחת יסוד מופר כאן?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "עקרון הפתיחות של קירקהוף",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "עקרון ההרשאה המינימלית (POLA)",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "ביטול הרשאות",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "אם מחשבון בעל הרשאת root ייפרץ, התוקף ישתלט על המחשב כולו!",
+      "revealAfterSimHe": "בסימולציה צפו בנזק של פריצה למחשבון עם root לעומת הרשאות מינימליות!",
+      "simulationHookHe": "הפעילו סימולציית פריצה בשתי רמות ההרשאה."
+    },
+    {
+      "promptId": "ad_9_2_1",
+      "chapterNumber": 9,
+      "subchapterId": "9.2.1",
+      "simId": "sim_9_2_1_setuid",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "משתמש רגיל (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">UID 1000</span>) מריץ את <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">/usr/bin/passwd</span> המסומנת ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">SETUID</span> בבעלות <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">root (0)</span>. מה יהיו ה-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">RUID</span> וה-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">EUID</span> בזמן הריצה?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "RUID = 0, EUID = 0",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "RUID = 1000, EUID = 0 (רק האפקטיבי הופך ל-root)",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "RUID = 1000, EUID = 1000",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "ה-Real UID שומר את זהות המשתמש האמיתי כדי ש-passwd יידע של מי הסיסמה שהוא משנה!",
+      "revealAfterSimHe": "בדקו בסימולציה את שני תגי ה-UID בזמן exec() ובחזרה מהתוכנית!",
+      "simulationHookHe": "הריצו את passwd ועקבו אחר שינוי ה-EUID."
+    },
+    {
+      "promptId": "ad_9_2_2",
+      "chapterNumber": 9,
+      "subchapterId": "9.2.2",
+      "simId": "sim_9_2_2_acl",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "אנחנו רוצים לבטל מיידית את גישתו של משתמש מסוים לקובץ סודי אחד בלבד. באיזה מנגנון הפעולה היא מיידית (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">O(1)</span>) ופשוטה?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "ACL — כי רשימת ההרשאות צמודה לקובץ עצמו (עמודה במטריצה)",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "textHe": "Capability List — כי צריך לסרוק את כל התהליכים במערכת",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "textHe": "בשניהם זה זהה",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 0,
+      "counterIntuitiveTrapHe": "ביטול גישה נקודתי (Revocation) הוא היתרון הקלאסי של ACL על פני Capabilities!",
+      "revealAfterSimHe": "מחקו את המשתמש מה-ACL בסימולציה וראו שהגישה נחסמת באותו רגע!",
+      "simulationHookHe": "לחצו 'בטל הרשאה ל-Bob' ב-ACL מול C-List."
+    },
+    {
+      "promptId": "ad_9_2_3",
+      "chapterNumber": 9,
+      "subchapterId": "9.2.3",
+      "simId": "sim_9_2_3_confused_deputy",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "תוקף מבקש מקומפיילר מורשה לשמור פלט בנתיב <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">billing.log</span>. מדוע התקפת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Confused Deputy</span> מצליחה ב-ACL ונחסמת ב-Capabilities?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "ב-ACL הקומפיילר משתמש בהרשאה כללית (Ambient Authority); ב-Capabilities התוקף חייב לצרף אסימון מפורש לקובץ היעד ואין לו אחד ל-billing",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "textHe": "Capabilities מצפינים את הקובץ",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "textHe": "ב-ACL אי אפשר לכתוב קבצים",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 0,
+      "counterIntuitiveTrapHe": "בלי Ambient Authority, הקומפיילר אינו יכול להתבלבל ולהשתמש בהרשאת החיוב שלו בשם המשתמש!",
+      "revealAfterSimHe": "נסו את ההתקפה בסימולציה במצב ACL ואז עברו למצב Capabilities וראו אותה נחסמת!",
+      "simulationHookHe": "הפעילו 'שלח בקשה זדונית לקומפיילר' בשני המצבים."
+    },
+    {
+      "promptId": "ad_10_1",
+      "chapterNumber": 10,
+      "subchapterId": "10.1",
+      "simId": "sim_10_1_linux_arch",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "שתי מערכות מריצות <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Ubuntu</span> ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Fedora</span>. איזה רכיב מרכזי מבוסס על אותה ליבה בשתיהן?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "מנהל החבילות בלבד",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "גרעין לינוקס (Linux Kernel) וממשק ה-POSIX",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "סביבת שולחן העבודה בלבד",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "ההפצות שונות בכלי העטיפה ומנהל החבילות, אך ליבת המערכת היא גרעין לינוקס.",
+      "revealAfterSimHe": "בסימולציה בדקו אילו שכבות זהות ואילו שכבות משתנות בין הפצות!",
+      "simulationHookHe": "החליפו הפצה וראו אילו שכבות נשארות קבועות."
+    },
+    {
+      "promptId": "ad_10_2",
+      "chapterNumber": 10,
+      "subchapterId": "10.2",
+      "simId": "sim_10_2_terminal_fd",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "מה קורה כשמריצים <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">cmd > out.txt 2>&1</span> במעטפת לינוקס?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "גם פלט תקני (fd 1) וגם פלט שגיאות (fd 2) מנותבים יחד לקובץ out.txt",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "textHe": "רק שגיאות נשמרות ב-out.txt",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "textHe": "הפקודה נכשלת",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 0,
+      "counterIntuitiveTrapHe": "בגלל ש-fd 1 מכוון קודם ל-out.txt, ההפניה 2>&1 משכפלת את המצביע באמצעות dup2()!",
+      "revealAfterSimHe": "עקבו בסימולציה אחר חיווט מתארים 0, 1 ו-2 בטבלת ה-FDT!",
+      "simulationHookHe": "הפעילו את הפקודה וצפו בחיצי fd 1 ו-fd 2 מתאחדים."
+    },
+    {
+      "promptId": "ad_10_3",
+      "chapterNumber": 10,
+      "subchapterId": "10.3",
+      "simId": "sim_10_3_xv6_swtch",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "בקרנל <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">xv6</span>, כש-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">sys_fork()</span> יוצר תהליך בן חדש, איך דואג הקרנל ש-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">fork()</span> יחזיר <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">0</span> אצל הבן ואת ה-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">PID</span> אצל האב?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "הבן מריץ בדיקת if בתוך קוד המשתמש",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "הקרנל מציב np->tf->eax = 0 בתוך ה-trapframe של הבן לפני החזרה ב-trapret",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "המתזמן מאפס את כל האוגרים",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "ב-x86 אוגר eax מחזיק את ערך ההחזרה של הפונקציה — לכן שינוי ה-trapframe של הבן קובע מראש 0!",
+      "revealAfterSimHe": "הציצו בסימולציה לתוך ה-trapframe של האב והבן וראו את ההבדל באוגר eax!",
+      "simulationHookHe": "לחצו 'בצע sys_fork()' והשוו את eax אצל האב והבן."
+    },
+    {
+      "promptId": "ad_10_4",
+      "chapterNumber": 10,
+      "subchapterId": "10.4",
+      "simId": "sim_10_4_xv6_syscall",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "בממ\"ן 11 ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">xv6</span>, כשמוסיפים קריאת מערכת חדשה <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">getprocs()</span>, מה יקרה אם נשכח לרשום אותה במערך <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">syscalls[]</span> ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">syscall.c</span>?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "היא תרוץ כרגיל בזכות usys.S",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "הגרעין לא ימצא מצביע לפונקציה ויחזיר שגיאה (-1) עבור מספר הקריאה",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "הקומפיילר יוסיף אותה אוטומטית",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "קריאת מערכת ב-xv6 דורשת חיווט שלם בכל 6 הקבצים — ממספר ה-SYS ועד טבלת המצביעים!",
+      "revealAfterSimHe": "בסימולציה נתקו קובץ אחד מתוך ה-6 וראו בדיוק באיזה שלב הקריאה נשברת!",
+      "simulationHookHe": "בטלו את הסימון ב-syscall.c והריצו את קריאת המערכת."
+    },
+    {
+      "promptId": "ad_10_5",
+      "chapterNumber": 10,
+      "subchapterId": "10.5",
+      "simId": "sim_10_5_pouch_pid",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "בתוך מכולת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Pouch</span> ב-xv6 עם <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">PID Namespace</span> מבודד, איזה מספר <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">PID</span> מקבל התהליך הראשון שנולד בתוך המכולה?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "PID 1 בתוך המכולה (בעוד במארח יש לו PID גלובלי אחר)",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "textHe": "PID 0 תמיד",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "textHe": "אותו PID כמו ה-Shell של המארח",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 0,
+      "counterIntuitiveTrapHe": "לכל תהליך במכולה יש שתי זהויות: PID מקומי בתוך ה-Namespace ו-PID גלובלי בקרנל!",
+      "revealAfterSimHe": "בדקו בסימולציה את תצוגת ps מתוך המכולה לעומת תצוגת ps מהמארח!",
+      "simulationHookHe": "עברו בין 'מבט מארח' ל-'מבט מכולה' והשוו את מספרי ה-PID."
+    },
+    {
+      "promptId": "ad_10_6",
+      "chapterNumber": 10,
+      "subchapterId": "10.6",
+      "simId": "sim_10_6_cfs_mount",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "במתזמן <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">CFS</span> בלינוקס, יש 4 תהליכים בעץ האדום-שחור עם ערכי <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">vruntime</span>: 12, 45, 7, 30. איזה תהליך ייבחר לרוץ הבא?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "45 (הכי גדול)",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "7 (הצומת השמאלי ביותר — רץ הכי מעט עד כה)",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "12 (שורש העץ)",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "CFS שומר על הוגנות מוחלטת ע\"י בחירה קבועה בצומת השמאלי ביותר בעץ (מינימום vruntime) ב-O(1)!",
+      "revealAfterSimHe": "הריצו צעד בסימולציית עץ ה-CFS וראו את תהליך 7 רץ ועולה ב-vruntime!",
+      "simulationHookHe": "לחצו 'הרץ קוונטום ב-CFS' ועקבו אחר הצומת השמאלי ביותר."
+    },
+    {
+      "promptId": "ad_10_7",
+      "chapterNumber": 10,
+      "subchapterId": "10.7",
+      "simId": "sim_10_7_docker_overlay",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "חמש מכולות <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Docker</span> רצות מאותו <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Ubuntu Image</span>. מכולה #1 עורכת את הקובץ <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">/etc/app.conf</span>. מה יקרה לקובץ בשאר 4 המכולות?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "הקובץ ישתנה בכל 5 המכולות",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "שום דבר לא ישתנה בהן — OverlayFS מבצע Copy-Up לעותק פרטי ב-UpperDir של מכולה #1",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "מכולה #1 תקרוס כי ה-Image לקריאה בלבד",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "שכבת ה-LowerDir היא Read-Only משותפת לכולם; כתיבה יוצרת עותק פרטי רק למכולה שכתבה!",
+      "revealAfterSimHe": "ערכו קובץ במכולה #1 בסימולציה וצפו במנגנון ה-Copy-Up משכפל אותו אל UpperDir!",
+      "simulationHookHe": "לחצו 'ערוך קובץ במכולה #1' ובדקו את תוכן הקובץ במכולה #2."
+    }
+  ]
+}</script>
+  <script>/**
+ * OpenU Quest — Wave 10 Agent 04: Unified FSRS-6 Spaced Repetition & Birdbrain Adaptive Difficulty Engine
+ * File: core/fsrs6.engine.js
+ * Namespace: window.OpenU.Wave10.FSRS6Engine (and window.OpenU.FSRS6)
+ * Contract: Wave10 Lean Production (version "10.0.0", agentId "w10_04", zero CDN, zero dynamic code evaluation)
+ *
+ * Implements:
+ * 1. Authentic 21-Parameter FSRS-6 (w0..w20) with trainable power-law forgetting curve decay (w20),
+ *    same-day review stability with w19 damping, mean reversion toward D0(4), post-lapse stability,
+ *    and optional anti-avalanche interval fuzzing.
+ * 2. Automatic Lossless State Migrator from Wave 8 (w8_09 FSRS-5), Wave 9 (openu_quest_w9_09_coach_state_v1),
+ *    and legacy FSRS v4/v4.5 card objects.
+ * 3. Birdbrain-Style 2PL IRT / ZPD Adaptive Difficulty Controller for Dino (warm-up) & Prof. Yossi (exam mastery).
+ */
+(function (root, factory) {
+  'use strict';
+  const api = factory(root);
+  if (typeof module === 'object' && module.exports) {
+    module.exports = api;
+  }
+  if (root) {
+    const OpenU = (root.OpenU = root.OpenU || {});
+    const Wave10 = (OpenU.Wave10 = OpenU.Wave10 || {});
+    Wave10.FSRS6Engine = api;
+    OpenU.FSRS6 = api;
+  }
+})(typeof window !== 'undefined' ? window : globalThis, function (global) {
+  'use strict';
+
+  const MS_PER_DAY = 86400000;
+  const STORAGE_KEY_V10 = 'openu_quest_v10_fsrs6_state';
+  const LEGACY_KEYS = [
+    'openu_quest_w9_09_coach_state_v1',
+    'openu_quest_w8_09_pedagogy_state',
+    'openu_quest_fsrs_state_v5',
+    'openu_quest_fsrs_state_v4'
+  ];
+
+  // Official FSRS-6 21 default parameters (w0..w20)
+  const FSRS6_DEFAULT_WEIGHTS = Object.freeze([
+    0.212,   // w0:  initial stability Again
+    1.2931,  // w1:  initial stability Hard
+    2.3065,  // w2:  initial stability Good
+    8.2956,  // w3:  initial stability Easy
+    6.4133,  // w4:  initial difficulty base
+    0.8334,  // w5:  initial difficulty slope
+    3.0194,  // w6:  difficulty update delta
+    0.001,   // w7:  difficulty mean reversion weight
+    1.8722,  // w8:  recall stability exp factor
+    0.1666,  // w9:  recall stability power decay
+    0.796,   // w10: recall stability retrievability gain
+    1.4835,  // w11: forget stability base
+    0.0614,  // w12: forget stability difficulty power
+    0.2629,  // w13: forget stability stability power
+    1.6483,  // w14: forget stability retrievability gain
+    0.6014,  // w15: hard penalty multiplier
+    1.8729,  // w16: easy bonus multiplier
+    0.5425,  // w17: short-term (same-day) stability gain
+    0.0912,  // w18: short-term (same-day) rating offset
+    0.0658,  // w19: short-term (same-day) stability damping
+    0.1542   // w20: power-law forgetting curve decay parameter
+  ]);
+
+  const RATING = Object.freeze({
+    AGAIN: 1,
+    HARD: 2,
+    GOOD: 3,
+    EASY: 4
+  });
+
+  const CARD_STATE = Object.freeze({
+    NEW: 0,
+    LEARNING: 1,
+    REVIEW: 2,
+    RELEARNING: 3
+  });
+
+  const DEFAULT_CONFIG = Object.freeze({
+    desiredRetention: 0.90,
+    maximumIntervalDays: 365,
+    enableFuzz: true,
+    sameDayThresholdHours: 24,
+    weights: FSRS6_DEFAULT_WEIGHTS
+  });
+
+  function clamp(val, min, max) {
+    return Math.min(max, Math.max(min, val));
+  }
+
+  function roundTo(val, decimals = 4) {
+    const f = Math.pow(10, decimals);
+    return Math.round(val * f) / f;
+  }
+
+  function getDecayAndFactor(w) {
+    const w20 = clamp(Number(w[20]) || FSRS6_DEFAULT_WEIGHTS[20], 0.05, 0.8);
+    const decay = -w20;
+    const factor = Math.pow(0.9, -1 / w20) - 1;
+    return { decay, factor, w20 };
+  }
+
+  // Exact FSRS-6 Power-Law Forgetting Curve: R(t, S) = (1 + factor * t / S)^(-w20)
+  function computeRetrievability(elapsedDays, stability, weights = FSRS6_DEFAULT_WEIGHTS) {
+    const s = Number(stability);
+    if (!Number.isFinite(s) || s <= 0) return 0;
+    const t = Math.max(0, Number(elapsedDays) || 0);
+    if (t === 0) return 1;
+    const { decay, factor } = getDecayAndFactor(weights);
+    return clamp(Math.pow(1 + (factor * t) / s, decay), 0, 1);
+  }
+
+  // Exact inverse of R(t, S) = r: I(r, S) = (S / factor) * (r^(-1/w20) - 1)
+  function nextIntervalDays(stability, desiredRetention = 0.9, config = DEFAULT_CONFIG) {
+    const w = (config && config.weights) || FSRS6_DEFAULT_WEIGHTS;
+    const r = clamp(Number(desiredRetention) || 0.9, 0.70, 0.97);
+    const s = Math.max(0.01, Number(stability) || 0.1);
+    const maxIvl = Math.max(1, Number(config && config.maximumIntervalDays) || 365);
+    const { factor, w20 } = getDecayAndFactor(w);
+    const raw = (s / factor) * (Math.pow(r, -1 / w20) - 1);
+    let days = Math.max(1, Math.round(raw));
+    if (config && config.enableFuzz && days >= 4) {
+      const fuzzSpan = Math.max(1, Math.round(days * 0.05));
+      const offset = Math.floor((Math.random() * 2 - 1) * fuzzSpan);
+      days = Math.max(1, days + offset);
+    }
+    return Math.min(maxIvl, days);
+  }
+
+  function initStability(grade, w) {
+    const g = clamp(Math.round(grade), 1, 4);
+    return Math.max(0.01, w[g - 1]);
+  }
+
+  function initDifficulty(grade, w) {
+    const g = clamp(Math.round(grade), 1, 4);
+    const d0 = w[4] - Math.exp(w[5] * (g - 1)) + 1;
+    return clamp(d0, 1, 10);
+  }
+
+  function nextDifficulty(prevD, grade, w) {
+    const g = clamp(Math.round(grade), 1, 4);
+    const deltaD = -w[6] * (g - 3);
+    // Linear damping keeps D inside [1, 10] smoothly
+    const dampedD = prevD + deltaD * ((10 - prevD) / 9);
+    // Mean reversion toward D0(Easy=4)
+    const d0Easy = initDifficulty(RATING.EASY, w);
+    const reverted = w[7] * d0Easy + (1 - w[7]) * dampedD;
+    return clamp(reverted, 1, 10);
+  }
+
+  // FSRS-6 Same-Day Review Stability: S'(S, G) = S * exp(w17 * (G - 3 + w18)) * S^(-w19)
+  function shortTermStability(prevS, grade, w) {
+    const g = clamp(Math.round(grade), 1, 4);
+    const s = Math.max(0.01, prevS);
+    const mult = Math.exp(w[17] * (g - 3 + w[18])) * Math.pow(s, -w[19]);
+    let nextS = s * mult;
+    if (g >= RATING.GOOD) {
+      nextS = Math.max(s, nextS);
+    }
+    return Math.max(0.01, nextS);
+  }
+
+  function nextRecallStability(d, s, r, grade, w) {
+    const hardPenalty = grade === RATING.HARD ? w[15] : 1;
+    const easyBonus = grade === RATING.EASY ? w[16] : 1;
+    const sInc =
+      1 +
+      Math.exp(w[8]) *
+        (11 - d) *
+        Math.pow(s, -w[9]) *
+        (Math.exp(w[10] * (1 - r)) - 1) *
+        hardPenalty *
+        easyBonus;
+    return Math.max(0.01, s * sInc);
+  }
+
+  function nextForgetStability(d, s, r, w) {
+    const postLapse =
+      w[11] *
+      Math.pow(d, -w[12]) *
+      (Math.pow(s + 1, w[13]) - 1) *
+      Math.exp(w[14] * (1 - r));
+    return Math.max(0.01, Math.min(s, postLapse));
+  }
+
+  function createEmptyCard(cardId, meta = {}) {
+    return {
+      cardId: String(cardId),
+      courseId: meta.courseId || '20594',
+      chapterId: Number(meta.chapterId) || 1,
+      subchapterId: meta.subchapterId ? String(meta.subchapterId) : '',
+      state: CARD_STATE.NEW,
+      stability: 0,
+      difficulty: 5.0,
+      elapsedDays: 0,
+      scheduledDays: 0,
+      reps: 0,
+      lapses: 0,
+      lastReviewMs: 0,
+      dueAtMs: 0,
+      version: 'fsrs-6'
+    };
+  }
+
+  function scheduleCard(card, grade, nowMs = Date.now(), userConfig = {}) {
+    const cfg = Object.assign({}, DEFAULT_CONFIG, userConfig);
+    const w = Array.isArray(cfg.weights) && cfg.weights.length === 21 ? cfg.weights : FSRS6_DEFAULT_WEIGHTS;
+    const g = clamp(Math.round(grade), 1, 4);
+    const prev = card ? Object.assign({}, card) : createEmptyCard('anon');
+    const isNew = !prev.reps || prev.reps === 0 || !prev.stability || prev.stability <= 0;
+
+    let nextS;
+    let nextD;
+    let nextState;
+    let lapses = prev.lapses || 0;
+    const elapsedDays = prev.lastReviewMs > 0 ? Math.max(0, (nowMs - prev.lastReviewMs) / MS_PER_DAY) : 0;
+
+    if (isNew) {
+      nextS = initStability(g, w);
+      nextD = initDifficulty(g, w);
+      if (g === RATING.AGAIN) {
+        lapses += 1;
+        nextState = CARD_STATE.LEARNING;
+      } else if (g === RATING.HARD) {
+        nextState = CARD_STATE.LEARNING;
+      } else {
+        nextState = CARD_STATE.REVIEW;
+      }
+    } else {
+      const sameDayCutoffDays = (cfg.sameDayThresholdHours || 24) / 24;
+      const isSameDay = elapsedDays < sameDayCutoffDays;
+      const r = computeRetrievability(elapsedDays, prev.stability, w);
+      nextD = nextDifficulty(prev.difficulty || 5.0, g, w);
+
+      if (isSameDay) {
+        nextS = shortTermStability(prev.stability, g, w);
+        if (g === RATING.AGAIN) {
+          lapses += 1;
+          nextState = CARD_STATE.RELEARNING;
+        } else {
+          nextState = CARD_STATE.REVIEW;
+        }
+      } else if (g === RATING.AGAIN) {
+        lapses += 1;
+        nextS = nextForgetStability(nextD, prev.stability, r, w);
+        nextState = CARD_STATE.RELEARNING;
+      } else {
+        nextS = nextRecallStability(nextD, prev.stability, r, g, w);
+        nextState = CARD_STATE.REVIEW;
+      }
+    }
+
+    let scheduledDays;
+    let dueAtMs;
+    if (g === RATING.AGAIN) {
+      scheduledDays = 0;
+      dueAtMs = nowMs + 10 * 60 * 1000; // 10-minute relearning step
+    } else if (isNew && g === RATING.HARD) {
+      scheduledDays = 0;
+      dueAtMs = nowMs + 12 * 60 * 60 * 1000; // 12-hour learning step
+    } else {
+      scheduledDays = nextIntervalDays(nextS, cfg.desiredRetention, cfg);
+      dueAtMs = nowMs + scheduledDays * MS_PER_DAY;
+    }
+
+    return Object.assign({}, prev, {
+      state: nextState,
+      stability: roundTo(nextS, 4),
+      difficulty: roundTo(nextD, 4),
+      elapsedDays: roundTo(elapsedDays, 4),
+      scheduledDays,
+      reps: (prev.reps || 0) + 1,
+      lapses,
+      lastReviewMs: nowMs,
+      dueAtMs,
+      retrievability: 1.0,
+      version: 'fsrs-6'
+    });
+  }
+
+  function previewAllRatings(card, nowMs = Date.now(), userConfig = {}) {
+    const cfg = Object.assign({}, DEFAULT_CONFIG, userConfig, { enableFuzz: false });
+    return {
+      again: scheduleCard(card, RATING.AGAIN, nowMs, cfg),
+      hard: scheduleCard(card, RATING.HARD, nowMs, cfg),
+      good: scheduleCard(card, RATING.GOOD, nowMs, cfg),
+      easy: scheduleCard(card, RATING.EASY, nowMs, cfg)
+    };
+  }
+
+  // =========================================================================
+  // LOSSLESS LEGACY MIGRATOR (Wave 8 FSRS-5, Wave 9 Coach, FSRS v4/v4.5)
+  // =========================================================================
+  function migrateSingleCard(rawCard, fallbackId = 'card') {
+    if (!rawCard || typeof rawCard !== 'object') return null;
+    if (rawCard.version === 'fsrs-6' && Number.isFinite(rawCard.stability) && Number.isFinite(rawCard.difficulty)) {
+      return Object.assign({}, rawCard);
+    }
+    const stability = Number(rawCard.stability ?? rawCard.S ?? rawCard.s ?? 0);
+    const difficulty = clamp(Number(rawCard.difficulty ?? rawCard.D ?? rawCard.d ?? 5.0), 1, 10);
+    const reps = Math.max(0, Number(rawCard.reps ?? rawCard.reviewCount ?? 0));
+    const lapses = Math.max(0, Number(rawCard.lapses ?? rawCard.wrongCount ?? 0));
+    const lastReviewMs = Number(
+      rawCard.lastReviewMs ?? rawCard.lastReviewTs ?? rawCard.last_review ?? 0
+    );
+    let dueAtMs = Number(rawCard.dueAtMs ?? rawCard.nextDueTs ?? rawCard.due ?? 0);
+    if (!dueAtMs && stability > 0 && lastReviewMs > 0) {
+      const ivl = nextIntervalDays(stability, 0.9, { enableFuzz: false });
+      dueAtMs = lastReviewMs + ivl * MS_PER_DAY;
+    }
+    return {
+      cardId: String(rawCard.cardId || rawCard.questionId || rawCard.id || fallbackId),
+      courseId: rawCard.courseId || '20594',
+      chapterId: Number(rawCard.chapterId || rawCard.chapter || 1),
+      subchapterId: rawCard.subchapterId ? String(rawCard.subchapterId) : '',
+      state: reps > 0 ? CARD_STATE.REVIEW : CARD_STATE.NEW,
+      stability: roundTo(Math.max(0, stability), 4),
+      difficulty: roundTo(difficulty, 4),
+      elapsedDays: Number(rawCard.elapsedDays || rawCard.elapsed_days || 0),
+      scheduledDays: Number(rawCard.scheduledDays || rawCard.scheduled_days || 0),
+      reps,
+      lapses,
+      lastReviewMs,
+      dueAtMs,
+      migratedFrom: rawCard.version || (rawCard.nextDueTs !== undefined ? 'wave8_fsrs5' : 'wave9_or_legacy'),
+      version: 'fsrs-6'
+    };
+  }
+
+  function migrateLegacyState(legacyPayload) {
+    const out = {
+      schemaVersion: '10.0.0-fsrs6',
+      migratedAtMs: Date.now(),
+      cards: {},
+      ability: createDefaultAbilityState(),
+      activeDiscoveryCompleted: {},
+      stats: { migratedCards: 0, migratedChapters: 0 }
+    };
+    if (!legacyPayload || typeof legacyPayload !== 'object') return out;
+
+    const rawCards = legacyPayload.cards || legacyPayload.fsrsCards || legacyPayload.memoryCards || {};
+    if (Array.isArray(rawCards)) {
+      rawCards.forEach((c, idx) => {
+        const m = migrateSingleCard(c, `card_${idx}`);
+        if (m) {
+          out.cards[m.cardId] = m;
+          out.stats.migratedCards += 1;
+        }
+      });
+    } else if (typeof rawCards === 'object') {
+      Object.keys(rawCards).forEach((k) => {
+        const m = migrateSingleCard(rawCards[k], k);
+        if (m) {
+          out.cards[m.cardId] = m;
+          out.stats.migratedCards += 1;
+        }
+      });
+    }
+
+    // Migrate Wave 9 chapterMastery scores into Birdbrain initial theta per chapter
+    const chMastery = legacyPayload.chapterMastery || {};
+    Object.keys(chMastery).forEach((chKey) => {
+      const m = chMastery[chKey];
+      if (m && Number.isFinite(Number(m.scorePct))) {
+        const pct = clamp(Number(m.scorePct), 5, 95) / 100;
+        // Convert mastery probability to logit ability theta in [-2.5, +2.5]
+        const theta = clamp(Math.log(pct / (1 - pct)), -2.5, 2.5);
+        out.ability.byChapter[String(chKey)] = {
+          theta: roundTo(theta, 4),
+          sigma: Math.max(0.35, 1.0 - Math.min(0.65, (Number(m.attempts) || 0) * 0.04)),
+          attempts: Number(m.attempts) || 0,
+          correct: Number(m.correct) || 0
+        };
+        out.stats.migratedChapters += 1;
+      }
+    });
+
+    return out;
+  }
+
+  // =========================================================================
+  // BIRDBRAIN-STYLE ADAPTIVE DIFFICULTY ENGINE (2PL IRT + ZPD CONTROLLER)
+  // =========================================================================
+  const DIFFICULTY_PRIORS = Object.freeze({
+    easy: -1.1,
+    medium: 0.0,
+    hard: 1.15
+  });
+
+  function createDefaultAbilityState() {
+    return {
+      globalTheta: 0.0,
+      globalSigma: 1.0,
+      streak: 0,
+      recentWindow: [], // last 10 { correct, responseMs }
+      byChapter: {}
+    };
+  }
+
+  // 2PL IRT probability of success: P(correct | theta, b, a) = 1 / (1 + exp(-a * (theta - b)))
+  function predictSuccessProbability(theta, itemDifficultyB, discriminationA = 1.25) {
+    const z = clamp(discriminationA * (theta - itemDifficultyB), -12, 12);
+    return 1 / (1 + Math.exp(-z));
+  }
+
+  function getItemDifficultyB(question) {
+    if (!question) return 0.0;
+    if (Number.isFinite(Number(question.irtDifficultyB))) {
+      return clamp(Number(question.irtDifficultyB), -2.5, 2.5);
+    }
+    const base = DIFFICULTY_PRIORS[String(question.difficulty || 'medium').toLowerCase()] ?? 0.0;
+    const isExam = question.sourceType === 'exam_date_mcq' || question.sourceType === 'w8_exam_synthesis';
+    return clamp(base + (isExam ? 0.25 : 0), -2.5, 2.5);
+  }
+
+  function updateAdaptiveAbility(abilityState, question, isCorrect, responseTimeMs = 12000) {
+    const st = abilityState || createDefaultAbilityState();
+    const chKey = String((question && question.chapterId) || 1);
+    if (!st.byChapter[chKey]) {
+      st.byChapter[chKey] = { theta: st.globalTheta, sigma: 1.0, attempts: 0, correct: 0 };
+    }
+    const ch = st.byChapter[chKey];
+    const b = getItemDifficultyB(question);
+    const a = 1.25;
+    const p = predictSuccessProbability(ch.theta, b, a);
+    const obs = isCorrect ? 1 : 0;
+
+    // Speed bonus / hesitation dampening
+    const fastConfident = isCorrect && responseTimeMs > 1200 && responseTimeMs < 9000 ? 1.12 : 1.0;
+    const lr = clamp(0.42 * ch.sigma, 0.14, 0.45) * fastConfident;
+
+    ch.theta = roundTo(clamp(ch.theta + lr * a * (obs - p), -3.0, 3.0), 4);
+    ch.sigma = roundTo(Math.max(0.28, ch.sigma * 0.94), 4);
+    ch.attempts += 1;
+    if (isCorrect) ch.correct += 1;
+
+    // Update global theta smoothly
+    const pGlobal = predictSuccessProbability(st.globalTheta, b, a);
+    const gLr = clamp(0.28 * st.globalSigma, 0.10, 0.30);
+    st.globalTheta = roundTo(clamp(st.globalTheta + gLr * a * (obs - pGlobal), -3.0, 3.0), 4);
+    st.globalSigma = roundTo(Math.max(0.25, st.globalSigma * 0.96), 4);
+
+    st.streak = isCorrect ? st.streak + 1 : 0;
+    st.recentWindow = (st.recentWindow || []).concat([{ correct: Boolean(isCorrect), responseMs: responseTimeMs }]).slice(-10);
+
+    // Map performance into automatic FSRS-6 rating (1..4)
+    let inferredRating = RATING.GOOD;
+    if (!isCorrect) {
+      inferredRating = RATING.AGAIN;
+    } else if (responseTimeMs < 6500 && p < 0.72) {
+      inferredRating = RATING.EASY;
+    } else if (responseTimeMs > 24000) {
+      inferredRating = RATING.HARD;
+    }
+
+    return {
+      abilityState: st,
+      chapterTheta: ch.theta,
+      predictedProbBefore: roundTo(p, 4),
+      inferredFsrsRating: inferredRating
+    };
+  }
+
+  // Birdbrain ZPD Selector: chooses the single optimal next question for Dino or Prof. Yossi
+  function selectNextAdaptiveQuestion(candidates, state, options = {}) {
+    if (!Array.isArray(candidates) || candidates.length === 0) return null;
+    const nowMs = options.nowMs || Date.now();
+    const persona = options.persona === 'dino' ? 'dino' : 'yossi';
+    const recentIds = new Set(options.excludeIds || []);
+    const ability = (state && state.ability) || createDefaultAbilityState();
+    const cards = (state && state.cards) || {};
+
+    // Target success probability: Dino warms up (~85%), Prof. Yossi pushes exam mastery (~78%)
+    const streakBoost = Math.min(0.06, (ability.streak || 0) * 0.015);
+    const targetP = persona === 'dino' ? 0.85 : clamp(0.80 - streakBoost, 0.72, 0.82);
+
+    let best = null;
+    let bestScore = -Infinity;
+
+    candidates.forEach((q) => {
+      if (!q || recentIds.has(q.questionId)) return;
+      const chKey = String(q.chapterId || 1);
+      const theta = ability.byChapter[chKey] ? ability.byChapter[chKey].theta : ability.globalTheta;
+      const b = getItemDifficultyB(q);
+      const p = predictSuccessProbability(theta, b);
+
+      // 1. ZPD closeness score (max 1.0 when p == targetP)
+      const zpdScore = 1.0 - Math.min(1.0, Math.abs(p - targetP) * 2.2);
+
+      // 2. FSRS-6 due urgency score
+      const card = cards[q.questionId];
+      let dueScore = 0.35; // unseen items get mild priority
+      if (card && card.reps > 0) {
+        const elapsedDays = Math.max(0, (nowMs - card.lastReviewMs) / MS_PER_DAY);
+        const r = computeRetrievability(elapsedDays, card.stability);
+        if (card.dueAtMs <= nowMs) {
+          dueScore = 1.0 + (1 - r); // overdue items get highest priority
+        } else {
+          dueScore = Math.max(0, 0.25 * (1 - r)); // already fresh
+        }
+      }
+
+      // 3. Chapter focus boost if requested
+      const chBoost = options.chapterId && Number(q.chapterId) === Number(options.chapterId) ? 0.45 : 0;
+
+      const totalScore = dueScore * 0.55 + zpdScore * 0.45 + chBoost;
+      if (totalScore > bestScore) {
+        bestScore = totalScore;
+        best = {
+          question: q,
+          score: roundTo(totalScore, 4),
+          predictedSuccessProb: roundTo(p, 4),
+          targetSuccessProb: roundTo(targetP, 4),
+          persona
+        };
+      }
+    });
+
+    return best || { question: candidates[0], score: 0, predictedSuccessProb: 0.8, targetSuccessProb: targetP, persona };
+  }
+
+  function getDueCards(state, nowMs = Date.now(), chapterId = null) {
+    const cards = (state && state.cards) || {};
+    return Object.values(cards)
+      .filter((c) => {
+        if (chapterId !== null && Number(c.chapterId) !== Number(chapterId)) return false;
+        return c.dueAtMs > 0 && c.dueAtMs <= nowMs;
+      })
+      .sort((a, b) => a.dueAtMs - b.dueAtMs);
+  }
+
+  function getChapterRetentionStats(state, nowMs = Date.now()) {
+    const cards = (state && state.cards) || {};
+    const stats = {};
+    for (let ch = 1; ch <= 10; ch++) {
+      stats[ch] = { chapter: ch, totalTracked: 0, dueNow: 0, avgRetrievability: 1.0, readinessPct: 50 };
+    }
+    const sums = {};
+    Object.values(cards).forEach((c) => {
+      const ch = clamp(Number(c.chapterId) || 1, 1, 10);
+      stats[ch].totalTracked += 1;
+      if (c.dueAtMs > 0 && c.dueAtMs <= nowMs) stats[ch].dueNow += 1;
+      const elapsed = c.lastReviewMs > 0 ? Math.max(0, (nowMs - c.lastReviewMs) / MS_PER_DAY) : 0;
+      const r = c.stability > 0 ? computeRetrievability(elapsed, c.stability) : 0.5;
+      sums[ch] = (sums[ch] || 0) + r;
+    });
+    for (let ch = 1; ch <= 10; ch++) {
+      if (stats[ch].totalTracked > 0) {
+        stats[ch].avgRetrievability = roundTo(sums[ch] / stats[ch].totalTracked, 3);
+        stats[ch].readinessPct = Math.round(stats[ch].avgRetrievability * 100);
+      } else if (state && state.ability && state.ability.byChapter[String(ch)]) {
+        const p = predictSuccessProbability(state.ability.byChapter[String(ch)].theta, 0);
+        stats[ch].readinessPct = Math.round(p * 100);
+      }
+    }
+    return stats;
+  }
+
+  // Safe localStorage persistence with automatic legacy migration on first load
+  let memFallback = null;
+  function loadOrMigrateState() {
+    try {
+      if (global && global.localStorage) {
+        const raw = global.localStorage.getItem(STORAGE_KEY_V10);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.schemaVersion === '10.0.0-fsrs6') return parsed;
+        }
+        // Check legacy Wave 8/9 keys automatically
+        for (let i = 0; i < LEGACY_KEYS.length; i++) {
+          const leg = global.localStorage.getItem(LEGACY_KEYS[i]);
+          if (leg) {
+            const migrated = migrateLegacyState(JSON.parse(leg));
+            saveState(migrated);
+            return migrated;
+          }
+        }
+      }
+    } catch (_) {}
+    if (!memFallback) memFallback = migrateLegacyState({});
+    return memFallback;
+  }
+
+  function saveState(state) {
+    memFallback = state;
+    try {
+      if (global && global.localStorage) {
+        global.localStorage.setItem(STORAGE_KEY_V10, JSON.stringify(state));
+      }
+    } catch (_) {}
+    return true;
+  }
+
+
+  // Round 2 Upgrade: 14-Day Review Workload Forecast + Chapter 1 Retention Spiral
+  function forecastReviewWorkload(state, days = 14, nowMs = Date.now()) {
+    const cards = (state && state.cards) || {};
+    const buckets = [];
+    for (let d = 0; d < days; d++) {
+      buckets.push({ dayOffset: d, dueCount: 0 });
+    }
+    Object.values(cards).forEach((c) => {
+      if (!c || !c.dueAtMs) return;
+      const diffDays = Math.floor((c.dueAtMs - nowMs) / MS_PER_DAY);
+      if (diffDays <= 0) buckets[0].dueCount += 1;
+      else if (diffDays < days) buckets[diffDays].dueCount += 1;
+    });
+    return buckets;
+  }
+
+  function needsChapter1SpiralRefresh(state, nowMs = Date.now(), minRetention = 0.85) {
+    const stats = getChapterRetentionStats(state, nowMs);
+    const ch1 = stats[1];
+    return Boolean(ch1 && ch1.totalTracked > 0 && ch1.avgRetrievability < minRetention);
+  }
+
+  return {
+    version: '10.0.0',
+    agentId: 'w10_04',
+    algorithm: 'FSRS-6',
+    RATING,
+    CARD_STATE,
+    FSRS6_DEFAULT_WEIGHTS,
+    DEFAULT_CONFIG,
+    STORAGE_KEY_V10,
+    createEmptyCard,
+    computeRetrievability,
+    nextIntervalDays,
+    scheduleCard,
+    previewAllRatings,
+    migrateSingleCard,
+    migrateLegacyState,
+    createDefaultAbilityState,
+    predictSuccessProbability,
+    getItemDifficultyB,
+    updateAdaptiveAbility,
+    selectNextAdaptiveQuestion,
+    getDueCards,
+    getChapterRetentionStats,
+    loadOrMigrateState,
+    saveState,
+    forecastReviewWorkload,
+    needsChapter1SpiralRefresh,
+    getHealthStatus() {
+      return {
+        ok: true,
+        version: '10.0.0',
+        agentId: 'w10_04',
+        algorithm: 'FSRS-6',
+        weightsCount: FSRS6_DEFAULT_WEIGHTS.length,
+        adaptiveEngine: 'Birdbrain-2PL-IRT-ZPD'
+      };
+    }
+  };
+});
+</script>
+  <script>/**
+ * OpenU Quest — Wave 10 Agent 04: Active Discovery 15-Second Micro-Prediction & Adaptive Coach Widget
+ * File: w10_04_active_discovery_widget.module.js
+ * Namespace: window.OpenU.Wave10.ActiveDiscoveryWidget
+ * Security: 100% Vanilla JS, zero CDN, zero dynamic code evaluation, strict cleanup().
+ */
+(function (root, factory) {
+  'use strict';
+  const api = factory(root);
+  if (typeof module === 'object' && module.exports) {
+    module.exports = api;
+  }
+  if (root) {
+    const OpenU = (root.OpenU = root.OpenU || {});
+    const Wave10 = (OpenU.Wave10 = OpenU.Wave10 || {});
+    Wave10.ActiveDiscoveryWidget = api;
+  }
+})(typeof window !== 'undefined' ? window : globalThis, function (global) {
+  'use strict';
+
+  const OpenU = (global && (global.OpenU = global.OpenU || {})) || {};
+  if (!OpenU.EventBus) {
+    const listeners = {};
+    OpenU.EventBus = {
+      on(evt, fn) { (listeners[evt] = listeners[evt] || []).push(fn); return () => this.off(evt, fn); },
+      off(evt, fn) { if (listeners[evt]) listeners[evt] = listeners[evt].filter((f) => f !== fn); },
+      emit(evt, payload) { (listeners[evt] || []).forEach((fn) => { try { fn(payload); } catch (_) {} }); }
+    };
+  }
+
+  let promptsBundle = null;
+  let activeContainers = [];
+  const STYLE_ID = 'ou-w10-04-discovery-styles';
+
+  function injectStyles() {
+    if (typeof document === 'undefined' || document.getElementById(STYLE_ID)) return;
+    const st = document.createElement('style');
+    st.id = STYLE_ID;
+    st.textContent = `
+      .w10ad-card { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; direction: rtl; background: #ffffff; border: 2px solid #bae6fd; border-radius: 20px; padding: 16px; box-shadow: 0 10px 26px rgba(2, 132, 199, 0.10); color: #0f172a; }
+      .w10ad-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+      .w10ad-pill { background: #e0f2fe; color: #0369a1; border-radius: 999px; padding: 4px 11px; font-size: 12px; font-weight: 800; }
+      .w10ad-timer { background: #fef3c7; color: #92400e; border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 800; }
+      .w10ad-q { font-size: 15px; font-weight: 900; line-height: 1.5; margin: 0 0 12px; color: #0f172a; }
+      .w10ad-opts { display: grid; gap: 8px; }
+      .w10ad-opt { text-align: right; min-height: 46px; padding: 10px 14px; border-radius: 14px; border: 2px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-size: 13.5px; font-weight: 700; cursor: pointer; transition: border-color 0.14s ease, background 0.14s ease, transform 0.08s ease; }
+      .w10ad-opt:hover { border-color: #0ea5e9; background: #f0f9ff; }
+      .w10ad-opt:active { transform: translateY(1px); }
+      .w10ad-opt.ok { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+      .w10ad-opt.err { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+      .w10ad-reveal { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: #f0f9ff; border: 1.5px solid #7dd3fc; display: none; }
+      .w10ad-reveal.show { display: block; }
+      .w10ad-rev-title { font-size: 13px; font-weight: 900; color: #0369a1; margin-bottom: 4px; }
+      .w10ad-rev-body { font-size: 13.5px; line-height: 1.55; color: #0f172a; font-weight: 600; margin-bottom: 8px; }
+      .w10ad-hook { font-size: 12.5px; font-weight: 800; color: #065f46; background: #dcfce7; padding: 7px 10px; border-radius: 10px; display: inline-block; }
+    `;
+    document.head.appendChild(st);
+  }
+
+  function getPromptForSubchapter(subchapterId) {
+    if (!promptsBundle || !Array.isArray(promptsBundle.prompts)) return null;
+    return promptsBundle.prompts.find((p) => String(p.subchapterId) === String(subchapterId)) || null;
+  }
+
+  function listPrompts(filter = {}) {
+    const list = (promptsBundle && promptsBundle.prompts) || [];
+    return list.filter((p) => {
+      if (filter.chapterNumber && Number(p.chapterNumber) !== Number(filter.chapterNumber)) return false;
+      if (filter.subchapterId && String(p.subchapterId) !== String(filter.subchapterId)) return false;
+      return true;
+    });
+  }
+
+  function mount(containerEl, params = {}) {
+    injectStyles();
+    if (!containerEl) return null;
+    const prompt = params.prompt || getPromptForSubchapter(params.subchapterId) || ((promptsBundle && promptsBundle.prompts) || [])[0];
+    if (!prompt) {
+      containerEl.textContent = 'לא נמצאה שאלת חיזוי ליחידה זו.';
+      return null;
+    }
+
+    const startedMs = Date.now();
+    let answered = false;
+
+    containerEl.innerHTML = `
+      <div class="w10ad-card" data-prompt-id="${prompt.promptId}">
+        <div class="w10ad-top">
+          <span class="w10ad-pill">גילוי אקטיבי עם מעיין • תת-פרק ${prompt.subchapterId}</span>
+          <span class="w10ad-timer">אתגר חיזוי • ${prompt.estimatedSec} שניות</span>
+        </div>
+        <h4 class="w10ad-q">${prompt.questionHe}</h4>
+        <div class="w10ad-opts">
+          ${prompt.options.map((o, idx) => `<button type="button" class="w10ad-opt" data-idx="${idx}">${o.textHe}</button>`).join('')}
+        </div>
+        <div class="w10ad-reveal" data-role="reveal">
+          <div class="w10ad-rev-title" data-role="revTitle"></div>
+          <div class="w10ad-rev-body" data-role="revBody"></div>
+          <div class="w10ad-hook">בואו לבדוק בסימולציה: ${prompt.simulationHookHe}</div>
+        </div>
+      </div>
+    `;
+
+    containerEl.querySelectorAll('.w10ad-opt').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (answered) return;
+        answered = true;
+        const chosen = Number(btn.dataset.idx);
+        const isCorrect = chosen === prompt.correctIndex;
+        const elapsedMs = Date.now() - startedMs;
+
+        containerEl.querySelectorAll('.w10ad-opt').forEach((b) => {
+          const i = Number(b.dataset.idx);
+          if (i === prompt.correctIndex) b.classList.add('ok');
+          else if (i === chosen && !isCorrect) b.classList.add('err');
+        });
+
+        const revEl = containerEl.querySelector('[data-role="reveal"]');
+        const titleEl = containerEl.querySelector('[data-role="revTitle"]');
+        const bodyEl = containerEl.querySelector('[data-role="revBody"]');
+        if (revEl && titleEl && bodyEl) {
+          titleEl.textContent = isCorrect ? 'חיזוי מדויק! בואו לראות את זה קורה:' : 'הפתעה מעניינת — הנה מה שקורה בפועל:';
+          bodyEl.textContent = (isCorrect ? '' : prompt.counterIntuitiveTrapHe + ' ') + prompt.revealAfterSimHe;
+          revEl.classList.add('show');
+        }
+
+        // Feed result directly into unified FSRS-6 & Birdbrain engine if loaded
+        if (OpenU.FSRS6 && typeof OpenU.FSRS6.loadOrMigrateState === 'function') {
+          try {
+            const st = OpenU.FSRS6.loadOrMigrateState();
+            const qProxy = { questionId: prompt.promptId, chapterId: prompt.chapterNumber, difficulty: 'medium' };
+            const upd = OpenU.FSRS6.updateAdaptiveAbility(st.ability, qProxy, isCorrect, elapsedMs);
+            st.ability = upd.abilityState;
+            const prevCard = st.cards[prompt.promptId] || OpenU.FSRS6.createEmptyCard(prompt.promptId, { chapterId: prompt.chapterNumber, subchapterId: prompt.subchapterId });
+            st.cards[prompt.promptId] = OpenU.FSRS6.scheduleCard(prevCard, upd.inferredFsrsRating, Date.now());
+            st.activeDiscoveryCompleted[prompt.promptId] = { isCorrect, ts: Date.now() };
+            OpenU.FSRS6.saveState(st);
+          } catch (_) {}
+        }
+
+        OpenU.EventBus.emit('discovery:predicted', {
+          promptId: prompt.promptId,
+          subchapterId: prompt.subchapterId,
+          chapterNumber: prompt.chapterNumber,
+          isCorrect,
+          elapsedMs
+        });
+        if (typeof params.onPredicted === 'function') {
+          params.onPredicted({ prompt, isCorrect, elapsedMs });
+        }
+      });
+    });
+
+    activeContainers.push(containerEl);
+    return { unmount: () => { containerEl.innerHTML = ''; } };
+  }
+
+  function cleanup() {
+    activeContainers.forEach((el) => { try { el.innerHTML = ''; } catch (_) {} });
+    activeContainers = [];
+  }
+
+  function init(appContext = {}) {
+    injectStyles();
+    if (appContext && appContext.activeDiscoveryBundle) {
+      promptsBundle = appContext.activeDiscoveryBundle;
+    }
+    return true;
+  }
+
+  return {
+    version: '10.0.0',
+    agentId: 'w10_04',
+    init,
+    mount,
+    cleanup,
+    setBundle(b) { promptsBundle = b; },
+    getPromptForSubchapter,
+    listPrompts,
+    getHealthStatus() {
+      return {
+        ok: true,
+        version: '10.0.0',
+        agentId: 'w10_04',
+        promptsLoaded: promptsBundle ? (promptsBundle.prompts || []).length : 0
+      };
+    }
+  };
+});
+</script>
+  <script>
+    (function () {
+      'use strict';
+      const engine = window.OpenU.FSRS6;
+      const widget = window.OpenU.Wave10.ActiveDiscoveryWidget;
+      const promptsBundle = JSON.parse(document.getElementById('promptsData').textContent);
+      widget.init({ activeDiscoveryBundle: promptsBundle });
+
+      // Tabs
+      document.querySelectorAll('.tab').forEach((t) => {
+        t.addEventListener('click', () => {
+          document.querySelectorAll('.tab').forEach((x) => x.classList.toggle('active', x === t));
+          document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === 'tab-' + t.dataset.tab));
+          if (t.dataset.tab === 'memory') drawCurve();
+        });
+      });
+
+      // Tab 1: 65 Active Discovery Prompts
+      let activeCh = 2;
+      let activePromptId = null;
+      const chRow = document.getElementById('chRow');
+      for (let c = 1; c <= 10; c++) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'ch-btn' + (c === activeCh ? ' active' : '');
+        b.textContent = 'פרק ' + c;
+        b.addEventListener('click', () => {
+          activeCh = c;
+          chRow.querySelectorAll('.ch-btn').forEach((x) => x.classList.remove('active'));
+          b.classList.add('active');
+          renderPromptStrip();
+        });
+        chRow.appendChild(b);
+      }
+
+      function renderPromptStrip() {
+        const list = widget.listPrompts({ chapterNumber: activeCh });
+        const strip = document.getElementById('promptStrip');
+        strip.innerHTML = '';
+        if (!list.length) return;
+        activePromptId = list[0].promptId;
+        list.forEach((p) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'p-chip' + (p.promptId === activePromptId ? ' active' : '');
+          btn.textContent = p.subchapterId;
+          btn.addEventListener('click', () => {
+            activePromptId = p.promptId;
+            strip.querySelectorAll('.p-chip').forEach((x) => x.classList.toggle('active', x === btn));
+            widget.mount(document.getElementById('discoveryMount'), { prompt: p });
+          });
+          strip.appendChild(btn);
+        });
+        widget.mount(document.getElementById('discoveryMount'), { prompt: list[0] });
+      }
+      renderPromptStrip();
+
+      // Tab 2: Live Memory Curve Simulator
+      let demoCard = engine.createEmptyCard('demo_card', { chapterId: 3, subchapterId: '3.2' });
+      let simNow = Date.now();
+
+      function drawCurve() {
+        const cvs = document.getElementById('curveCanvas');
+        const ctx = cvs.getContext('2d');
+        const w = cvs.width, h = cvs.height;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+
+        // Axes
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(54, 24); ctx.lineTo(54, h - 40); ctx.lineTo(w - 24, h - 40); ctx.stroke();
+
+        // 90% target retention dashed line
+        const y90 = 24 + (1 - 0.9) * (h - 64);
+        ctx.strokeStyle = '#10b981';
+        ctx.setLineDash([6, 6]);
+        ctx.beginPath(); ctx.moveTo(54, y90); ctx.lineTo(w - 24, y90); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#059669';
+        ctx.font = 'bold 12px system-ui, sans-serif';
+        ctx.fillText('יעד שימור 90%', 64, y90 - 6);
+
+        const s = Math.max(0.5, demoCard.stability || 2.3);
+        const maxDays = Math.max(14, Math.ceil(s * 2.5));
+        ctx.strokeStyle = '#0284c7';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        for (let px = 0; px <= w - 78; px += 4) {
+          const day = (px / (w - 78)) * maxDays;
+          const r = engine.computeRetrievability(day, s);
+          const x = 54 + px;
+          const y = 24 + (1 - r) * (h - 64);
+          if (px === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        ctx.fillStyle = '#334155';
+        ctx.font = 'bold 12px system-ui, sans-serif';
+        ctx.fillText('0 ימים', 54, h - 18);
+        ctx.fillText(maxDays + ' ימים', w - 75, h - 18);
+
+        document.getElementById('kpiS').textContent = (demoCard.stability || 0).toFixed(2);
+        document.getElementById('kpiD').textContent = (demoCard.difficulty || 5).toFixed(2);
+        document.getElementById('kpiIvl').textContent = demoCard.scheduledDays || 0;
+        document.getElementById('kpiReps').textContent = demoCard.reps || 0;
+      }
+
+      document.querySelectorAll('[data-rate]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const g = Number(btn.dataset.rate);
+          simNow += Math.max(1, demoCard.scheduledDays || 1) * 86400000;
+          demoCard = engine.scheduleCard(demoCard, g, simNow, { enableFuzz: false });
+          drawCurve();
+        });
+      });
+      document.getElementById('resetCardBtn').addEventListener('click', () => {
+        demoCard = engine.createEmptyCard('demo_card', { chapterId: 3, subchapterId: '3.2' });
+        simNow = Date.now();
+        drawCurve();
+      });
+      drawCurve();
+
+      // Tab 3: Live Adaptive Difficulty Simulator
+      const adState = engine.migrateLegacyState({});
+      const samplePool = [
+        { questionId: 'שאלה קלה (רמה 1)', chapterId: 2, difficulty: 'easy', irtDifficultyB: -1.2 },
+        { questionId: 'שאלה בינונית-קלה (רמה 2)', chapterId: 2, difficulty: 'easy', irtDifficultyB: -0.4 },
+        { questionId: 'שאלה בינונית (רמה 3)', chapterId: 2, difficulty: 'medium', irtDifficultyB: 0.2 },
+        { questionId: 'שאלת מבחן מתקדמת (רמה 4)', chapterId: 2, difficulty: 'hard', irtDifficultyB: 0.9 },
+        { questionId: 'שאלת עומק מאתגרת (רמה 5)', chapterId: 2, difficulty: 'hard', irtDifficultyB: 1.6 }
+      ];
+
+      function refreshAdaptive() {
+        const pickD = engine.selectNextAdaptiveQuestion(samplePool, adState, { persona: 'dino', chapterId: 2 });
+        const pickY = engine.selectNextAdaptiveQuestion(samplePool, adState, { persona: 'yossi', chapterId: 2 });
+        const th = (adState.ability.byChapter['2'] && adState.ability.byChapter['2'].theta) || 0;
+        document.getElementById('adTheta').textContent = th.toFixed(2);
+        document.getElementById('adDino').textContent = pickD.question.questionId;
+        document.getElementById('adYossi').textContent = pickY.question.questionId;
+        document.getElementById('adStreak').textContent = adState.ability.streak;
+      }
+
+      function simAnswer(ok, ms) {
+        const pick = engine.selectNextAdaptiveQuestion(samplePool, adState, { persona: 'yossi', chapterId: 2 });
+        const res = engine.updateAdaptiveAbility(adState.ability, pick.question, ok, ms);
+        adState.ability = res.abilityState;
+        refreshAdaptive();
+      }
+      document.getElementById('simCorrectFast').addEventListener('click', () => simAnswer(true, 5000));
+      document.getElementById('simCorrectSlow').addEventListener('click', () => simAnswer(true, 26000));
+      document.getElementById('simWrong').addEventListener('click', () => simAnswer(false, 15000));
+      refreshAdaptive();
+    })();
+  </script>
+</body>
+</html>

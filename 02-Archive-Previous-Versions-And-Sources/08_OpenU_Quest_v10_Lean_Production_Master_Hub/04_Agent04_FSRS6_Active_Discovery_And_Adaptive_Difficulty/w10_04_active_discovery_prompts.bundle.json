@@ -1,0 +1,2090 @@
+{
+  "schemaVersion": "10.0.0-agent04-active-discovery",
+  "wave": "10.0.0",
+  "agentId": "w10_04",
+  "courseId": "20594",
+  "totalPrompts": 65,
+  "uniqueSubchaptersCovered": 61,
+  "prompts": [
+    {
+      "promptId": "ad_1_1",
+      "chapterNumber": 1,
+      "subchapterId": "1.1",
+      "simId": "sim_1_1_layers",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "לפני שנפעיל את הסימולציה: אם נסיר את שכבת הגרעין ונאפשר לשתי תוכניות לכתוב ישירות לאותו אזור ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">RAM</span>, מה יקרה ראשון?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "התוכניות ירוצו פי 2 מהר יותר בלי בעיות",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "אחת התוכניות תשחית את הזיכרון של השנייה והמערכת תקרוס",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "המעבד ייצור אוטומטית מערכת קבצים",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "רבים חושבים שהחומרה לבדה יודעת להפריד בין תוכניות, אך ללא ניהול הגרעין אין בידוד.",
+      "revealAfterSimHe": "בסימולציה תראו איך שכבת הגרעין חוצצת בין התוכניות לחומרה ומונעת דריסת זיכרון!",
+      "simulationHookHe": "לחצו על 'כבה הגנת גרעין' וצפו בהתנגשות הכתיבה לזיכרון."
+    },
+    {
+      "promptId": "ad_1_2",
+      "chapterNumber": 1,
+      "subchapterId": "1.2",
+      "simId": "sim_1_2_cpu_util",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "אם תהליך בודד ממתין לקלט/פלט ב-80% מזמנו (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">p = 0.8</span>), מה יקרה לניצולת המעבד כשנעלה מ-1 ל-4 תהליכים בזיכרון?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "תוכפל בדיוק פי 4 ל-80%",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "תעלה מ-20% לכ-59% בלבד (גידול פוחת)",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "תישאר 20% כי יש רק מעבד אחד",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "האינטואיציה הלינארית מנחשת פי 4 (80%), אך ההסתברות שכולם ממתינים היא 0.8^4 ≈ 0.41.",
+      "revealAfterSimHe": "לפי <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">1 - p^n</span>, הניצולת קופצת מ-20% ל-59% — בדקו זאת עכשיו בסליידר התהליכים!",
+      "simulationHookHe": "הזיזו את סליידר מספר התהליכים מ-1 ל-4 ועקבו אחר עקומת הניצולת."
+    },
+    {
+      "promptId": "ad_1_3",
+      "chapterNumber": 1,
+      "subchapterId": "1.3",
+      "simId": "sim_1_3_fetch_decode",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "אם מגיעה פסיקת חומרה (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">IRQ</span>) בדיוק באמצע פקודת חיבור ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">ALU</span>, מתי המעבד יעצור לטפל בה?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "מיידית באמצע החיבור וימחק את האוגרים",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "רק בסיום ביצוע הפקודה הנוכחית ולפני ה-Fetch הבא",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "רק לאחר סיום כל התוכנית",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "סטודנטים חוששים שפסיקה קוטעת פקודת מכונה חצי-מבוצעת, אך בדיקת IRQ מתבצעת בין פקודות.",
+      "revealAfterSimHe": "המעבד משלים את הפקודה הנוכחית, שומר PC ו-PSW על המחסנית וקופץ לווקטור הפסיקה!",
+      "simulationHookHe": "לחצו 'שלח פסיקת מקלדת' באמצע שלב Execute וצפו ברגע המעבר."
+    },
+    {
+      "promptId": "ad_1_4",
+      "chapterNumber": 1,
+      "subchapterId": "1.4",
+      "simId": "sim_1_4_os_zoo",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "במערכת זמן-אמת קשיחה (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Hard Real-Time</span>) כמו בקר בלמים ברכב, מה יקרה אם משימה תאחר ב-2 מילישניות בלבד?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "המערכת תתאושש מעצמה בלי השפעה",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "זה נחשב לכשל מערכת מוחלט",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "המערכת תעבור למצב אצווה",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "בניגוד לווידאו או אודיו (Soft Real-Time), בזמן-אמת קשיח איחור קטן פוסל את התוצאה כולה.",
+      "revealAfterSimHe": "בסימולציה תראו את ההבדל בין פספוס Deadline בנגן וידאו לבין בקר בלמים!",
+      "simulationHookHe": "העלו את העומס ב-10% והשוו בין תגובת נגן המוזיקה לבקר הבלמים."
+    },
+    {
+      "promptId": "ad_1_5",
+      "chapterNumber": 1,
+      "subchapterId": "1.5",
+      "simId": "sim_1_5_posix_pipes",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "כאשר מחברים שתי פקודות בצינור <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">ls | grep os</span> ופקודת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">ls</span> מייצרת פלט מהר יותר מש-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">grep</span> קוראת, מה יקרה?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "הנתונים העודפים יאבדו",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "הגרעין ישהה זמנית את תהליך הכתיבה כשהבאפר של הצינור מלא",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "שתי הפקודות יקרסו",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "רבים שוכחים שצינור POSIX הוא באפר מוגבל-גודל בגרעין עם סנכרון אוטומטי.",
+      "revealAfterSimHe": "תראו בסימולציה איך הצינור משהה את הכותב עד שהקורא מפנה מקום בבאפר!",
+      "simulationHookHe": "הגבירו את קצב הכותב בצינור וצפו בבאפר מתמלא ונחסם."
+    },
+    {
+      "promptId": "ad_1_6",
+      "chapterNumber": 1,
+      "subchapterId": "1.6",
+      "simId": "sim_1_6_trap_11steps",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "רגע לפני קריאת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">read(fd, buf, n)</span>: מה הופך בפועל את המעבד ממצב משתמש למצב גרעין?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "הקריאה לפונקציית C בשם read",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "פקודת החומרה TRAP שמחליפה את ביט המצב ב-PSW",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "העברת הפרמטר fd באוגר",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "הפונקציה read() בספריית C עדיין רצה במצב משתמש — רק פקודת TRAP עוברת את השער.",
+      "revealAfterSimHe": "בסימולציה תראו את 11 השלבים ואיך פקודת TRAP הופכת את ביט המצב מ-1 ל-0!",
+      "simulationHookHe": "לחצו 'צעד הבא' עד שלב 5 ועקבו אחר שינוי הצבע של ביט המצב."
+    },
+    {
+      "promptId": "ad_1_7",
+      "chapterNumber": 1,
+      "subchapterId": "1.7",
+      "simId": "sim_1_7_monolithic_minix",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "אם דרייבר של מדפסת קורס פתאום בגלל באג מצביע, מה יקרה בקרנל מונוליטי לעומת מיקרו-קרנל <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">MINIX 3</span>?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "בשניהם המחשב יקרוס מיד",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "במונוליטי המערכת כולה קורסת; ב-MINIX 3 רק הדרייבר נופל ומאותחל מחדש",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "במיקרו-קרנל המערכת קורסת מהר יותר",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "במונוליטי הדרייבר רץ ב-Ring 0 ולכן שגיאה בו מפילה את הגרעין כולו.",
+      "revealAfterSimHe": "הפילו את דרייבר המדפסת בסימולציה וצפו בשרת התחייה של MINIX 3 מחזיר אותו לחיים!",
+      "simulationHookHe": "לחצו 'הזרק תקלה בדרייבר' בשתי הארכיטקטורות והשוו."
+    },
+    {
+      "promptId": "ad_2_1",
+      "chapterNumber": 2,
+      "subchapterId": "2.1",
+      "simId": "sim_2_1_context_switch",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "אם נקצר את קוונטום ההחלפה של המעבד ל-1 מילישנייה בזמן שכל החלפת הקשר לוקחת 0.5 מילישנייה, מה יקרה לתפוקת המעבד?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "התוכניות יסיימו מהר יותר כי כולם מקבלים תור מהר",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "שליש מזמן המעבד יתבזבז על תקורת החלפת הקשר בלי להריץ קוד משתמש",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "תקורת החלפת ההקשר תיעלם",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "קוונטום קצר מדי נותן תחושת תגובה מהירה אך שוחק דרמטית את היעילות האמיתית.",
+      "revealAfterSimHe": "שימו לב בסימולציה לפסים האדומים של תקורת ה-PCB כשהקוונטום קטן מדי!",
+      "simulationHookHe": "הורידו את סליידר הקוונטום למינימום ועקבו אחר אחוז התקורה."
+    },
+    {
+      "promptId": "ad_2_2",
+      "chapterNumber": 2,
+      "subchapterId": "2.2",
+      "simId": "sim_2_2_ult_vs_klt",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "יש לנו תהליך עם 3 תהליכוני משתמש (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">ULT</span>). תהליכון 1 מבצע קריאת דיסק חוסמת. מה יקרה לתהליכונים 2 ו-3?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "ימשיכו לרוץ כרגיל כי הם תהליכונים נפרדים",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "ייחסמו מיד יחד עם תהליכון 1 כי הגרעין רואה רק תהליך אחד",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "יעברו אוטומטית לליבה אחרת",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "בגלל שהגרעין לא מודע לקיומם של תהליכוני ULT, הוא משהה את התהליך כולו!",
+      "revealAfterSimHe": "בסימולציה תראו את ההבדל החד: ב-ULT כולם נעצרים, וב-KLT תהליכונים 2 ו-3 ממשיכים לרוץ!",
+      "simulationHookHe": "לחצו 'קריאת דיסק חוסמת ב-T1' והשוו בין מצב ULT למצב KLT."
+    },
+    {
+      "promptId": "ad_2_3",
+      "chapterNumber": 2,
+      "subchapterId": "2.3",
+      "simId": "sim_2_3_race_peterson",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "שני תהליכונים מריצים במקביל <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">count = count + 1</span> כשהערך ההתחלתי הוא 5 (בלי נעילה). מהו הערך המפתיע שעלול להישמר בסוף?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "תמיד 7 כי בוצעו שתי הוספות",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "6 בלבד — כי שני התהליכונים קראו 5 לפני שמישהו כתב חזרה",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "5 כי המעבד יבטל את שתי הפעולות",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "שורת C אחת מתורגמת ל-3 פקודות מכונה (Load, Add, Store), והחלפת הקשר ביניהן מוחקת עדכון!",
+      "revealAfterSimHe": "תפסו את תנאי המרוץ על חם בסימולציה, ואז הפעילו את אלגוריתם פטרסון לראות איך הוא נפתר!",
+      "simulationHookHe": "הריצו 'ללא הגנה' וצפו בשני התהליכונים קוראים 5 במקביל."
+    },
+    {
+      "promptId": "ad_2_3_bonus",
+      "chapterNumber": 2,
+      "subchapterId": "2.3",
+      "simId": "sim_2_3_monitors_mesa",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "במוניטור בסמנטיקת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Mesa</span> (כמו ב-Java), אם נכתוב <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">if (empty) wait()</span> במקום <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">while (empty) wait()</span>, מה עלול לקרות?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "הקוד יהיה מהיר ובטוח יותר",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "תהליכון אחר עלול לרוקן את הבאפר לפני שהתהליכון שהוער יחזור לרוץ — ונקרא מבאפר ריק",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "המערכת תיכנס אוטומטית לסמנטיקת Hoare",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "בסמנטיקת Mesa, קריאה ל-signal() רק מעבירה לתור המוכנים ולא מעבירה שליטה מיידית!",
+      "revealAfterSimHe": "בסימולציה תראו את 'גניבת התנאי' בין רגע ה-signal לרגע החזרה לריצה — לכן חובה while!",
+      "simulationHookHe": "לחצו 'הכנס תהליכון עוקף' מיד אחרי signal() ובדקו את ההבדל בין if ל-while."
+    },
+    {
+      "promptId": "ad_2_4",
+      "chapterNumber": 2,
+      "subchapterId": "2.4",
+      "simId": "sim_2_4_scheduling",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "תהליך ארוך של 10ms כבר רץ 2ms, ובדיוק ברגע t=2 מגיע תהליך חדש של 3ms. מה יקרה בתזמון <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">SRTN</span>?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "התהליך הארוך יסיים קודם כי הוא כבר התחיל",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "התהליך הארוך יופקע מיד לטובת התהליך החדש (כי 3 < 8)",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "שניהם ירוצו ב-Round-Robin",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "ב-SRTN משווים תמיד את הזמן הנותר (8ms מול 3ms) ומבצעים הפקעה מיידית!",
+      "revealAfterSimHe": "בדקו בציר הגאנט בסימולציה איך ההפקעה מורידה את זמן הסבב הממוצע!",
+      "simulationHookHe": "עברו בין SJF (ללא הפקעה) ל-SRTN (עם הפקעה) והשוו את זמן ההמתנה הממוצע."
+    },
+    {
+      "promptId": "ad_2_5",
+      "chapterNumber": 2,
+      "subchapterId": "2.5",
+      "simId": "sim_2_5_philosophers",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "חמישה פילוסופים יושבים סביב שולחן. מה יקרה אם כל חמשתם ירימו בדיוק באותה שנייה את המזלג שמשמאלם?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "שניים יאכלו ושלושה ימתינו",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "כולם ייתקעו בקיפאון מלא לנצח כי אף מזלג ימני לא פנוי",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "הפילוסוף החמישי יאכל ראשון",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "הסימטריה המושלמת יוצרת מעגל המתנה סגור שבו כולם מחזיקים משאב אחד ומחכים לשני.",
+      "revealAfterSimHe": "הפכו את סדר הלקיחה של פילוסוף אחד בלבד בסימולציה וראו איך המעגל נשבר מיד!",
+      "simulationHookHe": "הריצו 'סימטרי' (קיפאון) ואז לחצו 'שבור סימטריה בפילוסוף 5'."
+    },
+    {
+      "promptId": "ad_3_1",
+      "chapterNumber": 3,
+      "subchapterId": "3.1",
+      "simId": "sim_3_1_base_limit",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "תהליך עם <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Base = 4000</span> ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Limit = 1000</span> מנסה לגשת לכתובת לוגית <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">1200</span>. מה תעשה החומרה?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "תיגש לכתובת הפיזית 5200",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "תקפיץ מיד פסיקת הגנה (Segfault) ותעצור את התהליך",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "תקצץ את הכתובת ל-1000",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "החומרה בודקת קודם שהכתובת הלוגית קטנה מ-Limit (1200 < 1000 שקר) עוד לפני החיבור ל-Base.",
+      "revealAfterSimHe": "בסימולציה תראו את שער ההשוואה ב-MMU מדליק נורה אדומה וחוסם את החריגה!",
+      "simulationHookHe": "הזינו כתובת לוגית 1200 ולחצו 'תרגם כתובת'."
+    },
+    {
+      "promptId": "ad_3_2",
+      "chapterNumber": 3,
+      "subchapterId": "3.2",
+      "simId": "sim_3_2_mmu_tlb",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "בכתובת וירטואלית של 16 ביט עם דפים בגודל 4KB (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">12</span> ביט להיסט), אם הכתובת היא <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">0x3042</span> ודף 3 ממופה למסגרת 9, מה תהיה הכתובת הפיזית?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "0x9042 — רק מספר הדף תורגם וההיסט 042 נשאר זהה",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "textHe": "0x9000 — ההיסט מתאפס",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "textHe": "0x3092 — המסגרת מחליפה את האמצע",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 0,
+      "counterIntuitiveTrapHe": "טעות נפוצה היא לנסות לשנות גם את ביטי ה-Offset, אך ההיסט בתוך הדף לעולם אינו משתנה.",
+      "revealAfterSimHe": "בדקו ב-MMU בסימולציה איך ה-Offset זורם ישירות ללא שינוי אל הכתובת הפיזית!",
+      "simulationHookHe": "שנו את מיפוי דף 3 למסגרת 9 ועקבו אחר קו ה-Offset."
+    },
+    {
+      "promptId": "ad_3_3",
+      "chapterNumber": 3,
+      "subchapterId": "3.3",
+      "simId": "sim_3_3_eat_tlb",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "אם חיפוש ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">TLB</span> לוקח <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">10ns</span> וגישה ל-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">RAM</span> לוקחת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">100ns</span>, כמה זמן לוקחת גישה לזיכרון במקרה של <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">TLB Miss</span> (טבלה חד-רמתית)?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "200ns (רק שתי גישות ל-RAM)",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "210ns (10ns בדיקת TLB + 100ns לטבלת הדפים + 100ns לנתון)",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "110ns",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "מלכודת מבחן קלאסית: שוכחים לכלול את זמן הבדיקה הכושלת ב-TLB (10ns) בתוך ה-Miss!",
+      "revealAfterSimHe": "הזיזו בסימולציה את אחוז הפגיעה ב-TLB וראו איך ה-10ns נספרים גם בפגיעה וגם בהחטאה!",
+      "simulationHookHe": "הורידו את שיעור הפגיעה ל-0% וצפו בחישוב ה-EAT המלא."
+    },
+    {
+      "promptId": "ad_3_4",
+      "chapterNumber": 3,
+      "subchapterId": "3.4",
+      "simId": "sim_3_4_wsclock",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "באלגוריתם <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">WSClock</span>, המחוג פוגש דף שגילו גדול מ-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">τ</span>, עם <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">R = 0</span> אך <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">M = 1</span> (מלוכלך). מה תעשה המערכת?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "תפנה אותו מיד בלי לשמור לדיסק",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "תתזמן כתיבה שלו לדיסק ברקע ותמשיך לסרוק בחיפוש אחר דף נקי",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "תאפס את גילו ותשאיר אותו",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "רבים חושבים שהתהליך נעצר ומחכה לדיסק מיד, אך WSClock מחפש קודם דף נקי לפינוי מיידי!",
+      "revealAfterSimHe": "סובבו את מחוג ה-WSClock בסימולציה וראו איך הוא שולח את הדף המלוכלך לכתיבה ומפנה את הנקי!",
+      "simulationHookHe": "לחצו 'סרוק דף לפינוי' על מסגרת עם R=0, M=1."
+    },
+    {
+      "promptId": "ad_3_4_bonus",
+      "chapterNumber": 3,
+      "subchapterId": "3.4",
+      "simId": "sim_3_4_belady",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "אם נגדיל את מספר מסגרות הזיכרון מ-3 ל-4 באלגוריתם <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">FIFO</span> על סדרת בלאדי, מה יקרה למספר פסיקות הדף?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "ירד בהכרח כי יש יותר זיכרון",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "דווקא יעלה מ-9 ל-10 פסיקות דף (אנומליית בלאדי)",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "יישאר בדיוק 9",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "האינטואיציה אומרת שיותר RAM תמיד עוזר — אך FIFO אינו אלגוריתם מחסנית ולכן חשוף לאנומליה!",
+      "revealAfterSimHe": "השוו בסימולציה בין 3 ל-4 מסגרות ב-FIFO ואז החליפו ל-LRU כדי לראות את ההבדל!",
+      "simulationHookHe": "הריצו את סדרת בלאדי ב-3 מסגרות ואז ב-4 מסגרות."
+    },
+    {
+      "promptId": "ad_3_5",
+      "chapterNumber": 3,
+      "subchapterId": "3.5",
+      "simId": "sim_3_5_thrashing",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "ניצולת המעבד צנחה פתאום ל-5% והדיסק עובד ב-100% בגלל <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Thrashing</span>. מה יקרה אם המתזמן יכניס עוד תהליכים לזיכרון כדי 'להעסיק את המעבד'?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "ניצולת המעבד תעלה בחזרה",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "המצב יחמיר עוד יותר כי לכל תהליך יישארו פחות מסגרות",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "פסיקות הדף ייפסקו",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "הכנסת עוד תהליכים במצב Thrashing שופכת שמן על המדורה — הפתרון הוא דווקא להשעות תהליך!",
+      "revealAfterSimHe": "לחצו בסימולציה על 'הוסף תהליך' ואז על 'השעה תהליך (Swap Out)' וראו את המעבד חוזר לחיים!",
+      "simulationHookHe": "נסו להוסיף תהליך בזמן Thrashing ואז השעו תהליך אחד."
+    },
+    {
+      "promptId": "ad_3_6",
+      "chapterNumber": 3,
+      "subchapterId": "3.6",
+      "simId": "sim_3_6_segmentation",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "מהו ההבדל החשוב ביותר מבחינת המתכנת בין דפדוף (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Paging</span>) לבין מקטעים (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Segmentation</span>)?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "דפדוף הוא חד-ממדי ושקוף למתכנת; מקטעים מספקים מרחבים דו-ממדיים לוגיים (קוד, מחסנית, טבלה) שגדלים בנפרד",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "textHe": "במקטעים אין שום קיטוע חיצוני",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "textHe": "בדפדוף חייבים להכריז מראש על גודל כל טבלה",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 0,
+      "counterIntuitiveTrapHe": "קל לבלבל בין שניהם: דפדוף פותר קיטוע חיצוני, ואילו מקטעים מאפשרים צמיחה עצמאית ושיתוף לוגי.",
+      "revealAfterSimHe": "בסימולציה תראו טבלת סמלים ומחסנית צומחות בנפרד בלי לדרוס זו את זו!",
+      "simulationHookHe": "הגדילו את מקטע המחסנית וראו שאין התנגשות עם מקטע הקוד."
+    },
+    {
+      "promptId": "ad_4_1",
+      "chapterNumber": 4,
+      "subchapterId": "4.1",
+      "simId": "sim_4_1_files_dirs",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "אם משנים את שמו של קובץ באמצעות <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">mv a.txt b.txt</span> באותה מחיצה, כמה בלוקי נתונים של הקובץ מועתקים בדיסק?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "כל בלוקי הקובץ מועתקים למקום חדש",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "אפס בלוקי נתונים — מעדכנים רק את רשומת הספרייה",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "חצי מהבלוקים",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "שינוי שם באותה מחיצה נוגע אך ורק בספרייה, כי השם אינו קשור למיקום הבלוקים.",
+      "revealAfterSimHe": "בדקו בסימולציה איך מספר ה-I-Node והבלוקים נשארים זהים לחלוטין אחרי mv!",
+      "simulationHookHe": "בצעו Rename לקובץ ועקבו אחר מונה גישות הדיסק."
+    },
+    {
+      "promptId": "ad_4_2",
+      "chapterNumber": 4,
+      "subchapterId": "4.2",
+      "simId": "sim_4_2_inode",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "במערכת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">I-Node</span> עם 12 מצביעים ישירים, בלוק של 4KB ומצביע של 4 בתים, כמה גישות דיסק נדרשות לקריאת בלוק מספר 15 (בהנחה שה-I-Node כבר ב-RAM)?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "גישה 1 (ישירה)",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "2 גישות (1 לבלוק העקיף הבודד + 1 לבלוק הנתונים)",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "3 גישות",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "בלוקים 0–11 הם ישירים; בלוק 15 כבר נמצא בתוך המצביע העקיף הבודד ולכן דורש קפיצה אחת נוספת!",
+      "revealAfterSimHe": "לחצו בסימולציה על בלוק 15 ועקבו אחר המסלול דרך הבלוק העקיף הבודד!",
+      "simulationHookHe": "בחרו 'קרא בלוק #15' וספרו את מספר החיצים לדיסק."
+    },
+    {
+      "promptId": "ad_4_3",
+      "chapterNumber": 4,
+      "subchapterId": "4.3",
+      "simId": "sim_4_3_three_tables",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "תהליך אב פותח קובץ, מבצע <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">fork()</span>, והבן קורא 100 בתים. מאיזו נקודה יקרא האב בקריאת ה-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">read()</span> הבאה שלו?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "מתחילת הקובץ (Offset 0)",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "מבית 100 — כי האב והבן חולקים את אותה רשומת SFT ואותו Offset",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "תתקבל שגיאת גישה",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "סטודנטים רבים חושבים שלכל תהליך יש Offset פרטי, אך ה-Offset נשמר ב-SFT המשותפת אחרי fork()!",
+      "revealAfterSimHe": "ראו בסימולציה את שני החיצים מ-FDT של האב והבן מצביעים לאותה רשומת SFT!",
+      "simulationHookHe": "השוו בין 'פתיחה לפני fork()' לבין 'שתי קריאות open() נפרדות'."
+    },
+    {
+      "promptId": "ad_4_4",
+      "chapterNumber": 4,
+      "subchapterId": "4.4",
+      "simId": "sim_4_4_disk_space",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "אם נגדיל את גודל הבלוק במערכת הקבצים מ-1KB ל-8KB, מה יקרה לקיטוע הפנימי ולמהירות הקריאה של קבצים גדולים?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "הקיטוע הפנימי יגדל (יותר מקום מבוזבז בסוף קבצים קטנים), אך מהירות הקריאה תעלה",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "textHe": "גם הקיטוע הפנימי יקטן וגם המהירות תעלה",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "textHe": "שניהם יקטנו",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 0,
+      "counterIntuitiveTrapHe": "זהו הטרייד-אוף הקלאסי בניהול שטח הדיסק: בלוק גדול = פחות Seek ויותר ביצועים, אך יותר בזבוז בסוף קובץ.",
+      "revealAfterSimHe": "שחקו בסליידר גודל הבלוק בסימולציה וראו את אחוז המקום המבוזבז מול מהירות הקריאה!",
+      "simulationHookHe": "העלו את גודל הבלוק מ-1KB ל-8KB והשוו את שני המדדים."
+    },
+    {
+      "promptId": "ad_4_5",
+      "chapterNumber": 4,
+      "subchapterId": "4.5",
+      "simId": "sim_4_5_journaling",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "נפל החשמל בדיוק באמצע מחיקת קובץ במערכת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">ext4</span> עם יומן (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Journaling</span>). מה תעשה המערכת בעלייה מחדש?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "תסרוק את כל הטרה-בייטים של הדיסק עם fsck במשך שעות",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "תריץ מחדש (Replay) רק את הטרנזקציות המושלמות מהיומן בתוך שניות",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "תפרמט את המחיצה",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "בזכות פעולות אידמפוטנטיות ביומן, ההתאוששות מהירה ושומרת על עקביות מלאה.",
+      "revealAfterSimHe": "לחצו בסימולציה על 'נתק חשמל!' וצפו ביומן משחזר את המערכת בשנייה!",
+      "simulationHookHe": "הפעילו מחיקת קובץ ולחצו 'הפסקת חשמל' באמצע הפעולה."
+    },
+    {
+      "promptId": "ad_5_1",
+      "chapterNumber": 5,
+      "subchapterId": "5.1",
+      "simId": "sim_5_1_dma",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "בקר <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">DMA</span> מעביר בלוק של 4,096 בתים מהדיסק ל-RAM. כמה פסיקות הוא ישלח למעבד?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "4,096 פסיקות (אחת לכל בית)",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "פסיקה אחת בודדת בסיום העברת כל הבלוק",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "אפס פסיקות",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "זהו כל הקסם של DMA: המעבד מתכנת פעם אחת, מתפנה לעבודה, ומקבל פסיקה אחת בסוף!",
+      "revealAfterSimHe": "צפו בסימולציה במעבד מריץ תהליכים אחרים בזמן שה-DMA גונב מחזורי אפיק ומעביר את הבלוק!",
+      "simulationHookHe": "השוו את עומס המעבד בין Programmed I/O לבין DMA."
+    },
+    {
+      "promptId": "ad_5_2",
+      "chapterNumber": 5,
+      "subchapterId": "5.2",
+      "simId": "sim_5_2_double_buffering",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "מדוע שימוש בבאפר כפול (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Double Buffering</span>) במרחב הגרעין פותר איבוד נתונים מרשת מהירה?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "כי הוא מכפיל את מהירות כרטיס הרשת",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "כי בזמן שבאפר אחד מועתק למרחב המשתמש, הבאפר השני ממשיך לקלוט מנות חדשות מהחומרה",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "כי הוא מבטל את הצורך בפסיקות",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "בבאפר יחיד, מנות שמגיעות בזמן ההעתקה נדרסות או נזרקות.",
+      "revealAfterSimHe": "צפו בסימולציה איך שני הבאפרים מתחלפים בתפקידים בלי לאבד אף מנה!",
+      "simulationHookHe": "עברו מ-'באפר יחיד' ל-'באפר כפול' והגבירו את קצב המנות."
+    },
+    {
+      "promptId": "ad_5_3",
+      "chapterNumber": 5,
+      "subchapterId": "5.3",
+      "simId": "sim_5_3_io_layers",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "איזו שכבה מ-4 שכבות תוכנת ה-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">I/O</span> אחראית להפוך בקשת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">read()</span> גנרית לפקודות אוגרים ספציפיות של דגם דיסק מסוים?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "מטפלי הפסיקות (Interrupt Handlers)",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "מנהל ההתקן (Device Driver)",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "ספריית המשתמש (User-Space Library)",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "רק הדרייבר מכיר את האוגרים הפיזיים של היצרן — השכבה שמעליו בלתי-תלויה בהתקן.",
+      "revealAfterSimHe": "עקבו בסימולציה אחר החבילה שיורדת דרך 4 השכבות עד אוגרי הבקר!",
+      "simulationHookHe": "שלחו בקשת קריאה ולחצו על שכבת הדרייבר."
+    },
+    {
+      "promptId": "ad_5_4",
+      "chapterNumber": 5,
+      "subchapterId": "5.4",
+      "simId": "sim_5_4_raid5_xor",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "במערך <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">RAID 5</span> של 4 דיסקים, דיסק 2 קרס לחלוטין. אם בלוקי הדיסקים התקינים הם <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">1010</span>, <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">0110</span> ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Parity = 1111</span>, מהו הבלוק ששוחזר?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "0011 (תוצאת XOR של שלושתם)",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "textHe": "1111 (העתק ישיר של ה-Parity)",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "textHe": "אי אפשר לשחזר בלי RAID 1",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 0,
+      "counterIntuitiveTrapHe": "1010 XOR 0110 = 1100; 1100 XOR 1111 = 0011! פעולת XOR הפיכה לחלוטין.",
+      "revealAfterSimHe": "נתקו את דיסק 2 בסימולציה וצפו בשחזור הביטים בזמן אמת בעזרת XOR!",
+      "simulationHookHe": "לחצו 'השבת דיסק D2' והפעילו שחזור XOR."
+    },
+    {
+      "promptId": "ad_5_5",
+      "chapterNumber": 5,
+      "subchapterId": "5.5",
+      "simId": "sim_5_5_clocks",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "כיצד מנהלת מערכת הפעלה מאות קוצבי זמן (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Timers</span>) במקביל כשיש בחומרה רק שעון פיזי אחד?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "יוצרת רשימת הפרשים ממוינת שבה כל צומת שומר רק את הזמן הנוסף מהקודם לו",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "textHe": "סורקת את כל מאות הקוצבים בכל פסיקת שעון",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "textHe": "מגבילה את המערכת לקוצב זמן אחד בלבד",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 0,
+      "counterIntuitiveTrapHe": "ברשימת הפרשים (Delta List), בכל פסיקת שעון מקטינים ב-1 רק את הראש — O(1)!",
+      "revealAfterSimHe": "בדקו בסימולציה איך בכל טיק של השעון רק המספר הראשון ברשימה יורד ב-1!",
+      "simulationHookHe": "הוסיפו 3 טיימרים והריצו את השעון צעד-אחר-צעד."
+    },
+    {
+      "promptId": "ad_6_1",
+      "chapterNumber": 6,
+      "subchapterId": "6.1",
+      "simId": "sim_6_1_resources",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "איזה משאב מבין השניים עלול לגרום לקיפאון (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Deadlock</span>) אמיתי — זיכרון RAM הניתן להפקעה לדיסק או צורב/מנעול כתיבה לא-ניתן-להפקעה?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "זיכרון RAM בלבד",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "משאב לא-ניתן-להפקעה (Non-Preemptable) כמו מנעול או מדפסת",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "שניהם באותה מידה",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "משאב שניתן להפקיע בבטחה (כמו CPU או RAM בדפדוף) אינו מאפשר קיפאון קבוע.",
+      "revealAfterSimHe": "בסימולציה תראו איך הפקעת RAM פותרת המתנה, בעוד מנעול בלתי-ממומש יוצר קיפאון!",
+      "simulationHookHe": "נסו להפקיע משאב מ-P1 בשני סוגי המשאבים."
+    },
+    {
+      "promptId": "ad_6_2",
+      "chapterNumber": 6,
+      "subchapterId": "6.2",
+      "simId": "sim_6_2_coffman_rag",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "בגרף הקצאת משאבים (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">RAG</span>) שבו יש 2 מופעים של <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">R1</span> ו-2 מופעים של <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">R2</span>, התגלה מעגל. האם יש בהכרח קיפאון?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "כן — מעגל ב-RAG תמיד פירושו קיפאון",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "לא בהכרח — בריבוי מופעים מעגל הוא תנאי הכרחי אך לא מספיק",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "אף פעם אין קיפאון כשיש 2 מופעים",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "מלכודת המבחן מספר 1 בפרק 6! תהליך שלישי שמחזיק במופע השני של R1 עשוי לסיים ולשחרר את המעגל.",
+      "revealAfterSimHe": "צפו בסימולציה בתהליך P3 מסיים ומשחרר את R1 כך שכל המעגל משתחרר!",
+      "simulationHookHe": "הוסיפו תהליך P3 שאינו ממתין לאף משאב והריצו את הגרף."
+    },
+    {
+      "promptId": "ad_6_3",
+      "chapterNumber": 6,
+      "subchapterId": "6.3",
+      "simId": "sim_6_3_ostrich",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "מדוע מערכות הפעלה מודרניות כמו Linux ו-Windows בוחרות ברוב המקרים ב'אלגוריתם בת היענה' (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Ostrich Algorithm</span>)?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "כי הן לא יודעות לזהות מעגלים בגרף",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "כי עלות מניעת קיפאון מתמדת יקרה מדי בביצועים לעומת נדירות הקיפאון",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "כי קיפאון לא יכול לקרות בלינוקס",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "זהו שיקול הנדסי-כלכלי: לא חוסמים ביצועים כל שנייה בגלל אירוע נדיר.",
+      "revealAfterSimHe": "בסימולציה השוו בין תקורת בדיקה בכל קריאת מערכת לבין גישת בת היענה!",
+      "simulationHookHe": "העבירו את המתג מ-'בנקאי בכל צעד' ל-'בת היענה' והשוו ביצועים."
+    },
+    {
+      "promptId": "ad_6_4",
+      "chapterNumber": 6,
+      "subchapterId": "6.4",
+      "simId": "sim_6_4_detection",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "באלגוריתם זיהוי קיפאון בריבוי מופעים, אם בסיום הלולאה נותרו שני תהליכים לא-מסומנים (שבקשתם <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">R_i > A</span>), מה המסקנה?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "המערכת רק במצב לא-בטוח אך אין קיפאון",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "שני התהליכים הללו נמצאים בוודאות בקיפאון פעיל כרגע",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "צריך להמתין עוד שנייה",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "להבדיל מהבנקאי (שבודק Max עתידי), זיהוי קיפאון בודק בקשות פעילות כרגע (R) ולכן לא-מסומן = קיפאון ודאי!",
+      "revealAfterSimHe": "הריצו את האלגוריתם בסימולציה וראו אילו תהליכים נצבעים באדום כתקועים!",
+      "simulationHookHe": "לחצו 'הרץ זיהוי קיפאון' ועקבו אחר עדכון וקטור A."
+    },
+    {
+      "promptId": "ad_6_5",
+      "chapterNumber": 6,
+      "subchapterId": "6.5",
+      "simId": "sim_6_5_banker",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "באלגוריתם הבנקאי, אם המערכת נכנסת למצב לא-בטוח (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Unsafe State</span>), האם קיפאון יתרחש בוודאות?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "כן — Unsafe ו-Deadlock הם אותו הדבר",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "לא בהכרח — קיפאון יקרה רק אם התהליכים אכן יבקשו את מלוא הדרישה המרבית שלהם",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "רק אם Available שווה ל-0",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "Unsafe אומר שאין ערובה למניעת קיפאון — אך תהליכים עשויים לסיים ולשחרר משאבים בלי לבקש את המקסימום.",
+      "revealAfterSimHe": "בסימולציה בדקו איך אישור בקשה שמובילה ל-Unsafe נדחה מראש ע\"י הבנקאי!",
+      "simulationHookHe": "אשרו בקשה מסוכנת ל-P0 וראו שאין עוד סדרה בטוחה."
+    },
+    {
+      "promptId": "ad_6_5_bonus",
+      "chapterNumber": 6,
+      "subchapterId": "6.5",
+      "simId": "sim_6_5_banker_trace",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "אם ל-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">P1</span> יש <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Allocation = 2</span>, <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Max = 5</span>, ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Available = 3</span>, מה יהיה ערך <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Work</span> מיד אחרי ש-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">P1</span> מסיים בבדיקת הבנקאי?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "Work = 5 (מחזיר את ה-Allocation = 2 אל Available = 3)",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "textHe": "Work = 8 (מוסיף את Max)",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "textHe": "Work = 0",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 0,
+      "counterIntuitiveTrapHe": "טעות חישוב נפוצה: מוסיפים ל-Work רק את ה-Allocation שכבר היה אצל P1, לא את Max!",
+      "revealAfterSimHe": "עקבו בסימולציה אחר ה-Work שגדל מ-3 ל-5 ומשחרר את שאר התהליכים!",
+      "simulationHookHe": "הריצו צעד ראשון על P1 ובדקו את הערך החדש של Work."
+    },
+    {
+      "promptId": "ad_6_6",
+      "chapterNumber": 6,
+      "subchapterId": "6.6",
+      "simId": "sim_6_6_prevention",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "אם נחייב כל תהליך לבקש משאבים רק לפי סדר עולה של מספרם הסידורי (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">R1 -> R2 -> R3</span>), איזה מ-4 תנאי קופמן נשבר?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "מניעה הדדית",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "החזקה והמתנה",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "textHe": "המתנה מעגלית (Circular Wait)",
+          "isCorrect": true
+        }
+      ],
+      "correctIndex": 2,
+      "counterIntuitiveTrapHe": "התהליך עדיין יכול להחזיק ב-R1 ולבקש את R2, אך מתמטית לא יכול להיסגר מעגל!",
+      "revealAfterSimHe": "נסו לסגור מעגל בסימולציה כשחוק המספור העולה מופעל — תראו שזה בלתי אפשרי!",
+      "simulationHookHe": "הפעילו 'אכוף סדר עולה' ונסו ליצור בקשה הפוכה."
+    },
+    {
+      "promptId": "ad_6_7",
+      "chapterNumber": 6,
+      "subchapterId": "6.7",
+      "simId": "sim_6_7_livelock",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "שני תהליכים מנסים לנעול שני מנעולים, ואם השני תפוס — שניהם משחררים ומנסים שוב בדיוק באותו קצב. איזו בעיה זו?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "Deadlock קלאסי (שניהם Blocked)",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "Livelock — שניהם צורכים 100% CPU בלי להתקדם",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "Starvation של תהליך שלישי",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "ב-Livelock אין חסימה — המעבד עובד קשה אך שני התהליכים רוקדים במקום!",
+      "revealAfterSimHe": "הפעילו 'השהיה אקראית (Random Backoff)' בסימולציה וראו איך שניהם עוברים מיד!",
+      "simulationHookHe": "לחצו 'הפעל Random Backoff' כדי לשבור את ה-Livelock."
+    },
+    {
+      "promptId": "ad_7_1",
+      "chapterNumber": 7,
+      "subchapterId": "7.1",
+      "simId": "sim_7_1_vmm_motivation",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "באיחוד 4 שרתים חצי-ריקים למכונות וירטואליות על שרת פיזי אחד, מהו התפקיד המרכזי של שכבת ה-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">VMM</span>?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "למחוק את מערכות ההפעלה האורחות",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "לרבב ולבודד את חומרת השרת כך שכל VM תרגיש שיש לה מחשב פיזי פרטי",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "למזג את כל ה-RAM ללא בידוד",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "VMM מעניק אשליית חומרה מלאה ובידוד תקלות בין מכונות על אותו ברזל.",
+      "revealAfterSimHe": "בסימולציה הפילו VM אחת וראו שהשלוש האחרות ממשיכות לעבוד ללא הפרעה!",
+      "simulationHookHe": "לחצו 'הפל VM #2' ובדקו את מצב שאר המכונות."
+    },
+    {
+      "promptId": "ad_7_2",
+      "chapterNumber": 7,
+      "subchapterId": "7.2",
+      "simId": "sim_7_2_popek_goldberg",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "בארכיטקטורת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">x86</span> ישנה, פקודת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">POPF</span> ב-Ring 1 הייתה רגישה אך לא חסויה (נכשלה בשקט ללא TRAP). מה הייתה המשמעות?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "Trap-and-Emulate עבד מהר יותר",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "ההיפרווייזור לא קיבל התראה ולא ידע שהאורח ניסה לשנות דגל פסיקות",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "המעבד עבר אוטומטית ל-VT-x",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "לפי פופק וגולדברג, אם פקודה רגישה לא מקפיצה TRAP — Trap-and-Emulate קלאסי נשבר!",
+      "revealAfterSimHe": "הריצו POPF בסימולציה וראו איך היא חומקת בשקט מהיפרווייזור ללא Binary Translation!",
+      "simulationHookHe": "שלחו פקודת POPF מ-Ring 1 וצפו בכשל השקט."
+    },
+    {
+      "promptId": "ad_7_3",
+      "chapterNumber": 7,
+      "subchapterId": "7.3",
+      "simId": "sim_7_3_type1_type2",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "מה ההבדל העיקרי בין <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Type 1 Hypervisor</span> (כמו ESXi) לבין <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Type 2</span> (כמו VirtualBox)?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "Type 1 רץ ישירות על החומרה; Type 2 רץ מעל מערכת הפעלה מארחת",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "textHe": "Type 2 תמיד מהיר יותר מ-Type 1",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "textHe": "Type 1 תומך רק במכונה אחת",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 0,
+      "counterIntuitiveTrapHe": "ב-Type 2 יש שכבת מערכת הפעלה מארחת נוספת שמוסיפה תקורה ב-I/O ותזמון.",
+      "revealAfterSimHe": "השוו בסימולציה את אורך מסלול בקשת הדיסק בין Type 1 ל-Type 2!",
+      "simulationHookHe": "שלחו בקשת קריאה בשני הסוגים וספרו את המעברים."
+    },
+    {
+      "promptId": "ad_7_4",
+      "chapterNumber": 7,
+      "subchapterId": "7.4",
+      "simId": "sim_7_4_vtx",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "עם <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Intel VT-x</span>, כאשר מערכת האורח ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">VMX Non-Root</span> מנסה לבצע פקודה רגישה, מה עושה החומרה?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "מריצה את הפקודה ישירות על החומרה הפיזית",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "שומרת מצב ב-VMCS ומבצעת VM Exit נקי אל ההיפרווייזור ב-VMX Root",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "מפעילה Binary Translation",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "VT-x פותר את בעיית x86 ברמת הסיליקון בלי צורך בשכתוב קוד בינארי!",
+      "revealAfterSimHe": "צפו בסימולציה בשמירת ה-VMCS ובמעבר VM Exit -> אמולציה -> VM Entry!",
+      "simulationHookHe": "הפעילו פעולה רגישה באורח ועקבו אחר מבנה ה-VMCS."
+    },
+    {
+      "promptId": "ad_7_5",
+      "chapterNumber": 7,
+      "subchapterId": "7.5",
+      "simId": "sim_7_5_paravirt",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "בפרא-וירטואליזציה (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Paravirtualization</span>), איך מערכת האורח מודיעה להיפרווייזור שהיא רוצה לשנות טבלת דפים?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "מבצעת פקודה אסורה ומחכה ל-TRAP",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "מבצעת קריאה יזומה ומודעת הנקראת Hypercall (בדומה ל-System Call)",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "כותבת ישירות לדיסק המארח",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "בפרא-וירטואליזציה קוד האורח שונה במודע כדי לשתף פעולה עם ההיפרווייזור דרך Hypercalls.",
+      "revealAfterSimHe": "בסימולציה השוו בין רצף של 5 VM Exits לבין Hypercall מאוגד אחד!",
+      "simulationHookHe": "לחצו 'אגד עדכוני דפים ל-Hypercall' והשוו את זמן הביצוע."
+    },
+    {
+      "promptId": "ad_7_6",
+      "chapterNumber": 7,
+      "subchapterId": "7.6",
+      "simId": "sim_7_6_ept_balloon",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "בהחטאת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">TLB</span> עם <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">EPT</span> (4 רמות באורח ו-4 במארח), כמה גישות לטבלאות דפים יידרשו במקרה הגרוע לפני הגישה לנתון?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "8 גישות (4 + 4)",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "16 גישות (4 × 4)",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "textHe": "24 גישות ((4+1)×(4+1) - 1)",
+          "isCorrect": true
+        }
+      ],
+      "correctIndex": 2,
+      "counterIntuitiveTrapHe": "כל אחד מ-4 צעדי האורח + הכתובת הסופית דורש הליכה מלאה ב-4 רמות המארח!",
+      "revealAfterSimHe": "צפו בסימולציה ברשת הדו-ממדית של ה-EPT סופרת את כל 24 הקפיצות!",
+      "simulationHookHe": "לחצו 'החטאת TLB ב-EPT' וספרו את תאי הרשת המוארים."
+    },
+    {
+      "promptId": "ad_7_7",
+      "chapterNumber": 7,
+      "subchapterId": "7.7",
+      "simId": "sim_7_7_virtio",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "מדוע כרטיס רשת וירטואלי מבוסס <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">VirtIO</span> מהיר בהרבה מאמולציה של כרטיס רשת ישן?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "כי VirtIO מוותר על הצפנת רשת",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "כי VirtIO מעביר חבילות ב-Ring Buffer משותף עם מינימום VM Exits",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "כי הוא עוקף את הזיכרון הראשי",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "באמולציה כל גישה לאוגר גורמת ל-VM Exit יקר; ב-VirtIO מאגדים עשרות מנות בזיכרון משותף.",
+      "revealAfterSimHe": "השוו בסימולציה את מונה ה-VM Exits לשנייה בין אמולציה ל-VirtIO!",
+      "simulationHookHe": "העבירו מ-'אמולציה מלאה' ל-'VirtIO Split-Driver'."
+    },
+    {
+      "promptId": "ad_7_8",
+      "chapterNumber": 7,
+      "subchapterId": "7.8",
+      "simId": "sim_7_8_lhp",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "במכונה וירטואלית עם 2 <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">vCPU</span>, <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">vCPU 0</span> תופס <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Spinlock</span> ומופקע מיד ע\"י ההיפרווייזור. מה יקרה ל-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">vCPU 1</span>?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "ייכנס מיד לקטע הקריטי",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "יסתובב בלולאת סרק ב-100% CPU כל הקוונטום שלו כי מחזיק המנעול ישן",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "ההיפרווייזור ישחרר את המנעול אוטומטית",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "זו בעיית Lock-Holder Preemption (LHP) — ההיפרווייזור לא רואה מנעולים פנימיים של האורח!",
+      "revealAfterSimHe": "הפעילו בסימולציה Co-Scheduling או PLE וראו איך בזבוז המעבד נעלם!",
+      "simulationHookHe": "הקפיאו את vCPU 0 בזמן אחיזת מנעול ואז הפעילו PLE."
+    },
+    {
+      "promptId": "ad_7_9",
+      "chapterNumber": 7,
+      "subchapterId": "7.9",
+      "simId": "sim_7_9_live_migration",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "בזמן <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Pre-Copy Live Migration</span>, אם מכונה וירטואלית משנה דפי זיכרון בקצב גבוה מאוד, מה עושה שלב ההעתקה האיטרטיבי?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "עוצר את המכונה מיד ל-10 דקות",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "מעתיק שוב ושוב רק את הדפים ששונו (Dirty) עד שנשארת קבוצה קטנה ל-Stop-and-Copy קצרצר",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "מוותר על הדפים ששונו",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "כך מצמצמים את זמן ההשבתה הנראה למשתמש לעשרות מילישניות בלבד!",
+      "revealAfterSimHe": "עקבו בסימולציה אחר דפי ה-Dirty שמתמעטים מסבב לסבב עד המעבר החלק!",
+      "simulationHookHe": "הריצו 'הגירה חיה' ועקבו אחר מונה ה-Downtime."
+    },
+    {
+      "promptId": "ad_7_10",
+      "chapterNumber": 7,
+      "subchapterId": "7.10",
+      "simId": "sim_7_10_containers",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "מכולת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Docker</span> מקבלת דגל <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">--cpus=0.2</span>. איזה מנגנון בגרעין לינוקס אוכף את התקרה הזו?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "PID Namespace",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "cgroups (Control Groups)",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "OverlayFS",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "זכרו את ההפרדה: Namespaces = מה רואים (בידוד); cgroups = כמה משאבים צורכים!",
+      "revealAfterSimHe": "בסימולציה הגבילו את ה-cgroup ל-20% וראו שהמכולה לא מרעיבה את המארח!",
+      "simulationHookHe": "שנו את תקרת ה-cgroup והריצו עומס CPU בתוך המכולה."
+    },
+    {
+      "promptId": "ad_8_1_1",
+      "chapterNumber": 8,
+      "subchapterId": "8.1.1",
+      "simId": "sim_8_1_mesi",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "בפרוטוקול <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">MESI</span>, ליבה 0 וליבה 1 מחזיקות שתיהן את המשתנה X במצב <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Shared</span>. ליבה 0 כותבת ערך חדש ל-X. מה קורה בליבה 1?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "נשארת Shared עם הערך הישן",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "מקבלת שידור BusRdX על האפיק ועוברת מיד למצב Invalid",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "עוברת למצב Exclusive",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "שידור ה-BusRdX (Read For Ownership) מבטיח שאף ליבה לא תקרא נתון מיושן!",
+      "revealAfterSimHe": "לחצו 'כתיבה מליבה 0' בסימולציה וצפו באות ה-BusRdX פוסל את השורה בליבה 1!",
+      "simulationHookHe": "הפעילו כתיבה ל-X מליבה 0 ועקבו אחר צבע שורת המטמון בליבה 1."
+    },
+    {
+      "promptId": "ad_8_1_2",
+      "chapterNumber": 8,
+      "subchapterId": "8.1.2",
+      "simId": "sim_8_2_smp_os",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "במערכת ריבוי מעבדים בתצורת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Master-Slave</span> מול <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">SMP</span>, מה יקרה כשנעלה מ-2 ליבות ל-16 ליבות עם הרבה קריאות מערכת?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "Master-Slave תאיץ פי 8",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "ליבת ה-Master תהפוך לצוואר בקבוק חמור כי רק היא מריצה את הגרעין",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "אין הבדל בין השתיים",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "ב-SMP כל ליבה יכולה להריץ את הגרעין במקביל (עם מנעולים עדינים על מבני הנתונים).",
+      "revealAfterSimHe": "בסימולציה השוו את תור הקריאות לגרעין ב-16 ליבות בין Master-Slave ל-SMP!",
+      "simulationHookHe": "העלו את מספר הליבות ל-16 והשוו את התפוקה."
+    },
+    {
+      "promptId": "ad_8_1_3",
+      "chapterNumber": 8,
+      "subchapterId": "8.1.3",
+      "simId": "sim_8_3_false_sharing",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "ליבה 0 מגדילה מיליון פעמים את <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">arr[0]</span> וליבה 1 מגדילה מיליון פעמים את <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">arr[1]</span> (שני משתנים שונים!). למה התוכנית איטית להחריד?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "כי אסור לשתי ליבות לגשת לאותו מערך",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "בגלל False Sharing — שניהם יושבים באותה שורת מטמון של 64B ועפים בפינג-פונג בין הליבות",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "כי אין מספיק RAM",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "גם כשלא חולקים משתנה לוגי, שיתוף של אותה שורת מטמון פיזית גורם לסופת Invalidations!",
+      "revealAfterSimHe": "לחצו 'הוסף Padding של 64B' בסימולציה וצפו בביצועים מזנקים פי 5!",
+      "simulationHookHe": "הפעילו ריפוד (Padding) בין arr[0] ל-arr[1] והשוו זמן ריצה."
+    },
+    {
+      "promptId": "ad_8_1_3_bonus",
+      "chapterNumber": 8,
+      "subchapterId": "8.1.3",
+      "simId": "sim_8_3_ttas_mcs",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "מדוע מנעול <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">TTAS</span> מפחית דרמטית את עומס האפיק לעומת מנעול <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">TAS</span> בזמן המתנה, ומה עדיין נשאר בעייתי בו ברגע השחרור?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "TTAS קורא מקומית במצב Shared בזמן המתנה, אך ברגע השחרור כל הליבות מתנפלות יחד (Thundering Herd)",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "textHe": "TTAS אינו עובד על יותר מ-2 ליבות",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "textHe": "TAS מהיר יותר מ-TTAS בריבוי ליבות",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 0,
+      "counterIntuitiveTrapHe": "ורק מנעול תור MCS פותר גם את ההתנפלות בשחרור ע\"י המתנה על דגל מקומי נפרד לכל ליבה!",
+      "revealAfterSimHe": "השוו בסימולציה את מד עומס האפיק בין TAS, TTAS ו-MCS עם 8 ליבות!",
+      "simulationHookHe": "עברו בין TAS -> TTAS -> MCS וצפו במד תעבורת האפיק."
+    },
+    {
+      "promptId": "ad_8_1_4",
+      "chapterNumber": 8,
+      "subchapterId": "8.1.4",
+      "simId": "sim_8_4_gang",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "תהליכון A ותהליכון B שולחים הודעות הלוך-ושוב כל 2ms. מה יקרה אם הם ירוצו בתזמון רגיל ללא <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Gang Scheduling</span>?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "יעבדו במקסימום מהירות",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "A ישלח הודעה ויתקע בהמתנה כי B בכלל לא מתוזמן כרגע על אף ליבה",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "שניהם יימחקו",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "בלי Gang Scheduling, חוסר התיאום גורם להמתנות ארוכות של קוונטומים שלמים על כל הודעה!",
+      "revealAfterSimHe": "הפעילו Gang Scheduling בסימולציה וראו את שניהם רצים יחד באותו חלון זמן!",
+      "simulationHookHe": "השוו את זמן הסיום עם ובלי Gang Scheduling."
+    },
+    {
+      "promptId": "ad_8_1_5",
+      "chapterNumber": 8,
+      "subchapterId": "8.1.5",
+      "simId": "sim_8_5_memory_barrier",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "בגלל <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Store Buffer</span> במעבדים מודרניים, אם ליבה 0 כותבת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">data = 42; ready = 1;</span> בלי <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Memory Barrier</span>, מה עלולה ליבה 1 לראות?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "תמיד תראה ready = 1 ו-data = 42",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "עלולה לראות ready = 1 לפני ש-data = 42 התפרסם ולקרוא ערך ישן!",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "המעבד יעצור אוטומטית את ליבה 1",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "סידור מחדש בחומרה עלול להפוך את סדר הנראות בין ליבות — לכן מנעולים כוללים Memory Fence!",
+      "revealAfterSimHe": "הכניסו Memory Barrier בסימולציה וראו את סדר הכתיבות נאכף במלואו!",
+      "simulationHookHe": "הריצו 'ללא Fence' ואז 'עם Memory Barrier'."
+    },
+    {
+      "promptId": "ad_9_2",
+      "chapterNumber": 9,
+      "subchapterId": "9.2",
+      "simId": "sim_9_2_pola",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "אפליקציית מחשבון פשוטה מבקשת הרשאת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">root</span> מלאה במערכת. איזה עקרון אבטחת יסוד מופר כאן?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "עקרון הפתיחות של קירקהוף",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "עקרון ההרשאה המינימלית (POLA)",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "ביטול הרשאות",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "אם מחשבון בעל הרשאת root ייפרץ, התוקף ישתלט על המחשב כולו!",
+      "revealAfterSimHe": "בסימולציה צפו בנזק של פריצה למחשבון עם root לעומת הרשאות מינימליות!",
+      "simulationHookHe": "הפעילו סימולציית פריצה בשתי רמות ההרשאה."
+    },
+    {
+      "promptId": "ad_9_2_1",
+      "chapterNumber": 9,
+      "subchapterId": "9.2.1",
+      "simId": "sim_9_2_1_setuid",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "משתמש רגיל (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">UID 1000</span>) מריץ את <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">/usr/bin/passwd</span> המסומנת ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">SETUID</span> בבעלות <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">root (0)</span>. מה יהיו ה-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">RUID</span> וה-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">EUID</span> בזמן הריצה?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "RUID = 0, EUID = 0",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "RUID = 1000, EUID = 0 (רק האפקטיבי הופך ל-root)",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "RUID = 1000, EUID = 1000",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "ה-Real UID שומר את זהות המשתמש האמיתי כדי ש-passwd יידע של מי הסיסמה שהוא משנה!",
+      "revealAfterSimHe": "בדקו בסימולציה את שני תגי ה-UID בזמן exec() ובחזרה מהתוכנית!",
+      "simulationHookHe": "הריצו את passwd ועקבו אחר שינוי ה-EUID."
+    },
+    {
+      "promptId": "ad_9_2_2",
+      "chapterNumber": 9,
+      "subchapterId": "9.2.2",
+      "simId": "sim_9_2_2_acl",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "אנחנו רוצים לבטל מיידית את גישתו של משתמש מסוים לקובץ סודי אחד בלבד. באיזה מנגנון הפעולה היא מיידית (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">O(1)</span>) ופשוטה?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "ACL — כי רשימת ההרשאות צמודה לקובץ עצמו (עמודה במטריצה)",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "textHe": "Capability List — כי צריך לסרוק את כל התהליכים במערכת",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "textHe": "בשניהם זה זהה",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 0,
+      "counterIntuitiveTrapHe": "ביטול גישה נקודתי (Revocation) הוא היתרון הקלאסי של ACL על פני Capabilities!",
+      "revealAfterSimHe": "מחקו את המשתמש מה-ACL בסימולציה וראו שהגישה נחסמת באותו רגע!",
+      "simulationHookHe": "לחצו 'בטל הרשאה ל-Bob' ב-ACL מול C-List."
+    },
+    {
+      "promptId": "ad_9_2_3",
+      "chapterNumber": 9,
+      "subchapterId": "9.2.3",
+      "simId": "sim_9_2_3_confused_deputy",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "תוקף מבקש מקומפיילר מורשה לשמור פלט בנתיב <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">billing.log</span>. מדוע התקפת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Confused Deputy</span> מצליחה ב-ACL ונחסמת ב-Capabilities?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "ב-ACL הקומפיילר משתמש בהרשאה כללית (Ambient Authority); ב-Capabilities התוקף חייב לצרף אסימון מפורש לקובץ היעד ואין לו אחד ל-billing",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "textHe": "Capabilities מצפינים את הקובץ",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "textHe": "ב-ACL אי אפשר לכתוב קבצים",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 0,
+      "counterIntuitiveTrapHe": "בלי Ambient Authority, הקומפיילר אינו יכול להתבלבל ולהשתמש בהרשאת החיוב שלו בשם המשתמש!",
+      "revealAfterSimHe": "נסו את ההתקפה בסימולציה במצב ACL ואז עברו למצב Capabilities וראו אותה נחסמת!",
+      "simulationHookHe": "הפעילו 'שלח בקשה זדונית לקומפיילר' בשני המצבים."
+    },
+    {
+      "promptId": "ad_10_1",
+      "chapterNumber": 10,
+      "subchapterId": "10.1",
+      "simId": "sim_10_1_linux_arch",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "שתי מערכות מריצות <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Ubuntu</span> ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Fedora</span>. איזה רכיב מרכזי מבוסס על אותה ליבה בשתיהן?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "מנהל החבילות בלבד",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "גרעין לינוקס (Linux Kernel) וממשק ה-POSIX",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "סביבת שולחן העבודה בלבד",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "ההפצות שונות בכלי העטיפה ומנהל החבילות, אך ליבת המערכת היא גרעין לינוקס.",
+      "revealAfterSimHe": "בסימולציה בדקו אילו שכבות זהות ואילו שכבות משתנות בין הפצות!",
+      "simulationHookHe": "החליפו הפצה וראו אילו שכבות נשארות קבועות."
+    },
+    {
+      "promptId": "ad_10_2",
+      "chapterNumber": 10,
+      "subchapterId": "10.2",
+      "simId": "sim_10_2_terminal_fd",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "מה קורה כשמריצים <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">cmd > out.txt 2>&1</span> במעטפת לינוקס?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "גם פלט תקני (fd 1) וגם פלט שגיאות (fd 2) מנותבים יחד לקובץ out.txt",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "textHe": "רק שגיאות נשמרות ב-out.txt",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "textHe": "הפקודה נכשלת",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 0,
+      "counterIntuitiveTrapHe": "בגלל ש-fd 1 מכוון קודם ל-out.txt, ההפניה 2>&1 משכפלת את המצביע באמצעות dup2()!",
+      "revealAfterSimHe": "עקבו בסימולציה אחר חיווט מתארים 0, 1 ו-2 בטבלת ה-FDT!",
+      "simulationHookHe": "הפעילו את הפקודה וצפו בחיצי fd 1 ו-fd 2 מתאחדים."
+    },
+    {
+      "promptId": "ad_10_3",
+      "chapterNumber": 10,
+      "subchapterId": "10.3",
+      "simId": "sim_10_3_xv6_swtch",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "בקרנל <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">xv6</span>, כש-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">sys_fork()</span> יוצר תהליך בן חדש, איך דואג הקרנל ש-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">fork()</span> יחזיר <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">0</span> אצל הבן ואת ה-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">PID</span> אצל האב?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "הבן מריץ בדיקת if בתוך קוד המשתמש",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "הקרנל מציב np->tf->eax = 0 בתוך ה-trapframe של הבן לפני החזרה ב-trapret",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "המתזמן מאפס את כל האוגרים",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "ב-x86 אוגר eax מחזיק את ערך ההחזרה של הפונקציה — לכן שינוי ה-trapframe של הבן קובע מראש 0!",
+      "revealAfterSimHe": "הציצו בסימולציה לתוך ה-trapframe של האב והבן וראו את ההבדל באוגר eax!",
+      "simulationHookHe": "לחצו 'בצע sys_fork()' והשוו את eax אצל האב והבן."
+    },
+    {
+      "promptId": "ad_10_4",
+      "chapterNumber": 10,
+      "subchapterId": "10.4",
+      "simId": "sim_10_4_xv6_syscall",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "בממ\"ן 11 ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">xv6</span>, כשמוסיפים קריאת מערכת חדשה <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">getprocs()</span>, מה יקרה אם נשכח לרשום אותה במערך <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">syscalls[]</span> ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">syscall.c</span>?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "היא תרוץ כרגיל בזכות usys.S",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "הגרעין לא ימצא מצביע לפונקציה ויחזיר שגיאה (-1) עבור מספר הקריאה",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "הקומפיילר יוסיף אותה אוטומטית",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "קריאת מערכת ב-xv6 דורשת חיווט שלם בכל 6 הקבצים — ממספר ה-SYS ועד טבלת המצביעים!",
+      "revealAfterSimHe": "בסימולציה נתקו קובץ אחד מתוך ה-6 וראו בדיוק באיזה שלב הקריאה נשברת!",
+      "simulationHookHe": "בטלו את הסימון ב-syscall.c והריצו את קריאת המערכת."
+    },
+    {
+      "promptId": "ad_10_5",
+      "chapterNumber": 10,
+      "subchapterId": "10.5",
+      "simId": "sim_10_5_pouch_pid",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "בתוך מכולת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Pouch</span> ב-xv6 עם <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">PID Namespace</span> מבודד, איזה מספר <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">PID</span> מקבל התהליך הראשון שנולד בתוך המכולה?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "PID 1 בתוך המכולה (בעוד במארח יש לו PID גלובלי אחר)",
+          "isCorrect": true
+        },
+        {
+          "id": "b",
+          "textHe": "PID 0 תמיד",
+          "isCorrect": false
+        },
+        {
+          "id": "c",
+          "textHe": "אותו PID כמו ה-Shell של המארח",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 0,
+      "counterIntuitiveTrapHe": "לכל תהליך במכולה יש שתי זהויות: PID מקומי בתוך ה-Namespace ו-PID גלובלי בקרנל!",
+      "revealAfterSimHe": "בדקו בסימולציה את תצוגת ps מתוך המכולה לעומת תצוגת ps מהמארח!",
+      "simulationHookHe": "עברו בין 'מבט מארח' ל-'מבט מכולה' והשוו את מספרי ה-PID."
+    },
+    {
+      "promptId": "ad_10_6",
+      "chapterNumber": 10,
+      "subchapterId": "10.6",
+      "simId": "sim_10_6_cfs_mount",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "במתזמן <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">CFS</span> בלינוקס, יש 4 תהליכים בעץ האדום-שחור עם ערכי <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">vruntime</span>: 12, 45, 7, 30. איזה תהליך ייבחר לרוץ הבא?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "45 (הכי גדול)",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "7 (הצומת השמאלי ביותר — רץ הכי מעט עד כה)",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "12 (שורש העץ)",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "CFS שומר על הוגנות מוחלטת ע\"י בחירה קבועה בצומת השמאלי ביותר בעץ (מינימום vruntime) ב-O(1)!",
+      "revealAfterSimHe": "הריצו צעד בסימולציית עץ ה-CFS וראו את תהליך 7 רץ ועולה ב-vruntime!",
+      "simulationHookHe": "לחצו 'הרץ קוונטום ב-CFS' ועקבו אחר הצומת השמאלי ביותר."
+    },
+    {
+      "promptId": "ad_10_7",
+      "chapterNumber": 10,
+      "subchapterId": "10.7",
+      "simId": "sim_10_7_docker_overlay",
+      "estimatedSec": 15,
+      "character": "maayan",
+      "maayanPoseBefore": "thinking_chin",
+      "maayanPoseReveal": "eureka_bulb",
+      "questionHe": "חמש מכולות <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Docker</span> רצות מאותו <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Ubuntu Image</span>. מכולה #1 עורכת את הקובץ <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">/etc/app.conf</span>. מה יקרה לקובץ בשאר 4 המכולות?",
+      "options": [
+        {
+          "id": "a",
+          "textHe": "הקובץ ישתנה בכל 5 המכולות",
+          "isCorrect": false
+        },
+        {
+          "id": "b",
+          "textHe": "שום דבר לא ישתנה בהן — OverlayFS מבצע Copy-Up לעותק פרטי ב-UpperDir של מכולה #1",
+          "isCorrect": true
+        },
+        {
+          "id": "c",
+          "textHe": "מכולה #1 תקרוס כי ה-Image לקריאה בלבד",
+          "isCorrect": false
+        }
+      ],
+      "correctIndex": 1,
+      "counterIntuitiveTrapHe": "שכבת ה-LowerDir היא Read-Only משותפת לכולם; כתיבה יוצרת עותק פרטי רק למכולה שכתבה!",
+      "revealAfterSimHe": "ערכו קובץ במכולה #1 בסימולציה וצפו במנגנון ה-Copy-Up משכפל אותו אל UpperDir!",
+      "simulationHookHe": "לחצו 'ערוך קובץ במכולה #1' ובדקו את תוכן הקובץ במכולה #2."
+    }
+  ]
+}

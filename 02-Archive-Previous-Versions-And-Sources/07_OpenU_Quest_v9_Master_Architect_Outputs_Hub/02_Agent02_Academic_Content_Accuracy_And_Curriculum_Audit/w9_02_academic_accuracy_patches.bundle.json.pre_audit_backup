@@ -1,0 +1,1493 @@
+{
+  "schemaVersion": "9.0.0-agent02-academic-audit",
+  "wave": "9.0.0",
+  "agentId": "w9_02",
+  "namespace": "window.OpenU.Wave9.AcademicAccuracyAuditor",
+  "courseId": "20594",
+  "courseTitleHe": "מערכות הפעלה — האוניברסיטה הפתוחה",
+  "summaryMetrics": {
+    "totalSubchaptersAudited": 61,
+    "totalQuestionsAudited": 258,
+    "totalExamsAudited": 36,
+    "taxonomyFixesCount": 28,
+    "placeholderOptionQuestionsFlagged": 48,
+    "bidiTitlePatchesCount": 30,
+    "academicEnrichmentPatchesCount": 10,
+    "newGapFillMcqsCount": 15,
+    "examTrapCardsChapters": 10,
+    "totalExamTraps": 40,
+    "crossChapterConceptEdges": 18,
+    "forbiddenTermThreadsViolations": 0
+  },
+  "chapterSubchapterTaxonomyFixes": [
+    {
+      "questionId": "20594_mcq_058",
+      "oldChapterId": 6,
+      "oldSubchapterId": "6.4",
+      "newChapterId": 6,
+      "newSubchapterId": "6.5",
+      "reasonHe": "אלגוריתם הבנקאי שייך לתת-פרק 6.5 (התחמקות מקיפאון) ולא 6.4 (גילוי והתאוששות)"
+    },
+    {
+      "questionId": "mcq_2026א_97_q2",
+      "oldChapterId": 7,
+      "oldSubchapterId": "10.5",
+      "newChapterId": 7,
+      "newSubchapterId": "7.10",
+      "reasonHe": "קונטיינריזציה ו-Docker שייכים לתת-פרק 7.10 (או 10.7) ולא 10.5 (xv6)"
+    },
+    {
+      "questionId": "mcq_2026א_91_q1",
+      "oldChapterId": 1,
+      "oldSubchapterId": "2.1",
+      "newChapterId": 1,
+      "newSubchapterId": "1.7",
+      "reasonHe": "מודל שרת-לקוח (Client-Server / Microkernel) שייך לתת-פרק 1.7 (מבנה מערכת הפעלה)"
+    },
+    {
+      "questionId": "mcq_2026א_85_q1",
+      "oldChapterId": 1,
+      "oldSubchapterId": "2.1",
+      "newChapterId": 1,
+      "newSubchapterId": "1.3",
+      "reasonHe": "פעולות במצב גרעין (Kernel Mode) שייכות לתת-פרק 1.3 (סקירת חומרה ו-PSW)"
+    },
+    {
+      "questionId": "mcq_2026א_85_q2",
+      "oldChapterId": 7,
+      "oldSubchapterId": "10.5",
+      "newChapterId": 7,
+      "newSubchapterId": "7.10",
+      "reasonHe": "השוואה בין וירטואליזציה לקונטיינרים שייכת לתת-פרק 7.10"
+    },
+    {
+      "questionId": "mcq_2026א_85_q5",
+      "oldChapterId": 3,
+      "oldSubchapterId": "5.1",
+      "newChapterId": 5,
+      "newSubchapterId": "5.1",
+      "reasonHe": "סיבת השימוש ב-DMA שייכת לפרק 5 תת-פרק 5.1 (חומרת קלט/פלט) ולא פרק 3"
+    },
+    {
+      "questionId": "mcq_2026ב_81_q1",
+      "oldChapterId": 1,
+      "oldSubchapterId": "2.1",
+      "newChapterId": 1,
+      "newSubchapterId": "1.7",
+      "reasonHe": "יתרון מבנה מונוליטי שייך לתת-פרק 1.7 (מבנה מערכת הפעלה)"
+    },
+    {
+      "questionId": "mcq_2026ב_81_q6",
+      "oldChapterId": 2,
+      "oldSubchapterId": "4.2",
+      "newChapterId": 4,
+      "newSubchapterId": "4.4",
+      "reasonHe": "יתרון בלוקים גדולים ב-I-Nodes שייך לפרק 4 תת-פרק 4.4 (ניהול שטח הדיסק) ולא פרק 2"
+    },
+    {
+      "questionId": "mcq_2026ב_86_q2",
+      "oldChapterId": 7,
+      "oldSubchapterId": "10.5",
+      "newChapterId": 7,
+      "newSubchapterId": "7.3",
+      "reasonHe": "Hypervisor מסוג 2 (Hosted) שייך לתת-פרק 7.3 ולא 10.5"
+    },
+    {
+      "questionId": "mcq_2026ב_86_q5",
+      "oldChapterId": 2,
+      "oldSubchapterId": "8.1.1",
+      "newChapterId": 2,
+      "newSubchapterId": "2.3",
+      "reasonHe": "חסימת פסיקות כמנגנון למניעה הדדית שייכת לתת-פרק 2.3 (סנכרון) ולא 8.1.1"
+    },
+    {
+      "questionId": "mcq_2026ב_98_q1",
+      "oldChapterId": 1,
+      "oldSubchapterId": "2.3",
+      "newChapterId": 1,
+      "newSubchapterId": "1.7",
+      "reasonHe": "מבנה מרובד (Layered) שייך לתת-פרק 1.7 ולא 2.3"
+    },
+    {
+      "questionId": "mcq_2026ב_98_q2",
+      "oldChapterId": 2,
+      "oldSubchapterId": "6.2",
+      "newChapterId": 6,
+      "newSubchapterId": "6.5",
+      "reasonHe": "מצב לא בטוח (Unsafe State) שייך לפרק 6 תת-פרק 6.5 (התחמקות מקיפאון) ולא פרק 2"
+    },
+    {
+      "questionId": "mcq_2026ב_98_q5",
+      "oldChapterId": 2,
+      "oldSubchapterId": "4.2",
+      "newChapterId": 2,
+      "newSubchapterId": "2.3",
+      "reasonHe": "חיסרון מנגנון מניעה הדדית שייך לפרק 2 תת-פרק 2.3 ולא 4.2"
+    },
+    {
+      "questionId": "mcq_2025ב_95_q6",
+      "oldChapterId": 2,
+      "oldSubchapterId": "6.2",
+      "newChapterId": 6,
+      "newSubchapterId": "6.6",
+      "reasonHe": "מניעת קיפאון מוחלטת (Deadlock Prevention) שייכת לפרק 6 תת-פרק 6.6 ולא פרק 2"
+    },
+    {
+      "questionId": "mcq_2025ב_86_q1",
+      "oldChapterId": 5,
+      "oldSubchapterId": "9.2.1",
+      "newChapterId": 5,
+      "newSubchapterId": "5.1",
+      "reasonHe": "חיסרון עיקרי של DMA שייך לפרק 5 תת-פרק 5.1 ולא 9.2.1"
+    },
+    {
+      "questionId": "mcq_2025ב_83_q2",
+      "oldChapterId": 7,
+      "oldSubchapterId": "10.4",
+      "newChapterId": 1,
+      "newSubchapterId": "1.6",
+      "reasonHe": "השתלשלות קריאת מערכת (System Call) כתיבה לקובץ שייכת לפרק 1 תת-פרק 1.6 ולא פרק 7"
+    },
+    {
+      "questionId": "mcq_2025ב_83_q5",
+      "oldChapterId": 3,
+      "oldSubchapterId": "5.1",
+      "newChapterId": 5,
+      "newSubchapterId": "5.1",
+      "reasonHe": "סיבת השימוש ב-DMA שייכת לפרק 5 תת-פרק 5.1 ולא פרק 3"
+    },
+    {
+      "questionId": "mcq_2025ב_83_q6",
+      "oldChapterId": 4,
+      "oldSubchapterId": "6.2",
+      "newChapterId": 4,
+      "newSubchapterId": "4.2",
+      "reasonHe": "חישוב I-Node שייך לפרק 4 תת-פרק 4.2 ולא 6.2"
+    },
+    {
+      "questionId": "mcq_2025א_78_q1",
+      "oldChapterId": 2,
+      "oldSubchapterId": "4.2",
+      "newChapterId": 4,
+      "newSubchapterId": "4.3",
+      "reasonHe": "Hard Link מול Soft Link שייך לפרק 4 תת-פרק 4.3 (קבצים משותפים) ולא פרק 2"
+    },
+    {
+      "questionId": "mcq_2025א_78_q4",
+      "oldChapterId": 3,
+      "oldSubchapterId": "6.2",
+      "newChapterId": 3,
+      "newSubchapterId": "3.4",
+      "reasonHe": "לוקאליות גישה למערך ודפדוף ב-UNIX שייכת לפרק 3 תת-פרק 3.4/3.5 ולא 6.2"
+    },
+    {
+      "questionId": "mcq_2025א_81_q2",
+      "oldChapterId": 7,
+      "oldSubchapterId": "10.5",
+      "newChapterId": 7,
+      "newSubchapterId": "7.3",
+      "reasonHe": "Hypervisor מסוג 2 בתצורת Hosted שייך לתת-פרק 7.3 ולא 10.5"
+    },
+    {
+      "questionId": "mcq_2025א_81_q3",
+      "oldChapterId": 2,
+      "oldSubchapterId": "6.2",
+      "newChapterId": 6,
+      "newSubchapterId": "6.6",
+      "reasonHe": "אסטרטגיות פתרון deadlock שייכות לפרק 6 תת-פרק 6.6 ולא פרק 2"
+    },
+    {
+      "questionId": "mcq_2024ב_94_q2",
+      "oldChapterId": 7,
+      "oldSubchapterId": "10.5",
+      "newChapterId": 7,
+      "newSubchapterId": "7.3",
+      "reasonHe": "מאפייני Type 2 Hypervisor שייכים לתת-פרק 7.3 ולא 10.5"
+    },
+    {
+      "questionId": "mcq_2024ב_94_q5",
+      "oldChapterId": 2,
+      "oldSubchapterId": "6.2",
+      "newChapterId": 6,
+      "newSubchapterId": "6.6",
+      "reasonHe": "מניעת קיפאון (Deadlock Prevention) שייכת לפרק 6 תת-פרק 6.6 ולא פרק 2"
+    },
+    {
+      "questionId": "mcq_2024ב_69_q1",
+      "oldChapterId": 1,
+      "oldSubchapterId": "2.1",
+      "newChapterId": 1,
+      "newSubchapterId": "1.3",
+      "reasonHe": "פעולה המותרת רק ב-Kernel Mode שייכת לתת-פרק 1.3 ולא 2.1"
+    },
+    {
+      "questionId": "mcq_2024ב_69_q4",
+      "oldChapterId": 2,
+      "oldSubchapterId": "3.1",
+      "newChapterId": 2,
+      "newSubchapterId": "2.2",
+      "reasonHe": "בעיות בתהליכוני גרעין (KLT) שייכות לתת-פרק 2.2 ולא 3.1"
+    },
+    {
+      "questionId": "mcq_2024ב_69_q6",
+      "oldChapterId": 2,
+      "oldSubchapterId": "9.2.1",
+      "newChapterId": 2,
+      "newSubchapterId": "2.3",
+      "reasonHe": "זיכרון משותף (Shared Memory IPC) שייך לפרק 2 תת-פרק 2.3 ולא 9.2.1"
+    },
+    {
+      "questionId": "mcq_2024א_92_q6",
+      "oldChapterId": 4,
+      "oldSubchapterId": "5.1",
+      "newChapterId": 4,
+      "newSubchapterId": "4.2",
+      "reasonHe": "פעולה יקרה במערכת I-Node שייכת לפרק 4 תת-פרק 4.2 ולא 5.1"
+    }
+  ],
+  "placeholderOptionAuditIds": [
+    "mcq_2026א_91_q1",
+    "mcq_2026א_91_q2",
+    "mcq_2026א_91_q3",
+    "mcq_2026א_91_q4",
+    "mcq_2026א_91_q5",
+    "mcq_2026א_91_q6",
+    "mcq_2026א_85_q1",
+    "mcq_2026א_85_q2",
+    "mcq_2026א_85_q3",
+    "mcq_2026א_85_q4",
+    "mcq_2026א_85_q5",
+    "mcq_2026א_85_q6",
+    "mcq_2026ב_81_q1",
+    "mcq_2026ב_81_q2",
+    "mcq_2026ב_81_q3",
+    "mcq_2026ב_81_q4",
+    "mcq_2026ב_81_q5",
+    "mcq_2026ב_81_q6",
+    "mcq_2025א_92_q1",
+    "mcq_2025א_92_q2",
+    "mcq_2025א_92_q3",
+    "mcq_2025א_92_q4",
+    "mcq_2025א_92_q5",
+    "mcq_2025א_92_q6",
+    "mcq_2024ב_94_q1",
+    "mcq_2024ב_94_q2",
+    "mcq_2024ב_94_q3",
+    "mcq_2024ב_94_q4",
+    "mcq_2024ב_94_q5",
+    "mcq_2024ב_94_q6",
+    "mcq_2024ב_69_q1",
+    "mcq_2024ב_69_q2",
+    "mcq_2024ב_69_q3",
+    "mcq_2024ב_69_q4",
+    "mcq_2024ב_69_q5",
+    "mcq_2024ב_69_q6",
+    "mcq_2024א_92_q1",
+    "mcq_2024א_92_q2",
+    "mcq_2024א_92_q3",
+    "mcq_2024א_92_q4",
+    "mcq_2024א_92_q5",
+    "mcq_2024א_92_q6",
+    "mcq_2024א_68_q1",
+    "mcq_2024א_68_q2",
+    "mcq_2024א_68_q3",
+    "mcq_2024א_68_q4",
+    "mcq_2024א_68_q5",
+    "mcq_2024א_68_q6"
+  ],
+  "w808BidiTitlePatches": [
+    {
+      "subchapterId": "6.1",
+      "chapterNumber": 6,
+      "oldTitle": "תת-פרק 6.1: משאבים (Resources)",
+      "newTitle": "תת-פרק 6.1: משאבים (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Resources)</span>"
+    },
+    {
+      "subchapterId": "6.2",
+      "chapterNumber": 6,
+      "oldTitle": "תת-פרק 6.2: הגדרת קיפאון, 4 תנאי קופמן וגרף הקצאת משאבים (RAG)",
+      "newTitle": "תת-פרק 6.2: הגדרת קיפאון, 4 תנאי קופמן וגרף הקצאת משאבים (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">RAG)</span>"
+    },
+    {
+      "subchapterId": "6.3",
+      "chapterNumber": 6,
+      "oldTitle": "תת-פרק 6.3: אסטרטגיות התמודדות ואלגוריתם בת היענה (The Ostrich Algorithm)",
+      "newTitle": "תת-פרק 6.3: אסטרטגיות התמודדות ואלגוריתם בת היענה (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">The Ostrich Algorithm)</span>"
+    },
+    {
+      "subchapterId": "6.4",
+      "chapterNumber": 6,
+      "oldTitle": "תת-פרק 6.4: גילוי והתאוששות (Detection and Recovery)",
+      "newTitle": "תת-פרק 6.4: גילוי והתאוששות (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Detection and Recovery)</span>"
+    },
+    {
+      "subchapterId": "6.5",
+      "chapterNumber": 6,
+      "oldTitle": "תת-פרק 6.5: התחמקות מקיפאון (Deadlock Avoidance) ואלגוריתם הבנקאי",
+      "newTitle": "תת-פרק 6.5: התחמקות מקיפאון (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Deadlock Avoidance)</span> ואלגוריתם הבנקאי"
+    },
+    {
+      "subchapterId": "6.6",
+      "chapterNumber": 6,
+      "oldTitle": "תת-פרק 6.6: מניעת קיפאון (Deadlock Prevention)",
+      "newTitle": "תת-פרק 6.6: מניעת קיפאון (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Deadlock Prevention)</span>"
+    },
+    {
+      "subchapterId": "6.7",
+      "chapterNumber": 6,
+      "oldTitle": "תת-פרק 6.7: נושאים נוספים (נעילה דו-שלבית, קיפאון תקשורת, Livelock והרעבה)",
+      "newTitle": "תת-פרק 6.7: נושאים נוספים (נעילה דו-שלבית, קיפאון תקשורת, <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Livelock</span> והרעבה)"
+    },
+    {
+      "subchapterId": "7.1",
+      "chapterNumber": 7,
+      "oldTitle": "7.1 מוטיבציה, שימושים ומיקום שכבת הווירטואליזציה (VMM)",
+      "newTitle": "7.1 מוטיבציה, שימושים ומיקום שכבת הווירטואליזציה (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">VMM)</span>"
+    },
+    {
+      "subchapterId": "7.2",
+      "chapterNumber": 7,
+      "oldTitle": "7.2 דרישות חומרה, Trap-and-Emulate ומשפט Popek-Goldberg",
+      "newTitle": "7.2 דרישות חומרה, <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Trap-and-Emulate</span> ומשפט <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Popek-Goldberg</span>"
+    },
+    {
+      "subchapterId": "7.3",
+      "chapterNumber": 7,
+      "oldTitle": "7.3 טיפוסי Hypervisor: Type 1 (Bare-Metal) מול Type 2 (Hosted) ו-KVM",
+      "newTitle": "7.3 טיפוסי <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Hypervisor</span>: <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Type 1</span> (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Bare-Metal)</span> מול <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Type 2</span> (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Hosted)</span> ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">KVM</span>"
+    },
+    {
+      "subchapterId": "7.4",
+      "chapterNumber": 7,
+      "oldTitle": "7.4 וירטואליזציה יעילה: תרגום בינארי דינמי (BT) לעומת סיוע חומרה (VT-x / AMD-V)",
+      "newTitle": "7.4 וירטואליזציה יעילה: תרגום בינארי דינמי (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">BT)</span> לעומת סיוע חומרה (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">VT-x / AMD-V)</span>"
+    },
+    {
+      "subchapterId": "7.5",
+      "chapterNumber": 7,
+      "oldTitle": "7.5 פרא-וירטואליזציה (Paravirtualization), Hypercalls וממשק VMI / paravirt_ops",
+      "newTitle": "7.5 פרא-וירטואליזציה (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Paravirtualization)</span>, <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Hypercalls</span> וממשק <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">VMI / paravirt_ops</span>"
+    },
+    {
+      "subchapterId": "7.6",
+      "chapterNumber": 7,
+      "oldTitle": "7.6 וירטואליזציה של זיכרון: GVA → GPA → HPA, טבלאות צל (SPT), EPT, Ballooning ו-KSM",
+      "newTitle": "7.6 וירטואליזציה של זיכרון: <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">GVA → GPA → HPA</span>, טבלאות צל (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">SPT)</span>, <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">EPT</span>, <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Ballooning</span> ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">KSM</span>"
+    },
+    {
+      "subchapterId": "7.7",
+      "chapterNumber": 7,
+      "oldTitle": "7.7 וירטואליזציה של קלט/פלט (I/O): אמולציה, Split-Driver / VirtIO, IOMMU ו-SR-IOV",
+      "newTitle": "7.7 וירטואליזציה של קלט/פלט (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">I/O)</span>: אמולציה, <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Split-Driver / VirtIO</span>, <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">IOMMU</span> ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">SR-IOV</span>"
+    },
+    {
+      "subchapterId": "7.8",
+      "chapterNumber": 7,
+      "oldTitle": "7.8 מכונות וירטואליות מרובות מעבדים (vCPU): Lock Holder Preemption, Co-Scheduling ו-NUMA",
+      "newTitle": "7.8 מכונות וירטואליות מרובות מעבדים (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">vCPU)</span>: <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Lock Holder Preemption</span>, <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Co-Scheduling</span> ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">NUMA</span>"
+    },
+    {
+      "subchapterId": "7.9",
+      "chapterNumber": 7,
+      "oldTitle": "7.9 מחשוב ענן (IaaS, PaaS, SaaS) והאלגוריתם המלא של הגירה חיה (Live Migration)",
+      "newTitle": "7.9 מחשוב ענן (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">IaaS</span>, <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">PaaS</span>, <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">SaaS)</span> והאלגוריתם המלא של הגירה חיה (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Live Migration)</span>"
+    },
+    {
+      "subchapterId": "7.10",
+      "chapterNumber": 7,
+      "oldTitle": "7.10 קונטיינרים (Containers): וירטואליזציה ברמת מערכת ההפעלה, Namespaces, cgroups ו-OverlayFS",
+      "newTitle": "7.10 קונטיינרים (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Containers)</span>: וירטואליזציה ברמת מערכת ההפעלה, <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Namespaces</span>, <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">cgroups</span> ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">OverlayFS</span>"
+    },
+    {
+      "subchapterId": "8.1.1",
+      "chapterNumber": 8,
+      "oldTitle": "חומרת ריבוי ליבות ומעבדים (UMA, NUMA וקוהרנטיות מטמון)",
+      "newTitle": "חומרת ריבוי ליבות ומעבדים (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">UMA</span>, <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">NUMA</span> וקוהרנטיות מטמון)"
+    },
+    {
+      "subchapterId": "8.1.3",
+      "chapterNumber": 8,
+      "oldTitle": "אתגרי סנכרון, שיתוף כוזב (False Sharing), CAS ומנעולי MCS",
+      "newTitle": "אתגרי סנכרון, שיתוף כוזב (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">False Sharing)</span>, <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">CAS</span> ומנעולי <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">MCS</span>"
+    },
+    {
+      "subchapterId": "8.1.4",
+      "chapterNumber": 8,
+      "oldTitle": "תזמון מרובה מעבדים (Timesharing, Space Sharing, Gang Scheduling ו-Affinity)",
+      "newTitle": "תזמון מרובה מעבדים (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Timesharing</span>, <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Space Sharing</span>, <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Gang Scheduling</span> ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Affinity)</span>"
+    },
+    {
+      "subchapterId": "9.2.1",
+      "chapterNumber": 9,
+      "oldTitle": "תת-פרק 9.2.1: הגנה על ידי קביעת תחומים (Protection Domains) ומטריצת הגישה",
+      "newTitle": "תת-פרק 9.2.1: הגנה על ידי קביעת תחומים (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Protection Domains)</span> ומטריצת הגישה"
+    },
+    {
+      "subchapterId": "9.2.2",
+      "chapterNumber": 9,
+      "oldTitle": "תת-פרק 9.2.2: רשימות בקרת גישה (Access Control Lists - ACL)",
+      "newTitle": "תת-פרק 9.2.2: רשימות בקרת גישה (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Access Control Lists - ACL)</span>"
+    },
+    {
+      "subchapterId": "9.2.3",
+      "chapterNumber": 9,
+      "oldTitle": "תת-פרק 9.2.3: רשימות יכולות (Capability Lists - C-Lists)",
+      "newTitle": "תת-פרק 9.2.3: רשימות יכולות (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Capability Lists - C-Lists)</span>"
+    },
+    {
+      "subchapterId": "10.1",
+      "chapterNumber": 10,
+      "oldTitle": "לינוקס — עקרונות ומשפחות (Linux & Distributions)",
+      "newTitle": "לינוקס — עקרונות ומשפחות (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Linux</span> & <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Distributions)</span>"
+    },
+    {
+      "subchapterId": "10.2",
+      "chapterNumber": 10,
+      "oldTitle": "שורת הפקודה (The Terminal)",
+      "newTitle": "שורת הפקודה (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">The Terminal)</span>"
+    },
+    {
+      "subchapterId": "10.3",
+      "chapterNumber": 10,
+      "oldTitle": "מערכת ההפעלה הלימודית xv6",
+      "newTitle": "מערכת ההפעלה הלימודית <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">xv6</span>"
+    },
+    {
+      "subchapterId": "10.4",
+      "chapterNumber": 10,
+      "oldTitle": "מבנה הגרעין וקריאות מערכת ב-xv6 (ממ\"ן 11 — הוספת קריאת מערכת ופקודת ps)",
+      "newTitle": "מבנה הגרעין וקריאות מערכת ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">xv6</span> (ממ\"ן 11 — הוספת קריאת מערכת ופקודת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">ps)</span>"
+    },
+    {
+      "subchapterId": "10.5",
+      "chapterNumber": 10,
+      "oldTitle": "קונטיינרים ווירטואליזציה ב-xv6 (ממ\"ן 12 — עולם הבועות ו-PID Namespaces)",
+      "newTitle": "קונטיינרים ווירטואליזציה ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">xv6</span> (ממ\"ן 12 — עולם הבועות ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">PID Namespaces)</span>"
+    },
+    {
+      "subchapterId": "10.6",
+      "chapterNumber": 10,
+      "oldTitle": "אקולוגיה של משאבים (ממ\"ן 13 — Mount Namespace ומערכת קבצים מבודדת)",
+      "newTitle": "אקולוגיה של משאבים (ממ\"ן 13 — <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Mount Namespace</span> ומערכת קבצים מבודדת)"
+    },
+    {
+      "subchapterId": "10.7",
+      "chapterNumber": 10,
+      "oldTitle": "מבוא ל-Docker במציאות",
+      "newTitle": "מבוא ל-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Docker</span> במציאות"
+    }
+  ],
+  "academicEnrichmentPatches": [
+    {
+      "patchId": "acad_ch02_hoare_vs_mesa",
+      "chapterNumber": 2,
+      "subchapterId": "2.3",
+      "severity": "HIGH",
+      "issueFoundHe": "הסבר המוניטורים ב-2.3 אינו מבדיל מפורשות בין סמנטיקת Hoare לבין סמנטיקת Mesa — הבחנה קריטית במבחני 20594 לגבי שימוש ב-if מול while סביב wait().",
+      "exactAcademicAdditionHe": "במוניטור בסמנטיקת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Hoare</span>, קריאה ל-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">signal()</span> מעבירה את המנעול והשליטה מיידית לתהליכון שהוער (לכן <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">if</span> מספיק). לעומת זאת, בסמנטיקת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Mesa</span> (כמו ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Java</span> ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Pthreads</span>), המסמן ממשיך לרוץ והתהליכון שהוער חוזר לתור המוכנים — לכן חובה לעטוף את <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">wait()</span> בלולאת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">while</span> למניעת התעוררות שווא או שינוי התנאי בינתיים."
+    },
+    {
+      "patchId": "acad_ch02_scheduling_2_4_formula",
+      "chapterNumber": 2,
+      "subchapterId": "2.4",
+      "severity": "MEDIUM",
+      "issueFoundHe": "חיזוק תנאי ההיתכנות של תזמון זמן-אמת RMS מול EDF ברמת מבחן.",
+      "exactAcademicAdditionHe": "בתזמון זמן-אמת מחזורי עם <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">m</span> משימות בעלות זמן ריצה <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">C_i</span> ומחזור <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">P_i</span>: ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">EDF</span> התנאי ההכרחי והמספיק להיתכנות הוא <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Σ(C_i / P_i) ≤ 1</span>, ואילו ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">RMS</span> (עדיפות קבועה לפי מחזור קצר) החסם המספיק של ליו וליילנד הוא <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">m(2^(1/m) - 1)</span> השואף ל-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">ln(2) ≈ 0.693</span>."
+    },
+    {
+      "patchId": "acad_ch03_eat_exact_formula",
+      "chapterNumber": 3,
+      "subchapterId": "3.3",
+      "severity": "HIGH",
+      "issueFoundHe": "הבהרה מדויקת של נוסחת EAT: במבחני האו\"פ יש להבחין האם חיפוש ב-TLB מתבצע סדרתית לפני גישה לטבלת הדפים או במקביל, ולכלול את זמן הגישה ל-TLB גם ב-Miss.",
+      "exactAcademicAdditionHe": "בנוסחת זמן הגישה האפקטיבי (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">EAT</span>) עם שיעור פגיעה <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">α</span>, זמן <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">TLB</span> של <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">ε</span> וזמן <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">RAM</span> של <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">m</span> בטבלה בת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">k</span> רמות: <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">EAT = α(ε + m) + (1 - α)(ε + (k + 1)m)</span>. שימו לב ש-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">ε</span> נספר גם בפגיעה וגם בהחטאה!"
+    },
+    {
+      "patchId": "acad_ch04_read_ahead",
+      "chapterNumber": 4,
+      "subchapterId": "4.5",
+      "severity": "MEDIUM",
+      "issueFoundHe": "בסעיף ביצועי מערכות קבצים (4.5) חסר אזכור מפורש של מנגנון Read-Ahead (קריאה מוקדמת).",
+      "exactAcademicAdditionHe": "מנגנון <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Read-Ahead</span> מזהה דפוס קריאה סדרתי מקובץ וטוען מראש את הבלוקים הבאים אל ה-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Buffer Cache</span> עוד לפני שהתהליך ביקש אותם, ובכך מקטין דרמטית זמני המתנה לדיסק (לעומת גישה אקראית שבה <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Read-Ahead</span> אינו מועיל)."
+    },
+    {
+      "patchId": "acad_ch06_safe_state_nuance",
+      "chapterNumber": 6,
+      "subchapterId": "6.5",
+      "severity": "HIGH",
+      "issueFoundHe": "חידוד מלכודת הבוחן בשאלת 20594_mcq_058 לגבי מצב בטוח (Safe State): ממצב בטוח קיימת סדרה בטוחה שמבטיחה הימנעות מקיפאון, אך הקצאה לא זהירה עדיין יכולה לדרדר למצב לא בטוח.",
+      "exactAcademicAdditionHe": "זכרו את שתי האמיתות המדויקות באלגוריתם הבנקאי: (1) מצב בטוח (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Safe State</span>) פירושו שקיים לפחות סדר ריצה אחד (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Safe Sequence</span>) שבו כל התהליכים יכולים לסיים בבטחה, אך הקצאה שגויה שאינה מכבדת זאת עלולה לדרדר למצב לא בטוח; (2) מצב לא בטוח (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Unsafe</span>) אינו בהכרח קיפאון — הוא רק אומר שאין ערובה למניעת קיפאון אם התהליכים יממשו את דרישתם המרבית."
+    },
+    {
+      "patchId": "acad_ch07_ept_24_and_lhp",
+      "chapterNumber": 7,
+      "subchapterId": "7.8",
+      "severity": "HIGH",
+      "issueFoundHe": "הוספת שם התופעה המפורש Lock-Holder Preemption (LHP) ופתרון החומרה Pause-Loop Exiting (PLE) + נוסחת 24 הגישות ב-EPT.",
+      "exactAcademicAdditionHe": "בתזמון מרובה <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">vCPU</span>, בעיית <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Lock-Holder Preemption (LHP)</span> מתרחשת כשההיפרווייזור מפקיע <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">vCPU</span> שמחזיק <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Spinlock</span> בעוד <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">vCPU</span> אחר מסתובב סרק. הפתרונות: <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Co-Scheduling</span>, מנעולים פרא-וירטואליים או <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">PLE (Pause-Loop Exiting)</span> בחומרה. בנוסף, ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">EPT</span> עם <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">4</span> רמות באורח ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">4</span> במארח, החטאת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">TLB</span> עולה עד <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">(4+1)×(4+1) - 1 = 24</span> גישות טבלה (ועוד <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">1</span> לנתון = <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">25</span>)."
+    },
+    {
+      "patchId": "acad_ch08_mesi_busrd_busrdx",
+      "chapterNumber": 8,
+      "subchapterId": "8.1.1",
+      "severity": "MEDIUM",
+      "issueFoundHe": "בתיאור פרוטוקול MESI ב-8.1.1 חסרים שמות פקודות האפיק המפורשים BusRd ו-BusRdX.",
+      "exactAcademicAdditionHe": "באפיק האזנה (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Snooping Bus</span>) בפרוטוקול <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">MESI</span>: בקשת קריאה משדרת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">BusRd</span> (מעבירה שורה מ-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">E</span> או <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">M</span> ל-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">S</span> תוך סנכרון), ואילו בקשת כתיבה משדרת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">BusRdX</span> (קריאה לשם בעלות בלעדית) הפוסלת (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Invalid</span>) את כל שאר העותקים בליבות האחרות."
+    },
+    {
+      "patchId": "acad_ch09_ambient_authority_amplification",
+      "chapterNumber": 9,
+      "subchapterId": "9.2.3",
+      "severity": "HIGH",
+      "issueFoundHe": "חסרים המונחים הפורמליים Ambient Authority (שורש התקפת Confused Deputy) ו-Rights Amplification בפרק 9.",
+      "exactAcademicAdditionHe": "השורש התיאורטי של התקפת הסגן המבולבל (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Confused Deputy</span>) הוא <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Ambient Authority</span> — מצב שבו תוכנית משתמשת בהרשאות הכלליות שלה (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">ACL</span>) בלי לקשור כל פעולה ל-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Capability</span> ספציפי שהעביר הלקוח. מנגנון <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Rights Amplification</span> מאפשר הרחבת הרשאות מבוקרת רק בכניסה לתחום מוגן (כגון <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">SETUID</span>)."
+    },
+    {
+      "patchId": "acad_ch10_xv6_trapret_namex",
+      "chapterNumber": 10,
+      "subchapterId": "10.3",
+      "severity": "MEDIUM",
+      "issueFoundHe": "השלמת שני שמות פונקציות הליבה המרכזיות בממ\"נים של xv6: trapret (חזרת תהליך הבן למרחב המשתמש) ו-namex() (עצירת פענוח נתיבים בשורש Mount Namespace במכולת Pouch).",
+      "exactAcademicAdditionHe": "ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">xv6</span>: תהליך בן שנוצר ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">fork()</span> מתעורר לראשונה ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">forkret()</span>, משחרר את <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">ptable.lock</span> וחוזר למרחב המשתמש דרך שגרת האסמבלי <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">trapret</span> (כאשר <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">tf-&gt;eax = 0</span>). בממ\"ן המכולות (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Pouch</span>), פונקציית פענוח הנתיבים <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">namex()</span> נבלמת בשורש ה-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Mount Namespace</span> של המכולה כדי למנוע בריחה למערכת הקבצים של המארח."
+    },
+    {
+      "patchId": "acad_ch04_3_open_tables_dup_vs_open",
+      "chapterNumber": 4,
+      "subchapterId": "4.3",
+      "severity": "MEDIUM",
+      "issueFoundHe": "הדגשת ההבדל בין fork()/dup() לבין שתי קריאות open() נפרדות ביחס למיקום ה-Offset בטבלת SFT.",
+      "exactAcademicAdditionHe": "זכרו למבחן: אחרי <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">fork()</span> או <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">dup()</span>, שני מתארי הקבצים ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">FDT</span> מצביעים לאותה רשומה ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">SFT</span> ולכן חולקים את אותו <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Offset</span> (קריאה של אחד מקדמת את המצביע גם לשני). לעומת זאת, שתי קריאות <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">open()</span> נפרדות יוצרות שתי רשומות <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">SFT</span> נפרדות עם <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Offset</span> עצמאי — המצביעות שתיהן לאותה רשומת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">I-Node</span> יחידה בזיכרון."
+    }
+  ],
+  "missingSubchapterMcqAdditions": [
+    {
+      "questionId": "w9_02_mcq_1_1",
+      "sourceType": "w9_02_gap_fill_mcq",
+      "chapterId": 1,
+      "subchapterId": "1.1",
+      "topic": "שתי נקודות המבט של מערכת ההפעלה",
+      "difficulty": "medium",
+      "xpReward": 25,
+      "character": "yossi",
+      "type": "mcq_animated",
+      "courseNumber": "20594",
+      "prompt": "כיצד מערכת ההפעלה מרבבת (Multiplexes) משאבי חומרה בין תהליכים שונים?",
+      "options": [
+        {
+          "id": "a",
+          "text": "א. מעבד מרובב במרחב וזיכרון RAM מרובב בזמן בלבד",
+          "isCorrect": false,
+          "explanation": "הפוך: המעבד מרובב בזמן (כל תהליך מקבל תור) והזיכרון/דיסק מרובבים במרחב."
+        },
+        {
+          "id": "b",
+          "text": "ב. מעבד מרובב בזמן (Time Multiplexing) וזיכרון ראשי/דיסק מרובבים במרחב (Space Multiplexing)",
+          "isCorrect": true,
+          "explanation": "נכון מאוד! המעבד מחולק לפרוסות זמן בין תהליכים, ואילו RAM ודיסק מחולקים לאזורים פיזיים במקביל."
+        },
+        {
+          "id": "c",
+          "text": "ג. שניהם מרובבים במרחב בלבד באמצעות DMA",
+          "isCorrect": false,
+          "explanation": "שגוי. במעבד בעל ליבה אחת לא ניתן להריץ שני תהליכים באותו רגע ולכן הריבוב הוא בזמן."
+        },
+        {
+          "id": "d",
+          "text": "ד. מערכת ההפעלה אינה מרבבת משאבים אלא מעבירה אותם ישירות לאפליקציות",
+          "isCorrect": false,
+          "explanation": "שגוי. ריבוב משאבים הוא תפקידה המרכזי כמנהל משאבים."
+        }
+      ],
+      "correctIndex": 1,
+      "generalExplanation": "נכון מאוד! המעבד מחולק לפרוסות זמן בין תהליכים, ואילו RAM ודיסק מחולקים לאזורים פיזיים במקביל."
+    },
+    {
+      "questionId": "w9_02_mcq_1_2",
+      "sourceType": "w9_02_gap_fill_mcq",
+      "chapterId": 1,
+      "subchapterId": "1.2",
+      "topic": "נוסחת ניצולת המעבד בריבוי תוכניות",
+      "difficulty": "medium",
+      "xpReward": 25,
+      "character": "yossi",
+      "type": "mcq_animated",
+      "courseNumber": "20594",
+      "prompt": "במערכת עם ריבוי תוכניות שבה כל תהליך ממתין לקלט/פלט ב-80% מזמנו (p=0.8) באופן בלתי תלוי, מהי ניצולת המעבד הצפויה עם 2 תהליכים בזיכרון?",
+      "options": [
+        {
+          "id": "a",
+          "text": "א. 20%",
+          "isCorrect": false,
+          "explanation": "שגוי. 20% היא הניצולת עבור תהליך יחיד (1 - 0.8)."
+        },
+        {
+          "id": "b",
+          "text": "ב. 36%",
+          "isCorrect": true,
+          "explanation": "נכון מאוד! לפי הנוסחה 1 - p^n נקבל 1 - (0.8)^2 = 1 - 0.64 = 0.36, כלומר 36%."
+        },
+        {
+          "id": "c",
+          "text": "ג. 64%",
+          "isCorrect": false,
+          "explanation": "שגוי. 0.64 היא ההסתברות ששני התהליכים ממתינים יחד ל-I/O (זמן בטלה), לא הניצולת."
+        },
+        {
+          "id": "d",
+          "text": "ד. 80%",
+          "isCorrect": false,
+          "explanation": "שגוי. 0.8 הוא פרמטר ההמתנה p."
+        }
+      ],
+      "correctIndex": 1,
+      "generalExplanation": "נכון מאוד! לפי הנוסחה 1 - p^n נקבל 1 - (0.8)^2 = 1 - 0.64 = 0.36, כלומר 36%."
+    },
+    {
+      "questionId": "w9_02_mcq_1_4",
+      "sourceType": "w9_02_gap_fill_mcq",
+      "chapterId": 1,
+      "subchapterId": "1.4",
+      "topic": "גן החיות של מערכות הפעלה — זמן אמת",
+      "difficulty": "medium",
+      "xpReward": 25,
+      "character": "yossi",
+      "type": "mcq_animated",
+      "courseNumber": "20594",
+      "prompt": "מהו ההבדל המהותי בין מערכת זמן-אמת קשיחה (Hard Real-Time) לבין מערכת זמן-אמת רכה (Soft Real-Time)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "א. ב-Hard Real-Time עמידה במועד יעד (Deadline) היא חובה מוחלטת שפספוסה גורם לכשל מערכת; ב-Soft Real-Time פספוס נדיר פוגע באיכות אך אינו גורם לאסון",
+          "isCorrect": true,
+          "explanation": "נכון מאוד! בקרת בלמים ברכב היא Hard Real-Time; הזרמת וידאו/אודיו היא Soft Real-Time."
+        },
+        {
+          "id": "b",
+          "text": "ב. Hard Real-Time רצה רק על Mainframe ו-Soft Real-Time רק על טלפונים",
+          "isCorrect": false,
+          "explanation": "שגוי. ההבחנה היא לפי משמעות החמצת Deadline, לא לפי פלטפורמה."
+        },
+        {
+          "id": "c",
+          "text": "ג. ב-Soft Real-Time אין כלל מועדי יעד",
+          "isCorrect": false,
+          "explanation": "שגוי. יש מועדי יעד, אך חריגה קלה נסבלת."
+        },
+        {
+          "id": "d",
+          "text": "ד. Hard Real-Time תמיד מהירה יותר מבחינת תפוקה ממוצעת",
+          "isCorrect": false,
+          "explanation": "שגוי. המטרה בזמן-אמת היא דטרמיניזם וחיזוי, לאו דווקא תפוקה ממוצעת מרבית."
+        }
+      ],
+      "correctIndex": 0,
+      "generalExplanation": "נכון מאוד! בקרת בלמים ברכב היא Hard Real-Time; הזרמת וידאו/אודיו היא Soft Real-Time."
+    },
+    {
+      "questionId": "w9_02_mcq_2_4",
+      "sourceType": "w9_02_gap_fill_mcq",
+      "chapterId": 2,
+      "subchapterId": "2.4",
+      "topic": "תזמון מעבד — SRTN מול Round-Robin ו-EDF",
+      "difficulty": "medium",
+      "xpReward": 25,
+      "character": "yossi",
+      "type": "mcq_animated",
+      "courseNumber": "20594",
+      "prompt": "איזה מאלגוריתמי התזמון הבאים ממזער את זמן הסבב (Turnaround Time) הממוצע במערכת אצווה עם הגעת תהליכים בזמנים שונים (הפקעה מותרת)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "א. FCFS (ראשון נכנס ראשון יוצא)",
+          "isCorrect": false,
+          "explanation": "שגוי. FCFS סובל מאפקט השיירה (Convoy Effect) ואינו אופטימלי."
+        },
+        {
+          "id": "b",
+          "text": "ב. Round-Robin עם קוונטום קטן מאוד",
+          "isCorrect": false,
+          "explanation": "שגוי. RR ממזער זמן תגובה, לא זמן סבב ממוצע, וקוונטום קטן מדי מגדיל תקורה."
+        },
+        {
+          "id": "c",
+          "text": "ג. SRTN (הזמן הנותר הקצר ביותר תחילה)",
+          "isCorrect": true,
+          "explanation": "נכון מאוד! SRTN היא הגרסה המפקיעה של SJF ומוכחת כאופטימלית למזעור זמן הסבב וההמתנה הממוצע."
+        },
+        {
+          "id": "d",
+          "text": "ד. הגרלה (Lottery Scheduling)",
+          "isCorrect": false,
+          "explanation": "שגוי. Lottery מספקת חלוקה יחסית הוגנת ולא מזעור זמן סבב."
+        }
+      ],
+      "correctIndex": 2,
+      "generalExplanation": "נכון מאוד! SRTN היא הגרסה המפקיעה של SJF ומוכחת כאופטימלית למזעור זמן הסבב וההמתנה הממוצע."
+    },
+    {
+      "questionId": "w9_02_mcq_6_6",
+      "sourceType": "w9_02_gap_fill_mcq",
+      "chapterId": 6,
+      "subchapterId": "6.6",
+      "topic": "מניעת קיפאון — שבירת 4 תנאי קופמן",
+      "difficulty": "medium",
+      "xpReward": 25,
+      "character": "yossi",
+      "type": "mcq_animated",
+      "courseNumber": "20594",
+      "prompt": "מיספור גלובלי של כל סוגי המשאבים וחיוב כל תהליך לבקש משאבים אך ורק בסדר עולה של מספרם שובר איזה מתנאי קופמן?",
+      "options": [
+        {
+          "id": "a",
+          "text": "א. מניעה הדדית (Mutual Exclusion)",
+          "isCorrect": false,
+          "explanation": "שגוי. המשאבים עדיין מוחזקים בבלעדיות."
+        },
+        {
+          "id": "b",
+          "text": "ב. החזקה והמתנה (Hold and Wait)",
+          "isCorrect": false,
+          "explanation": "שגוי. תהליך עדיין יכול להחזיק במשאב #1 ולבקש את #2."
+        },
+        {
+          "id": "c",
+          "text": "ג. אי-הפקעה (No Preemption)",
+          "isCorrect": false,
+          "explanation": "שגוי. לא מפקיעים משאבים מתהליכים."
+        },
+        {
+          "id": "d",
+          "text": "ד. המתנה מעגלית (Circular Wait)",
+          "isCorrect": true,
+          "explanation": "נכון מאוד! סדר עולה קפדני מונע מתמטית כל אפשרות ליצירת מעגל בקשות."
+        }
+      ],
+      "correctIndex": 3,
+      "generalExplanation": "נכון מאוד! סדר עולה קפדני מונע מתמטית כל אפשרות ליצירת מעגל בקשות."
+    },
+    {
+      "questionId": "w9_02_mcq_6_7",
+      "sourceType": "w9_02_gap_fill_mcq",
+      "chapterId": 6,
+      "subchapterId": "6.7",
+      "topic": "Livelock והרעבה מול Deadlock",
+      "difficulty": "medium",
+      "xpReward": 25,
+      "character": "yossi",
+      "type": "mcq_animated",
+      "courseNumber": "20594",
+      "prompt": "במה נבדל מצב Livelock ממצב Deadlock קלאסי?",
+      "options": [
+        {
+          "id": "a",
+          "text": "א. ב-Livelock התהליכים נשארים פעילים ומשנים מצב שוב ושוב בתגובה זה לזה (צורכים CPU) מבלי להתקדם, בעוד ב-Deadlock הם חסומים (Blocked)",
+          "isCorrect": true,
+          "explanation": "נכון מאוד! ב-Livelock יש פעילות מתמדת ללא התקדמות (כגון ניסיונות נעילה עם ויתור מסונכרן)."
+        },
+        {
+          "id": "b",
+          "text": "ב. ב-Livelock רק תהליך אחד מעורב",
+          "isCorrect": false,
+          "explanation": "שגוי. Livelock דורש אינטראקציה בין שניים או יותר תהליכים."
+        },
+        {
+          "id": "c",
+          "text": "ג. Livelock אינו יכול להיפתר באמצעות השהיה אקראית (Random Backoff)",
+          "isCorrect": false,
+          "explanation": "שגוי. השהיה אקראית היא בדיוק הדרך לשבור את הסנכרון הסימטרי ב-Livelock."
+        },
+        {
+          "id": "d",
+          "text": "ד. Livelock הוא שם נרדף להרעבה (Starvation)",
+          "isCorrect": false,
+          "explanation": "שגוי. בהרעבה המערכת ממשיכה להתקדם ורק תהליך מסוים נדחק אחורה."
+        }
+      ],
+      "correctIndex": 0,
+      "generalExplanation": "נכון מאוד! ב-Livelock יש פעילות מתמדת ללא התקדמות (כגון ניסיונות נעילה עם ויתור מסונכרן)."
+    },
+    {
+      "questionId": "w9_02_mcq_7_3",
+      "sourceType": "w9_02_gap_fill_mcq",
+      "chapterId": 7,
+      "subchapterId": "7.3",
+      "topic": "Type 1 מול Type 2 Hypervisor ו-KVM",
+      "difficulty": "medium",
+      "xpReward": 25,
+      "character": "yossi",
+      "type": "mcq_animated",
+      "courseNumber": "20594",
+      "prompt": "מה מאפיין Hypervisor מסוג Type 1 (Bare-Metal) לעומת Type 2 (Hosted)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "א. Type 1 רץ ישירות מעל החומרה הפיזית ללא מערכת הפעלה מארחת מתחתיו, ולכן מציע ביצועים ובידוד גבוהים יותר",
+          "isCorrect": true,
+          "explanation": "נכון מאוד! דוגמאות: VMware ESXi, Xen, Hyper-V."
+        },
+        {
+          "id": "b",
+          "text": "ב. Type 1 רץ כתוכנית רגילה במצב משתמש מעל Windows",
+          "isCorrect": false,
+          "explanation": "שגוי. זהו תיאור של Type 2 (כמו VirtualBox)."
+        },
+        {
+          "id": "c",
+          "text": "ג. Type 2 אינו תומך ב-Intel VT-x",
+          "isCorrect": false,
+          "explanation": "שגוי. גם Type 2 מודרניים מנצלים VT-x/AMD-V."
+        },
+        {
+          "id": "d",
+          "text": "ד. Type 1 אינו יכול להריץ יותר ממכונה וירטואלית אחת",
+          "isCorrect": false,
+          "explanation": "שגוי. הוא מיועד לאיחוד עשרות שרתים וירטואליים."
+        }
+      ],
+      "correctIndex": 0,
+      "generalExplanation": "נכון מאוד! דוגמאות: VMware ESXi, Xen, Hyper-V."
+    },
+    {
+      "questionId": "w9_02_mcq_7_4",
+      "sourceType": "w9_02_gap_fill_mcq",
+      "chapterId": 7,
+      "subchapterId": "7.4",
+      "topic": "Intel VT-x ו-Binary Translation",
+      "difficulty": "medium",
+      "xpReward": 25,
+      "character": "yossi",
+      "type": "mcq_animated",
+      "courseNumber": "20594",
+      "prompt": "כיצד פותרת טכנולוגיית Intel VT-x את בעיית הפקודות הרגישות שאינן חסויות ב-x86?",
+      "options": [
+        {
+          "id": "a",
+          "text": "א. באמצעות תרגום בינארי דינמי של כל קוד המשתמש לפני הריצה",
+          "isCorrect": false,
+          "explanation": "שגוי. זהו הפתרון התוכנתי של VMware לפני עידן VT-x."
+        },
+        {
+          "id": "b",
+          "text": "ב. באמצעות הוספת מצב חומרה חדש (VMX Non-Root) שגורם לפקודות רגישות של האורח לבצע VM Exit מבוקר אל ההיפרווייזור (VMX Root)",
+          "isCorrect": true,
+          "explanation": "נכון מאוד! מצב האורח נשמר ב-VMCS וההיפרווייזור מטפל באירוע ומחזיר ב-VM Entry."
+        },
+        {
+          "id": "c",
+          "text": "ג. באמצעות שינוי קוד המקור של מערכת ההפעלה האורחת",
+          "isCorrect": false,
+          "explanation": "שגוי. זוהי Paravirtualization, לא VT-x."
+        },
+        {
+          "id": "d",
+          "text": "ד. באמצעות הרצת מערכת האורח ב-Ring 3 בלבד ללא גישה לזיכרון",
+          "isCorrect": false,
+          "explanation": "שגוי. ב-VMX Non-Root מערכת האורח רצה ב-Ring 0 משלה."
+        }
+      ],
+      "correctIndex": 1,
+      "generalExplanation": "נכון מאוד! מצב האורח נשמר ב-VMCS וההיפרווייזור מטפל באירוע ומחזיר ב-VM Entry."
+    },
+    {
+      "questionId": "w9_02_mcq_7_6",
+      "sourceType": "w9_02_gap_fill_mcq",
+      "chapterId": 7,
+      "subchapterId": "7.6",
+      "topic": "EPT 2D Page Walk ו-Ballooning",
+      "difficulty": "medium",
+      "xpReward": 25,
+      "character": "yossi",
+      "type": "mcq_animated",
+      "courseNumber": "20594",
+      "prompt": "במערכת וירטואליזציה המשתמשת ב-EPT (דפדוף דו-ממדי) שבה גם טבלת האורח וגם טבלת המארח הן בנות 4 רמות, כמה גישות זיכרון לטבלאות נדרשות במקרה הגרוע של החטאת TLB (לפני הגישה לנתון עצמו)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "א. 8 גישות",
+          "isCorrect": false,
+          "explanation": "שגוי. זהו סכום ולא מכפלה דו-ממדית."
+        },
+        {
+          "id": "b",
+          "text": "ב. 16 גישות",
+          "isCorrect": false,
+          "explanation": "שגוי. שכחתם שגם הכתובת הסופית של הנתון (GPA) צריכה תרגום דרך 4 רמות ה-EPT."
+        },
+        {
+          "id": "c",
+          "text": "ג. 24 גישות",
+          "isCorrect": true,
+          "explanation": "נכון מאוד! לפי הנוסחה (4+1)×(4+1) - 1 = 24 גישות טבלה (ועוד גישה 1 לנתון עצמו = 25 בסך הכול)."
+        },
+        {
+          "id": "d",
+          "text": "ד. 4 גישות",
+          "isCorrect": false,
+          "explanation": "שגוי. 4 גישות הן רק ללא וירטואליזציה."
+        }
+      ],
+      "correctIndex": 2,
+      "generalExplanation": "נכון מאוד! לפי הנוסחה (4+1)×(4+1) - 1 = 24 גישות טבלה (ועוד גישה 1 לנתון עצמו = 25 בסך הכול)."
+    },
+    {
+      "questionId": "w9_02_mcq_7_7",
+      "sourceType": "w9_02_gap_fill_mcq",
+      "chapterId": 7,
+      "subchapterId": "7.7",
+      "topic": "וירטואליזציית I/O — VirtIO ו-SR-IOV",
+      "difficulty": "medium",
+      "xpReward": 25,
+      "character": "yossi",
+      "type": "mcq_animated",
+      "courseNumber": "20594",
+      "prompt": "מה היתרון העיקרי של ארכיטקטורת Split-Driver (כגון VirtIO) לעומת אמולציה מלאה של כרטיס רשת ישן?",
+      "options": [
+        {
+          "id": "a",
+          "text": "א. האורח והמארח מעבירים מנות דרך באפר משותף (Ring Buffer) במינימום VM Exits במקום לתפוס כל גישה לאוגר חומרה",
+          "isCorrect": true,
+          "explanation": "נכון מאוד! אמולציה גורמת ל-VM Exit על כל כתיבה לאוגר, ואילו VirtIO מאגדת בקשות ומקפיצה ביצועים."
+        },
+        {
+          "id": "b",
+          "text": "ב. VirtIO אינו דורש שום דרייבר בתוך מערכת האורח",
+          "isCorrect": false,
+          "explanation": "שגוי. האורח כן מריץ Frontend Driver ייעודי של VirtIO."
+        },
+        {
+          "id": "c",
+          "text": "ג. VirtIO מבטל את הצורך ב-IOMMU בהעברת חומרה ישירה",
+          "isCorrect": false,
+          "explanation": "שגוי. IOMMU נדרש ב-Device Passthrough / SR-IOV."
+        },
+        {
+          "id": "d",
+          "text": "ד. אמולציה מלאה תמיד מהירה יותר מ-VirtIO",
+          "isCorrect": false,
+          "explanation": "שגוי. אמולציה היא האיטית ביותר."
+        }
+      ],
+      "correctIndex": 0,
+      "generalExplanation": "נכון מאוד! אמולציה גורמת ל-VM Exit על כל כתיבה לאוגר, ואילו VirtIO מאגדת בקשות ומקפיצה ביצועים."
+    },
+    {
+      "questionId": "w9_02_mcq_7_8",
+      "sourceType": "w9_02_gap_fill_mcq",
+      "chapterId": 7,
+      "subchapterId": "7.8",
+      "topic": "Lock-Holder Preemption (LHP) ב-vCPU",
+      "difficulty": "medium",
+      "xpReward": 25,
+      "character": "yossi",
+      "type": "mcq_animated",
+      "courseNumber": "20594",
+      "prompt": "מהי בעיית Lock-Holder Preemption (LHP) במכונות וירטואליות מרובות vCPUs?",
+      "options": [
+        {
+          "id": "a",
+          "text": "א. ההיפרווייזור מפקיע vCPU שמחזיק Spinlock של מערכת האורח, ובינתיים vCPU אחר של אותה VM מבזבז מחזורי מעבד בסיבוב סרק בהמתנה לשחרור המנעול",
+          "isCorrect": true,
+          "explanation": "נכון מאוד! לכן פותחו Co-Scheduling, מנעולים פרא-וירטואליים ו-PLE בחומרה."
+        },
+        {
+          "id": "b",
+          "text": "ב. שתי מכונות וירטואליות חולקות אותו קובץ דיסק ללא נעילה",
+          "isCorrect": false,
+          "explanation": "שגוי. LHP היא תופעת תזמון vCPU סביב Spinlocks בתוך אותה VM."
+        },
+        {
+          "id": "c",
+          "text": "ג. מערכת האורח אינה יכולה להריץ תהליכוני KLT",
+          "isCorrect": false,
+          "explanation": "שגוי."
+        },
+        {
+          "id": "d",
+          "text": "ד. דרייבר הבלון לוקח יותר מדי זיכרון מהאורח",
+          "isCorrect": false,
+          "explanation": "שגוי. זה קשור לניהול זיכרון ב-7.6."
+        }
+      ],
+      "correctIndex": 0,
+      "generalExplanation": "נכון מאוד! לכן פותחו Co-Scheduling, מנעולים פרא-וירטואליים ו-PLE בחומרה."
+    },
+    {
+      "questionId": "w9_02_mcq_7_9",
+      "sourceType": "w9_02_gap_fill_mcq",
+      "chapterId": 7,
+      "subchapterId": "7.9",
+      "topic": "הגירה חיה (Pre-Copy Live Migration)",
+      "difficulty": "medium",
+      "xpReward": 25,
+      "character": "yossi",
+      "type": "mcq_animated",
+      "courseNumber": "20594",
+      "prompt": "מדוע בשלב ה-Pre-Copy של הגירה חיה (Live Migration) מעתיקים את דפי הזיכרון בכמה סבבים חוזרים לפני הקפאת המכונה?",
+      "options": [
+        {
+          "id": "a",
+          "text": "א. כדי לצמצם למינימום את מספר הדפים המלוכלכים (Dirty Pages) שנשארים לשלב ה-Stop-and-Copy וכך לקצר את זמן ההשבתה לעשרות מילישניות",
+          "isCorrect": true,
+          "explanation": "נכון מאוד! רוב ה-RAM עובר בזמן שהמכונה ממשיכה לשרת לקוחות."
+        },
+        {
+          "id": "b",
+          "text": "ב. כדי לדחוס את הדיסק הקשיח של האורח",
+          "isCorrect": false,
+          "explanation": "שגוי. בהגירה חיה הדיסק יושב לרוב באחסון משותף (SAN/NAS)."
+        },
+        {
+          "id": "c",
+          "text": "ג. כי פרוטוקול TCP אינו אמין ודורש שליחה חוזרת",
+          "isCorrect": false,
+          "explanation": "שגוי. ההעתקה החוזרת נובעת מכך שה-VM ממשיכה לשנות דפים תוך כדי ריצה."
+        },
+        {
+          "id": "d",
+          "text": "ד. כדי לאתחל מחדש את מערכת ההפעלה בשרת היעד",
+          "isCorrect": false,
+          "explanation": "שגוי. כל המטרה בהגירה חיה היא אפס אתחול."
+        }
+      ],
+      "correctIndex": 0,
+      "generalExplanation": "נכון מאוד! רוב ה-RAM עובר בזמן שהמכונה ממשיכה לשרת לקוחות."
+    },
+    {
+      "questionId": "w9_02_mcq_7_10",
+      "sourceType": "w9_02_gap_fill_mcq",
+      "chapterId": 7,
+      "subchapterId": "7.10",
+      "topic": "קונטיינרים — Namespaces מול cgroups",
+      "difficulty": "medium",
+      "xpReward": 25,
+      "character": "yossi",
+      "type": "mcq_animated",
+      "courseNumber": "20594",
+      "prompt": "מה ההבדל המדויק בין Namespaces לבין cgroups במכולות לינוקס (Docker)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "א. Namespaces מבודדים את מה שהתהליך רואה (PIDs, רשת, קבצים); cgroups מגבילים כמה משאבים (CPU, RAM, PIDs) מותר למכולה לצרוך",
+          "isCorrect": true,
+          "explanation": "נכון מאוד! Namespaces = בידוד ראות, cgroups = אכיפת תקרות משאבים."
+        },
+        {
+          "id": "b",
+          "text": "ב. cgroups מריצים היפרווייזור Type 1 ו-Namespaces מריצים Type 2",
+          "isCorrect": false,
+          "explanation": "שגוי. קונטיינרים חולקים את גרעין המארח ללא היפרווייזור."
+        },
+        {
+          "id": "c",
+          "text": "ג. Namespaces מגבילים זיכרון RAM ו-cgroups מבודדים שמות קבצים",
+          "isCorrect": false,
+          "explanation": "שגוי — בדיוק להפך!"
+        },
+        {
+          "id": "d",
+          "text": "ד. שניהם שמות נרדפים ל-OverlayFS",
+          "isCorrect": false,
+          "explanation": "שגוי. OverlayFS היא מערכת הקבצים השכבתית (Copy-Up)."
+        }
+      ],
+      "correctIndex": 0,
+      "generalExplanation": "נכון מאוד! Namespaces = בידוד ראות, cgroups = אכיפת תקרות משאבים."
+    },
+    {
+      "questionId": "w9_02_mcq_9_2",
+      "sourceType": "w9_02_gap_fill_mcq",
+      "chapterId": 9,
+      "subchapterId": "9.2",
+      "topic": "עקרון ההרשאה המינימלית (POLA) ואבטחה",
+      "difficulty": "medium",
+      "xpReward": 25,
+      "character": "yossi",
+      "type": "mcq_animated",
+      "courseNumber": "20594",
+      "prompt": "מה קובע עקרון ההרשאה המינימלית (Principle of Least Privilege / POLA)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "א. לכל תהליך ומשתמש יש להעניק אך ורק את ההרשאות המזעריות ההכרחיות לביצוע משימתו, לזמן הקצר ביותר הנדרש",
+          "isCorrect": true,
+          "explanation": "נכון מאוד! כך גם אם תוכנית נפרצת, הנזק הפוטנציאלי מוגבל למינימום."
+        },
+        {
+          "id": "b",
+          "text": "ב. כל תוכנית צריכה לרוץ עם הרשאות root כדי למנוע שגיאות גישה",
+          "isCorrect": false,
+          "explanation": "שגוי — זו הפרה בוטה של העיקרון."
+        },
+        {
+          "id": "c",
+          "text": "ג. יש להסתיר את אלגוריתם ההגנה מהתוקפים במקום להגן על המפתחות",
+          "isCorrect": false,
+          "explanation": "שגוי. זהו Security through Obscurity, בניגוד לעיקרון הפתיחות של קירקהוף."
+        },
+        {
+          "id": "d",
+          "text": "ד. יש להעדיף תמיד ACL על פני Capabilities בכל מערכת הפעלה",
+          "isCorrect": false,
+          "explanation": "שגוי. לשתי השיטות יש יתרונות וחסרונות שונים."
+        }
+      ],
+      "correctIndex": 0,
+      "generalExplanation": "נכון מאוד! כך גם אם תוכנית נפרצת, הנזק הפוטנציאלי מוגבל למינימום."
+    },
+    {
+      "questionId": "w9_02_mcq_10_1",
+      "sourceType": "w9_02_gap_fill_mcq",
+      "chapterId": 10,
+      "subchapterId": "10.1",
+      "topic": "לינוקס — גרעין מול הפצה ו-POSIX",
+      "difficulty": "medium",
+      "xpReward": 25,
+      "character": "yossi",
+      "type": "mcq_animated",
+      "courseNumber": "20594",
+      "prompt": "מה ההבדל בין 'גרעין לינוקס' (Linux Kernel) לבין 'הפצת לינוקס' (Distribution כמו Ubuntu או Fedora)?",
+      "options": [
+        {
+          "id": "a",
+          "text": "א. הגרעין הוא ליבת מערכת ההפעלה המנהלת חומרה, תהליכים וזיכרון; ההפצה כוללת את הגרעין יחד עם כלי GNU, מנהל חבילות, שירותי מערכת וממשק משתמש",
+          "isCorrect": true,
+          "explanation": "נכון מאוד! כל ההפצות חולקות את עקרונות הגרעין אך נבדלות במנהל החבילות והכלים סביבו."
+        },
+        {
+          "id": "b",
+          "text": "ב. הגרעין כתוב ב-Python וההפצה כתובה ב-Assembly",
+          "isCorrect": false,
+          "explanation": "שגוי. הגרעין כתוב ב-C (ו-Assembly ו-Rust בחלקים חדשים)."
+        },
+        {
+          "id": "c",
+          "text": "ג. הפצת לינוקס אינה תואמת לתקן POSIX",
+          "isCorrect": false,
+          "explanation": "שגוי. לינוקס תואמת ברובה המכריע לתקן POSIX."
+        },
+        {
+          "id": "d",
+          "text": "ד. אין שום הבדל — שניהם מתייחסים לאותו קובץ בינארי יחיד",
+          "isCorrect": false,
+          "explanation": "שגוי."
+        }
+      ],
+      "correctIndex": 0,
+      "generalExplanation": "נכון מאוד! כל ההפצות חולקות את עקרונות הגרעין אך נבדלות במנהל החבילות והכלים סביבו."
+    }
+  ],
+  "examTrapCards10Chapters": [
+    {
+      "chapter": 1,
+      "titleHe": "מלכודות בוחן — פרק 1 (מבוא, חומרה ו-TRAP)",
+      "traps": [
+        {
+          "trapHe": "בלבול בין ניצולת המעבד (1 - p^n) לבין הסתברות הבטלה (p^n)",
+          "howToSpotHe": "אם p=0.8 ו-n=2: p^2=0.64 הוא זמן ההמתנה המשותף; תמיד הפחיתו מ-1 כדי לקבל ניצולת (36%)!"
+        },
+        {
+          "trapHe": "מחשבה שקריאת read() ב-C היא פקודת TRAP ישירה",
+          "howToSpotHe": "ב-11 השלבים: הקוד קורא לשגרת מעטפת בספריית C, שדוחפת פרמטרים ומבצעת TRAP כדי להפוך Mode מ-1 ל-0."
+        },
+        {
+          "trapHe": "חישוב שגוי של קריאת פונקציה רגילה מול קריאת מערכת",
+          "howToSpotHe": "בקריאת פונקציה רגילה אין שינוי Mode Bit ואין מעבר למחסנית קרנל; ב-System Call יש TRAP והחלפת מחסנית."
+        },
+        {
+          "trapHe": "בלבול בין יתרון מונוליטי (ביצועים) ליתרון מיקרו-קרנל (בידוד תקלות ושרת התחייה)",
+          "howToSpotHe": "קריסת דרייבר במונוליטי מפילה את המערכת כולה; ב-MINIX 3 רק השרת נופל ומאותחל אוטומטית."
+        }
+      ]
+    },
+    {
+      "chapter": 2,
+      "titleHe": "מלכודות בוחן — פרק 2 (תהליכים, תהליכונים, סנכרון ותזמון)",
+      "traps": [
+        {
+          "trapHe": "תהליכון ULT אחד נחסם ב-I/O -> כל התהליך נחסם!",
+          "howToSpotHe": "ב-ULT הגרעין מכיר רק תהליך אחד. אם שואלים על מקביליות אמיתית על ריבוי ליבות או חסימת תהליכון בודד — התשובה היא KLT."
+        },
+        {
+          "trapHe": "שימוש ב-if במקום while סביב wait() במוניטור Mesa",
+          "howToSpotHe": "בסמנטיקת Mesa (Java/Pthreads) תהליכון אחר עלול 'לגנוב' את התנאי לפני שהמוער חוזר לרוץ — לכן חובה while!"
+        },
+        {
+          "trapHe": "בלבול בין סדר down(mutex) ו-down(empty) ביצרן-צרכן",
+          "howToSpotHe": "אם נועלים קודם mutex ורק אחר כך empty/full — מקבלים Deadlock מיידי כשהבאפר מלא/ריק!"
+        },
+        {
+          "trapHe": "מחשבה ש-Round-Robin ממזער זמן סבב ממוצע",
+          "howToSpotHe": "SRTN/SJF ממזערים זמן סבב ממוצע; RR ממזער זמן תגובה אינטראקטיבי, ועם קוונטום גדול מאוד הופך ל-FCFS."
+        }
+      ]
+    },
+    {
+      "chapter": 3,
+      "titleHe": "מלכודות בוחן — פרק 3 (זיכרון וירטואלי, TLB, EAT ו-WSClock)",
+      "traps": [
+        {
+          "trapHe": "שכחה לכלול את זמן ה-TLB גם במקרה של TLB Miss בנוסחת EAT",
+          "howToSpotHe": "החומרה תמיד בודקת קודם ב-TLB (זמן ε), ולכן ε מופיע גם בפגיעה וגם בהחטאה!"
+        },
+        {
+          "trapHe": "חשיבה שהגדלת מספר המסגרות תמיד מקטינה פסיקות דף",
+          "howToSpotHe": "אנומליית בלאדי! רק אלגוריתמי מחסנית (LRU, OPT) חסינים; FIFO ו-Second Chance עלולים להגדיל פסיקות דף."
+        },
+        {
+          "trapHe": "בלבול בין Offset ל-VPN בתרגום כתובות",
+          "howToSpotHe": "ה-Offset לעולם אינו משתנה בתרגום! אם גודל הדף 4KB = 2^12, ה-12 ביטים התחתונים מועתקים כמו שהם."
+        },
+        {
+          "trapHe": "פינוי מיידי של דף מלוכלך (M=1) ב-WSClock",
+          "howToSpotHe": "ב-WSClock אם R=0, גיל > τ, אבל M=1: מתזמנים כתיבה ברקע וממשיכים לחפש דף נקי (M=0) לפינוי מיידי!"
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "titleHe": "מלכודות בוחן — פרק 4 (מערכות קבצים, I-Node וקישורים)",
+      "traps": [
+        {
+          "trapHe": "מחשבה ששם הקובץ שמור בתוך ה-I-Node",
+          "howToSpotHe": "שם הקובץ שמור אך ורק ברשומת הספרייה (Directory Entry) שממפה שם -> מספר I-Node!"
+        },
+        {
+          "trapHe": "שכחה ש-open() יקרה יותר מ-read() ישיר בגלל פיענוח נתיב רב-רמתי",
+          "howToSpotHe": "בפתיחת /a/b/c/file נדרשות קריאות דיסק לכל ספרייה ולכל I-Node בדרך — לכן open() היא לרוב הפעולה היקרה ביותר."
+        },
+        {
+          "trapHe": "בלבול ב-Offset אחרי fork() מול שתי קריאות open() נפרדות",
+          "howToSpotHe": "ה-Offset שמור ב-SFT! ב-fork()/dup() חולקים רשומת SFT (אותו Offset); בשתי open() נפרדות יש שתי רשומות SFT נפרדות."
+        },
+        {
+          "trapHe": "טעות ביחידות בחישוב גודל קובץ מקסימלי ב-I-Node",
+          "howToSpotHe": "חשבו קודם כמה מצביעים נכנסים בבלוק (K = B/P), ואז: Direct + K + K^2 + K^3 בלוקים, ובסוף הכפילו בגודל הבלוק B!"
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "titleHe": "מלכודות בוחן — פרק 5 (קלט/פלט, DMA, דיסקים, RAID ו-SSD)",
+      "traps": [
+        {
+          "trapHe": "מחשבה ש-DMA שולח פסיקה על כל בייט או מילה",
+          "howToSpotHe": "DMA מעביר בלוק שלם בעזרת Cycle Stealing ושולח פסיקה אחת בודדת בסיום כל הבלוק!"
+        },
+        {
+          "trapHe": "בלבול בין SCAN ל-LOOK באלגוריתמי זרוע הדיסק",
+          "howToSpotHe": "SCAN נוסעת עד הצילינדר הקיצוני של הדיסק (0 או MAX) גם אם אין שם בקשה; LOOK הופכת כיוון בבקשה האחרונה."
+        },
+        {
+          "trapHe": "בלבול בין צוואר הבקבוק של RAID 4 ליתרון של RAID 5",
+          "howToSpotHe": "ב-RAID 4 כל כתיבה נתקעת בדיסק Parity יחיד; ב-RAID 5 ה-Parity מפוזר בין כל הדיסקים (נפח N-1)."
+        },
+        {
+          "trapHe": "התעלמות מפער יחידת הכתיבה/מחיקה ב-SSD",
+          "howToSpotHe": "ב-SSD כותבים ברמת Page אך מוחקים רק ברמת Block שלם — לכן חייבים FTL, Garbage Collection ו-TRIM."
+        }
+      ]
+    },
+    {
+      "chapter": 6,
+      "titleHe": "מלכודות בוחן — פרק 6 (קיפאון, RAG ואלגוריתם הבנקאי)",
+      "traps": [
+        {
+          "trapHe": "קביעה שמעגל בגרף RAG תמיד מעיד על קיפאון",
+          "howToSpotHe": "בדקו מופעים! מופע יחיד לכל משאב -> מעגל הכרחי ומספיק; ריבוי מופעים -> מעגל הכרחי אך לא מספיק!"
+        },
+        {
+          "trapHe": "הנחה שמצב לא-בטוח (Unsafe) הוא בהכרח Deadlock",
+          "howToSpotHe": "כל Deadlock הוא Unsafe, אבל ממצב Unsafe התהליכים עדיין יכולים לסיים אם לא יבקשו את כל ה-Max שלהם."
+        },
+        {
+          "trapHe": "בלבול בין מטריצת Need בבנקאי לבין מטריצת R בזיהוי קיפאון",
+          "howToSpotHe": "הבנקאי (6.5) משתמש ב-Need = Max - Allocation; זיהוי קיפאון (6.4) משתמש בבקשות הנוכחיות R בלבד!"
+        },
+        {
+          "trapHe": "מחשבה ש-Livelock הוא מצב חסום (Blocked)",
+          "howToSpotHe": "ב-Livelock התהליכים רצים וצורכים CPU תוך שינוי מצב חוזר ללא התקדמות; נפתר ב-Random Backoff."
+        }
+      ]
+    },
+    {
+      "chapter": 7,
+      "titleHe": "מלכודות בוחן — פרק 7 (וירטואליזציה, EPT, LHP וקונטיינרים)",
+      "traps": [
+        {
+          "trapHe": "בלבול בין תנאי פופק-גולדברג: רגישות ⊆ חסויות (ולא להפך!)",
+          "howToSpotHe": "כל פקודה רגישה חייבת להיות חסויה כדי שתקפיץ TRAP ב-Ring > 0; ב-x86 ישנה POPF הייתה רגישה ולא חסויה."
+        },
+        {
+          "trapHe": "טעות בחישוב גישות זיכרון בהחטאת TLB עם EPT דו-ממדי",
+          "howToSpotHe": "עם L רמות באורח ו-H במארח: (L+1)(H+1)-1 גישות טבלה (ל-4×4 זה 24, לא 8 ולא 16!)."
+        },
+        {
+          "trapHe": "מחשבה ש-Balloon Driver גוזל זיכרון בכוח בלי שהאורח ידע",
+          "howToSpotHe": "להפך! הבלון רץ בתוך האורח כדי שהאורח עצמו יבחר אילו דפים קרים לפנות (Double Paging נמנע)."
+        },
+        {
+          "trapHe": "בלבול בין Namespaces ל-cgroups במכולות Docker",
+          "howToSpotHe": "Namespaces קובעים ראות ובידוד (מה רואים); cgroups קובעים תקרות משאבים (כמה CPU/RAM צורכים)."
+        }
+      ]
+    },
+    {
+      "chapter": 8,
+      "titleHe": "מלכודות בוחן — פרק 8 (ריבוי ליבות, MESI, False Sharing ו-MCS)",
+      "traps": [
+        {
+          "trapHe": "חשיבה ש-False Sharing קורה רק כששני תהליכונים נוגעים באותו משתנה",
+          "howToSpotHe": "ב-False Sharing המשתנים שונים לגמרי (x ו-y), אך יושבים באותה שורת מטמון של 64B! הפתרון: Padding."
+        },
+        {
+          "trapHe": "התעלמות מעומס האפיק של מנעול TAS לעומת TTAS ו-MCS",
+          "howToSpotHe": "TAS משדר BusRdX בכל איטרציה; TTAS קורא במצב Shared בשקט; MCS מבטל גם את Thundering Herd בשחרור."
+        },
+        {
+          "trapHe": "חסימת פסיקות כפתרון מניעה הדדית במעבד מרובה ליבות",
+          "howToSpotHe": "חסימת פסיקות (cli) משפיעה רק על הליבה המקומית — ליבה אחרת עדיין יכולה להיכנס לקטע הקריטי!"
+        },
+        {
+          "trapHe": "בלבול בין Gang Scheduling ל-Space Sharing",
+          "howToSpotHe": "Gang מתזמן יחד קבוצת תהליכונים מתקשרים באותה פרוסת זמן כדי שלא ימתינו להודעות מתהליכון ישן."
+        }
+      ]
+    },
+    {
+      "chapter": 9,
+      "titleHe": "מלכודות בוחן — פרק 9 (אבטחה, SETUID, ACL ו-Capabilities)",
+      "traps": [
+        {
+          "trapHe": "בלבול בין עמודות (ACL) לשורות (Capability Lists) במטריצת הגישה",
+          "howToSpotHe": "ACL = עמודה (צמודה לקובץ, ביטול גישה קל); Capability = שורה (צמודה לתהליך, האצלה קלה)."
+        },
+        {
+          "trapHe": "חשיבה ש-SETUID משנה את ה-Real UID של התהליך",
+          "howToSpotHe": "SETUID משנה רק את ה-Effective UID (EUID) לבעלי הקובץ; ה-Real UID נשאר המשתמש שהריץ."
+        },
+        {
+          "trapHe": "אי-זיהוי שורש התקפת Confused Deputy",
+          "howToSpotHe": "התקפת הסגן המבולבל נובעת מ-Ambient Authority (ACL); Capabilities פותרים אותה כי נדרש אסימון מפורש לכל אובייקט."
+        },
+        {
+          "trapHe": "מחשבה ש-UNIX משתמשת רק ב-ACL",
+          "howToSpotHe": "UNIX משלבת: בודקת ACL (rwx) ברגע open(), ואז מחזירה File Descriptor שהוא למעשה Capability מוגן קרנל!"
+        }
+      ]
+    },
+    {
+      "chapter": 10,
+      "titleHe": "מלכודות בוחן — פרק 10 (לינוקס, xv6, Pouch ו-Docker)",
+      "traps": [
+        {
+          "trapHe": "שכחה מדוע fork() ב-xv6 מחזיר 0 אצל הבן",
+          "howToSpotHe": "sys_fork() מעתיק את ה-trapframe של האב ומציב מפורשות np->tf->eax = 0 לפני החזרה דרך forkret -> trapret."
+        },
+        {
+          "trapHe": "אי-הבנה מדוע scheduler() ו-forkret() מתאמים סביב ptable.lock",
+          "howToSpotHe": "המתזמן רוכש ptable.lock לפני swtch(); תהליך חדש משחרר אותו ב-forkret() כדי למנוע קיפאון או מרוץ בין ליבות."
+        },
+        {
+          "trapHe": "בלבול במתזמן CFS: מי נבחר לרוץ בעץ האדום-שחור?",
+          "howToSpotHe": "תמיד הצומת השמאלי ביותר — התהליך עם ה-vruntime הנמוך ביותר (רץ הכי מעט עד כה)."
+        },
+        {
+          "trapHe": "מחשבה שכתיבה בקונטיינר Docker משנה את ה-Image המקורי",
+          "howToSpotHe": "ב-OverlayFS שכבת ה-LowerDir היא Read-Only; כל כתיבה מבצעת Copy-Up אל UpperDir הפרטי של המכולה."
+        }
+      ]
+    }
+  ],
+  "crossChapterConceptGraph": [
+    {
+      "from": "1.3",
+      "to": "7.4",
+      "relationHe": "מצב משתמש/גרעין (PSW Mode Bit) מתרחב בחומרה ל-VMX Non-Root / Root ב-Intel VT-x"
+    },
+    {
+      "from": "1.6",
+      "to": "7.4",
+      "relationHe": "מנגנון ה-TRAP בקריאת מערכת מקביל למנגנון ה-VM Exit אל ההיפרווייזור"
+    },
+    {
+      "from": "1.6",
+      "to": "10.4",
+      "relationHe": "11 שלבי קריאת מערכת ממומשים בפועל ב-xv6 דרך usys.S, trap.c ו-sysproc.c"
+    },
+    {
+      "from": "2.1",
+      "to": "10.3",
+      "relationHe": "טבלת ה-PCB ומצבי התהליך ממומשים ב-xv6 כ-struct proc ומערך ptable + swtch.S"
+    },
+    {
+      "from": "2.2",
+      "to": "8.1.4",
+      "relationHe": "תהליכוני גרעין (KLT) הם הבסיס למקביליות אמיתית ותזמון Gang Scheduling בריבוי ליבות"
+    },
+    {
+      "from": "2.3",
+      "to": "7.8",
+      "relationHe": "מנעולי Spinlock מפרק 2 יוצרים את בעיית Lock-Holder Preemption (LHP) במכונות וירטואליות"
+    },
+    {
+      "from": "2.3",
+      "to": "8.1.3",
+      "relationHe": "מנעולי TSL/CAS מתפתחים בריבוי ליבות ל-TTAS ו-MCS כדי למנוע סתימת אפיק Snooping"
+    },
+    {
+      "from": "2.4",
+      "to": "10.6",
+      "relationHe": "עקרונות תזמון הוגן ו-Aging מתממשים בלינוקס המודרני בעץ האדום-שחור של CFS (vruntime)"
+    },
+    {
+      "from": "3.2",
+      "to": "7.6",
+      "relationHe": "דפדוף חד-שכבתי (VA->PA) הופך בווירטואליזציה לדפדוף דו-ממדי GVA->GPA->HPA (EPT)"
+    },
+    {
+      "from": "3.2",
+      "to": "10.7",
+      "relationHe": "עקרון Copy-on-Write ב-fork() חוזר ב-KSM (פרק 7) ובמנגנון Copy-Up של OverlayFS ב-Docker"
+    },
+    {
+      "from": "3.4",
+      "to": "7.6",
+      "relationHe": "אלגוריתמי פינוי דפים (WSClock) מופעלים בתוך האורח דרך Balloon Driver למניעת Double Paging"
+    },
+    {
+      "from": "4.2",
+      "to": "10.6",
+      "relationHe": "מבנה ה-I-Node והספריות משמש בפענוח נתיבים namex() בתוך Mount Namespace ב-Pouch"
+    },
+    {
+      "from": "4.3",
+      "to": "9.2.3",
+      "relationHe": "מתאר הקובץ (File Descriptor) ב-UNIX משלב בדיקת ACL ב-open() עם Capability בקריאה/כתיבה"
+    },
+    {
+      "from": "5.1",
+      "to": "7.7",
+      "relationHe": "בקר DMA והפרדת חומרה מתפתחים בווירטואליזציה ל-VirtIO, IOMMU ו-SR-IOV"
+    },
+    {
+      "from": "6.2",
+      "to": "2.5",
+      "relationHe": "ארבעת תנאי קופמן מוסברים ישירות על בעיית 5 הפילוסופים הסועדים (שבירת מעגל אסימטרית)"
+    },
+    {
+      "from": "6.5",
+      "to": "6.4",
+      "relationHe": "אלגוריתם הבנקאי (Need <= Work) חולק מבנה אלגוריתמי עם זיהוי קיפאון (R <= A)"
+    },
+    {
+      "from": "7.10",
+      "to": "10.5",
+      "relationHe": "תיאוריית Namespaces ו-cgroups בפרק 7 ממומשת בקוד C אמיתי בממ\"נים 12–13 של Pouch ב-xv6"
+    },
+    {
+      "from": "9.2.1",
+      "to": "9.2.3",
+      "relationHe": "חיתוך מטריצת הגישה לעמודות (ACL) לעומת שורות (Capabilities) קובע עמידות מול Confused Deputy"
+    }
+  ]
+}

@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>OpenU Quest v10 — מרכז ביקורת הארכיטקטורה וגשר הריצה המאוחד</title>
+  <style>
+    :root {
+      --bg: #f1f5f9; --surface: #ffffff; --soft: #f8fafc; --text: #0f172a;
+      --muted: #475569; --border: #e2e8f0; --primary: #2563eb; --primary-d: #1d4ed8;
+      --ok: #16a34a; --warn: #d97706; --crit: #dc2626; --purple: #7c3aed;
+    }
+    body.dark {
+      --bg: #0b1120; --surface: #1e293b; --soft: #0f172a; --text: #f8fafc;
+      --muted: #94a3b8; --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; background: var(--bg); color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      overflow-x: hidden;
+    }
+    .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+    .white-viz-surface {
+      background-color: #ffffff !important; color: #0f172a !important;
+      border: 1px solid #e2e8f0; border-radius: 16px; padding: 14px;
+    }
+    header {
+      position: sticky; top: 0; z-index: 40; background: var(--surface);
+      border-bottom: 1px solid var(--border); padding: 12px 14px;
+    }
+    .header-in {
+      max-width: 1060px; margin: 0 auto; display: flex; align-items: center;
+      justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .title-grp { display: flex; align-items: center; gap: 10px; }
+    .logo {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #059669); color: #ffffff;
+      display: grid; place-items: center; font-weight: 900; box-shadow: 0 4px 0 #1e40af;
+    }
+    main { max-width: 1060px; margin: 0 auto; padding: 14px 12px 48px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+    @media (max-width: 720px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px; box-shadow: 0 6px 18px rgba(15,23,42,0.05);
+    }
+    .kpi-v { font-size: 1.4rem; font-weight: 900; }
+    .kpi-l { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 16px; margin-bottom: 14px;
+      box-shadow: 0 6px 20px rgba(15,23,42,0.05);
+    }
+    .two-col { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; }
+    @media (max-width: 820px) { .two-col { grid-template-columns: 1fr; } }
+    .btn {
+      min-height: 44px; padding: 10px 14px; border: none; border-radius: 13px;
+      font-weight: 800; font-size: 0.88rem; cursor: pointer; color: #ffffff;
+      background: var(--primary); box-shadow: 0 4px 0 var(--primary-d);
+    }
+    .btn:active { transform: translateY(2px); }
+    .btn.ok { background: var(--ok); box-shadow: 0 4px 0 #15803d; }
+    .btn.purple { background: var(--purple); box-shadow: 0 4px 0 #5b21b6; }
+    .btn.ghost { background: var(--soft); color: var(--text); border: 1.5px solid var(--border); box-shadow: 0 3px 0 var(--border); }
+    .finding {
+      padding: 12px; border-radius: 13px; border: 1px solid var(--border);
+      background: var(--soft); margin-bottom: 8px; border-right: 5px solid var(--primary);
+    }
+    .finding.CRITICAL { border-right-color: var(--crit); }
+    .finding.HIGH { border-right-color: var(--warn); }
+    .finding.MEDIUM { border-right-color: var(--primary); }
+    .pill {
+      display: inline-block; padding: 3px 9px; border-radius: 999px;
+      font-size: 0.75rem; font-weight: 800; background: #e0e7ff; color: #3730a3;
+    }
+    .pill.crit { background: #fee2e2; color: #991b1b; }
+    .pill.high { background: #fef3c7; color: #92400e; }
+    .pill.ok { background: #dcfce7; color: #166534; }
+    .course-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
+    .course-box {
+      padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--soft); font-size: 0.85rem;
+    }
+    pre {
+      background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 12px;
+      overflow-x: auto; font-size: 0.78rem; direction: ltr; margin: 8px 0 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-in">
+      <div class="title-grp">
+        <div class="logo">v10</div>
+        <div>
+          <div style="font-weight:900;font-size:1.05rem;">מרכז ביקורת ארכיטקטורה וגשר ריצה — גל 10</div>
+          <div style="font-size:0.8rem;color:var(--muted);">בדיקת עומק אמפירית של <span class="ltr">v9_Modular_WWW_Dist</span> ואימות חוזי 8 הסוכנים</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button id="motionBtn" class="btn ghost" style="min-height:38px;padding:6px 10px;">תנועה רגילה</button>
+        <button id="themeBtn" class="btn ghost" style="min-height:38px;padding:6px 10px;">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-l">נפח <span class="ltr">v9 www/</span> לא דחוס</div>
+        <div class="kpi-v" id="kTotalMb">21.88 MB</div>
+        <div class="kpi-l" id="kTotalFiles">30 קבצים</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-l">טעינה ראשונית נמדדת</div>
+        <div class="kpi-v" style="color:var(--warn);" id="kPrecache">1,682.5 KB</div>
+        <div class="kpi-l">יעד גל 10: מתחת ל-<span class="ltr">500 KB</span></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-l">שערי אבטחה ו-<span class="ltr">API</span></div>
+        <div class="kpi-v" style="color:var(--ok);">100% תקין</div>
+        <div class="kpi-l">0 <span class="ltr">eval()</span> · 0 <span class="ltr">gemini-2.5</span> · 0 מודל מקומי</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-l">קטלוג קורסים קנוני</div>
+        <div class="kpi-v" id="kCourses">7 / 9</div>
+        <div class="kpi-l">להשלמה: <span class="ltr">20440, 20582</span></div>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <div class="card">
+        <h2 style="margin:0 0 6px;font-size:1.05rem;">📊 השוואת גדלי חבילות (<span class="ltr">v9.0</span> מול יעד <span class="ltr">v10 Lean</span>)</h2>
+        <p style="margin:0 0 10px;font-size:0.84rem;color:var(--muted);">הצגת רכיבי המפתח שנמדדו בחבילת הייצור של גל 9 והיעד הרזה לגל 10.</p>
+        <div id="sizeChart" class="white-viz-surface"></div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 6px;font-size:1.05rem;">🚨 ממצאים אמפיריים מתוך <span class="ltr">v9_Modular_WWW_Dist</span></h2>
+        <p style="margin:0 0 10px;font-size:0.84rem;color:var(--muted);">הופקו אוטומטית על ידי <span class="ltr">w10_09_wave10_ci_verifier.py</span>.</p>
+        <div id="findingsList"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin:0 0 6px;font-size:1.05rem;">🔌 מעבדת בדיקה חיה — <span class="ltr">window.OpenU.Wave10.RuntimeBridge</span></h2>
+      <p style="margin:0 0 10px;font-size:0.84rem;color:var(--muted);">בדיקת גישור שמות, <span class="ltr">Sticky EventBus Replay</span>, מנגנון <span class="ltr">Circuit Breaker</span> ואימות <span class="ltr">QuestionV10</span>.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <button id="testBridgeBtn" class="btn ok">⚡ הרץ בדיקת גשר ו-EventBus</button>
+        <button id="testQuestionBtn" class="btn purple">✅ בדוק סכימת QuestionV10</button>
+        <button id="exportAuditBtn" class="btn">📋 הצג JSON מלא</button>
+      </div>
+      <pre id="bridgeLog">לחץ על אחד מכפתורי הבדיקה להרצת סימולציית Runtime Bridge חיה...</pre>
+    </div>
+
+    <div class="card">
+      <h2 style="margin:0 0 10px;font-size:1.05rem;">📚 קטלוג 9 הקורסים הקנוני בגל 10 (חבילות <span class="ltr">On-Demand</span>)</h2>
+      <div id="courseGrid" class="course-grid"></div>
+    </div>
+  </main>
+
+  <script>
+/**
+ * OpenU Quest Wave 10 — Agent 09: Unified Cross-Agent Runtime Bridge & Resilience Layer
+ * File: w10_09_unified_wave10_runtime_bridge.module.js
+ * Namespace: window.OpenU.Wave10.RuntimeBridge
+ *
+ * Zero-collision glue layer that connects all 8 Wave 10 agents (and Wave 8/9 modules):
+ *   1. Unified Replayable EventBus (buffers sticky events emitted before lazy chunks load)
+ *   2. Canonical Namespace Alias Resolver (fixes v8/v9 drift: SettingsHub <-> SettingsAndModesHub, etc.)
+ *   3. Zero-Crash Circuit Breaker & Error Boundary (safeInvoke eliminates silent stub crashes)
+ *   4. Cross-Agent Pipeline Wiring:
+ *      - Agent 01 (Lazy Chunk Loader) <-> Agent 07 (9-Course On-Demand Packs)
+ *      - Agent 02 (QuestionV10) <-> Agent 04 (FSRS-6 & Active Discovery) <-> Agent 06 (Hardened DB/Ghost Duels)
+ *      - Agent 03 (Opus Audio Ducking) <-> Agent 05 (Tap-to-Code POSIX/xv6) <-> Agent 08 (Opt-In Cloud AI Proxy)
+ *   5. Built-in Accessibility (prefers-reduced-motion), RTL/BiDi Isolation, and Storage Quota Watchdog
+ *
+ * Lean footprint: < 16 KB uncompressed, 0 external dependencies, 0 eval(), 100% offline-safe.
+ */
+(function (global) {
+  'use strict';
+
+  const OpenU = (global.OpenU = global.OpenU || {});
+  OpenU.Wave8 = OpenU.Wave8 || {};
+  OpenU.Wave9 = OpenU.Wave9 || {};
+  OpenU.Wave10 = OpenU.Wave10 || {};
+
+  // Canonical namespace aliases resolving Wave 8/9 drift without breaking any agent
+  const NAMESPACE_ALIASES = {
+    SettingsHub: ['Wave10.SettingsHub', 'Wave9.SettingsAndModesHub', 'Wave9.SettingsHub'],
+    SpeechFlow: ['Wave10.SpeechFlow', 'Wave9.DialogueFlowAndPronunciation', 'Wave9.SpeechFlowFormatter'],
+    AudioPlayer: ['Wave10.OpusAudioPlayer', 'Wave9.StudioAudioAndVoices10x', 'Wave8.AudioVoiceAndMusic'],
+    FsrsEngine: ['Wave10.FSRS6', 'Wave8.PedagogyAndQuestions'],
+    DatabaseSync: ['Wave10.Databases', 'Wave8.Databases', 'OfflineDB'],
+    LazyLoader: ['Wave10.LazyChunkLoader'],
+    TapToCode: ['Wave10.TapToCodeLabs'],
+    CourseCatalog: ['Wave10.Canonical9Courses'],
+    CloudAiProxy: ['Wave10.OptInCloudAIProxy'],
+    QuestionGate: ['Wave10.QuestionV10Engine', 'Wave9.RuntimeBugfixAndMCQPatch']
+  };
+
+  // Canonical 9-Course Registry (Wave 10 verified OpenU course numbers)
+  const CANONICAL_9_COURSES = [
+    { courseId: '20594', titleHe: 'מערכות הפעלה', packType: 'flagship', chapters: 10, subchapters: 61 },
+    { courseId: '20109', titleHe: 'אלגברה לינארית 1', packType: 'on_demand', chapters: 6, subchapters: 24 },
+    { courseId: '20440', titleHe: 'מודלים חישוביים', packType: 'on_demand', chapters: 7, subchapters: 28 },
+    { courseId: '20474', titleHe: 'מבני נתונים ומבוא לאלגוריתמים', packType: 'on_demand', chapters: 8, subchapters: 32 },
+    { courseId: '20551', titleHe: 'מבוא לבינה מלאכותית', packType: 'on_demand', chapters: 7, subchapters: 28 },
+    { courseId: '20582', titleHe: 'רשתות תקשורת מחשבים', packType: 'on_demand', chapters: 7, subchapters: 28 },
+    { courseId: '20905', titleHe: 'שפות תכנות', packType: 'on_demand', chapters: 6, subchapters: 24 },
+    { courseId: '20906', titleHe: 'תכנות מונחה עצמים מתקדם', packType: 'on_demand', chapters: 6, subchapters: 24 },
+    { courseId: '20940', titleHe: 'מבוא לאבטחת המרחב המקוון', altId: '20609', packType: 'on_demand', chapters: 6, subchapters: 24 }
+  ];
+
+  // Sticky events replayed to late-loading lazy chunks
+  const STICKY_EVENTS = new Set(['settings:changed', 'course:selected', 'audio:ducking', 'accessibility:motion']);
+
+  class ReplayableEventBus {
+    constructor() {
+      this._listeners = new Map();
+      this._stickyState = new Map();
+      this._history = [];
+    }
+
+    on(event, fn, { replaySticky = true } = {}) {
+      if (typeof fn !== 'function') return () => {};
+      if (!this._listeners.has(event)) this._listeners.set(event, new Set());
+      this._listeners.get(event).add(fn);
+      if (replaySticky && this._stickyState.has(event)) {
+        try { fn(this._stickyState.get(event)); } catch (_) {}
+      }
+      return () => this.off(event, fn);
+    }
+
+    off(event, fn) {
+      const set = this._listeners.get(event);
+      if (set) set.delete(fn);
+    }
+
+    emit(event, payload) {
+      const evtRecord = { event, payload, ts: Date.now() };
+      this._history.push(evtRecord);
+      if (this._history.length > 100) this._history.shift();
+      if (STICKY_EVENTS.has(event)) {
+        this._stickyState.set(event, payload);
+      }
+      const set = this._listeners.get(event);
+      if (!set) return 0;
+      let delivered = 0;
+      for (const fn of Array.from(set)) {
+        try {
+          fn(payload);
+          delivered += 1;
+        } catch (_) {}
+      }
+      return delivered;
+    }
+
+    getRecentHistory(limit = 20) {
+      return this._history.slice(-limit);
+    }
+  }
+
+  class Wave10RuntimeBridge {
+    constructor() {
+      this.version = '10.0.0';
+      this.agentId = 'w10_09';
+      this.bus = new ReplayableEventBus();
+      this._registry = new Map();
+      this._errors = [];
+      this._circuitBreakers = new Map();
+      this._reducedMotion = false;
+      this._initialized = false;
+      this._errorHandler = null;
+      this._rejectionHandler = null;
+
+      // Upgrade global EventBus seamlessly while preserving any existing listeners
+      if (!OpenU.EventBus || typeof OpenU.EventBus.getRecentHistory !== 'function') {
+        OpenU.EventBus = this.bus;
+      }
+    }
+
+    init(options = {}) {
+      if (this._initialized) return this.getHealthReport();
+      this._detectReducedMotion();
+      this._installErrorBoundary();
+      this._wireCrossAgentPipelines();
+      this._initialized = true;
+      if (options.defaultCourseId) {
+        this.bus.emit('course:selected', { courseId: options.defaultCourseId });
+      }
+      return this.getHealthReport();
+    }
+
+    _detectReducedMotion() {
+      try {
+        if (typeof global.matchMedia === 'function') {
+          const mq = global.matchMedia('(prefers-reduced-motion: reduce)');
+          this._reducedMotion = Boolean(mq.matches);
+          this.bus.emit('accessibility:motion', { reducedMotion: this._reducedMotion });
+        }
+      } catch (_) {}
+    }
+
+    setReducedMotion(enabled) {
+      this._reducedMotion = Boolean(enabled);
+      this.bus.emit('accessibility:motion', { reducedMotion: this._reducedMotion });
+      return this._reducedMotion;
+    }
+
+    _installErrorBoundary() {
+      if (typeof global.addEventListener !== 'function') return;
+      this._errorHandler = (ev) => {
+        this._recordError('window.error', ev && ev.message ? ev.message : 'Unknown runtime error');
+      };
+      this._rejectionHandler = (ev) => {
+        const msg = ev && ev.reason ? (ev.reason.message || String(ev.reason)) : 'Unhandled promise rejection';
+        this._recordError('unhandledrejection', msg);
+      };
+      global.addEventListener('error', this._errorHandler);
+      global.addEventListener('unhandledrejection', this._rejectionHandler);
+    }
+
+    _recordError(source, message) {
+      const entry = { source, message: String(message).slice(0, 300), ts: Date.now() };
+      this._errors.push(entry);
+      if (this._errors.length > 50) this._errors.shift();
+      this.bus.emit('bridge:error', entry);
+    }
+
+    registerModule(canonicalName, moduleRef, meta = {}) {
+      if (!canonicalName || !moduleRef) return false;
+      this._registry.set(canonicalName, {
+        name: canonicalName,
+        ref: moduleRef,
+        version: moduleRef.version || meta.version || '10.0.0',
+        agentId: moduleRef.agentId || meta.agentId || 'unknown',
+        registeredAt: Date.now()
+      });
+      this._circuitBreakers.set(canonicalName, { failures: 0, openUntil: 0 });
+      this.bus.emit('bridge:module_registered', { name: canonicalName, version: moduleRef.version || '10.0.0' });
+      return true;
+    }
+
+    resolveModule(canonicalName) {
+      if (this._registry.has(canonicalName)) {
+        return this._registry.get(canonicalName).ref;
+      }
+      const paths = NAMESPACE_ALIASES[canonicalName] || [`Wave10.${canonicalName}`, `Wave9.${canonicalName}`, `Wave8.${canonicalName}`];
+      for (const path of paths) {
+        const parts = path.split('.');
+        let cur = OpenU;
+        for (const p of parts) {
+          cur = cur && cur[p] ? cur[p] : null;
+        }
+        if (cur) return cur;
+      }
+      return null;
+    }
+
+    /**
+     * Circuit-breaker protected cross-module invocation.
+     * Prevents silent stub crashes when a lazy chunk is not yet loaded or throws.
+     */
+    async safeInvoke(canonicalName, methodName, args = [], fallbackValue = null) {
+      const cb = this._circuitBreakers.get(canonicalName) || { failures: 0, openUntil: 0 };
+      if (cb.openUntil > Date.now()) {
+        return { ok: false, skippedByCircuitBreaker: true, value: fallbackValue };
+      }
+
+      const mod = this.resolveModule(canonicalName);
+      if (!mod || typeof mod[methodName] !== 'function') {
+        return { ok: false, missingModuleOrMethod: true, target: `${canonicalName}.${methodName}`, value: fallbackValue };
+      }
+
+      try {
+        const result = await mod[methodName](...(Array.isArray(args) ? args : [args]));
+        cb.failures = 0;
+        this._circuitBreakers.set(canonicalName, cb);
+        return { ok: true, value: result };
+      } catch (err) {
+        cb.failures += 1;
+        if (cb.failures >= 3) {
+          cb.openUntil = Date.now() + 15000; // 15s cooldown
+        }
+        this._circuitBreakers.set(canonicalName, cb);
+        this._recordError(`${canonicalName}.${methodName}`, err && err.message ? err.message : String(err));
+        return { ok: false, error: err && err.message ? err.message : String(err), value: fallbackValue };
+      }
+    }
+
+    _wireCrossAgentPipelines() {
+      // 1. Speech/Narration automatically triggers Audio Ducking (20%) on Agent 03
+      this.bus.on('character:speak', (payload) => {
+        this.safeInvoke('AudioPlayer', 'setDucking', [true, 0.2]);
+        this.bus.emit('audio:ducking', { active: true, level: 0.2, character: payload && payload.character });
+      });
+
+      // 2. Tap-to-Code completion awards XP cleanly through Agent 06 DatabaseSync
+      this.bus.on('lab:code_completed', (payload) => {
+        if (!payload || !payload.challengeId) return;
+        this.safeInvoke('DatabaseSync', 'grantExternalXp', [{
+          xp: payload.xp || 65,
+          bits: payload.bits || 15,
+          actionKey: `lab:${payload.challengeId}`,
+          reason: 'TAP_TO_CODE_LAB'
+        }]);
+      });
+
+      // 3. Active Discovery micro-prediction feeds FSRS-6 & DatabaseSync
+      this.bus.on('discovery:predicted', (payload) => {
+        if (!payload || !payload.conceptId) return;
+        this.safeInvoke('FsrsEngine', 'recordReview', [payload]);
+        this.safeInvoke('DatabaseSync', 'grantExternalXp', [{
+          xp: payload.isCorrect ? 20 : 10,
+          bits: 5,
+          actionKey: `disc:${payload.conceptId}`,
+          reason: 'ACTIVE_DISCOVERY'
+        }]);
+      });
+    }
+
+    /**
+     * Validates a single question against the canonical QuestionV10 contract.
+     */
+    validateQuestionV10(q) {
+      const errors = [];
+      if (!q || typeof q !== 'object') return { valid: false, errors: ['Question must be an object'] };
+      if (!q.qId && !q.id) errors.push('Missing qId/id');
+      if (!q.promptHtml && !q.prompt) errors.push('Missing promptHtml/prompt');
+      const qType = q.type || 'mcq_animated';
+      if (qType === 'mcq_animated' || qType === 'mcq_exam_synthesis') {
+        if (!Array.isArray(q.options) || q.options.length < 2) {
+          errors.push('MCQ must have options[] with at least 2 items');
+        } else {
+          const correctCount = q.options.filter((o) => o && (o.isCorrect === true || o.correct === true)).length;
+          if (correctCount !== 1 && typeof q.correctIndex !== 'number') {
+            errors.push('MCQ must designate exactly 1 correct option');
+          }
+        }
+      }
+      return { valid: errors.length === 0, errors };
+    }
+
+    /**
+     * BiDi isolation helper for English CS terms, code, and formulas inside Hebrew RTL text.
+     */
+    isolateLtr(token) {
+      const safe = String(token ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+      return `<span dir="ltr" style="unicode-bidi: isolate;">${safe}</span>`;
+    }
+
+    async checkStorageQuota() {
+      try {
+        if (typeof navigator !== 'undefined' && navigator.storage && typeof navigator.storage.estimate === 'function') {
+          const est = await navigator.storage.estimate();
+          const usageMB = Number(((est.usage || 0) / 1024 / 1024).toFixed(2));
+          const quotaMB = Number(((est.quota || 0) / 1024 / 1024).toFixed(2));
+          const pct = quotaMB > 0 ? Math.round((usageMB / quotaMB) * 100) : 0;
+          return { supported: true, usageMB, quotaMB, usedPct: pct, needsEviction: pct >= 80 };
+        }
+      } catch (_) {}
+      return { supported: false, usageMB: 0, quotaMB: 0, usedPct: 0, needsEviction: false };
+    }
+
+    getHealthReport() {
+      const resolved = {};
+      for (const key of Object.keys(NAMESPACE_ALIASES)) {
+        resolved[key] = Boolean(this.resolveModule(key));
+      }
+      return {
+        version: this.version,
+        agentId: this.agentId,
+        initialized: this._initialized,
+        reducedMotion: this._reducedMotion,
+        canonicalCoursesCount: CANONICAL_9_COURSES.length,
+        resolvedModules: resolved,
+        recentErrorsCount: this._errors.length,
+        recentErrors: this._errors.slice(-5),
+        recentEventsCount: this.bus.getRecentHistory(50).length
+      };
+    }
+
+    cleanup() {
+      if (typeof global.removeEventListener === 'function') {
+        if (this._errorHandler) global.removeEventListener('error', this._errorHandler);
+        if (this._rejectionHandler) global.removeEventListener('unhandledrejection', this._rejectionHandler);
+      }
+      this._errorHandler = null;
+      this._rejectionHandler = null;
+      this._initialized = false;
+    }
+  }
+
+  const bridge = new Wave10RuntimeBridge();
+  OpenU.Wave10.RuntimeBridge = bridge;
+  OpenU.Wave10.CANONICAL_9_COURSES = CANONICAL_9_COURSES;
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = {
+      RuntimeBridge: bridge,
+      Wave10RuntimeBridge,
+      ReplayableEventBus,
+      CANONICAL_9_COURSES,
+      NAMESPACE_ALIASES
+    };
+  }
+})(typeof window !== 'undefined' ? window : globalThis);
+
+  </script>
+  <script>
+  (function () {
+    'use strict';
+    const AUDIT = {"schemaVersion": "10.0.0", "verifier": "w10_09_wave10_ci_verifier.py", "auditedAt": "2026-11-19T22:25:10.190334+00:00", "targetDir": "artifacts/file_generation/ttl=63d/intermediate/v9_audit", "summary": {"totalFiles": 30, "totalUncompressedBytes": 22938796, "totalUncompressedMB": 21.88, "largestFile": "data/questions36.json", "largestFileBytes": 4176500, "indexHtmlBytes": 784, "swPrecacheBytes": 1722918, "swPrecacheKB": 1682.5, "coursesFound": ["20109", "20474", "20551", "20594", "20905", "20906", "20940"], "missingCourses": ["20440", "20582"], "namespacesCount": 26, "criticalFindings": 1, "highFindings": 1, "gateStatus": "FAIL"}, "swPrecacheFiles": [{"file": "index.html", "bytes": 784}, {"file": "manifest.json", "bytes": 246}, {"file": "modules/w8_core_bundle.js", "bytes": 1721888}], "findings": [{"severity": "CRITICAL", "gate": "SHELL_ENTRY", "message": "index.html is only 784 bytes — detected as a static placeholder stub rather than a mounted app shell."}, {"severity": "HIGH", "gate": "LEAN_INITIAL_BUDGET", "message": "Initial SW/Shell precache is 1682.5 KB, exceeding the 500 KB Wave 10 Lean budget."}, {"severity": "MEDIUM", "gate": "CANONICAL_9_COURSES", "message": "Missing canonical courses from catalog/assets: 20440, 20582"}], "jsSyntaxErrors": [], "securityIssues": [], "gemini25Hits": [], "localModelHits": [], "contentTermHits": {}, "namespaces": ["AcademicAccuracyAuditor", "AnimatedVideoClipsStudio", "AudioVoiceAndMusic", "CastBubblesAndUnitButtons", "CoreShellAndMap", "Databases", "DialogueFeedPlayer", "DialogueFlowAndPronunciation", "DialoguesCh1to5", "DialoguesCh6to10", "DynamicWorldBackdrop", "FlagshipGamesCh1to5", "FlagshipGamesCh6to10", "InteractiveSimsMaster", "MasterQuestionsBundle", "MicroVideosFactoryV9", "NanoBananaCastStudio", "PathWorldsAndSimPolish", "PedagogyAndQuestions", "PolishedDialoguesBundle", "RuntimeBugfixAndMCQPatch", "SettingsAndModesHub", "SettingsHub", "SmartCurriculumAndExamCoach", "SpeechFlowFormatter", "StudioAudioAndVoices10x"]};
+    const bridge = window.OpenU.Wave10.RuntimeBridge;
+    bridge.init({ defaultCourseId: '20594' });
+
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+    $('kTotalMb').textContent = `${AUDIT.summary.totalUncompressedMB} MB`;
+    $('kTotalFiles').textContent = `${AUDIT.summary.totalFiles} קבצים נבדקו`;
+    $('kPrecache').textContent = `${AUDIT.summary.swPrecacheKB} KB`;
+    $('kCourses').textContent = `${AUDIT.summary.coursesFound.length} / 9`;
+
+    // Render SVG Size Comparison Chart on pure white surface
+    const bars = [
+      { label: 'יעד פתיחה v10', kb: 500, color: '#16a34a' },
+      { label: 'v9 SW Precache', kb: Math.round(AUDIT.summary.swPrecacheKB), color: '#d97706' },
+      { label: 'v9 castAtlas', kb: 2968, color: '#7c3aed' },
+      { label: 'v9 dialogues1-5', kb: 4020, color: '#2563eb' },
+      { label: 'v9 questions36', kb: 4079, color: '#dc2626' }
+    ];
+    const maxKb = 4300;
+    const svgRows = bars.map((b, i) => {
+      const y = 14 + i * 34;
+      const w = Math.max(18, Math.round((b.kb / maxKb) * 230));
+      return `
+        <text x="112" y="${y + 15}" text-anchor="end" font-size="11" font-weight="700" fill="#0f172a">${esc(b.label)}</text>
+        <rect x="120" y="${y}" width="${w}" height="22" rx="6" fill="${b.color}" />
+        <text x="${126 + w}" y="${y + 15}" font-size="11" font-weight="800" fill="#0f172a">${b.kb.toLocaleString('en-US')} KB</text>
+      `;
+    }).join('');
+    $('sizeChart').innerHTML = `<svg viewBox="0 0 430 190" width="100%" style="display:block;max-height:210px;" role="img" aria-label="השוואת גדלי חבילות"><g>${svgRows}</g></svg>`;
+
+    // Render Empirical Findings
+    $('findingsList').innerHTML = AUDIT.findings.map((f) => {
+      const pCls = f.severity === 'CRITICAL' ? 'crit' : (f.severity === 'HIGH' ? 'high' : '');
+      return `<div class="finding ${esc(f.severity)}">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
+          <strong class="ltr">${esc(f.gate)}</strong>
+          <span class="pill ${pCls}">${esc(f.severity)}</span>
+        </div>
+        <div style="font-size:0.86rem;">${esc(f.message)}</div>
+      </div>`;
+    }).join('');
+
+    // Render 9-Course Canonical Grid
+    const foundSet = new Set(AUDIT.summary.coursesFound);
+    $('courseGrid').innerHTML = window.OpenU.Wave10.CANONICAL_9_COURSES.map((c) => {
+      const present = foundSet.has(c.courseId);
+      return `<div class="course-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong class="ltr">${esc(c.courseId)}</strong>
+          <span class="pill ${present ? 'ok' : 'high'}">${present ? 'קיים ב-v9' : 'חדש ב-v10'}</span>
+        </div>
+        <div style="font-weight:800;margin-top:4px;">${esc(c.titleHe)}</div>
+        <div style="font-size:0.76rem;color:var(--muted);margin-top:2px;">${c.chapters} פרקים · ${c.subchapters} תתי-פרקים (${c.packType === 'flagship' ? 'דגל' : 'On-Demand'})</div>
+      </div>`;
+    }).join('');
+
+    // Interactive Bridge Lab
+    $('testBridgeBtn').addEventListener('click', async () => {
+      let stickyCourse = null;
+      bridge.bus.on('course:selected', (p) => { stickyCourse = p.courseId; });
+      const missingRes = await bridge.safeInvoke('AudioPlayer', 'setDucking', [true, 0.2], 'safe_fallback');
+      bridge.registerModule('AudioPlayer', {
+        version: '10.0.0', agentId: 'w10_03',
+        setDucking: (active, level) => ({ ducked: active, level })
+      });
+      const liveRes = await bridge.safeInvoke('AudioPlayer', 'setDucking', [true, 0.2]);
+      $('bridgeLog').textContent = JSON.stringify({
+        stickyReplayCourse: stickyCourse,
+        beforeLoadSafeInvoke: missingRes,
+        afterRegisterSafeInvoke: liveRes,
+        health: bridge.getHealthReport()
+      }, null, 2);
+    });
+
+    $('testQuestionBtn').addEventListener('click', () => {
+      const validQ = bridge.validateQuestionV10({
+        qId: 'q_2_1_1', type: 'mcq_animated',
+        promptHtml: 'מה ההבדל המרכזי בין תהליכונים ברמת המשתמש לבין תהליכונים ברמת הגרעין?',
+        options: [
+          { id: 'a', textHtml: 'ניהול הקרנל מאפשר ריצה מקבילית אמיתית על ריבוי ליבות', isCorrect: true },
+          { id: 'b', textHtml: 'אין ביניהם שום הבדל בתזמון', isCorrect: false }
+        ]
+      });
+      const brokenQ = bridge.validateQuestionV10({ qId: 'q_broken', type: 'mcq_animated', promptHtml: 'שאלה ללא אפשרויות' });
+      $('bridgeLog').textContent = JSON.stringify({ validQuestionCheck: validQ, brokenQuestionCaught: brokenQ }, null, 2);
+    });
+
+    $('exportAuditBtn').addEventListener('click', () => {
+      $('bridgeLog').textContent = JSON.stringify(AUDIT, null, 2);
+    });
+
+    $('themeBtn').addEventListener('click', () => {
+      const dark = document.body.classList.toggle('dark');
+      $('themeBtn').textContent = dark ? '☀️' : '🌙';
+    });
+
+    $('motionBtn').addEventListener('click', () => {
+      const next = !bridge.getHealthReport().reducedMotion;
+      bridge.setReducedMotion(next);
+      $('motionBtn').textContent = next ? 'תנועה מופחתת ✓' : 'תנועה רגילה';
+    });
+  })();
+  </script>
+</body>
+</html>

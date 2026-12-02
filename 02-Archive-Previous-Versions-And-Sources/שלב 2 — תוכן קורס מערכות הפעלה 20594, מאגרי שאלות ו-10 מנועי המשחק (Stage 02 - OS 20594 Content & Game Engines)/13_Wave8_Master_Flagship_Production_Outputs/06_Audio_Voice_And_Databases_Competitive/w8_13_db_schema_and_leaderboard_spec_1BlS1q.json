@@ -1,0 +1,137 @@
+{
+  "schemaId": "openu_quest_v8_databases_spec",
+  "version": "8.0.0",
+  "agentId": "agent_13",
+  "namespace": "window.OpenU.Wave8.Databases",
+  "indexedDb": {
+    "dbName": "OpenUQuestV8_PlayerDB",
+    "dbVersion": 8,
+    "stores": [
+      {
+        "name": "player_profile",
+        "keyPath": "playerId",
+        "indexes": [
+          "leagueTier",
+          "totalXp"
+        ]
+      },
+      {
+        "name": "progress_nodes",
+        "keyPath": "nodeKey",
+        "indexes": [
+          "courseId",
+          "chapterNumber",
+          "completed"
+        ]
+      },
+      {
+        "name": "dialogue_turns",
+        "keyPath": "turnKey",
+        "indexes": [
+          "topicId",
+          "seenAt"
+        ]
+      },
+      {
+        "name": "fsrs_cards",
+        "keyPath": "cardId",
+        "indexes": [
+          "dueAt",
+          "stability",
+          "lapses"
+        ]
+      },
+      {
+        "name": "game_scores",
+        "keyPath": "gameId",
+        "indexes": [
+          "bestScore",
+          "bestStars",
+          "bestTimeMs"
+        ]
+      },
+      {
+        "name": "achievements",
+        "keyPath": "achievementId",
+        "indexes": [
+          "unlockedAt"
+        ]
+      },
+      {
+        "name": "sync_outbox",
+        "keyPath": "opId",
+        "indexes": [
+          "status",
+          "createdAt"
+        ]
+      }
+    ]
+  },
+  "sandboxFallbackChain": [
+    "IndexedDB",
+    "localStorage",
+    "inMemoryMap"
+  ],
+  "syncProtocol": {
+    "architecture": "Offline-First Idempotent Outbox Queue",
+    "conflictResolution": "CRDT / Max-XP + Last-Write-Wins per entity",
+    "supportedAdapters": [
+      "supabase_rest",
+      "firebase_firestore",
+      "custom_rest_json",
+      "offline_local_league"
+    ]
+  },
+  "leagueTiers": [
+    {
+      "id": "bronze",
+      "rank": 1,
+      "nameHe": "ליגת ברונזה",
+      "icon": "🥉",
+      "minXp": 0,
+      "color": "#b45309"
+    },
+    {
+      "id": "silver",
+      "rank": 2,
+      "nameHe": "ליגת כסף",
+      "icon": "🥈",
+      "minXp": 600,
+      "color": "#64748b"
+    },
+    {
+      "id": "gold",
+      "rank": 3,
+      "nameHe": "ליגת זהב",
+      "icon": "🥇",
+      "minXp": 1800,
+      "color": "#d97706"
+    },
+    {
+      "id": "diamond",
+      "rank": 4,
+      "nameHe": "ליגת יהלום",
+      "icon": "💎",
+      "minXp": 4000,
+      "color": "#0284c7"
+    },
+    {
+      "id": "kernel_master",
+      "rank": 5,
+      "nameHe": "קרנל מאסטר",
+      "icon": "👑",
+      "minXp": 8000,
+      "color": "#7c3aed"
+    },
+    {
+      "id": "linus",
+      "rank": 6,
+      "nameHe": "לינוס טורבאלדס",
+      "icon": "🐧",
+      "minXp": 15000,
+      "color": "#0f172a"
+    }
+  ],
+  "achievementsCount": 30,
+  "snapshotExportFormat": "OpenUQuestV8_Snapshot_JSON_v1"
+}

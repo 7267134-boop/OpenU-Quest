@@ -1,0 +1,50 @@
+{
+  "wave": "9.0.0",
+  "agentId": "w9_05",
+  "namespace": "window.OpenU.Wave9.StudioAudioAndVoices10x",
+  "status": "READY_FOR_INTEGRATION",
+  "producedFiles": [
+    {
+      "filename": "w9_05_studio_audio_male_female_voices_10x.module.js",
+      "role": "module",
+      "targetIntegrationSlot": "audio_voice_and_sfx_engine"
+    },
+    {
+      "filename": "w9_05_voice_profiles_and_sfx_bank.bundle.json",
+      "role": "bundle",
+      "targetIntegrationSlot": "audio_voice_profiles_and_sfx_bank"
+    },
+    {
+      "filename": "w9_05_audio_voices_studio_demo.html",
+      "role": "demo",
+      "targetIntegrationSlot": "standalone_voice_calibration_demo"
+    },
+    {
+      "filename": "w9_05_handoff_manifest.json",
+      "role": "report",
+      "targetIntegrationSlot": "agent10_integrator_manifest"
+    }
+  ],
+  "replacesOrExtendsWave8": [
+    "w8_12_adaptive_audio_music_and_5voices.module.js",
+    "w8_12_audio_presets_and_sfx.bundle.json"
+  ],
+  "goBeyondUpgrades": [
+    "Master Bus with 3-Band EQ (Headphones vs Phone Speaker profile), DynamicsCompressor & Brickwall Limiter (-1.2dB)",
+    "Smooth Automatic Music Ducking to 20% on voice:speakStart with automatic restore on voice:speakEnd + 18s safety guard",
+    "Smart Hebrew Male/Female Voice Cast Resolver (he-IL) for all 5 characters with manual device voice override",
+    "40+ term Hebrew CS Pronunciation Lexicon with automatic runtime merge of Agent 03's pronunciationLexicon",
+    "Interactive Voice Preview & Calibration Studio UI with live 4-channel Audio Mixer and FFT spectrum canvas",
+    "Full bidirectional EventBus normalization for Agent 06 nested effectiveAudio/settings payload + Agent 07 speak({ rate }) & voice:rateChanged live speed sync"
+  ],
+  "qaChecksPassed": {
+    "passed": 17,
+    "failed": 0,
+    "notes": "Verified node --check, 0 sawtooth/square oscillators, 0 eval/new Function, Python NumPy FFT peak<=0.95 zero-clipping, Headless Chromium 4-viewport 0px overflow, Auto-Ducking, settings:changed sync, and 0 console errors."
+  },
+  "crossAgentNotes": [
+    "Agent 03: StudioAudioAndVoices10x automatically merges window.OpenU.Wave9.DialogueFlowAndPronunciation.pronunciationLexicon if loaded.",
+    "Agent 06: StudioAudioAndVoices10x subscribes to EventBus 'settings:changed' supporting muted, ttsEnabled, hapticsEnabled, speechRate/speechRateMultiplier, eqProfile ('headphones'|'phone_speaker'), and volumes.{master,voice,music,sfx}.",
+    "Agent 07: Micro-videos can call StudioAudioAndVoices10x.speak(characterId, text, { rateMultiplier }) and listen to 'voice:speakStart'/'voice:speakEnd' for exact slide timing sync."
+  ]
+}

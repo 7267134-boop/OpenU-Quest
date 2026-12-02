@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://openu.quest/schemas/question_v10.schema.json",
+  "title": "OpenU Quest QuestionV10 Canonical Schema",
+  "description": "Strict canonical contract enforced by Wave 10 Agent 02 Fail-Fast Build Gate across all 258 OS questions, 36 OpenU exam sessions, and multi-course banks.",
+  "type": "object",
+  "required": [
+    "questionId",
+    "courseNumber",
+    "chapterId",
+    "type",
+    "difficulty",
+    "promptHtml",
+    "generalExplanationHtml",
+    "options",
+    "correctOptionId",
+    "correctIndex",
+    "schemaVersion"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "10.0.0" },
+    "questionId": { "type": "string", "minLength": 2 },
+    "courseNumber": { "type": "string", "pattern": "^[0-9]{5}$" },
+    "chapterId": { "type": "integer", "minimum": 1, "maximum": 15 },
+    "subchapterId": { "type": "string" },
+    "examId": { "type": ["string", "null"] },
+    "moedTitle": { "type": ["string", "null"] },
+    "type": {
+      "type": "string",
+      "enum": ["mcq", "code_trace", "bucket_sort", "sequence_order", "pair_match", "fill_tap"]
+    },
+    "difficulty": { "type": "string", "enum": ["easy", "medium", "hard"] },
+    "xpReward": { "type": "integer", "minimum": 5, "maximum": 100 },
+    "promptHtml": { "type": "string", "minLength": 8 },
+    "generalExplanationHtml": { "type": "string", "minLength": 12 },
+    "hintHtml": { "type": "string" },
+    "correctOptionId": { "type": ["string", "null"], "enum": ["A", "B", "C", "D", "E", "F", null] },
+    "correctIndex": { "type": "integer", "minimum": -1, "maximum": 5 },
+    "options": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "labelHe", "textHtml", "isCorrect", "explanationHtml"],
+        "properties": {
+          "id": { "type": "string", "enum": ["A", "B", "C", "D", "E", "F"] },
+          "labelHe": { "type": "string", "enum": ["א", "ב", "ג", "ד", "ה", "ו"] },
+          "textHtml": { "type": "string", "minLength": 1 },
+          "isCorrect": { "type": "boolean" },
+          "explanationHtml": { "type": "string", "minLength": 12 }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

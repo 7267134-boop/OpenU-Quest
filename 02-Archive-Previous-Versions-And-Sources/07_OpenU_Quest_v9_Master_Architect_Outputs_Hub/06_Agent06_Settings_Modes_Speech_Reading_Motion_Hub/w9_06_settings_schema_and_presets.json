@@ -1,0 +1,304 @@
+{
+  "schemaVersion": "9.0.0",
+  "wave": "9.0.0",
+  "agentId": "w9_06",
+  "namespace": "window.OpenU.Wave9.SettingsAndModesHub",
+  "storageKey": "openu_quest_v9_preferences",
+  "indexedDb": {
+    "dbName": "OpenUQuestV9PrefsDB",
+    "storeName": "preferences",
+    "recordKey": "active_user_settings"
+  },
+  "defaults": {
+    "activePreset": "deep_relaxed",
+    "speechAutoRead": true,
+    "speechRate": 1.0,
+    "characterPauseMs": 450,
+    "microVideoNarration": true,
+    "textStreamSpeed": "natural",
+    "fontSize": "M",
+    "lineSpacing": "normal",
+    "readingFocusMode": false,
+    "quickSummaryMode": false,
+    "motionLevel": "full",
+    "characterBounce": true,
+    "backdropParticles": true,
+    "backdropParallax": true,
+    "hapticsEnabled": true,
+    "masterVolume": 85,
+    "masterMuted": false,
+    "voicesVolume": 95,
+    "voicesMuted": false,
+    "musicVolume": 45,
+    "musicMuted": false,
+    "sfxVolume": 75,
+    "sfxMuted": false,
+    "themeMode": "day",
+    "quietStudyMode": false,
+    "oneHandMode": false
+  },
+  "categories": [
+    {
+      "id": "speech",
+      "titleHe": "דיבור וקריינות",
+      "icon": "🗣️",
+      "fields": [
+        { "key": "speechAutoRead", "type": "boolean", "labelHe": "הקראה אוטומטית של הדמויות" },
+        {
+          "key": "speechRate",
+          "type": "enum",
+          "labelHe": "קצב דיבור",
+          "options": [
+            { "value": 0.7, "labelHe": "איטי וברור", "badge": "0.7x" },
+            { "value": 0.85, "labelHe": "נינוח", "badge": "0.85x" },
+            { "value": 1.0, "labelHe": "רגיל", "badge": "1.0x" },
+            { "value": 1.15, "labelHe": "זריז", "badge": "1.15x" },
+            { "value": 1.3, "labelHe": "מהיר", "badge": "1.3x" }
+          ]
+        },
+        { "key": "characterPauseMs", "type": "range", "labelHe": "השהיה טבעית בין דמויות", "min": 150, "max": 1200, "step": 50, "unit": "ms" },
+        { "key": "microVideoNarration", "type": "boolean", "labelHe": "הפעלת קריינות בסרטונים קצרים" }
+      ]
+    },
+    {
+      "id": "reading",
+      "titleHe": "קריאה והזרמת טקסט",
+      "icon": "📖",
+      "fields": [
+        {
+          "key": "textStreamSpeed",
+          "type": "enum",
+          "labelHe": "קצב הופעת הטקסט בבועית",
+          "options": [
+            { "value": "slow", "labelHe": "איטי", "msPerChar": 36 },
+            { "value": "natural", "labelHe": "טבעי", "msPerChar": 20 },
+            { "value": "fast", "labelHe": "מהיר", "msPerChar": 9 },
+            { "value": "instant", "labelHe": "מיידי", "msPerChar": 0 }
+          ]
+        },
+        {
+          "key": "fontSize",
+          "type": "enum",
+          "labelHe": "גודל גופן",
+          "options": [
+            { "value": "S", "labelHe": "קטן", "scale": 0.9 },
+            { "value": "M", "labelHe": "רגיל", "scale": 1.0 },
+            { "value": "L", "labelHe": "גדול", "scale": 1.14 },
+            { "value": "XL", "labelHe": "גדול מאוד", "scale": 1.28 }
+          ]
+        },
+        {
+          "key": "lineSpacing",
+          "type": "enum",
+          "labelHe": "ריווח שורות",
+          "options": [
+            { "value": "compact", "labelHe": "צפוף", "lineHeight": 1.4 },
+            { "value": "normal", "labelHe": "מאוזן", "lineHeight": 1.6 },
+            { "value": "relaxed", "labelHe": "מרווח", "lineHeight": 1.85 }
+          ]
+        },
+        { "key": "readingFocusMode", "type": "boolean", "labelHe": "מצב מיקוד קריאה (מעמעם אלמנטים מסיחים)" },
+        { "key": "quickSummaryMode", "type": "boolean", "labelHe": "מצב סיכום מהיר לפני מבחן" }
+      ]
+    },
+    {
+      "id": "motion",
+      "titleHe": "תזוזה ואנימציה",
+      "icon": "✨",
+      "fields": [
+        {
+          "key": "motionLevel",
+          "type": "enum",
+          "labelHe": "רמת אנימציות",
+          "options": [
+            { "value": "full", "labelHe": "מלאה ועשירה" },
+            { "value": "balanced", "labelHe": "מאוזנת" },
+            { "value": "reduced", "labelHe": "מופחתת" }
+          ]
+        },
+        { "key": "characterBounce", "type": "boolean", "labelHe": "אנימציות קפיצת דמויות" },
+        { "key": "backdropParticles", "type": "boolean", "labelHe": "חלקיקי רקע" },
+        { "key": "backdropParallax", "type": "boolean", "labelHe": "עומק תנועה בשביל העולמות" },
+        { "key": "hapticsEnabled", "type": "boolean", "labelHe": "משוב רטט במובייל" }
+      ]
+    },
+    {
+      "id": "audio",
+      "titleHe": "מיקסר שמע",
+      "icon": "🎚️",
+      "fields": [
+        { "key": "masterVolume", "muteKey": "masterMuted", "type": "slider_with_mute", "labelHe": "עוצמה ראשית", "min": 0, "max": 100 },
+        { "key": "voicesVolume", "muteKey": "voicesMuted", "type": "slider_with_mute", "labelHe": "קולות דמויות", "min": 0, "max": 100 },
+        { "key": "musicVolume", "muteKey": "musicMuted", "type": "slider_with_mute", "labelHe": "מוזיקת רקע", "min": 0, "max": 100 },
+        { "key": "sfxVolume", "muteKey": "sfxMuted", "type": "slider_with_mute", "labelHe": "אפקטי צליל", "min": 0, "max": 100 }
+      ]
+    },
+    {
+      "id": "visual",
+      "titleHe": "תצוגה ונגישות",
+      "icon": "👁️",
+      "fields": [
+        {
+          "key": "themeMode",
+          "type": "enum",
+          "labelHe": "ערכת תצוגה",
+          "options": [
+            { "value": "day", "labelHe": "מצב יום" },
+            { "value": "night", "labelHe": "מצב לילה" },
+            { "value": "high_contrast", "labelHe": "ניגודיות גבוהה" }
+          ]
+        },
+        { "key": "quietStudyMode", "type": "boolean", "labelHe": "מצב לימוד שקט (ללא שמע עם כתוביות מודגשות)" },
+        { "key": "oneHandMode", "type": "boolean", "labelHe": "מצב נייד ביד אחת (אוטובוס ונסיעה)" }
+      ]
+    }
+  ],
+  "smartPresets": [
+    {
+      "id": "deep_relaxed",
+      "titleHe": "לימוד עמוק ונינוח",
+      "icon": "🌿",
+      "descriptionHe": "קצב דיבור רגוע, קריאה מרווחת ומוזיקת רקע עדינה להטמעה יסודית.",
+      "values": {
+        "speechAutoRead": true,
+        "speechRate": 0.85,
+        "characterPauseMs": 600,
+        "microVideoNarration": true,
+        "textStreamSpeed": "natural",
+        "fontSize": "M",
+        "lineSpacing": "relaxed",
+        "readingFocusMode": false,
+        "quickSummaryMode": false,
+        "motionLevel": "balanced",
+        "characterBounce": true,
+        "backdropParticles": true,
+        "backdropParallax": true,
+        "masterVolume": 80,
+        "masterMuted": false,
+        "voicesVolume": 95,
+        "musicVolume": 35,
+        "sfxVolume": 65,
+        "quietStudyMode": false,
+        "oneHandMode": false
+      }
+    },
+    {
+      "id": "exam_sprint",
+      "titleHe": "מרתון חזרה מהיר לפני מבחן",
+      "icon": "⚡",
+      "descriptionHe": "טקסט מיידי, דיבור זריז, מצב סיכום מהיר ומיקוד קריאה מקסימלי.",
+      "values": {
+        "speechAutoRead": true,
+        "speechRate": 1.15,
+        "characterPauseMs": 200,
+        "microVideoNarration": true,
+        "textStreamSpeed": "instant",
+        "fontSize": "M",
+        "lineSpacing": "compact",
+        "readingFocusMode": true,
+        "quickSummaryMode": true,
+        "motionLevel": "reduced",
+        "characterBounce": false,
+        "backdropParticles": false,
+        "backdropParallax": false,
+        "masterVolume": 85,
+        "masterMuted": false,
+        "voicesVolume": 100,
+        "musicVolume": 15,
+        "sfxVolume": 50,
+        "quietStudyMode": false,
+        "oneHandMode": false
+      }
+    },
+    {
+      "id": "quiet_library",
+      "titleHe": "מצב שקט לספרייה או רכבת",
+      "icon": "🤫",
+      "descriptionHe": "השתקת כל ערוצי השמע, כתוביות מודגשות, גופן גדול וניווט ביד אחת.",
+      "values": {
+        "speechAutoRead": false,
+        "speechRate": 1.0,
+        "characterPauseMs": 300,
+        "microVideoNarration": false,
+        "textStreamSpeed": "fast",
+        "fontSize": "L",
+        "lineSpacing": "relaxed",
+        "readingFocusMode": true,
+        "quickSummaryMode": false,
+        "motionLevel": "balanced",
+        "characterBounce": true,
+        "backdropParticles": true,
+        "backdropParallax": true,
+        "masterVolume": 0,
+        "masterMuted": true,
+        "voicesMuted": true,
+        "musicMuted": true,
+        "sfxMuted": true,
+        "quietStudyMode": true,
+        "oneHandMode": true
+      }
+    },
+    {
+      "id": "full_arcade",
+      "titleHe": "חוויית ארקייד מלאה",
+      "icon": "🎮",
+      "descriptionHe": "כל האנימציות, חלקיקי העולמות, עומק הפרלקס, משוב רטט ומיקס אודיו מלא.",
+      "values": {
+        "speechAutoRead": true,
+        "speechRate": 1.0,
+        "characterPauseMs": 350,
+        "microVideoNarration": true,
+        "textStreamSpeed": "natural",
+        "fontSize": "M",
+        "lineSpacing": "normal",
+        "readingFocusMode": false,
+        "quickSummaryMode": false,
+        "motionLevel": "full",
+        "characterBounce": true,
+        "backdropParticles": true,
+        "backdropParallax": true,
+        "hapticsEnabled": true,
+        "masterVolume": 95,
+        "masterMuted": false,
+        "voicesVolume": 100,
+        "voicesMuted": false,
+        "musicVolume": 65,
+        "musicMuted": false,
+        "sfxVolume": 90,
+        "sfxMuted": false,
+        "quietStudyMode": false,
+        "oneHandMode": false
+      }
+    }
+  ],
+  "cssContract": {
+    "variables": [
+      "--ou-font-scale",
+      "--ou-line-height",
+      "--ou-text-stream-ms",
+      "--ou-speech-rate",
+      "--ou-master-vol",
+      "--ou-voices-vol",
+      "--ou-music-vol",
+      "--ou-sfx-vol"
+    ],
+    "bodyClasses": [
+      "ou-theme-day",
+      "ou-theme-night",
+      "ou-theme-high-contrast",
+      "ou-reading-focus",
+      "ou-quick-summary",
+      "ou-motion-full",
+      "ou-motion-balanced",
+      "ou-motion-reduced",
+      "ou-quiet-study",
+      "ou-one-hand-mode",
+      "ou-no-char-bounce"
+    ]
+  },
+  "eventsEmitted": [
+    "settings:changed",
+    "voice:rateChanged",
+    "db:sync"
+  ]
+}

@@ -1,0 +1,685 @@
+{
+  "schemaVersion": "8.0.0",
+  "agentId": "agent_14",
+  "namespace": "window.OpenU.Wave8.MasterQAAuditor",
+  "auditedAt": "2026-11-19T10:18:20.993886+00:00",
+  "totalChecksExecuted": 118,
+  "totalPassed": 118,
+  "totalWarnings": 0,
+  "totalFailures": 0,
+  "categories": {
+    "01_module_inventory_and_syntax": {
+      "passed": 44,
+      "warnings": 0,
+      "failures": 0,
+      "checks": [
+        {
+          "check": "agent_01:w8_01_core_shell_map_and_transitions.module.js:exists",
+          "status": "PASS",
+          "detail": "/working_dir/c_b46dd3d14fde02ae/downloads/w8_01_core_shell_map_and_transitions.module.js"
+        },
+        {
+          "check": "agent_01:w8_01_core_shell_map_and_transitions.module.js:node_syntax",
+          "status": "PASS",
+          "detail": "OK"
+        },
+        {
+          "check": "agent_01:namespace_CoreShellAndMap",
+          "status": "PASS",
+          "detail": "CoreShellAndMap"
+        },
+        {
+          "check": "agent_01:wave8_contract_init_cleanup",
+          "status": "PASS",
+          "detail": "init+cleanup"
+        },
+        {
+          "check": "agent_02:w8_02_cumulative_dialogue_feed_player.module.js:exists",
+          "status": "PASS",
+          "detail": "/working_dir/c_b46dd3d14fde02ae/downloads/w8_02_cumulative_dialogue_feed_player.module.js"
+        },
+        {
+          "check": "agent_02:w8_02_cumulative_dialogue_feed_player.module.js:node_syntax",
+          "status": "PASS",
+          "detail": "OK"
+        },
+        {
+          "check": "agent_02:namespace_DialogueFeedPlayer",
+          "status": "PASS",
+          "detail": "DialogueFeedPlayer"
+        },
+        {
+          "check": "agent_02:wave8_contract_init_cleanup",
+          "status": "PASS",
+          "detail": "init+cleanup"
+        },
+        {
+          "check": "agent_03:w8_03_character_director_engine.module.js:exists",
+          "status": "PASS",
+          "detail": "/working_dir/c_b46dd3d14fde02ae/downloads/w8_03_character_director_engine.module.js"
+        },
+        {
+          "check": "agent_03:w8_03_character_director_engine.module.js:node_syntax",
+          "status": "PASS",
+          "detail": "OK"
+        },
+        {
+          "check": "agent_03:namespace_NanoBananaCastStudio",
+          "status": "PASS",
+          "detail": "NanoBananaCastStudio"
+        },
+        {
+          "check": "agent_03:wave8_contract_init_cleanup",
+          "status": "PASS",
+          "detail": "init+cleanup"
+        },
+        {
+          "check": "agent_04:w8_04_dynamic_world_backdrop_engine.module.js:exists",
+          "status": "PASS",
+          "detail": "/working_dir/c_b46dd3d14fde02ae/downloads/w8_04_dynamic_world_backdrop_engine.module.js"
+        },
+        {
+          "check": "agent_04:w8_04_dynamic_world_backdrop_engine.module.js:node_syntax",
+          "status": "PASS",
+          "detail": "OK"
+        },
+        {
+          "check": "agent_04:namespace_DynamicWorldBackdrop",
+          "status": "PASS",
+          "detail": "DynamicWorldBackdrop"
+        },
+        {
+          "check": "agent_04:wave8_contract_init_cleanup",
+          "status": "PASS",
+          "detail": "init+cleanup"
+        },
+        {
+          "check": "agent_05:w8_05_animated_video_clips_engine.module.js:exists",
+          "status": "PASS",
+          "detail": "/working_dir/c_b46dd3d14fde02ae/downloads/w8_05_animated_video_clips_engine.module.js"
+        },
+        {
+          "check": "agent_05:w8_05_animated_video_clips_engine.module.js:node_syntax",
+          "status": "PASS",
+          "detail": "OK"
+        },
+        {
+          "check": "agent_05:namespace_AnimatedVideoClipsStudio",
+          "status": "PASS",
+          "detail": "AnimatedVideoClipsStudio"
+        },
+        {
+          "check": "agent_05:wave8_contract_init_cleanup",
+          "status": "PASS",
+          "detail": "init+cleanup"
+        },
+        {
+          "check": "agent_06:w8_06_61_nextgen_interactive_sims.module.js:exists",
+          "status": "PASS",
+          "detail": "/working_dir/c_b46dd3d14fde02ae/downloads/w8_06_61_nextgen_interactive_sims.module.js"
+        },
+        {
+          "check": "agent_06:w8_06_61_nextgen_interactive_sims.module.js:node_syntax",
+          "status": "PASS",
+          "detail": "OK"
+        },
+        {
+          "check": "agent_06:namespace_InteractiveSimsMaster",
+          "status": "PASS",
+          "detail": "InteractiveSimsMaster"
+        },
+        {
+          "check": "agent_06:wave8_contract_init_cleanup",
+          "status": "PASS",
+          "detail": "init+cleanup"
+        },
+        {
+          "check": "agent_09:w8_09_pedagogy_fsrs_and_questions_engine.module.js:exists",
+          "status": "PASS",
+          "detail": "/working_dir/c_b46dd3d14fde02ae/downloads/w8_09_pedagogy_fsrs_and_questions_engine.module.js"
+        },
+        {
+          "check": "agent_09:w8_09_pedagogy_fsrs_and_questions_engine.module.js:node_syntax",
+          "status": "PASS",
+          "detail": "OK"
+        },
+        {
+          "check": "agent_09:namespace_PedagogyAndQuestions",
+          "status": "PASS",
+          "detail": "PedagogyAndQuestions"
+        },
+        {
+          "check": "agent_09:wave8_contract_init_cleanup",
+          "status": "PASS",
+          "detail": "init+cleanup"
+        },
+        {
+          "check": "agent_10:w8_10_flagship_games_ch01_to_ch05.module.js:exists",
+          "status": "PASS",
+          "detail": "/working_dir/c_b46dd3d14fde02ae/downloads/w8_10_flagship_games_ch01_to_ch05.module.js"
+        },
+        {
+          "check": "agent_10:w8_10_flagship_games_ch01_to_ch05.module.js:node_syntax",
+          "status": "PASS",
+          "detail": "OK"
+        },
+        {
+          "check": "agent_10:namespace_FlagshipGamesCh1to5",
+          "status": "PASS",
+          "detail": "FlagshipGamesCh1to5"
+        },
+        {
+          "check": "agent_10:wave8_contract_init_cleanup",
+          "status": "PASS",
+          "detail": "init+cleanup"
+        },
+        {
+          "check": "agent_11:w8_11_flagship_games_ch06_to_ch10.module.js:exists",
+          "status": "PASS",
+          "detail": "/working_dir/c_b46dd3d14fde02ae/downloads/w8_11_flagship_games_ch06_to_ch10.module.js"
+        },
+        {
+          "check": "agent_11:w8_11_flagship_games_ch06_to_ch10.module.js:node_syntax",
+          "status": "PASS",
+          "detail": "OK"
+        },
+        {
+          "check": "agent_11:namespace_FlagshipGamesCh6to10",
+          "status": "PASS",
+          "detail": "FlagshipGamesCh6to10"
+        },
+        {
+          "check": "agent_11:wave8_contract_init_cleanup",
+          "status": "PASS",
+          "detail": "init+cleanup"
+        },
+        {
+          "check": "agent_12:w8_12_adaptive_audio_music_and_5voices.module.js:exists",
+          "status": "PASS",
+          "detail": "/working_dir/c_b46dd3d14fde02ae/wave8_build/agent12/w8_12_adaptive_audio_music_and_5voices.module.js"
+        },
+        {
+          "check": "agent_12:w8_12_adaptive_audio_music_and_5voices.module.js:node_syntax",
+          "status": "PASS",
+          "detail": "OK"
+        },
+        {
+          "check": "agent_12:namespace_AudioVoiceAndMusic",
+          "status": "PASS",
+          "detail": "AudioVoiceAndMusic"
+        },
+        {
+          "check": "agent_12:wave8_contract_init_cleanup",
+          "status": "PASS",
+          "detail": "init+cleanup"
+        },
+        {
+          "check": "agent_13:w8_13_databases_local_and_competitive_sync.module.js:exists",
+          "status": "PASS",
+          "detail": "/working_dir/c_b46dd3d14fde02ae/wave8_build/agent13/w8_13_databases_local_and_competitive_sync.module.js"
+        },
+        {
+          "check": "agent_13:w8_13_databases_local_and_competitive_sync.module.js:node_syntax",
+          "status": "PASS",
+          "detail": "OK"
+        },
+        {
+          "check": "agent_13:namespace_Databases",
+          "status": "PASS",
+          "detail": "Databases"
+        },
+        {
+          "check": "agent_13:wave8_contract_init_cleanup",
+          "status": "PASS",
+          "detail": "init+cleanup"
+        }
+      ]
+    },
+    "02_json_bundles_schema": {
+      "passed": 9,
+      "warnings": 0,
+      "failures": 0,
+      "checks": [
+        {
+          "check": "w8_03_nanobanana_cast_150_poses_atlas.bundle.json:valid_json",
+          "status": "PASS",
+          "detail": "2,360,689 bytes"
+        },
+        {
+          "check": "w8_04_nanobanana_100_cs_backgrounds_atlas.bundle.json:valid_json",
+          "status": "PASS",
+          "detail": "1,338,509 bytes"
+        },
+        {
+          "check": "w8_05_40_animated_clips_library.bundle.json:valid_json",
+          "status": "PASS",
+          "detail": "130,843 bytes"
+        },
+        {
+          "check": "w8_06_sims_maayan_guides.bundle.json:valid_json",
+          "status": "PASS",
+          "detail": "117,171 bytes"
+        },
+        {
+          "check": "w8_07_dialogues_ch01_to_ch05.bundle.json:valid_json",
+          "status": "PASS",
+          "detail": "2,338,500 bytes"
+        },
+        {
+          "check": "w8_08_dialogues_ch06_to_ch10.bundle.json:valid_json",
+          "status": "PASS",
+          "detail": "1,325,142 bytes"
+        },
+        {
+          "check": "w8_09_master_questions_and_36_exams.bundle.json:valid_json",
+          "status": "PASS",
+          "detail": "3,998,269 bytes"
+        },
+        {
+          "check": "w8_12_audio_presets_and_sfx.bundle.json:valid_json",
+          "status": "PASS",
+          "detail": "11,523 bytes"
+        },
+        {
+          "check": "w8_13_db_schema_and_leaderboard_spec.json:valid_json",
+          "status": "PASS",
+          "detail": "6,631 bytes"
+        }
+      ]
+    },
+    "03_terminology_and_meta_zero": {
+      "passed": 21,
+      "warnings": 0,
+      "failures": 0,
+      "checks": [
+        {
+          "check": "w8_01_core_shell_map_and_transitions.module.js:zero_chutei_liba",
+          "status": "PASS",
+          "detail": "0 occurrences"
+        },
+        {
+          "check": "w8_02_cumulative_dialogue_feed_player.module.js:zero_chutei_liba",
+          "status": "PASS",
+          "detail": "0 occurrences"
+        },
+        {
+          "check": "w8_03_character_director_engine.module.js:zero_chutei_liba",
+          "status": "PASS",
+          "detail": "0 occurrences"
+        },
+        {
+          "check": "w8_04_dynamic_world_backdrop_engine.module.js:zero_chutei_liba",
+          "status": "PASS",
+          "detail": "0 occurrences"
+        },
+        {
+          "check": "w8_05_animated_video_clips_engine.module.js:zero_chutei_liba",
+          "status": "PASS",
+          "detail": "0 occurrences"
+        },
+        {
+          "check": "w8_06_61_nextgen_interactive_sims.module.js:zero_chutei_liba",
+          "status": "PASS",
+          "detail": "0 occurrences"
+        },
+        {
+          "check": "w8_09_pedagogy_fsrs_and_questions_engine.module.js:zero_chutei_liba",
+          "status": "PASS",
+          "detail": "0 occurrences"
+        },
+        {
+          "check": "w8_10_flagship_games_ch01_to_ch05.module.js:zero_chutei_liba",
+          "status": "PASS",
+          "detail": "0 occurrences"
+        },
+        {
+          "check": "w8_11_flagship_games_ch06_to_ch10.module.js:zero_chutei_liba",
+          "status": "PASS",
+          "detail": "0 occurrences"
+        },
+        {
+          "check": "w8_12_adaptive_audio_music_and_5voices.module.js:zero_chutei_liba",
+          "status": "PASS",
+          "detail": "0 occurrences"
+        },
+        {
+          "check": "w8_13_databases_local_and_competitive_sync.module.js:zero_chutei_liba",
+          "status": "PASS",
+          "detail": "0 occurrences"
+        },
+        {
+          "check": "w8_03_nanobanana_cast_150_poses_atlas.bundle.json:zero_chutei_liba",
+          "status": "PASS",
+          "detail": "0 occurrences"
+        },
+        {
+          "check": "w8_04_nanobanana_100_cs_backgrounds_atlas.bundle.json:zero_chutei_liba",
+          "status": "PASS",
+          "detail": "0 occurrences"
+        },
+        {
+          "check": "w8_05_40_animated_clips_library.bundle.json:zero_chutei_liba",
+          "status": "PASS",
+          "detail": "0 occurrences"
+        },
+        {
+          "check": "w8_06_sims_maayan_guides.bundle.json:zero_chutei_liba",
+          "status": "PASS",
+          "detail": "0 occurrences"
+        },
+        {
+          "check": "w8_07_dialogues_ch01_to_ch05.bundle.json:zero_chutei_liba",
+          "status": "PASS",
+          "detail": "0 occurrences"
+        },
+        {
+          "check": "w8_08_dialogues_ch06_to_ch10.bundle.json:zero_chutei_liba",
+          "status": "PASS",
+          "detail": "0 occurrences"
+        },
+        {
+          "check": "w8_09_master_questions_and_36_exams.bundle.json:zero_chutei_liba",
+          "status": "PASS",
+          "detail": "0 occurrences"
+        },
+        {
+          "check": "w8_12_audio_presets_and_sfx.bundle.json:zero_chutei_liba",
+          "status": "PASS",
+          "detail": "0 occurrences"
+        },
+        {
+          "check": "w8_13_db_schema_and_leaderboard_spec.json:zero_chutei_liba",
+          "status": "PASS",
+          "detail": "0 occurrences"
+        },
+        {
+          "check": "w8_13_db_and_league_dashboard.html:zero_chutei_liba",
+          "status": "PASS",
+          "detail": "0 occurrences"
+        }
+      ]
+    },
+    "10_owasp_security_offline": {
+      "passed": 33,
+      "warnings": 0,
+      "failures": 0,
+      "checks": [
+        {
+          "check": "w8_01_core_shell_map_and_transitions.module.js:zero_eval",
+          "status": "PASS",
+          "detail": "clean"
+        },
+        {
+          "check": "w8_01_core_shell_map_and_transitions.module.js:zero_new_function",
+          "status": "PASS",
+          "detail": "clean"
+        },
+        {
+          "check": "w8_01_core_shell_map_and_transitions.module.js:zero_external_cdn",
+          "status": "PASS",
+          "detail": "offline clean"
+        },
+        {
+          "check": "w8_02_cumulative_dialogue_feed_player.module.js:zero_eval",
+          "status": "PASS",
+          "detail": "clean"
+        },
+        {
+          "check": "w8_02_cumulative_dialogue_feed_player.module.js:zero_new_function",
+          "status": "PASS",
+          "detail": "clean"
+        },
+        {
+          "check": "w8_02_cumulative_dialogue_feed_player.module.js:zero_external_cdn",
+          "status": "PASS",
+          "detail": "offline clean"
+        },
+        {
+          "check": "w8_03_character_director_engine.module.js:zero_eval",
+          "status": "PASS",
+          "detail": "clean"
+        },
+        {
+          "check": "w8_03_character_director_engine.module.js:zero_new_function",
+          "status": "PASS",
+          "detail": "clean"
+        },
+        {
+          "check": "w8_03_character_director_engine.module.js:zero_external_cdn",
+          "status": "PASS",
+          "detail": "offline clean"
+        },
+        {
+          "check": "w8_04_dynamic_world_backdrop_engine.module.js:zero_eval",
+          "status": "PASS",
+          "detail": "clean"
+        },
+        {
+          "check": "w8_04_dynamic_world_backdrop_engine.module.js:zero_new_function",
+          "status": "PASS",
+          "detail": "clean"
+        },
+        {
+          "check": "w8_04_dynamic_world_backdrop_engine.module.js:zero_external_cdn",
+          "status": "PASS",
+          "detail": "offline clean"
+        },
+        {
+          "check": "w8_05_animated_video_clips_engine.module.js:zero_eval",
+          "status": "PASS",
+          "detail": "clean"
+        },
+        {
+          "check": "w8_05_animated_video_clips_engine.module.js:zero_new_function",
+          "status": "PASS",
+          "detail": "clean"
+        },
+        {
+          "check": "w8_05_animated_video_clips_engine.module.js:zero_external_cdn",
+          "status": "PASS",
+          "detail": "offline clean"
+        },
+        {
+          "check": "w8_06_61_nextgen_interactive_sims.module.js:zero_eval",
+          "status": "PASS",
+          "detail": "clean"
+        },
+        {
+          "check": "w8_06_61_nextgen_interactive_sims.module.js:zero_new_function",
+          "status": "PASS",
+          "detail": "clean"
+        },
+        {
+          "check": "w8_06_61_nextgen_interactive_sims.module.js:zero_external_cdn",
+          "status": "PASS",
+          "detail": "offline clean"
+        },
+        {
+          "check": "w8_09_pedagogy_fsrs_and_questions_engine.module.js:zero_eval",
+          "status": "PASS",
+          "detail": "clean"
+        },
+        {
+          "check": "w8_09_pedagogy_fsrs_and_questions_engine.module.js:zero_new_function",
+          "status": "PASS",
+          "detail": "clean"
+        },
+        {
+          "check": "w8_09_pedagogy_fsrs_and_questions_engine.module.js:zero_external_cdn",
+          "status": "PASS",
+          "detail": "offline clean"
+        },
+        {
+          "check": "w8_10_flagship_games_ch01_to_ch05.module.js:zero_eval",
+          "status": "PASS",
+          "detail": "clean"
+        },
+        {
+          "check": "w8_10_flagship_games_ch01_to_ch05.module.js:zero_new_function",
+          "status": "PASS",
+          "detail": "clean"
+        },
+        {
+          "check": "w8_10_flagship_games_ch01_to_ch05.module.js:zero_external_cdn",
+          "status": "PASS",
+          "detail": "offline clean"
+        },
+        {
+          "check": "w8_11_flagship_games_ch06_to_ch10.module.js:zero_eval",
+          "status": "PASS",
+          "detail": "clean"
+        },
+        {
+          "check": "w8_11_flagship_games_ch06_to_ch10.module.js:zero_new_function",
+          "status": "PASS",
+          "detail": "clean"
+        },
+        {
+          "check": "w8_11_flagship_games_ch06_to_ch10.module.js:zero_external_cdn",
+          "status": "PASS",
+          "detail": "offline clean"
+        },
+        {
+          "check": "w8_12_adaptive_audio_music_and_5voices.module.js:zero_eval",
+          "status": "PASS",
+          "detail": "clean"
+        },
+        {
+          "check": "w8_12_adaptive_audio_music_and_5voices.module.js:zero_new_function",
+          "status": "PASS",
+          "detail": "clean"
+        },
+        {
+          "check": "w8_12_adaptive_audio_music_and_5voices.module.js:zero_external_cdn",
+          "status": "PASS",
+          "detail": "offline clean"
+        },
+        {
+          "check": "w8_13_databases_local_and_competitive_sync.module.js:zero_eval",
+          "status": "PASS",
+          "detail": "clean"
+        },
+        {
+          "check": "w8_13_databases_local_and_competitive_sync.module.js:zero_new_function",
+          "status": "PASS",
+          "detail": "clean"
+        },
+        {
+          "check": "w8_13_databases_local_and_competitive_sync.module.js:zero_external_cdn",
+          "status": "PASS",
+          "detail": "offline clean"
+        }
+      ]
+    },
+    "04_cast_and_maayan_atlas": {
+      "passed": 2,
+      "warnings": 0,
+      "failures": 0,
+      "checks": [
+        {
+          "check": "cast_poses_count_150_plus",
+          "status": "PASS",
+          "detail": "poses=193, size=2,363,301"
+        },
+        {
+          "check": "maayan_character_present",
+          "status": "PASS",
+          "detail": "Maayan verified"
+        }
+      ]
+    },
+    "05_videos_and_61_sims": {
+      "passed": 2,
+      "warnings": 0,
+      "failures": 0,
+      "checks": [
+        {
+          "check": "animated_clips_40_plus",
+          "status": "PASS",
+          "detail": "40 clips"
+        },
+        {
+          "check": "sim_maayan_guides_61",
+          "status": "PASS",
+          "detail": "61 guides"
+        }
+      ]
+    },
+    "11_pedagogical_completeness": {
+      "passed": 3,
+      "warnings": 0,
+      "failures": 0,
+      "checks": [
+        {
+          "check": "course_20594_61_subchapters_covered",
+          "status": "PASS",
+          "detail": "61 unique subchapters"
+        },
+        {
+          "check": "exams_archive_36_present",
+          "status": "PASS",
+          "detail": "36 exams"
+        },
+        {
+          "check": "questions_bank_200_plus",
+          "status": "PASS",
+          "detail": "239 questions"
+        }
+      ]
+    },
+    "06_flagship_games_100x": {
+      "passed": 2,
+      "warnings": 0,
+      "failures": 0,
+      "checks": [
+        {
+          "check": "agent_10:all_5_games_present",
+          "status": "PASS",
+          "detail": "G01, G02, G03, G04, G05"
+        },
+        {
+          "check": "agent_11:all_5_games_present",
+          "status": "PASS",
+          "detail": "G06, G07, G08, G09, G10"
+        }
+      ]
+    },
+    "08_audio_and_5_voices": {
+      "passed": 1,
+      "warnings": 0,
+      "failures": 0,
+      "checks": [
+        {
+          "check": "five_character_voices_defined",
+          "status": "PASS",
+          "detail": "avital, yair, maayan, dino, yossi"
+        }
+      ]
+    },
+    "07_databases_and_leagues": {
+      "passed": 1,
+      "warnings": 0,
+      "failures": 0,
+      "checks": [
+        {
+          "check": "indexeddb_fallback_and_leagues",
+          "status": "PASS",
+          "detail": "IndexedDB + Export/Import + 6-Tier Leagues"
+        }
+      ]
+    }
+  },
+  "recommendationsForAgent15": [
+    "הטמעת כל 13 המודולים והבנדלים בדחיסת Gzip+Base64 עם DecompressionStream או טעינה מודולרית מאוחדת לשמירה על מהירות עלייה במובייל וב-Android WebView.",
+    "הפעלת מפת הטיפוס התלת-ממדית (1.1 בתחתית -> 10.F בפסגה) כמסך הבית היחיד עם גלילה חלקה כלפי מעלה ובורר 7 קורסים בסרגל העליון.",
+    "חיבור מלא של זרם השיחה המצטבר (אביטל -> יאיר -> מעיין) כך שאף דמות לא נעלמת בגלילה, ורק בסיום הנושא מעבר למסך השאלות של דינו ופרופ' יוסי.",
+    "חיבור אוטומטי של EventBus למנוע האודיו של סוכן 12 ולמסד הנתונים והליגה של סוכן 13 כך שכל תשובה, נושא ומשחק מעדכנים XP, ליגה ושמע בזמן אמת.",
+    "החלת CSS קשיח של משטח לבן נקי (#ffffff) לכל סימולציה וסרטון גם במצב לילה, ללא הדפסת שום הערות מטא על המסך."
+  ],
+  "chromiumAudit": {
+    "available": false,
+    "note": "Playwright not installed; static HTML checks executed",
+    "pages": []
+  },
+  "overallScore": 100.0
+}

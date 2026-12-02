@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 680" width="100%" height="100%" dir="rtl">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="50%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#f0f9ff"/>
+    </linearGradient>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrowIndigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+    </marker>
+  </defs>
+
+  <rect width="1100" height="680" rx="20" fill="url(#bgGrad)" stroke="#cbd5e1" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="550" y="38" text-anchor="middle" font-family="Heebo, Arial, sans-serif" font-size="20" font-weight="900" fill="#0f172a">
+    OpenU Quest — דיאגרמת ארכיטקטורת 3 השכבות, מסלול ה-RITE Write-Path ודו-קרב 1v1 (תיקייה 02)
+  </text>
+  <text x="550" y="60" text-anchor="middle" font-family="Heebo, Arial, sans-serif" font-size="13" font-weight="600" fill="#475569">
+    עלות $0.00 מוחלטת • תמיכה מלאה בריבוי קורסים (20594, 20109, 20474, 20940, 20582) • 100% Offline-First
+  </text>
+
+  <!-- ==================== SECTION 1: 3-TIER ARCHITECTURE ==================== -->
+  <!-- Tier 1 Box (Right) -->
+  <rect x="740" y="85" width="330" height="175" rx="14" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+  <rect x="755" y="98" width="150" height="24" rx="12" fill="#0284c7"/>
+  <text x="830" y="114" text-anchor="middle" font-family="Heebo, Arial, sans-serif" font-size="12" font-weight="800" fill="#ffffff">שכבה 1: Static CDN ($0)</text>
+  <text x="1050" y="142" text-anchor="end" font-family="Heebo, Arial, sans-serif" font-size="15" font-weight="900" fill="#0c4a6e">Cloudflare Pages + SW Cache</text>
+  <text x="1050" y="165" text-anchor="end" font-family="Heebo, Arial, sans-serif" font-size="12" fill="#334155">• חבילות הקורסים (*.quest.json, *.bank.json)</text>
+  <text x="1050" y="185" text-anchor="end" font-family="Heebo, Arial, sans-serif" font-size="12" fill="#334155">• דיאגרמות SVG נקיות ונוסחאות KaTeX</text>
+  <text x="1050" y="205" text-anchor="end" font-family="Heebo, Arial, sans-serif" font-size="12" font-weight="700" fill="#0369a1">• אסטרטגיית Cache-First: 0 קריאות DB בענן!</text>
+  <rect x="760" y="220" width="290" height="26" rx="6" fill="#0f172a"/>
+  <text x="905" y="237" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#38bdf8" direction="ltr">public/courses/{20594,20109,20474}/*.json</text>
+
+  <!-- Tier 2 Box (Center) -->
+  <rect x="385" y="85" width="330" height="175" rx="14" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <rect x="400" y="98" width="175" height="24" rx="12" fill="#059669"/>
+  <text x="487" y="114" text-anchor="middle" font-family="Heebo, Arial, sans-serif" font-size="12" font-weight="800" fill="#ffffff">שכבה 2: Local Offline DB (0ms)</text>
+  <text x="695" y="142" text-anchor="end" font-family="Heebo, Arial, sans-serif" font-size="15" font-weight="900" fill="#064e3b">Dexie.js (IndexedDB) + SQLite</text>
+  <text x="695" y="165" text-anchor="end" font-family="Heebo, Arial, sans-serif" font-size="12" fill="#334155">• טבלאות: profile, questProgress, fsrsCards</text>
+  <text x="695" y="185" text-anchor="end" font-family="Heebo, Arial, sans-serif" font-size="12" fill="#334155">• אלגוריתם FSRS v4.5/v5 (Stability S, Difficulty D)</text>
+  <text x="695" y="205" text-anchor="end" font-family="Heebo, Arial, sans-serif" font-size="12" font-weight="700" fill="#047857">• תור סנכרון אסינכרוני: syncQueue (Outbox)</text>
+  <rect x="405" y="220" width="290" height="26" rx="6" fill="#0f172a"/>
+  <text x="550" y="237" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#34d399" direction="ltr">Key: [courseId+chapterId+subchapterId]</text>
+
+  <!-- Tier 3 Box (Left) -->
+  <rect x="30" y="85" width="330" height="175" rx="14" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+  <rect x="45" y="98" width="185" height="24" rx="12" fill="#4f46e5"/>
+  <text x="137" y="114" text-anchor="middle" font-family="Heebo, Arial, sans-serif" font-size="12" font-weight="800" fill="#ffffff">שכבה 3: Cloud Social ($0 Free)</text>
+  <text x="340" y="142" text-anchor="end" font-family="Heebo, Arial, sans-serif" font-size="15" font-weight="900" fill="#312e81">Supabase PostgreSQL + Realtime</text>
+  <text x="340" y="165" text-anchor="end" font-family="Heebo, Arial, sans-serif" font-size="12" fill="#334155">• 500MB SQL = 2,000,000+ שורות קומפקטיות</text>
+  <text x="340" y="185" text-anchor="end" font-family="Heebo, Arial, sans-serif" font-size="12" fill="#334155">• שורה 1 לקורס ב-course_mastery (JSONB)</text>
+  <text x="340" y="205" text-anchor="end" font-family="Heebo, Arial, sans-serif" font-size="12" font-weight="700" fill="#4338ca">• ליגות Cohort (30), חברים ודו-קרב 1v1</text>
+  <rect x="50" y="220" width="290" height="26" rx="6" fill="#0f172a"/>
+  <text x="195" y="237" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#a5b4fc" direction="ltr">RPC: sync_player_batch() + RLS Policies</text>
+
+  <!-- Arrows between Tiers -->
+  <line x1="740" y1="170" x2="718" y2="170" stroke="#0284c7" stroke-width="3" marker-end="url(#arrowBlue)"/>
+  <line x1="385" y1="170" x2="363" y2="170" stroke="#059669" stroke-width="3" marker-end="url(#arrowGreen)"/>
+
+  <!-- ==================== SECTION 2: RITE WRITE-PATH PIPELINE ==================== -->
+  <rect x="30" y="282" width="1040" height="165" rx="14" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="1050" y="310" text-anchor="end" font-family="Heebo, Arial, sans-serif" font-size="15" font-weight="900" fill="#0f172a">
+    מסלול הכתיבה והסנכרון האמין — RITE Write-Path &amp; Outbox Compaction Pipeline
+  </text>
+
+  <!-- Step 1 -->
+  <rect x="855" y="328" width="195" height="98" rx="10" fill="#f8fafc" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="952" y="350" text-anchor="middle" font-family="Heebo, Arial, sans-serif" font-size="12" font-weight="800" fill="#0284c7">1. אירוע משחק / לימוד</text>
+  <text x="952" y="370" text-anchor="middle" font-family="Heebo, Arial, sans-serif" font-size="11" fill="#334155">סיום מיני-משחק (G01–G10)</text>
+  <text x="952" y="388" text-anchor="middle" font-family="Heebo, Arial, sans-serif" font-size="11" fill="#334155">או דירוג כרטיסיית FSRS</text>
+  <text x="952" y="410" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0f172a" direction="ltr">onComplete({stars, xp})</text>
+
+  <line x1="855" y1="377" x2="825" y2="377" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+
+  <!-- Step 2 -->
+  <rect x="625" y="328" width="195" height="98" rx="10" fill="#f0fdf4" stroke="#059669" stroke-width="1.5"/>
+  <text x="722" y="350" text-anchor="middle" font-family="Heebo, Arial, sans-serif" font-size="12" font-weight="800" fill="#059669">2. טרנזקציית ACID (0ms)</text>
+  <text x="722" y="370" text-anchor="middle" font-family="Heebo, Arial, sans-serif" font-size="11" fill="#334155">שמירה ב-questProgress</text>
+  <text x="722" y="388" text-anchor="middle" font-family="Heebo, Arial, sans-serif" font-size="11" fill="#334155">+ הוספת opId ל-syncQueue</text>
+  <text x="722" y="410" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#065f46" direction="ltr">Dexie.transaction('rw')</text>
+
+  <line x1="625" y1="377" x2="595" y2="377" stroke="#059669" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
+
+  <!-- Step 3 -->
+  <rect x="395" y="328" width="195" height="98" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="492" y="350" text-anchor="middle" font-family="Heebo, Arial, sans-serif" font-size="12" font-weight="800" fill="#b45309">3. דחיסת אצווה (Compactor)</text>
+  <text x="492" y="370" text-anchor="middle" font-family="Heebo, Arial, sans-serif" font-size="11" fill="#334155">מאחד N פעולות אופליין</text>
+  <text x="492" y="388" text-anchor="middle" font-family="Heebo, Arial, sans-serif" font-size="11" fill="#334155">לפיילוד JSONB אחד לקורס</text>
+  <text x="492" y="410" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#92400e" direction="ltr">compactPendingOutbox()</text>
+
+  <line x1="395" y1="377" x2="365" y2="377" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#arrowIndigo)"/>
+
+  <!-- Step 4 -->
+  <rect x="50" y="328" width="310" height="98" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+  <text x="205" y="350" text-anchor="middle" font-family="Heebo, Arial, sans-serif" font-size="12" font-weight="800" fill="#4338ca">4. מיזוג CRDT אטומי ב-Supabase PostgreSQL</text>
+  <text x="205" y="370" text-anchor="middle" font-family="Heebo, Arial, sans-serif" font-size="11" fill="#334155">שומר MAX(old_stars, new_stars) לכל תת-פרק</text>
+  <text x="205" y="388" text-anchor="middle" font-family="Heebo, Arial, sans-serif" font-size="11" fill="#334155">ומעדכן את טבלת הליגה השבועית ב-1 כתיבת SQL!</text>
+  <text x="205" y="410" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#312e81" direction="ltr">merge_chapters_max_stars(old, patch)</text>
+
+  <!-- ==================== SECTION 3: DUAL-MODE 1v1 DUEL & MULTI-COURSE ==================== -->
+  <rect x="560" y="468" width="510" height="185" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="1050" y="495" text-anchor="end" font-family="Heebo, Arial, sans-serif" font-size="14" font-weight="900" fill="#0f172a">
+    מנוע הדו-קרב הדו-מצבי (1v1 Kernel Duel Engine)
+  </text>
+  <rect x="580" y="510" width="230" height="125" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="695" y="532" text-anchor="middle" font-family="Heebo, Arial, sans-serif" font-size="12" font-weight="800" fill="#5b21b6">מצב א': Ghost Duel אסינכרוני</text>
+  <text x="695" y="552" text-anchor="middle" font-family="Heebo, Arial, sans-serif" font-size="11" fill="#334155">• שומר זמני מענה ב-challenger_timeline</text>
+  <text x="695" y="572" text-anchor="middle" font-family="Heebo, Arial, sans-serif" font-size="11" fill="#334155">• משחזר "רוח רפאים" חיה מול היריב</text>
+  <text x="695" y="592" text-anchor="middle" font-family="Heebo, Arial, sans-serif" font-size="11" font-weight="800" fill="#059669">• עלות: 2 כתיבות DB בלבד לקרב!</text>
+  <text x="695" y="615" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#4c1d95" direction="ltr">[{qIdx:0, timeMs:3400, ok:true}]</text>
+
+  <rect x="825" y="510" width="225" height="125" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="937" y="532" text-anchor="middle" font-family="Heebo, Arial, sans-serif" font-size="12" font-weight="800" fill="#0369a1">מצב ב': Live Broadcast סינכרוני</text>
+  <text x="937" y="552" text-anchor="middle" font-family="Heebo, Arial, sans-serif" font-size="11" fill="#334155">• חדר WebSocket בזיכרון ב-Supabase</text>
+  <text x="937" y="572" text-anchor="middle" font-family="Heebo, Arial, sans-serif" font-size="11" fill="#334155">• שידור חי של תשובות ומכפיל Combo</text>
+  <text x="937" y="592" text-anchor="middle" font-family="Heebo, Arial, sans-serif" font-size="11" font-weight="800" fill="#059669">• עלות: 0 כתיבות לדיסק במהלך הקרב!</text>
+  <text x="937" y="615" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#0c4a6e" direction="ltr">channel('duel_room_X').send()</text>
+
+  <!-- Multi-Course Scalability Box -->
+  <rect x="30" y="468" width="510" height="185" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="520" y="495" text-anchor="end" font-family="Heebo, Arial, sans-serif" font-size="14" font-weight="900" fill="#0f172a">
+    התרחבות אוטומטית לריבוי קורסים באו"פ (Multi-Course Plug &amp; Play)
+  </text>
+  <text x="520" y="520" text-anchor="end" font-family="Heebo, Arial, sans-serif" font-size="12" fill="#334155">
+    אותן טבלאות בדיוק ב-Dexie.js וב-Supabase משרתות את כל הקורסים ללא שינוי קוד:
+  </text>
+  <rect x="50" y="535" width="470" height="30" rx="8" fill="#f1f5f9"/>
+  <text x="285" y="555" text-anchor="middle" font-family="Heebo, Arial, sans-serif" font-size="12" font-weight="800" fill="#0284c7">
+    20594 מערכות הפעלה • 20109 לינארית 1 • 20474 אינפי 1 • 20940 סייבר • 20582 רשתות
+  </text>
+  <rect x="50" y="575" width="470" height="60" rx="8" fill="#0f172a"/>
+  <text x="285" y="598" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#38bdf8" direction="ltr">
+    PRIMARY KEY (user_id, course_id) IN public.course_mastery
+  </text>
+  <text x="285" y="620" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#34d399" direction="ltr">
+    chapters_json: {"1.1":3, "1.2":3, ...} | 1 Row = 1 Entire Course!
+  </text>
+</svg>

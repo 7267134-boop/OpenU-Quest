@@ -1,0 +1,71 @@
+{
+  "wave": "10.0.0",
+  "agentId": "w10_04",
+  "namespace": "window.OpenU.Wave10.FSRS6Engine",
+  "status": "READY_FOR_INTEGRATION",
+  "producedFiles": [
+    {
+      "filename": "fsrs6.engine.js",
+      "role": "module",
+      "targetIntegrationSlot": "core/fsrs6.engine.js (window.OpenU.Wave10.FSRS6Engine & window.OpenU.FSRS6)"
+    },
+    {
+      "filename": "w10_04_active_discovery_prompts.bundle.json",
+      "role": "bundle",
+      "targetIntegrationSlot": "src/data/w10_04_active_discovery_prompts.bundle.json (lazy-loadable by chapter)"
+    },
+    {
+      "filename": "w10_04_active_discovery_widget.module.js",
+      "role": "module",
+      "targetIntegrationSlot": "window.OpenU.Wave10.ActiveDiscoveryWidget"
+    },
+    {
+      "filename": "w10_04_test_suite_and_benchmarks.js",
+      "role": "report",
+      "targetIntegrationSlot": "tests/w10_04_test_suite_and_benchmarks.js"
+    },
+    {
+      "filename": "w10_04_interactive_lab_demo.html",
+      "role": "demo",
+      "targetIntegrationSlot": "preview/w10_04_interactive_lab_demo.html"
+    },
+    {
+      "filename": "w10_04_handoff_manifest.json",
+      "role": "report",
+      "targetIntegrationSlot": "wave10_integrator_manifest_registry"
+    }
+  ],
+  "replacesOrExtendsWave9": [
+    "Replaces fragmented FSRS v4/v4.5/v5 implementations in w8_09 and w9_09 with one canonical 21-parameter FSRS-6 engine (core/fsrs6.engine.js)",
+    "Automatically migrates openu_quest_w9_09_coach_state_v1 and Wave 8 w8_09 states losslessly on first load"
+  ],
+  "goBeyondUpgrades": [
+    "Expanded Active Discovery from 30+ prompts in 4 chapters to 65 prompts covering all 61 subchapters across all 10 chapters of Course 20594",
+    "Integrated Birdbrain-style 2PL IRT / ZPD Adaptive Difficulty controller with separate target success probabilities for Dino (~85% warm-up) and Prof. Yossi (~78% exam mastery)",
+    "Added 14-day Review Workload Forecast (forecastReviewWorkload) and Chapter 1 Retention Spiral guard (needsChapter1SpiralRefresh)",
+    "Delivered 20-test automated verification suite + 10,000-review performance benchmark (0.0032 ms/review) + standalone interactive showcase lab HTML"
+  ],
+  "qaChecksPassed": {
+    "passed": 20,
+    "failed": 0,
+    "notes": "All 20 mathematical, lossless migration, Birdbrain IRT convergence, 65-prompt schema, security (zero dynamic eval, zero CDN), and Hebrew terminology assertions passed; 10,000 reviews benchmarked at 32ms."
+  },
+  "crossAgentNotes": [
+    {
+      "targetAgent": "w10_01",
+      "note": "core/fsrs6.engine.js is only 16KB raw (~4.5KB gzip) and safe for the <500KB initial Vite bundle. Split w10_04_active_discovery_prompts.bundle.json (98KB) per chapter if desired for lazy loading."
+    },
+    {
+      "targetAgent": "w10_02",
+      "note": "Optional QuestionV10 field irtDifficultyB (range -2.5 to +2.5) is automatically consumed by fsrs6.engine.js; falls back cleanly to difficulty ('easy'|'medium'|'hard')."
+    },
+    {
+      "targetAgent": "w10_06",
+      "note": "Sync openu_quest_v10_fsrs6_state (cards + ability.byChapter + activeDiscoveryCompleted) inside sync_player_batch alongside XP."
+    },
+    {
+      "targetAgent": "w10_07",
+      "note": "Every FSRS-6 card supports courseId (default '20594') so all 9 On-Demand Course Packs share the exact same spaced repetition & adaptive difficulty engine."
+    }
+  ]
+}

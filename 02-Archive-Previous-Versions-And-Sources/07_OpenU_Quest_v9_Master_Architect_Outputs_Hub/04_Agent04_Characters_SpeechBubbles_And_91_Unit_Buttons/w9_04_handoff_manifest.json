@@ -1,0 +1,81 @@
+{
+  "wave": 9,
+  "agentId": "w9_04",
+  "agentTitle": "Characters, Speech Bubbles & 91 Unit-Specific Buttons Studio",
+  "namespace": "window.OpenU.Wave9.CastBubblesAndUnitButtons",
+  "version": "9.0.0",
+  "status": "READY_FOR_INTEGRATION",
+  "targetDriveFolderId": "12AqNj3gX-_RfBM5dj1W5AjMI-B6HTAf4",
+  "targetDriveFolderName": "04_Agent04_Characters_SpeechBubbles_And_91_Unit_Buttons",
+  "producedFiles": [
+    {
+      "fileName": "w9_04_cast_expansion_and_91_unit_buttons_atlas.bundle.json",
+      "mimeType": "application/json",
+      "role": "Cast expansion atlas (8 new transparent die-cut RGBA WebP helper mascots x 6 dynamic action poses = 48 new poses + 30 embedded key poses for the 5 main characters + 91 unique unit-specific active character buttons with bespoke animated SVG topic props + 5x5 custom speech bubble specs)"
+    },
+    {
+      "fileName": "w9_04_character_bubbles_and_button_animator.module.js",
+      "mimeType": "application/javascript",
+      "role": "Runtime engine implementing window.OpenU.Wave9.CastBubblesAndUnitButtons (init, mount, cleanup, getHealthStatus), backward-compatible window.OpenU.Wave8.NanoBananaCastStudio bridge, 5x5 speech bubble renderer, 91 unit-specific active 3D button renderer, analytical WAAPI Damped Harmonic Oscillator spring physics, parabolic button-to-screen leap transition, and interactive Character & Sticker Collection Showcase"
+    },
+    {
+      "fileName": "w9_04_cast_bubbles_91_buttons_showcase.html",
+      "mimeType": "application/octet-stream",
+      "role": "100% offline standalone interactive showcase & QA verification harness for all 91 unit buttons, 25 custom speech bubbles (Light + Dark mode), button-to-screen leap animation, and 8-mascot Sticker Collection"
+    },
+    {
+      "fileName": "w9_04_handoff_manifest.json",
+      "mimeType": "application/json",
+      "role": "Strict Wave 9 integration & QA handoff manifest for Master Assembler (Agent 10)"
+    }
+  ],
+  "replacesOrExtendsWave8": {
+    "mode": "ADDITIVE_EXTENSION",
+    "extendsFiles": [
+      "w8_03_nanobanana_cast_150_poses_atlas.bundle.json",
+      "w8_03_character_director_engine.module.js",
+      "w8_01_transitions_and_3d_buttons_spec.json"
+    ],
+    "backwardCompatibilityBridge": {
+      "targetNamespace": "window.OpenU.Wave8.NanoBananaCastStudio",
+      "exposedMethods": [
+        "getPoseDataUrl",
+        "resolvePose",
+        "renderSpeechBubble",
+        "renderUnitButton"
+      ]
+    }
+  },
+  "goBeyondUpgrades": [
+    "8 newly generated & OpenCV/Pillow die-cut RGBA WebP helper mascots (kernel_robot, memory_guardian, cpu_controller, glitch_bug, shield_knight, disk_hamster, cloud_whale, inode_fox) with 5px white sticker halo, 100% 4-corner alpha==0 verification, and Laplacian sharpness 7,355-10,179",
+    "All 91 course 20594 path nodes (1.1 through 10.F) mapped 1-to-1 to unique active character scenes with bespoke CSS-animated inline SVG topic props and chapter-coordinated 3D Duolingo lip palettes",
+    "Analytical Damped Harmonic Oscillator WAAPI spring physics (jump, bounce, wave, think, celebrate, spring_pop, impact_alert) + parabolic button-to-screen character leap transition on node open",
+    "Interactive Character & Sticker Collection Showcase (אוסף דמויות ומדבקות) with rarity tiers, click-to-celebrate spring feedback, and localStorage unlock persistence",
+    "Exposed renderUnitButtonCharacter(slotEl, nodeId) & bindAllUnitButtonSlots() bridge for zero-glue Agent 08 [data-char-slot] integration + Agent 06 nested settings:changed sync"
+  ],
+  "qaChecksPassed": {
+    "nodeSyntaxCheck": true,
+    "jsonSchemaValid": true,
+    "unitButtonsExactCount": 91,
+    "helperMascotsExactCount": 8,
+    "allCornersAlphaZero": true,
+    "speechBubbleCombinations": 25,
+    "chromiumViewportsZeroOverflow": [
+      "360x800",
+      "390x844",
+      "768x1024"
+    ],
+    "darkModeVerified": true,
+    "zeroConsoleErrors": true,
+    "zeroMetaLabels": true,
+    "terminologyStandardVerified": "תהליכונים (0 occurrences of חוטי ליבה)",
+    "zeroMemoryLeaksAfterCleanup": true,
+    "offlineZeroExternalCdn": true,
+    "owaspNoEvalOrNewFunction": true
+  },
+  "crossAgentNotes": {
+    "forAgent08_PathAndThemes": "Call window.OpenU.Wave9.CastBubblesAndUnitButtons.renderUnitButton(nodeId, { leapTargetEl, onSelect }) or getUnitButtonSpec(nodeId) to populate all 91 path nodes with topic-specific active character buttons; emits path:buttonHover and node:open on window.OpenU.EventBus.",
+    "forAgent03_MicroVideosAndVoice": "Subscribes to voice:speakStart and voice:speakEnd to sync speaking-bar animations inside custom 5x5 speech bubbles.",
+    "forAgent10_MasterAssembler": "Load w9_04_cast_expansion_and_91_unit_buttons_atlas.bundle.json into window.OpenU_W9_04_ATLAS, load w9_04_character_bubbles_and_button_animator.module.js, and call window.OpenU.Wave9.CastBubblesAndUnitButtons.init({ w9Atlas, EventBus }). Full backward compatibility with w8_02 and w8_03 is preserved."
+  }
+}

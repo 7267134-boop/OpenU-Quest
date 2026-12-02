@@ -1,0 +1,76 @@
+{
+  "manifestId": "w10_08_handoff_manifest",
+  "wave": 10,
+  "version": "10.0.0",
+  "agentId": "agent_08",
+  "role": "Opt-In Cloud AI Proxy (Zero Local Model) & CI/CD Cloudflare Pages + Google Play Release",
+  "targetFolderId": "1c1feQJSqS-oQuHsCrZ8OSZAJ3FNT9LRl",
+  "targetFolderUrl": "https://drive.google.com/drive/folders/1c1feQJSqS-oQuHsCrZ8OSZAJ3FNT9LRl",
+  "namespace": "window.OpenU.Wave10.OptInCloudAI",
+  "compliance": {
+    "zeroLocalModels": true,
+    "zeroClientApiKeys": true,
+    "dec1_2026_interactionsApiReady": true,
+    "legacyGemini25Removed": true,
+    "piiScrubbingEnabled": true,
+    "owaspZeroEval": true,
+    "threadsHebrewStandard": "תהליכונים",
+    "qaSuitePassed": "13/13"
+  },
+  "models": {
+    "openAnswerGrader": {
+      "model": "gemini-decision-1",
+      "outputTokens": 0,
+      "endpoint": "/api/v10/grade-open-answer"
+    },
+    "oralExamPilot": {
+      "model": "gemini-3.8-live",
+      "maxDurationSec": 180,
+      "endpoint": "/api/v10/oral-exam/session"
+    }
+  },
+  "deliverables": [
+    {
+      "filename": "cloudflare_worker_ai_proxy.js",
+      "fileId": "1Wy0BUBBWjXz6TEpeG2zUKsrBHW4Nds70",
+      "viewUrl": "https://drive.google.com/file/d/1Wy0BUBBWjXz6TEpeG2zUKsrBHW4Nds70/view?usp=drivesdk",
+      "bytes": 20151
+    },
+    {
+      "filename": "wrangler.toml",
+      "fileId": "1sCDVF6nn2S8eiMU1iyHjL4VARyBSPkmf",
+      "viewUrl": "https://drive.google.com/file/d/1sCDVF6nn2S8eiMU1iyHjL4VARyBSPkmf/view?usp=drivesdk",
+      "bytes": 1056
+    },
+    {
+      "filename": "w10_08_optin_cloud_ai_client.module.js",
+      "fileId": "1aZ07zdmTwFjIEqLHjsM7HXZuscYjnlbA",
+      "viewUrl": "https://drive.google.com/file/d/1aZ07zdmTwFjIEqLHjsM7HXZuscYjnlbA/view?usp=drivesdk",
+      "bytes": 17461
+    },
+    {
+      "filename": "release_pages_and_playstore.yml",
+      "fileId": "1_AmLtKZ4kp54AouB67GMQJhyT8y0VRec",
+      "viewUrl": "https://drive.google.com/file/d/1_AmLtKZ4kp54AouB67GMQJhyT8y0VRec/view?usp=drivesdk",
+      "bytes": 10831
+    },
+    {
+      "filename": "PLAYSTORE_CLOSED_TEST_CHECKLIST.md",
+      "fileId": "1qFs28dADC6H17fVXk0ctSO9jG1aeUHX4",
+      "viewUrl": "https://drive.google.com/file/d/1qFs28dADC6H17fVXk0ctSO9jG1aeUHX4/view?usp=drivesdk",
+      "bytes": 6615
+    },
+    {
+      "filename": "w10_08_cloud_ai_and_release_testbench.html",
+      "fileId": "1Zpp1ES9anoD_oX1ULZ6cFC2SsDeOV9sD",
+      "viewUrl": "https://drive.google.com/file/d/1Zpp1ES9anoD_oX1ULZ6cFC2SsDeOV9sD/view?usp=drivesdk",
+      "bytes": 23218
+    },
+    {
+      "filename": "w10_08_qa_verification_suite.py",
+      "fileId": "11qKP8L1-Z16oetsMu-eKo--aX0W8_17z",
+      "viewUrl": "https://drive.google.com/file/d/11qKP8L1-Z16oetsMu-eKo--aX0W8_17z/view?usp=drivesdk",
+      "bytes": 8103
+    }
+  ]
+}

@@ -1,0 +1,469 @@
+{
+  "schemaVersion": "4.0.0-wave4-qa-report",
+  "generatedAt": "2026-11-17T08:42:58.931453+00:00",
+  "summary": {
+    "upgradesVerifiedCount": 70,
+    "chaptersCount": 10,
+    "subchaptersCount": 61,
+    "spiralBeatsCount": 262,
+    "spiralQuestionsCount": 786,
+    "whiteSimsCount": 61,
+    "canvasGamesCount": 10,
+    "manimAnimationsCount": 10,
+    "threeDLabsCount": 3,
+    "mcqsCount": 116,
+    "fsrsCardsCount": 321,
+    "examDatesCount": 36,
+    "multiCourseCatalogCount": 7,
+    "terminologyAutoSanitizedOccurrences": 1,
+    "forbiddenTermsRemaining": 0,
+    "jsSyntaxErrors": []
+  },
+  "visualSelfAudit": {
+    "seleniumAuditedViewports": 5,
+    "allViewportsZeroHorizontalOverflow": true,
+    "allSimulationSurfacesWhiteHexFFFFFF": true,
+    "runtimeConsoleErrorsCount": 0,
+    "runtimeConsoleErrors": [],
+    "viewportAudits": [
+      {
+        "viewport": "360x800_day",
+        "width": 360,
+        "height": 800,
+        "theme": "day",
+        "scrollWidth": 360,
+        "clientWidth": 360,
+        "overflowPx": 0,
+        "horizontalOverflowPass": true,
+        "whiteSimBackgroundsPass": true,
+        "zeroForbiddenTermsPass": true,
+        "screenshots": [
+          "shot_360x800_day_map.png",
+          "shot_360x800_day_spiral_beat.png",
+          "shot_360x800_day_canvas_game.png"
+        ]
+      },
+      {
+        "viewport": "390x844_day",
+        "width": 390,
+        "height": 844,
+        "theme": "day",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "horizontalOverflowPass": true,
+        "whiteSimBackgroundsPass": true,
+        "zeroForbiddenTermsPass": true,
+        "screenshots": [
+          "shot_390x844_day_map.png",
+          "shot_390x844_day_spiral_beat.png",
+          "shot_390x844_day_canvas_game.png"
+        ]
+      },
+      {
+        "viewport": "412x915_day",
+        "width": 412,
+        "height": 915,
+        "theme": "day",
+        "scrollWidth": 412,
+        "clientWidth": 412,
+        "overflowPx": 0,
+        "horizontalOverflowPass": true,
+        "whiteSimBackgroundsPass": true,
+        "zeroForbiddenTermsPass": true,
+        "screenshots": [
+          "shot_412x915_day_map.png",
+          "shot_412x915_day_spiral_beat.png",
+          "shot_412x915_day_canvas_game.png"
+        ]
+      },
+      {
+        "viewport": "768x1024_tablet",
+        "width": 768,
+        "height": 1024,
+        "theme": "day",
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "overflowPx": 0,
+        "horizontalOverflowPass": true,
+        "whiteSimBackgroundsPass": true,
+        "zeroForbiddenTermsPass": true,
+        "screenshots": [
+          "shot_768x1024_tablet_map.png",
+          "shot_768x1024_tablet_spiral_beat.png",
+          "shot_768x1024_tablet_canvas_game.png"
+        ]
+      },
+      {
+        "viewport": "390x844_night",
+        "width": 390,
+        "height": 844,
+        "theme": "night",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0,
+        "horizontalOverflowPass": true,
+        "whiteSimBackgroundsPass": true,
+        "zeroForbiddenTermsPass": true,
+        "screenshots": [
+          "shot_390x844_night_map.png",
+          "shot_390x844_night_spiral_beat.png",
+          "shot_390x844_night_canvas_game.png"
+        ]
+      }
+    ]
+  },
+  "upgrades70Checklist": [
+    {
+      "upgradeId": "#01",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#02",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#03",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#04",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#05",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#06",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#07",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#08",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#09",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#10",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#11",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#12",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#13",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#14",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#15",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#16",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#17",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#18",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#19",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#20",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#21",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#22",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#23",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#24",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#25",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#26",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#27",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#28",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#29",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#30",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#31",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#32",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#33",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#34",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#35",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#36",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#37",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#38",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#39",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#40",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#41",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#42",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#43",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#44",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#45",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#46",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#47",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#48",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#49",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#50",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#51",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#52",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#53",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#54",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#55",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#56",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#57",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#58",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#59",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#60",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#61",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#62",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#63",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#64",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#65",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#66",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#67",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#68",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#69",
+      "status": "PASS",
+      "verified": true
+    },
+    {
+      "upgradeId": "#70",
+      "status": "PASS",
+      "verified": true
+    }
+  ],
+  "all70UpgradesPassed": true
+}

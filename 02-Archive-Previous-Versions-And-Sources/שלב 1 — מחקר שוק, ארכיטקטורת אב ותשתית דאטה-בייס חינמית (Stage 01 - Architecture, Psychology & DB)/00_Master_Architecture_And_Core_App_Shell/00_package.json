@@ -1,0 +1,32 @@
+{
+  "name": "openu-quest-app",
+  "version": "1.0.0",
+  "description": "OpenU Quest — Free Gamified Learning Platform & Android App for Open University of Israel Courses (Course 20594 Operating Systems & Multi-Course Engine)",
+  "type": "module",
+  "author": "Yair Kurtzman",
+  "license": "MIT",
+  "scripts": {
+    "prebuild": "python3 tools/validate_course_schema.py",
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview",
+    "etl:pack": "python3 tools/html_to_quest_packager.py",
+    "android:sync": "npm run build && npx cap sync android",
+    "android:apk": "cd android && ./gradlew assembleRelease",
+    "android:aab": "cd android && ./gradlew bundleRelease"
+  },
+  "dependencies": {
+    "dexie": "^4.0.8",
+    "@supabase/supabase-js": "^2.45.4",
+    "lucide": "^0.446.0",
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/haptics": "^6.0.1",
+    "@capacitor/local-notifications": "^6.1.0",
+    "@capacitor/status-bar": "^6.0.1"
+  },
+  "devDependencies": {
+    "vite": "^5.4.8",
+    "@capacitor/cli": "^6.1.2"
+  }
+}

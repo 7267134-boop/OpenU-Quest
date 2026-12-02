@@ -1,0 +1,53 @@
+{
+  "wave": "10.0.0",
+  "agentId": "w10_05",
+  "namespace": "window.OpenU.Wave10.TapToCodePosixXv6",
+  "status": "READY_FOR_INTEGRATION",
+  "leanMetrics": {
+    "moduleBytes": 28400,
+    "bundleBytes": 45026,
+    "showcaseHtmlBytes": 88827,
+    "localAiModelBytes": 0
+  },
+  "producedFiles": [
+    {
+      "filename": "w10_05_tap_to_code_posix_xv6.module.js",
+      "role": "module",
+      "targetIntegrationSlot": "window.OpenU.Wave10.TapToCodePosixXv6 (Lazy Chunk for Ch 2, 4, 10)"
+    },
+    {
+      "filename": "w10_05_20_coding_challenges.bundle.json",
+      "role": "bundle",
+      "targetIntegrationSlot": "window.OpenU.Wave10.CodingChallengesBundle (24 Labs across Ch 2, 4, 10 + MMNs 11-13)"
+    },
+    {
+      "filename": "w10_05_tap_to_code_lab_showcase.html",
+      "role": "demo",
+      "targetIntegrationSlot": "Standalone Lean Mobile Tap-to-Code Showcase (< 90 KB)"
+    },
+    {
+      "filename": "w10_05_handoff_manifest.json",
+      "role": "report",
+      "targetIntegrationSlot": "Wave 10 Master Release Integration Manifest"
+    }
+  ],
+  "replacesOrExtendsWave4": [
+    "Replaces monolithic 108KB live_posix_xv6_ast_emulator.module.js with lean 28KB mobile-first Tap-to-Code AST engine decoupled from Leagues/Duels (Agent 06)"
+  ],
+  "goBeyondUpgrades": [
+    "Delivered 24 authentic C/POSIX/xv6/Docker labs (exceeding 15-20 requirement) including 7 MMN 11-13 labs",
+    "3 mobile-first Tap-to-Code interaction modes (tap_fill, bug_hunter, wire_pipeline) requiring zero mobile typing with >= 44px touch targets",
+    "4 bespoke animated white-surface Kernel State-Machine Canvas visualizers (process_tree, fdt_sft_inode, xv6_6files, docker_ns) with live step-by-step stdout playback",
+    "Real offline C/POSIX/xv6 AST tokenizer & syntax balance validator with pinpoint Hebrew diagnostics for wrong tokens"
+  ],
+  "qaChecksPassed": {
+    "passed": 16,
+    "failed": 0,
+    "notes": "24/24 AST ok + 24/24 wrong diagnostic proofs + 5-viewport Chromium E2E + Night Mode white-surface + 0 console errors"
+  },
+  "crossAgentNotes": [
+    "For Agent 01 (Vite Lazy Loader): Load w10_05_tap_to_code_posix_xv6.module.js (28KB) + w10_05_20_coding_challenges.bundle.json (45KB) lazily when entering Ch 2, 4, or 10.",
+    "For Agent 02 (Playwright E2E): Mount any lab via window.OpenU.Wave10.TapToCodePosixXv6.mount(el, { challengeId }); all buttons enforce >= 44px height.",
+    "For Agent 06 (Supabase Sync): Listen to EventBus 'xp:gained' (source: 'tap_to_code_lab') and 'lab:completed' to persist coding lab completion."
+  ]
+}

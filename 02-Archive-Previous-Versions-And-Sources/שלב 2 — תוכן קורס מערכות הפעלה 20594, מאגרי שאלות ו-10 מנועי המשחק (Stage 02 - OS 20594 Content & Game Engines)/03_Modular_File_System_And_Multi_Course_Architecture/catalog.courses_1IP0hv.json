@@ -1,0 +1,265 @@
+{
+  "schemaVersion": "1.0.0",
+  "catalogId": "openu_cs_master_catalog",
+  "title": "OpenU Quest — קטלוג הקורסים המודולרי (האוניברסיטה הפתוחה)",
+  "architecture": "Data-Driven Plugin Architecture (Core Engine + Content Packs + Game Cartridges)",
+  "updatedAt": "2026-11-14T23:30:00Z",
+  "courses": [
+    {
+      "courseId": "20594_os",
+      "courseNumber": "20594",
+      "title": "מערכות הפעלה",
+      "englishTitle": "Operating Systems",
+      "status": "active_full",
+      "manifestPath": "/courses/20594_os/course.manifest.json",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1RzpDxDLGSPqCP_9vHNSRktM98ArtPDlZ",
+      "summarySiteDriveUrl": "https://drive.google.com/drive/folders/1RTh8SyJMJSy-u4TE5mxwvg-lj1Rt7qaH",
+      "theme": {
+        "primary": "#0284c7",
+        "secondary": "#4f46e5",
+        "accent": "#10b981",
+        "surface": "#f8fafc",
+        "cardBg": "#ffffff",
+        "badgeIcon": "cpu"
+      },
+      "stats": {
+        "worldsCount": 9,
+        "subchaptersCount": 36,
+        "flashcardsCount": 195,
+        "mcqBankCount": 116,
+        "gameEnginesUsed": [
+          "G01",
+          "G02",
+          "G03",
+          "G04",
+          "G05",
+          "G06",
+          "G07",
+          "G08",
+          "G09",
+          "G10"
+        ]
+      }
+    },
+    {
+      "courseId": "20109_linear_algebra_1",
+      "courseNumber": "20109",
+      "title": "אלגברה לינארית 1",
+      "englishTitle": "Linear Algebra I",
+      "status": "plug_and_play_ready",
+      "manifestPath": "/courses/20109_linear_algebra_1/course.manifest.json",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1_hyh-kPP-MavudNDidLCqfJ4lTv7orKq",
+      "summarySiteDriveUrl": "https://drive.google.com/file/d/1JMkj86nZZd3fnuqOS1SsyEEM3T0lcqKq/view?usp=drivesdk",
+      "theme": {
+        "primary": "#1d4ed8",
+        "secondary": "#0f766e",
+        "accent": "#d97706",
+        "surface": "#f8fafc",
+        "cardBg": "#ffffff",
+        "badgeIcon": "grid"
+      },
+      "stats": {
+        "worldsCount": 12,
+        "subchaptersCount": 48,
+        "flashcardsCount": 240,
+        "mcqBankCount": 180,
+        "gameEnginesUsed": [
+          "G03",
+          "G06",
+          "G07",
+          "G08",
+          "G09",
+          "G10"
+        ]
+      }
+    },
+    {
+      "courseId": "20474_infi_1",
+      "courseNumber": "20474",
+      "title": "חשבון אינפיניטסימלי 1",
+      "englishTitle": "Infinitesimal Calculus I",
+      "status": "plug_and_play_ready",
+      "manifestPath": "/courses/20474_infi_1/course.manifest.json",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1gmm2npZRs19uykXd3mvaF-QXvSOAohWl",
+      "summarySiteDriveUrl": "https://drive.google.com/file/d/19w1BVN6TVdbhPVu_9GdVWmL3oQ--i_lZ/view?usp=drivesdk",
+      "theme": {
+        "primary": "#0369a1",
+        "secondary": "#0d9488",
+        "accent": "#e11d48",
+        "surface": "#f0f7ff",
+        "cardBg": "#ffffff",
+        "badgeIcon": " trending-up"
+      },
+      "stats": {
+        "worldsCount": 8,
+        "subchaptersCount": 40,
+        "flashcardsCount": 210,
+        "mcqBankCount": 359,
+        "gameEnginesUsed": [
+          "G01",
+          "G06",
+          "G08",
+          "G09",
+          "G10"
+        ]
+      }
+    },
+    {
+      "courseId": "20229_linear_algebra_2",
+      "courseNumber": "20229",
+      "title": "אלגברה לינארית 2",
+      "englishTitle": "Linear Algebra II",
+      "status": "catalog_indexed",
+      "manifestPath": "/courses/20229_linear_algebra_2/course.manifest.json",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1hNS-afM1ReSkosihRV3u_1bHob_d9c0B",
+      "summarySiteDriveUrl": "https://drive.google.com/file/d/12WAhMSBHO2YVH4fRBAz5DZ9VDbrmXFnV/view?usp=drivesdk",
+      "theme": {
+        "primary": "#7c3aed",
+        "secondary": "#0f766e",
+        "accent": "#f59e0b",
+        "surface": "#f8fafc",
+        "cardBg": "#ffffff",
+        "badgeIcon": "layers"
+      },
+      "stats": {
+        "worldsCount": 11,
+        "subchaptersCount": 44,
+        "flashcardsCount": 190,
+        "mcqBankCount": 150,
+        "gameEnginesUsed": [
+          "G03",
+          "G06",
+          "G08",
+          "G09",
+          "G10"
+        ]
+      }
+    },
+    {
+      "courseId": "20475_infi_2",
+      "courseNumber": "20475",
+      "title": "חשבון אינפיניטסימלי 2",
+      "englishTitle": "Infinitesimal Calculus II",
+      "status": "catalog_indexed",
+      "manifestPath": "/courses/20475_infi_2/course.manifest.json",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/19jU4IThGGRp7zf2wDtac09AMI4nwy-uB",
+      "summarySiteDriveUrl": "https://drive.google.com/file/d/1-LbjVBIP2yJQGKRiSYnwbfH2B-TNyFE4/view?usp=drivesdk",
+      "theme": {
+        "primary": "#0f766e",
+        "secondary": "#1d4ed8",
+        "accent": "#dc2626",
+        "surface": "#f8fafc",
+        "cardBg": "#ffffff",
+        "badgeIcon": "activity"
+      },
+      "stats": {
+        "worldsCount": 7,
+        "subchaptersCount": 35,
+        "flashcardsCount": 175,
+        "mcqBankCount": 220,
+        "gameEnginesUsed": [
+          "G06",
+          "G08",
+          "G09",
+          "G10"
+        ]
+      }
+    },
+    {
+      "courseId": "20582_networks",
+      "courseNumber": "20582",
+      "title": "רשתות תקשורת מחשבים",
+      "englishTitle": "Computer Networks",
+      "status": "catalog_indexed",
+      "manifestPath": "/courses/20582_networks/course.manifest.json",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1n89f-gQjd4eTf3eeYoALy3WA9_hSpcNM",
+      "summarySiteDriveUrl": "https://drive.google.com/drive/folders/1LGwGUAgrWVLsg6lrLsqhIJFR7KbuVzL1",
+      "theme": {
+        "primary": "#0284c7",
+        "secondary": "#059669",
+        "accent": "#d97706",
+        "surface": "#f8fafc",
+        "cardBg": "#ffffff",
+        "badgeIcon": "network"
+      },
+      "stats": {
+        "worldsCount": 9,
+        "subchaptersCount": 36,
+        "flashcardsCount": 160,
+        "mcqBankCount": 140,
+        "gameEnginesUsed": [
+          "G01",
+          "G03",
+          "G06",
+          "G08",
+          "G09",
+          "G10"
+        ]
+      }
+    },
+    {
+      "courseId": "20940_cyber",
+      "courseNumber": "20940",
+      "title": "מבוא לאבטחת המרחב המקוון",
+      "englishTitle": "Intro to Cyberspace Security",
+      "status": "catalog_indexed",
+      "manifestPath": "/courses/20940_cyber/course.manifest.json",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1XyFYFaxhWDWgrBkew1VAMTnHcOWci4Y1",
+      "summarySiteDriveUrl": "https://drive.google.com/drive/folders/1rh96yhDgddtwEZF1xJMCtAvK4YJ6qFhH",
+      "theme": {
+        "primary": "#059669",
+        "secondary": "#0f172a",
+        "accent": "#10b981",
+        "surface": "#f8fafc",
+        "cardBg": "#ffffff",
+        "badgeIcon": "shield"
+      },
+      "stats": {
+        "worldsCount": 12,
+        "subchaptersCount": 48,
+        "flashcardsCount": 200,
+        "mcqBankCount": 160,
+        "gameEnginesUsed": [
+          "G02",
+          "G03",
+          "G06",
+          "G07",
+          "G08",
+          "G09",
+          "G10"
+        ]
+      }
+    },
+    {
+      "courseId": "20906_oop",
+      "courseNumber": "20906",
+      "title": "תכנות מונחה עצמים",
+      "englishTitle": "Object-Oriented Programming",
+      "status": "catalog_indexed",
+      "manifestPath": "/courses/20906_oop/course.manifest.json",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1nq4OggqioIdbpb9VAd1ZO-jstowkqRCK",
+      "summarySiteDriveUrl": "https://drive.google.com/drive/folders/1LiH4shzN6WyiCy1bOzM_TdQuSZMsqddY",
+      "theme": {
+        "primary": "#4f46e5",
+        "secondary": "#0284c7",
+        "accent": "#f43f5e",
+        "surface": "#f8fafc",
+        "cardBg": "#ffffff",
+        "badgeIcon": "code"
+      },
+      "stats": {
+        "worldsCount": 13,
+        "subchaptersCount": 52,
+        "flashcardsCount": 180,
+        "mcqBankCount": 145,
+        "gameEnginesUsed": [
+          "G06",
+          "G07",
+          "G08",
+          "G09",
+          "G10"
+        ]
+      }
+    }
+  ]
+}

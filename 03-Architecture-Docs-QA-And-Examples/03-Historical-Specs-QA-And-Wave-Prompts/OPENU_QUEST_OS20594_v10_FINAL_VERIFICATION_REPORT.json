@@ -1,0 +1,31 @@
+{
+  "release": "OpenU Quest — Course 20594 (Operating Systems) v10.0-FINAL",
+  "builtAt": "2026-11-20T12:46:24.870665+00:00",
+  "scope": "100% Focused on Flagship Course 20594 (Zero Other-Course Clutter, Zero Forced Local AI Models)",
+  "checks": {
+    "modulesSyntaxVerifiedCount": 15,
+    "combinedJsSyntaxOk": true,
+    "inlineScriptsSyntaxOk": [
+      0,
+      3
+    ],
+    "bundlesGzipAndJsonVerifiedCount": 21,
+    "zeroEvalInShell": true,
+    "zeroExternalCdn": true,
+    "zeroForbiddenTermCoreThreads": true,
+    "zeroGemini25InProxy": true,
+    "maxSingleRepoFileMB": 2.9,
+    "underCloudflare25MiBLimit": true,
+    "zeroForcedLocalModels": true
+  },
+  "artifacts": {
+    "offlineHtmlUncompressedMB": 8.84,
+    "offlineHtmlZipMB": 6.68,
+    "leanViteRepoZipMB": 6.4,
+    "leanViteRepoFileCount": 81,
+    "androidStudioZipMB": 6.73,
+    "androidReplacedHtml": [
+      "OpenU_Quest_v8_Android_Studio_Project/android/app/src/main/assets/public/index.html"
+    ]
+  }
+}

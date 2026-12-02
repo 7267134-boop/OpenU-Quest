@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenU Quest — מעבדת Offline DB, סנכרון RITE, SQL, Service Worker ו-BiDi/Themes (Agent 14)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dexie@4.0.8/dist/dexie.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;700;800;900&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Heebo', sans-serif; transition: background-color 0.2s, color 0.2s; }
+    .ltr-code { direction: ltr !important; text-align: left !important; unicode-bidi: isolate; font-family: 'Fira Code', monospace; }
+    .tab-btn.active { background: linear-gradient(135deg, #0284c7, #4f46e5); color: #ffffff; }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900">
+
+  <!-- Header & Theme/Font Controls -->
+  <header class="sticky top-0 z-40 ou-theme-card bg-white/95 backdrop-blur border-b border-slate-200 px-4 py-3 shadow-sm">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white font-black flex items-center justify-center">A14</div>
+        <div>
+          <h1 class="text-base md:text-lg font-black">Agent 14 — Offline-First DB, RITE Sync, SQL, SW & BiDi/Themes</h1>
+          <p class="text-xs ou-theme-muted text-slate-500">תשתית 3 שכבות חינמית ($0) • 6 טבלאות Dexie/IndexedDB • סנכרון UUID v4 אידמפוטנטי • שמירת #ffffff בסימולציות</p>
+        </div>
+      </div>
+
+      <!-- Theme & Font Scale Controls -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
+          <button data-theme-pick="light" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm">☀️ יום</button>
+          <button data-theme-pick="sepia" class="px-2.5 py-1 rounded-lg text-xs font-bold text-amber-900">📜 ספיה</button>
+          <button data-theme-pick="dark" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-800">🌙 OLED</button>
+        </div>
+        <div class="flex items-center gap-1.5 bg-slate-100 px-2.5 py-1 rounded-xl border border-slate-200 text-xs font-bold text-slate-800">
+          <span>גופן:</span>
+          <button id="btn-font-dec" class="px-2 py-0.5 rounded bg-white border border-slate-300">א-</button>
+          <span id="font-px-label" class="ltr-code">16px</span>
+          <button id="btn-font-inc" class="px-2 py-0.5 rounded bg-white border border-slate-300">א+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto mt-2.5 flex flex-wrap gap-1.5 pt-2 border-t border-slate-200/70">
+      <button data-tab="panel-db" class="tab-btn active px-3.5 py-2 rounded-xl text-xs font-extrabold">1. 🗄️ 6 טבלאות IndexedDB + RITE Sync + גיבוי JSON</button>
+      <button data-tab="panel-bidi" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold">2. 🔤 BiDi Normalizer + OLED Dark (#ffffff Sim Guard)</button>
+      <button data-tab="panel-sql" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold">3. 🐘 Supabase SQL Master Schema & RPC Simulator</button>
+      <button data-tab="panel-sw" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold">4. ⚡ Service Worker (Cache-First / Network-First)</button>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
+
+    <!-- PANEL 1: OFFLINE DB & RITE SYNC -->
+    <section id="panel-db" class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-5 ou-theme-card bg-white rounded-3xl border border-slate-200 p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-black">פעולות כתיבה מקומיות (0ms Offline-First)</h2>
+          <span id="db-backend-badge" class="ltr-code text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">dexie</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btn-add-stage" class="py-2.5 px-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold shadow">+ השלם תת-פרק 2.3 (3⭐)</button>
+          <button id="btn-add-fsrs" class="py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow">+ הוסף כרטיסיית FSRS</button>
+          <button id="btn-add-mistake" class="py-2.5 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow">+ רשום טעות ב-mistakeBank</button>
+          <button id="btn-flush-rite" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow">⚡ סנכרן RITE לענן</button>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-slate-800 space-y-2">
+          <div class="text-xs font-black">גיבוי ושחזור JSON מלא (Zero-Data-Loss):</div>
+          <div class="flex gap-2">
+            <button id="btn-export-json" class="flex-1 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold">📤 ייצא גיבוי JSON</button>
+            <button id="btn-import-json" class="flex-1 py-2 rounded-xl bg-amber-500 text-white text-xs font-bold">📥 שחזר מ-JSON</button>
+          </div>
+          <textarea id="backup-json-box" rows="5" class="ltr-code w-full p-2.5 rounded-xl bg-white border border-slate-300 text-[11px]" placeholder="כאן יופיע גיבוי ה-JSON המלא של כל 6 הטבלאות..."></textarea>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 ou-theme-card bg-white rounded-3xl border border-slate-200 p-5 space-y-4">
+        <h2 class="text-base font-black">מצב 6 הטבלאות ותור ה-RITE Outbox (עם `idempotencyKey` UUID v4)</h2>
+        <div id="db-counts-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs"></div>
+        <div>
+          <div class="text-xs font-bold mb-1.5">פריטים ממתינים בתור `riteOutbox`:</div>
+          <div id="rite-outbox-list" class="space-y-2 max-h-64 overflow-y-auto"></div>
+        </div>
+        <div id="rite-sync-log" class="ltr-code text-[11px] bg-slate-900 text-emerald-300 p-3 rounded-2xl max-h-32 overflow-y-auto">RITE Sync Engine Ready...</div>
+      </div>
+    </section>
+
+    <!-- PANEL 2: BIDI NORMALIZER & WHITE SIMULATION GUARD -->
+    <section id="panel-bidi" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-6 ou-theme-card bg-white rounded-3xl border border-slate-200 p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-black">מנרמל BiDi אוטומטי (`unicode-bidi: isolate`)</h2>
+          <button id="btn-run-bidi" class="px-3 py-1.5 rounded-xl bg-sky-600 text-white text-xs font-extrabold">✨ נרמל BiDi עכשיו</button>
+        </div>
+        <p class="text-xs ou-theme-muted text-slate-600">הקוד מזהה אוטומטית מונחים באנגלית, קריאות C וכתובות Hex בתוך טקסט עברי ועוטף אותם בבידוד כיווניות:</p>
+        <div id="bidi-sample-box" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-slate-900 text-sm leading-relaxed space-y-2">
+          <p>במעבר ממצב משתמש ל-Kernel Mode באמצעות פקודת TRAP, המעבד מעדכן את אוגר ה-PSW ושומר את ה-PC במחסנית. בכתובת 0x2B4C ה-Offset נשאר זהה.</p>
+          <p>ב-xv6 הוספת קריאת מערכת דורשת עריכת syscall.h, syscall.c, sysproc.c, usys.S ו-user.h ומניעת מרוצי תהליכונים בעזרת compare_and_swap().</p>
+        </div>
+        <div id="bidi-stats-out" class="text-xs font-bold text-emerald-700"></div>
+      </div>
+
+      <div class="lg:col-span-6 ou-theme-card bg-white rounded-3xl border border-slate-200 p-5 space-y-4">
+        <h2 class="text-base font-black">הוכחת שמירת רקע `#ffffff` בסימולציות גם במצב Dark OLED!</h2>
+        <p class="text-xs ou-theme-muted text-slate-600">החלף למעלה ל-🌙 OLED: כל המסך יהפוך לשחור-אמולד, אך רכיב הסימולציה שלהלן יישאר לבן טהור `#ffffff`!</p>
+        <div class="white-sim-box p-4 rounded-2xl border border-slate-200 bg-white text-slate-900" data-sim-white="true">
+          <svg class="ou-sim-svg w-full h-36" viewBox="0 0 500 120" xmlns="http://www.w3.org/2000/svg">
+            <rect width="500" height="120" rx="12" fill="#ffffff"/>
+            <rect x="20" y="30" width="120" height="60" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+            <text x="80" y="65" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">User Mode</text>
+            <line x1="145" y1="60" x2="185" y2="60" stroke="#0f172a" stroke-width="2"/>
+            <rect x="190" y="30" width="120" height="60" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+            <text x="250" y="65" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">TRAP -> Kernel</text>
+            <line x1="315" y1="60" x2="355" y2="60" stroke="#0f172a" stroke-width="2"/>
+            <rect x="360" y="30" width="120" height="60" rx="12" fill="#dcfce7" stroke="#059669" stroke-width="2"/>
+            <text x="420" y="65" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">I/O Driver</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 3: SQL SCHEMA & RPC SIMULATOR -->
+    <section id="panel-sql" class="tab-panel hidden ou-theme-card bg-white rounded-3xl border border-slate-200 p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base font-black">00_unified_supabase_master_schema.sql (PostgreSQL + RLS + RPCs)</h2>
+          <p class="text-xs ou-theme-muted text-slate-600">כולל `submit_rite_sync_batch`, `claim_friend_code`, `rite_processed_ops` ו-`merge_chapters_max_stars`.</p>
+        </div>
+        <button id="btn-copy-sql" class="px-3.5 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold">📋 העתק SQL</button>
+      </div>
+      <pre id="sql-preview-box" class="ltr-code bg-slate-900 text-emerald-300 p-4 rounded-2xl text-xs max-h-96 overflow-auto"></pre>
+    </section>
+
+    <!-- PANEL 4: SERVICE WORKER -->
+    <section id="panel-sw" class="tab-panel hidden ou-theme-card bg-white rounded-3xl border border-slate-200 p-5 space-y-4">
+      <h2 class="text-base font-black">sw.js — Service Worker (Cache-First לנכסים, Network-First לליגות)</h2>
+      <pre id="sw-preview-box" class="ltr-code bg-slate-900 text-sky-300 p-4 rounded-2xl text-xs max-h-96 overflow-auto"></pre>
+    </section>
+
+  </main>
+
+  <script>
+    /**
+ * OpenU Quest — Agent 14: Distributed Offline-First Storage & RITE Sync Engine
+ * File: offline_db_rite_sync.module.js
+ * Namespace: window.OpenU.OfflineDB
+ *
+ * Implements:
+ * - 6 Core Local Tables in Dexie.js / IndexedDB (with automatic IndexedDB/Memory fallback):
+ *   1. userProfile        — Student identity, friendCode, XP, streak, hearts, activeCourseId
+ *   2. subchapterProgress — Per-course/chapter/subchapter stars (0-3), status, bestScore, attempts
+ *   3. fsrsCards          — FSRS v4.5 memory state (s, d, reps, lapses, state, lastReview, nextDue)
+ *   4. mistakeBank        — Tracked errors per subchapter & item for Weakness Radar & Rescue Mode
+ *   5. dailyQuests        — Daily missions, targets, progress & claimed XP rewards
+ *   6. riteOutbox         — Idempotent transactional outbox (idempotencyKey UUID v4)
+ * - RITE Sync Engine (Reliable Idempotent Transactional Engine):
+ *   - Atomic local write -> Outbox enqueue with UUID v4 -> Compaction -> Supabase RPC `submit_rite_sync_batch`
+ *   - Exponential backoff retries + CRDT Monotonic Max-Stars Merge
+ * - Full JSON Backup Export & Import (Zero-Data-Loss portability)
+ */
+(function (global) {
+  'use strict';
+
+  const OpenU = (global.OpenU = global.OpenU || {});
+
+  const DB_NAME = 'OpenUQuestLocalDB_v2';
+  const DB_VERSION = 2;
+  const STORES = {
+    userProfile: { keyPath: 'id', indexes: ['friendCode', 'activeCourseId'] },
+    subchapterProgress: { keyPath: 'pk', indexes: ['courseId', 'chapterId', 'status'] },
+    fsrsCards: { keyPath: 'pk', indexes: ['courseId', 'chapterId', 'nextDue'] },
+    mistakeBank: { keyPath: 'id', autoIncrement: true, indexes: ['courseId', 'subchapterId', 'resolved'] },
+    dailyQuests: { keyPath: 'id', indexes: ['dateStr', 'completed'] },
+    riteOutbox: { keyPath: 'id', autoIncrement: true, indexes: ['idempotencyKey', 'courseId', 'status'] }
+  };
+
+  function generateUuidV4() {
+    if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+      return crypto.randomUUID();
+    }
+    if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
+      const bytes = new Uint8Array(16);
+      crypto.getRandomValues(bytes);
+      bytes[6] = (bytes[6] & 0x0f) | 0x40;
+      bytes[8] = (bytes[8] & 0x3f) | 0x80;
+      const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, '0'));
+      return `${hex.slice(0, 4).join('')}-${hex.slice(4, 6).join('')}-${hex.slice(6, 8).join('')}-${hex.slice(8, 10).join('')}-${hex.slice(10, 16).join('')}`;
+    }
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+      const r = (Math.random() * 16) | 0;
+      const v = c === 'x' ? r : (r & 0x3) | 0x8;
+      return v.toString(16);
+    });
+  }
+
+  function mergeChaptersMaxStars(oldJson = {}, newJson = {}) {
+    const merged = { ...(oldJson || {}) };
+    for (const [subKey, rawVal] of Object.entries(newJson || {})) {
+      const nextStars = Math.max(0, Math.min(3, Number(rawVal) || 0));
+      const prevStars = Number(merged[subKey]) || 0;
+      if (nextStars > prevStars) {
+        merged[subKey] = nextStars;
+      }
+    }
+    return merged;
+  }
+
+  /**
+   * Unified Storage Adapter:
+   * 1) Uses Dexie.js if global.Dexie is loaded
+   * 2) Otherwise uses native browser IndexedDB directly
+   * 3) Falls back to in-memory Map (for restricted headless/test environments)
+   */
+  class UnifiedLocalAdapter {
+    constructor() {
+      this.mode = 'memory';
+      this.dexie = null;
+      this.idb = null;
+      this.mem = new Map();
+      for (const name of Object.keys(STORES)) {
+        this.mem.set(name, new Map());
+      }
+      this._autoInc = { mistakeBank: 1, riteOutbox: 1 };
+      this._readyPromise = null;
+    }
+
+    async init() {
+      if (this._readyPromise) return this._readyPromise;
+      this._readyPromise = this._openBackend();
+      return this._readyPromise;
+    }
+
+    async _openBackend() {
+      if (typeof global.Dexie === 'function') {
+        try {
+          const db = new global.Dexie(DB_NAME);
+          db.version(DB_VERSION).stores({
+            userProfile: 'id, username, friendCode, totalXp, weeklyXp, streakDays, hearts, activeCourseId, leagueTier',
+            subchapterProgress: 'pk, courseId, chapterId, subchapterId, status, stars, bestScore, attempts, updatedAt',
+            fsrsCards: 'pk, courseId, chapterId, itemId, itemType, s, d, reps, lapses, state, lastReview, nextDue',
+            mistakeBank: '++id, pk, courseId, subchapterId, itemId, resolved, lastMistakeAt',
+            dailyQuests: 'id, dateStr, questType, completed, claimed',
+            riteOutbox: '++id, &idempotencyKey, actionType, courseId, status, createdAt'
+          });
+          await db.open();
+          this.dexie = db;
+          this.mode = 'dexie';
+          return this.mode;
+        } catch (_) {}
+      }
+
+      if (typeof global.indexedDB !== 'undefined') {
+        try {
+          this.idb = await new Promise((resolve, reject) => {
+            const req = global.indexedDB.open(DB_NAME, DB_VERSION);
+            req.onupgradeneeded = (ev) => {
+              const db = ev.target.result;
+              for (const [storeName, cfg] of Object.entries(STORES)) {
+                if (!db.objectStoreNames.contains(storeName)) {
+                  const os = db.createObjectStore(storeName, {
+                    keyPath: cfg.keyPath,
+                    autoIncrement: Boolean(cfg.autoIncrement)
+                  });
+                  for (const idx of cfg.indexes || []) {
+                    os.createIndex(idx, idx, { unique: idx === 'idempotencyKey' });
+                  }
+                }
+              }
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+          });
+          this.mode = 'indexeddb';
+          return this.mode;
+        } catch (_) {}
+      }
+
+      this.mode = 'memory';
+      return this.mode;
+    }
+
+    async get(storeName, key) {
+      await this.init();
+      if (this.mode === 'dexie') return this.dexie.table(storeName).get(key);
+      if (this.mode === 'indexeddb') {
+        return new Promise((resolve, reject) => {
+          const tx = this.idb.transaction(storeName, 'readonly');
+          const req = tx.objectStore(storeName).get(key);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+      }
+      return this.mem.get(storeName).get(key) || null;
+    }
+
+    async put(storeName, record) {
+      await this.init();
+      const rec = { ...record };
+      if (STORES[storeName].autoIncrement && (rec.id === undefined || rec.id === null)) {
+        rec.id = this._autoInc[storeName]++;
+      }
+      if (this.mode === 'dexie') {
+        const id = await this.dexie.table(storeName).put(rec);
+        return { ...rec, id: rec.id ?? id };
+      }
+      if (this.mode === 'indexeddb') {
+        return new Promise((resolve, reject) => {
+          const tx = this.idb.transaction(storeName, 'readwrite');
+          const req = tx.objectStore(storeName).put(rec);
+          req.onsuccess = () => resolve({ ...rec, id: rec.id ?? req.result });
+          req.onerror = () => reject(req.error);
+        });
+      }
+      const key = rec[STORES[storeName].keyPath];
+      this.mem.get(storeName).set(key, rec);
+      return rec;
+    }
+
+    async getAll(storeName) {
+      await this.init();
+      if (this.mode === 'dexie') return this.dexie.table(storeName).toArray();
+      if (this.mode === 'indexeddb') {
+        return new Promise((resolve, reject) => {
+          const tx = this.idb.transaction(storeName, 'readonly');
+          const req = tx.objectStore(storeName).getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => reject(req.error);
+        });
+      }
+      return Array.from(this.mem.get(storeName).values());
+    }
+
+    async del(storeName, key) {
+      await this.init();
+      if (this.mode === 'dexie') return this.dexie.table(storeName).delete(key);
+      if (this.mode === 'indexeddb') {
+        return new Promise((resolve, reject) => {
+          const tx = this.idb.transaction(storeName, 'readwrite');
+          const req = tx.objectStore(storeName).delete(key);
+          req.onsuccess = () => resolve(true);
+          req.onerror = () => reject(req.error);
+        });
+      }
+      return this.mem.get(storeName).delete(key);
+    }
+
+    async clearAll() {
+      await this.init();
+      for (const storeName of Object.keys(STORES)) {
+        if (this.mode === 'dexie') {
+          await this.dexie.table(storeName).clear();
+        } else if (this.mode === 'indexeddb') {
+          await new Promise((resolve, reject) => {
+            const tx = this.idb.transaction(storeName, 'readwrite');
+            const req = tx.objectStore(storeName).clear();
+            req.onsuccess = () => resolve(true);
+            req.onerror = () => reject(req.error);
+          });
+        } else {
+          this.mem.get(storeName).clear();
+        }
+      }
+    }
+  }
+
+  class OpenUOfflineRiteManager {
+    constructor() {
+      this.db = new UnifiedLocalAdapter();
+      this.isFlushing = false;
+      this.retryCount = 0;
+      this.maxRetries = 5;
+      this.debounceTimer = null;
+      this.listeners = new Set();
+      this.processedIdempotencyCache = new Set();
+
+      if (typeof global.addEventListener === 'function') {
+        global.addEventListener('online', () => this.flushRiteSync({ reason: 'network_online' }));
+      }
+    }
+
+    onSyncStatus(cb) {
+      this.listeners.add(cb);
+      return () => this.listeners.delete(cb);
+    }
+
+    _emit(statusObj) {
+      for (const cb of this.listeners) {
+        try { cb(statusObj); } catch (_) {}
+      }
+      if (OpenU.EventBus && typeof OpenU.EventBus.emit === 'function') {
+        try { OpenU.EventBus.emit('sync:status', statusObj); } catch (_) {}
+      }
+    }
+
+    async ensureDefaultProfile(defaultCourseId = '20594_os') {
+      let prof = await this.db.get('userProfile', 'local_player');
+      if (!prof) {
+        const suffix = Math.random().toString(36).substring(2, 8).toUpperCase();
+        prof = {
+          id: 'local_player',
+          cloudUserId: null,
+          username: 'סטודנט או"פ',
+          friendCode: `OU-${suffix}`,
+          avatarBadge: 'kernel_rookie',
+          leagueTier: 'bronze_ring3',
+          totalXp: 0,
+          weeklyXp: 0,
+          streakDays: 1,
+          hearts: 5,
+          activeCourseId: defaultCourseId,
+          lastStudyDate: new Date().toISOString().slice(0, 10),
+          updatedAt: Date.now()
+        };
+        await this.db.put('userProfile', prof);
+      }
+      return prof;
+    }
+
+    async recordSubchapterCompletion({
+      courseId = '20594_os',
+      chapterId = 1,
+      subchapterId = '1.1',
+      stars = 3,
+      score = 100,
+      xpEarned = 50,
+      isBoss = false
+    }) {
+      const now = Date.now();
+      const pk = `${courseId}::${chapterId}::${subchapterId}`;
+      const existing = await this.db.get('subchapterProgress', pk);
+      const clampedStars = Math.max(0, Math.min(3, Number(stars) || 0));
+      const bestStars = existing ? Math.max(existing.stars || 0, clampedStars) : clampedStars;
+      const bestScore = existing ? Math.max(existing.bestScore || 0, Number(score) || 0) : (Number(score) || 0);
+      const attempts = existing ? (existing.attempts || 0) + 1 : 1;
+
+      const progressRec = {
+        pk,
+        courseId,
+        chapterId: Number(chapterId),
+        subchapterId: String(subchapterId),
+        status: bestStars >= 3 ? 'mastered' : 'completed',
+        stars: bestStars,
+        bestScore,
+        attempts,
+        isBoss: Boolean(isBoss),
+        updatedAt: now
+      };
+      await this.db.put('subchapterProgress', progressRec);
+
+      const prof = await this.ensureDefaultProfile(courseId);
+      const todayStr = new Date(now).toISOString().slice(0, 10);
+      if (prof.lastStudyDate !== todayStr) {
+        prof.streakDays = (prof.streakDays || 0) + 1;
+      }
+      prof.totalXp = (prof.totalXp || 0) + Number(xpEarned || 0);
+      prof.weeklyXp = (prof.weeklyXp || 0) + Number(xpEarned || 0);
+      prof.lastStudyDate = todayStr;
+      prof.activeCourseId = courseId;
+      prof.updatedAt = now;
+      await this.db.put('userProfile', prof);
+
+      const outboxItem = await this.enqueueRiteOperation({
+        actionType: 'STAGE_COMPLETE',
+        courseId,
+        payload: {
+          courseId,
+          chapterId: Number(chapterId),
+          subchapterId: String(subchapterId),
+          stars: bestStars,
+          xpDelta: Number(xpEarned || 0),
+          isBoss: Boolean(isBoss),
+          streakDays: prof.streakDays,
+          hearts: prof.hearts
+        }
+      });
+
+      return { progress: progressRec, profile: prof, outboxItem };
+    }
+
+    async upsertFsrsCard({ courseId = '20594_os', chapterId = 1, itemId, itemType = 'flashcard', s = 1.5, d = 5.0, reps = 1, lapses = 0, state = 'learning', nextDue }) {
+      const now = Date.now();
+      const pk = `${courseId}::${itemId}`;
+      const rec = {
+        pk,
+        courseId,
+        chapterId: Number(chapterId),
+        itemId: String(itemId),
+        itemType,
+        s: Number(s),
+        d: Number(d),
+        reps: Number(reps),
+        lapses: Number(lapses),
+        state,
+        lastReview: now,
+        nextDue: nextDue || (now + 86400000)
+      };
+      return this.db.put('fsrsCards', rec);
+    }
+
+    async logMistake({ courseId = '20594_os', subchapterId, itemId, questionText, userAnswer = '', correctAnswer = '' }) {
+      const rec = {
+        pk: `${courseId}::${itemId}`,
+        courseId,
+        subchapterId: String(subchapterId),
+        itemId: String(itemId),
+        questionText: String(questionText || '').slice(0, 400),
+        userAnswer: String(userAnswer || ''),
+        correctAnswer: String(correctAnswer || ''),
+        resolved: false,
+        lastMistakeAt: Date.now()
+      };
+      return this.db.put('mistakeBank', rec);
+    }
+
+    async ensureDailyQuests(dateStr = new Date().toISOString().slice(0, 10)) {
+      const all = await this.db.getAll('dailyQuests');
+      const todayQuests = all.filter((q) => q.dateStr === dateStr);
+      if (todayQuests.length > 0) return todayQuests;
+
+      const defaults = [
+        { id: `${dateStr}::complete_2_stages`, dateStr, questType: 'complete_stages', title: 'השלם 2 תתי-פרקים בקורס', target: 2, progress: 0, completed: false, xpReward: 40, claimed: false },
+        { id: `${dateStr}::fsrs_10_cards`, dateStr, questType: 'fsrs_review', title: 'חזור על 10 כרטיסיות FSRS', target: 10, progress: 0, completed: false, xpReward: 30, claimed: false },
+        { id: `${dateStr}::zero_mistakes_boss`, dateStr, questType: 'accuracy_run', title: 'סיים שלב משחק עם 3 כוכבים', target: 1, progress: 0, completed: false, xpReward: 50, claimed: false }
+      ];
+      for (const q of defaults) {
+        await this.db.put('dailyQuests', q);
+      }
+      return defaults;
+    }
+
+    async enqueueRiteOperation({ actionType, courseId = '20594_os', payload = {}, idempotencyKey = null }) {
+      const entry = {
+        idempotencyKey: idempotencyKey || generateUuidV4(),
+        actionType,
+        courseId,
+        payload,
+        status: 'pending',
+        retryCount: 0,
+        createdAt: Date.now(),
+        syncedAt: null
+      };
+      const saved = await this.db.put('riteOutbox', entry);
+      const pending = await this.getPendingOutbox();
+      this._emit({
+        state: typeof navigator !== 'undefined' && !navigator.onLine ? 'offline_queued' : 'queued',
+        pendingCount: pending.length,
+        lastIdempotencyKey: entry.idempotencyKey
+      });
+      return saved;
+    }
+
+    async getPendingOutbox() {
+      const all = await this.db.getAll('riteOutbox');
+      return all.filter((row) => row.status !== 'synced');
+    }
+
+    async flushRiteSync({ supabaseClient = null, simulate = false, reason = 'manual' } = {}) {
+      if (this.isFlushing) return { status: 'busy' };
+      const pending = await this.getPendingOutbox();
+      if (pending.length === 0) {
+        this._emit({ state: 'synced', pendingCount: 0, reason });
+        return { status: 'empty', syncedCount: 0 };
+      }
+
+      if (!simulate && typeof navigator !== 'undefined' && !navigator.onLine) {
+        this._emit({ state: 'offline_queued', pendingCount: pending.length, reason });
+        return { status: 'offline', pendingCount: pending.length };
+      }
+
+      this.isFlushing = true;
+      this._emit({ state: 'flushing', pendingCount: pending.length });
+
+      try {
+        // Group pending operations by courseId for compact CRDT batching
+        const byCourse = {};
+        for (const row of pending) {
+          const cid = row.courseId || '20594_os';
+          if (!byCourse[cid]) {
+            byCourse[cid] = {
+              courseId: cid,
+              batchIdempotencyKey: row.idempotencyKey,
+              xpDelta: 0,
+              bossesDefeated: 0,
+              chaptersPatch: {},
+              rows: []
+            };
+          }
+          const b = byCourse[cid];
+          b.rows.push(row);
+          if (!this.processedIdempotencyCache.has(row.idempotencyKey)) {
+            b.xpDelta += Number(row.payload?.xpDelta || 0);
+            if (row.payload?.isBoss) b.bossesDefeated += 1;
+            if (row.payload?.subchapterId && row.payload?.stars) {
+              b.chaptersPatch = mergeChaptersMaxStars(b.chaptersPatch, {
+                [row.payload.subchapterId]: row.payload.stars
+              });
+            }
+          }
+        }
+
+        const prof = await this.ensureDefaultProfile();
+        const syncedKeys = [];
+
+        for (const batch of Object.values(byCourse)) {
+          if (supabaseClient && typeof supabaseClient.rpc === 'function') {
+            const { error } = await supabaseClient.rpc('submit_rite_sync_batch', {
+              p_idempotency_key: batch.batchIdempotencyKey,
+              p_course_id: batch.courseId,
+              p_xp_delta: batch.xpDelta,
+              p_streak_days: prof.streakDays || 1,
+              p_hearts: prof.hearts ?? 5,
+              p_bosses_defeated: batch.bossesDefeated,
+              p_chapters_patch: batch.chaptersPatch
+            });
+            if (error) throw error;
+          }
+          for (const row of batch.rows) {
+            this.processedIdempotencyCache.add(row.idempotencyKey);
+            row.status = 'synced';
+            row.syncedAt = Date.now();
+            await this.db.put('riteOutbox', row);
+            syncedKeys.push(row.idempotencyKey);
+          }
+        }
+
+        this.retryCount = 0;
+        this.isFlushing = false;
+        this._emit({ state: 'synced', pendingCount: 0, syncedCount: syncedKeys.length, syncedKeys });
+        return { status: 'ok', syncedCount: syncedKeys.length, syncedKeys };
+      } catch (err) {
+        this.isFlushing = false;
+        this.retryCount += 1;
+        const backoffMs = Math.min(60000, Math.pow(2, this.retryCount) * 1500);
+        this._emit({ state: 'retry_scheduled', error: err.message, backoffMs, pendingCount: pending.length });
+        return { status: 'error', error: err.message, backoffMs };
+      }
+    }
+
+    async exportBackupJson() {
+      const snapshot = {
+        schemaVersion: '2.0.0-openu-quest-backup',
+        exportedAt: new Date().toISOString(),
+        backendMode: this.db.mode,
+        tables: {
+          userProfile: await this.db.getAll('userProfile'),
+          subchapterProgress: await this.db.getAll('subchapterProgress'),
+          fsrsCards: await this.db.getAll('fsrsCards'),
+          mistakeBank: await this.db.getAll('mistakeBank'),
+          dailyQuests: await this.db.getAll('dailyQuests'),
+          riteOutbox: await this.db.getAll('riteOutbox')
+        }
+      };
+      return JSON.stringify(snapshot, null, 2);
+    }
+
+    async importBackupJson(jsonInput) {
+      const parsed = typeof jsonInput === 'string' ? JSON.parse(jsonInput) : jsonInput;
+      if (!parsed || !parsed.tables) {
+        throw new Error('Invalid OpenU Quest backup JSON format.');
+      }
+      await this.db.clearAll();
+      let importedRows = 0;
+      for (const storeName of Object.keys(STORES)) {
+        const rows = Array.isArray(parsed.tables[storeName]) ? parsed.tables[storeName] : [];
+        for (const r of rows) {
+          await this.db.put(storeName, r);
+          importedRows += 1;
+        }
+      }
+      const prof = await this.ensureDefaultProfile();
+      this._emit({ state: 'backup_restored', importedRows });
+      return { status: 'restored', importedRows, profile: prof };
+    }
+
+    async getDashboardStats() {
+      const prof = await this.ensureDefaultProfile();
+      const progress = await this.db.getAll('subchapterProgress');
+      const fsrs = await this.db.getAll('fsrsCards');
+      const mistakes = await this.db.getAll('mistakeBank');
+      const quests = await this.ensureDailyQuests();
+      const outbox = await this.db.getAll('riteOutbox');
+      const pendingOutbox = outbox.filter((r) => r.status !== 'synced');
+
+      return {
+        backendMode: this.db.mode,
+        profile: prof,
+        counts: {
+          subchapterProgress: progress.length,
+          fsrsCards: fsrs.length,
+          mistakeBank: mistakes.length,
+          dailyQuests: quests.length,
+          riteOutboxTotal: outbox.length,
+          riteOutboxPending: pendingOutbox.length
+        },
+        pendingOutbox
+      };
+    }
+  }
+
+  OpenU.OfflineDB = new OpenUOfflineRiteManager();
+  OpenU.OfflineDBUtils = { generateUuidV4, mergeChaptersMaxStars };
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = {
+      OfflineDB: OpenU.OfflineDB,
+      generateUuidV4,
+      mergeChaptersMaxStars
+    };
+  }
+})(typeof window !== 'undefined' ? window : globalThis);
+
+  </script>
+  <script>
+    /**
+ * OpenU Quest — Agent 14: BiDi Normalizer, 3-Theme Engine & Accessibility (v2)
+ * File: a11y_bidi_themes_v2.module.js
+ * Namespace: window.OpenU.ThemeA11y
+ *
+ * Implements:
+ * 1. Automatic BiDi Normalizer (`normalizeBiDi`):
+ *    Wraps mixed English technical terms, C/POSIX calls, hex addresses, and math expressions
+ *    inside Hebrew RTL prose with `<span class="ou-a11y-ltr-iso" dir="ltr" style="unicode-bidi: isolate">`.
+ * 2. Three Themes (`light`, `sepia`, `dark` OLED):
+ *    - Strictly preserves pure white `#ffffff` background & `#0f172a` text on ALL simulations
+ *      (`svg`, `.sim-canvas`, `.white-sim-box`, `.ou-sim-surface`, `[data-sim-white="true"]`).
+ * 3. Font Scale Control (13px to 22px) + `localStorage` persistence + ARIA live announcer.
+ */
+(function (global) {
+  'use strict';
+
+  const OpenU = (global.OpenU = global.OpenU || {});
+  const STYLE_ID = 'ou-a11y-bidi-v2-styles';
+  const THEMES = ['light', 'sepia', 'dark'];
+
+  // Matches mixed Latin/code/math tokens in Hebrew text without touching standalone punctuation
+  const BIDI_TOKEN_REGEX = /((?:0x[0-9A-Fa-f]+)|(?:[A-Za-z_][A-Za-z0-9_]*(?:\(\)|::[A-Za-z0-9_]+|->[A-Za-z0-9_]+|\.[A-Za-z0-9_]+)*(?:\s+[A-Za-z0-9_./+\-*=<>]+)*)|(?:\$[^$]+\$)|(?:[A-Za-z0-9]+\s*[=<>≤≥+\-*/^]+\s*[A-Za-z0-9]+))/g;
+
+  let currentState = {
+    theme: 'light',
+    fontPx: 16,
+    reducedMotion: false
+  };
+
+  function injectStyles() {
+    if (typeof document === 'undefined') return;
+    if (document.getElementById(STYLE_ID)) return;
+
+    const style = document.createElement('style');
+    style.id = STYLE_ID;
+    style.textContent = `
+      .ou-a11y-ltr-iso {
+        direction: ltr !important;
+        unicode-bidi: isolate !important;
+        display: inline-block;
+        font-family: 'Fira Code', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.92em;
+        padding: 0 0.2em;
+      }
+
+      /* Theme 1: Light (Default Day) */
+      body.ou-theme-light {
+        background-color: #f8fafc !important;
+        color: #0f172a !important;
+      }
+
+      /* Theme 2: Sepia (Warm Academic Paper) */
+      body.ou-theme-sepia {
+        background-color: #fbf7ef !important;
+        color: #292524 !important;
+      }
+      body.ou-theme-sepia .ou-theme-card {
+        background-color: #fffdf7 !important;
+        border-color: #e7dcc8 !important;
+        color: #292524 !important;
+      }
+
+      /* Theme 3: Dark OLED (#000000 / #090d16 high contrast) */
+      body.ou-theme-dark {
+        background-color: #000000 !important;
+        color: #f1f5f9 !important;
+      }
+      body.ou-theme-dark .ou-theme-card {
+        background-color: #090d16 !important;
+        border-color: #1e293b !important;
+        color: #f1f5f9 !important;
+      }
+      body.ou-theme-dark .ou-theme-muted {
+        color: #94a3b8 !important;
+      }
+
+      /* MANDATORY INVARIANT: ALL simulations stay pure #ffffff even in Dark OLED mode! */
+      body.ou-theme-dark svg.ou-sim-svg,
+      body.ou-theme-dark .sim-canvas,
+      body.ou-theme-dark .white-sim-box,
+      body.ou-theme-dark .ou-sim-surface,
+      body.ou-theme-dark [data-sim-white="true"] {
+        background-color: #ffffff !important;
+        color: #0f172a !important;
+        border: 1.5px solid #cbd5e1 !important;
+        border-radius: 14px;
+      }
+
+      body.ou-reduced-motion *,
+      body.ou-reduced-motion *::before,
+      body.ou-reduced-motion *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  function announce(msg) {
+    if (typeof document === 'undefined') return;
+    let region = document.getElementById('ou-a11y-live-region');
+    if (!region) {
+      region = document.createElement('div');
+      region.id = 'ou-a11y-live-region';
+      region.setAttribute('aria-live', 'polite');
+      region.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;';
+      document.body.appendChild(region);
+    }
+    region.textContent = msg;
+  }
+
+  function setTheme(theme) {
+    const next = THEMES.includes(theme) ? theme : 'light';
+    currentState.theme = next;
+    if (typeof document !== 'undefined') {
+      injectStyles();
+      document.body.classList.remove('ou-theme-light', 'ou-theme-sepia', 'ou-theme-dark');
+      document.body.classList.add(`ou-theme-${next}`);
+      document.documentElement.setAttribute('data-ou-theme', next);
+    }
+    try { localStorage.setItem('ou_theme', next); } catch (_) {}
+    announce(`ערכת נושא שונתה ל-${next}`);
+    if (OpenU.EventBus && typeof OpenU.EventBus.emit === 'function') {
+      try { OpenU.EventBus.emit('theme:changed', { theme: next }); } catch (_) {}
+    }
+    return next;
+  }
+
+  function setFontScale(px) {
+    const clamped = Math.max(13, Math.min(22, Number(px) || 16));
+    currentState.fontPx = clamped;
+    if (typeof document !== 'undefined') {
+      document.documentElement.style.fontSize = `${clamped}px`;
+    }
+    try { localStorage.setItem('ou_font_px', String(clamped)); } catch (_) {}
+    announce(`גודל גופן עודכן ל-${clamped} פיקסלים`);
+    return clamped;
+  }
+
+  function stepFontScale(delta) {
+    return setFontScale(currentState.fontPx + Number(delta || 0));
+  }
+
+  function setReducedMotion(enabled) {
+    currentState.reducedMotion = Boolean(enabled);
+    if (typeof document !== 'undefined') {
+      document.body.classList.toggle('ou-reduced-motion', currentState.reducedMotion);
+    }
+    try { localStorage.setItem('ou_reduced_motion', String(currentState.reducedMotion)); } catch (_) {}
+    return currentState.reducedMotion;
+  }
+
+  /**
+   * Pure string helper for testing & programmatic BiDi isolation
+   */
+  function isolateMixedTextHtml(text) {
+    if (!text || typeof text !== 'string') return '';
+    return text.replace(BIDI_TOKEN_REGEX, (match) => {
+      const trimmed = match.trim();
+      if (!trimmed) return match;
+      return `<span class="ou-a11y-ltr-iso" dir="ltr" style="unicode-bidi: isolate">${match}</span>`;
+    });
+  }
+
+  /**
+   * DOM BiDi Normalizer: walks text nodes under `rootEl`, skipping code/pre/svg/already-isolated nodes
+   */
+  function normalizeBiDi(rootEl) {
+    if (typeof document === 'undefined' || !rootEl) return 0;
+    injectStyles();
+
+    const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'CODE', 'PRE', 'TEXTAREA', 'INPUT', 'SVG']);
+    const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, null);
+    const toProcess = [];
+
+    let node;
+    while ((node = walker.nextNode())) {
+      const parent = node.parentElement;
+      if (!parent) continue;
+      if (SKIP_TAGS.has(parent.tagName)) continue;
+      if (parent.closest('.ou-a11y-ltr-iso, .katex, .MathJax, svg, pre, code')) continue;
+      const val = node.nodeValue;
+      if (!val || !/[A-Za-z]/.test(val)) continue;
+      if (!/[\u0590-\u05FF]/.test(val) && !/^[A-Za-z0-9_().\s+\-*/=<>]+$/.test(val)) continue;
+      toProcess.push(node);
+    }
+
+    let wrappedCount = 0;
+    for (const textNode of toProcess) {
+      const text = textNode.nodeValue;
+      BIDI_TOKEN_REGEX.lastIndex = 0;
+      if (!BIDI_TOKEN_REGEX.test(text)) continue;
+      BIDI_TOKEN_REGEX.lastIndex = 0;
+
+      const frag = document.createDocumentFragment();
+      let lastIdx = 0;
+      let match;
+      while ((match = BIDI_TOKEN_REGEX.exec(text)) !== null) {
+        if (match.index > lastIdx) {
+          frag.appendChild(document.createTextNode(text.slice(lastIdx, match.index)));
+        }
+        const span = document.createElement('span');
+        span.className = 'ou-a11y-ltr-iso';
+        span.setAttribute('dir', 'ltr');
+        span.style.unicodeBidi = 'isolate';
+        span.textContent = match[0];
+        frag.appendChild(span);
+        wrappedCount += 1;
+        lastIdx = match.index + match[0].length;
+      }
+      if (lastIdx < text.length) {
+        frag.appendChild(document.createTextNode(text.slice(lastIdx)));
+      }
+      textNode.parentNode.replaceChild(frag, textNode);
+    }
+    return wrappedCount;
+  }
+
+  function observeBiDi(rootEl) {
+    if (typeof MutationObserver === 'undefined' || !rootEl) return null;
+    normalizeBiDi(rootEl);
+    const observer = new MutationObserver((mutations) => {
+      for (const m of mutations) {
+        for (const added of m.addedNodes) {
+          if (added.nodeType === Node.ELEMENT_NODE) {
+            normalizeBiDi(added);
+          }
+        }
+      }
+    });
+    observer.observe(rootEl, { childList: true, subtree: true });
+    return observer;
+  }
+
+  function init() {
+    if (typeof document !== 'undefined') {
+      injectStyles();
+      try {
+        const savedTheme = localStorage.getItem('ou_theme');
+        if (savedTheme) setTheme(savedTheme);
+        else setTheme('light');
+
+        const savedFont = localStorage.getItem('ou_font_px');
+        if (savedFont) setFontScale(Number(savedFont));
+
+        const savedMotion = localStorage.getItem('ou_reduced_motion');
+        if (savedMotion === 'true') setReducedMotion(true);
+      } catch (_) {}
+    }
+    return { ...currentState };
+  }
+
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  }
+
+  OpenU.ThemeA11y = {
+    setTheme,
+    setFontScale,
+    stepFontScale,
+    setReducedMotion,
+    normalizeBiDi,
+    observeBiDi,
+    isolateMixedTextHtml,
+    getState: () => ({ ...currentState }),
+    init
+  };
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = OpenU.ThemeA11y;
+  }
+})(typeof window !== 'undefined' ? window : globalThis);
+
+  </script>
+  <script>
+    const SQL_SOURCE = '-- ============================================================================\n-- OpenU Quest — Agent 14: Unified Supabase PostgreSQL Master Schema (v4.0)\n-- Target: Supabase Free Tier ($0.00/mo — 500MB DB, 50,000 MAU, Realtime)\n-- Includes:\n--   1. Core Tables: profiles, course_mastery, friendships, duel_matches, rite_processed_ops\n--   2. Strict Row Level Security (RLS) Policies\n--   3. Deterministic CRDT Monotonic Max-Stars Merge (`merge_chapters_max_stars`)\n--   4. Idempotent RITE Sync RPC (`submit_rite_sync_batch`)\n--   5. Friend Code Claim RPC (`claim_friend_code`) + Leaderboard RPC (`get_course_leaderboard`)\n-- ============================================================================\n\nCREATE EXTENSION IF NOT EXISTS "pgcrypto";\n\n-- ----------------------------------------------------------------------------\n-- 1. PROFILES TABLE (1 row per student, ~180B)\n-- ----------------------------------------------------------------------------\nCREATE TABLE IF NOT EXISTS public.profiles (\n  id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,\n  username TEXT NOT NULL CHECK (char_length(username) BETWEEN 2 AND 32),\n  friend_code TEXT UNIQUE NOT NULL DEFAULT (\'OU-\' || upper(substr(md5(random()::text), 1, 6))),\n  avatar_badge TEXT NOT NULL DEFAULT \'kernel_rookie\',\n  league_tier TEXT NOT NULL DEFAULT \'bronze_ring3\',\n  total_xp INTEGER NOT NULL DEFAULT 0 CHECK (total_xp >= 0),\n  weekly_xp INTEGER NOT NULL DEFAULT 0 CHECK (weekly_xp >= 0),\n  streak_days INTEGER NOT NULL DEFAULT 0 CHECK (streak_days >= 0),\n  hearts INTEGER NOT NULL DEFAULT 5 CHECK (hearts BETWEEN 0 AND 5),\n  last_active_date DATE NOT NULL DEFAULT CURRENT_DATE,\n  active_course_id TEXT NOT NULL DEFAULT \'20594_os\',\n  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()\n);\n\nCREATE INDEX IF NOT EXISTS idx_profiles_course_weekly_xp\n  ON public.profiles (active_course_id, league_tier, weekly_xp DESC);\n\nCREATE INDEX IF NOT EXISTS idx_profiles_friend_code\n  ON public.profiles (friend_code);\n\n-- ----------------------------------------------------------------------------\n-- 2. COURSE MASTERY TABLE (1 compact JSONB row per student per course, ~220B)\n-- ----------------------------------------------------------------------------\nCREATE TABLE IF NOT EXISTS public.course_mastery (\n  user_id UUID NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,\n  course_id TEXT NOT NULL,\n  stars_earned INTEGER NOT NULL DEFAULT 0 CHECK (stars_earned >= 0),\n  bosses_defeated INTEGER NOT NULL DEFAULT 0 CHECK (bosses_defeated >= 0),\n  chapters_json JSONB NOT NULL DEFAULT \'{}\'::jsonb,\n  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),\n  PRIMARY KEY (user_id, course_id)\n);\n\nCREATE INDEX IF NOT EXISTS idx_course_mastery_stars\n  ON public.course_mastery (course_id, stars_earned DESC);\n\n-- ----------------------------------------------------------------------------\n-- 3. FRIENDSHIPS TABLE (Study Buddies)\n-- ----------------------------------------------------------------------------\nCREATE TABLE IF NOT EXISTS public.friendships (\n  user_id UUID NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,\n  friend_id UUID NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,\n  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),\n  PRIMARY KEY (user_id, friend_id),\n  CONSTRAINT no_self_friendship CHECK (user_id <> friend_id)\n);\n\n-- ----------------------------------------------------------------------------\n-- 4. 1v1 GHOST & LIVE DUEL MATCHES\n-- ----------------------------------------------------------------------------\nCREATE TABLE IF NOT EXISTS public.duel_matches (\n  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),\n  course_id TEXT NOT NULL DEFAULT \'20594_os\',\n  chapter_id INTEGER NOT NULL CHECK (chapter_id BETWEEN 1 AND 15),\n  duel_mode TEXT NOT NULL DEFAULT \'ghost\' CHECK (duel_mode IN (\'ghost\', \'live_broadcast\')),\n  challenger_id UUID NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,\n  opponent_id UUID REFERENCES public.profiles(id) ON DELETE CASCADE,\n  question_ids TEXT[] NOT NULL,\n  challenger_score INTEGER NOT NULL DEFAULT 0,\n  challenger_time_ms INTEGER NOT NULL DEFAULT 0,\n  challenger_timeline JSONB NOT NULL DEFAULT \'[]\'::jsonb,\n  opponent_score INTEGER,\n  opponent_time_ms INTEGER,\n  opponent_timeline JSONB DEFAULT \'[]\'::jsonb,\n  winner_id UUID REFERENCES public.profiles(id) ON DELETE SET NULL,\n  status TEXT NOT NULL DEFAULT \'pending\' CHECK (status IN (\'pending\', \'completed\', \'expired\')),\n  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),\n  completed_at TIMESTAMPTZ\n);\n\nCREATE INDEX IF NOT EXISTS idx_duel_matches_participants\n  ON public.duel_matches (course_id, status, challenger_id, opponent_id);\n\n-- ----------------------------------------------------------------------------\n-- 5. RITE IDEMPOTENCY LEDGER (Prevents duplicate XP on network retries!)\n-- ----------------------------------------------------------------------------\nCREATE TABLE IF NOT EXISTS public.rite_processed_ops (\n  idempotency_key UUID PRIMARY KEY,\n  user_id UUID NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,\n  course_id TEXT NOT NULL,\n  xp_delta INTEGER NOT NULL DEFAULT 0,\n  processed_at TIMESTAMPTZ NOT NULL DEFAULT NOW()\n);\n\nCREATE INDEX IF NOT EXISTS idx_rite_ops_user_time\n  ON public.rite_processed_ops (user_id, processed_at DESC);\n\n-- ----------------------------------------------------------------------------\n-- 6. ROW LEVEL SECURITY (RLS) POLICIES\n-- ----------------------------------------------------------------------------\nALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;\nALTER TABLE public.course_mastery ENABLE ROW LEVEL SECURITY;\nALTER TABLE public.friendships ENABLE ROW LEVEL SECURITY;\nALTER TABLE public.duel_matches ENABLE ROW LEVEL SECURITY;\nALTER TABLE public.rite_processed_ops ENABLE ROW LEVEL SECURITY;\n\nDROP POLICY IF EXISTS "profiles_select_public" ON public.profiles;\nCREATE POLICY "profiles_select_public" ON public.profiles FOR SELECT USING (true);\n\nDROP POLICY IF EXISTS "profiles_insert_own" ON public.profiles;\nCREATE POLICY "profiles_insert_own" ON public.profiles FOR INSERT WITH CHECK (auth.uid() = id);\n\nDROP POLICY IF EXISTS "profiles_update_own" ON public.profiles;\nCREATE POLICY "profiles_update_own" ON public.profiles FOR UPDATE USING (auth.uid() = id);\n\nDROP POLICY IF EXISTS "course_mastery_select_public" ON public.course_mastery;\nCREATE POLICY "course_mastery_select_public" ON public.course_mastery FOR SELECT USING (true);\n\nDROP POLICY IF EXISTS "course_mastery_upsert_own" ON public.course_mastery;\nCREATE POLICY "course_mastery_upsert_own" ON public.course_mastery\n  FOR ALL USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);\n\nDROP POLICY IF EXISTS "friendships_own_only" ON public.friendships;\nCREATE POLICY "friendships_own_only" ON public.friendships\n  FOR ALL USING (auth.uid() = user_id OR auth.uid() = friend_id)\n  WITH CHECK (auth.uid() = user_id);\n\nDROP POLICY IF EXISTS "duels_participants_only" ON public.duel_matches;\nCREATE POLICY "duels_participants_only" ON public.duel_matches\n  FOR ALL USING (auth.uid() = challenger_id OR auth.uid() = opponent_id OR opponent_id IS NULL)\n  WITH CHECK (auth.uid() = challenger_id OR auth.uid() = opponent_id);\n\nDROP POLICY IF EXISTS "rite_ops_own_only" ON public.rite_processed_ops;\nCREATE POLICY "rite_ops_own_only" ON public.rite_processed_ops\n  FOR SELECT USING (auth.uid() = user_id);\n\n-- ----------------------------------------------------------------------------\n-- 7. DETERMINISTIC CRDT MERGE & LEAGUE TIER HELPERS\n-- ----------------------------------------------------------------------------\nCREATE OR REPLACE FUNCTION public.merge_chapters_max_stars(\n  old_json JSONB,\n  new_json JSONB\n)\nRETURNS JSONB\nLANGUAGE plpgsql\nIMMUTABLE\nAS $$\nDECLARE\n  result_json JSONB := COALESCE(old_json, \'{}\'::jsonb);\n  k TEXT;\n  v_new INTEGER;\n  v_old INTEGER;\nBEGIN\n  IF new_json IS NULL THEN\n    RETURN result_json;\n  END IF;\n\n  FOR k IN SELECT jsonb_object_keys(new_json)\n  LOOP\n    v_new := LEAST(3, GREATEST(0, COALESCE((new_json ->> k)::INTEGER, 0)));\n    v_old := COALESCE((result_json ->> k)::INTEGER, 0);\n    IF v_new > v_old THEN\n      result_json := jsonb_set(result_json, ARRAY[k], to_jsonb(v_new), true);\n    END IF;\n  END LOOP;\n\n  RETURN result_json;\nEND;\n$$;\n\nCREATE OR REPLACE FUNCTION public.compute_league_tier(p_weekly_xp INTEGER, p_bosses INTEGER)\nRETURNS TEXT\nLANGUAGE plpgsql\nIMMUTABLE\nAS $$\nBEGIN\n  IF p_weekly_xp >= 2200 OR p_bosses >= 8 THEN\n    RETURN \'kernel_master_ring0\';\n  ELSIF p_weekly_xp >= 1400 OR p_bosses >= 5 THEN\n    RETURN \'diamond_hypervisor\';\n  ELSIF p_weekly_xp >= 800 OR p_bosses >= 3 THEN\n    RETURN \'gold_scheduler\';\n  ELSIF p_weekly_xp >= 350 OR p_bosses >= 1 THEN\n    RETURN \'silver_syscall\';\n  ELSE\n    RETURN \'bronze_ring3\';\n  END IF;\nEND;\n$$;\n\n-- ----------------------------------------------------------------------------\n-- 8. IDEMPOTENT RITE SYNC RPC: `submit_rite_sync_batch`\n-- Checks `rite_processed_ops` first so network retries never double-credit XP!\n-- ----------------------------------------------------------------------------\nCREATE OR REPLACE FUNCTION public.submit_rite_sync_batch(\n  p_idempotency_key UUID,\n  p_course_id TEXT DEFAULT \'20594_os\',\n  p_xp_delta INTEGER DEFAULT 0,\n  p_streak_days INTEGER DEFAULT 1,\n  p_hearts INTEGER DEFAULT 5,\n  p_bosses_defeated INTEGER DEFAULT 0,\n  p_chapters_patch JSONB DEFAULT \'{}\'::jsonb\n)\nRETURNS JSONB\nLANGUAGE plpgsql\nSECURITY DEFINER\nSET search_path = public\nAS $$\nDECLARE\n  v_uid UUID := auth.uid();\n  v_already_processed BOOLEAN;\n  v_merged_chapters JSONB;\n  v_total_stars INTEGER := 0;\n  v_new_total_xp INTEGER;\n  v_new_weekly_xp INTEGER;\n  v_new_tier TEXT;\nBEGIN\n  IF v_uid IS NULL THEN\n    RAISE EXCEPTION \'Authentication required for RITE sync\';\n  END IF;\n\n  -- 1. Idempotency Guard\n  SELECT EXISTS (\n    SELECT 1 FROM public.rite_processed_ops\n    WHERE idempotency_key = p_idempotency_key\n  ) INTO v_already_processed;\n\n  IF v_already_processed THEN\n    RETURN jsonb_build_object(\n      \'status\', \'already_processed_idempotent\',\n      \'idempotency_key\', p_idempotency_key,\n      \'course_id\', p_course_id\n    );\n  END IF;\n\n  -- 2. Record idempotency key atomically\n  INSERT INTO public.rite_processed_ops (idempotency_key, user_id, course_id, xp_delta)\n  VALUES (p_idempotency_key, v_uid, p_course_id, GREATEST(0, p_xp_delta));\n\n  -- 3. CRDT Merge on course_mastery\n  INSERT INTO public.course_mastery (user_id, course_id, bosses_defeated, chapters_json, updated_at)\n  VALUES (v_uid, p_course_id, GREATEST(0, p_bosses_defeated), COALESCE(p_chapters_patch, \'{}\'::jsonb), NOW())\n  ON CONFLICT (user_id, course_id) DO UPDATE\n  SET chapters_json = public.merge_chapters_max_stars(course_mastery.chapters_json, EXCLUDED.chapters_json),\n      bosses_defeated = GREATEST(course_mastery.bosses_defeated, EXCLUDED.bosses_defeated),\n      updated_at = NOW()\n  RETURNING chapters_json INTO v_merged_chapters;\n\n  SELECT COALESCE(SUM((value)::INTEGER), 0)\n  INTO v_total_stars\n  FROM jsonb_each_text(v_merged_chapters);\n\n  UPDATE public.course_mastery\n  SET stars_earned = v_total_stars\n  WHERE user_id = v_uid AND course_id = p_course_id;\n\n  -- 4. Update profile XP, Streak & League Tier\n  UPDATE public.profiles\n  SET total_xp = total_xp + GREATEST(0, p_xp_delta),\n      weekly_xp = weekly_xp + GREATEST(0, p_xp_delta),\n      streak_days = GREATEST(streak_days, p_streak_days),\n      hearts = LEAST(5, GREATEST(0, p_hearts)),\n      active_course_id = p_course_id,\n      league_tier = public.compute_league_tier(weekly_xp + GREATEST(0, p_xp_delta), p_bosses_defeated),\n      last_active_date = CURRENT_DATE,\n      updated_at = NOW()\n  WHERE id = v_uid\n  RETURNING total_xp, weekly_xp, league_tier\n  INTO v_new_total_xp, v_new_weekly_xp, v_new_tier;\n\n  RETURN jsonb_build_object(\n    \'status\', \'synced\',\n    \'idempotency_key\', p_idempotency_key,\n    \'course_id\', p_course_id,\n    \'stars_earned\', v_total_stars,\n    \'total_xp\', v_new_total_xp,\n    \'weekly_xp\', v_new_weekly_xp,\n    \'league_tier\', v_new_tier,\n    \'merged_chapters\', v_merged_chapters,\n    \'synced_at\', NOW()\n  );\nEND;\n$$;\n\n-- ----------------------------------------------------------------------------\n-- 9. FRIEND CODE CLAIM RPC: `claim_friend_code`\n-- Allows adding a Study Buddy using their \'OU-XXXXXX\' code in 1 atomic call\n-- ----------------------------------------------------------------------------\nCREATE OR REPLACE FUNCTION public.claim_friend_code(p_friend_code TEXT)\nRETURNS JSONB\nLANGUAGE plpgsql\nSECURITY DEFINER\nSET search_path = public\nAS $$\nDECLARE\n  v_uid UUID := auth.uid();\n  v_target RECORD;\nBEGIN\n  IF v_uid IS NULL THEN\n    RAISE EXCEPTION \'Authentication required to claim friend code\';\n  END IF;\n\n  SELECT id, username, friend_code, avatar_badge, league_tier, total_xp, streak_days\n  INTO v_target\n  FROM public.profiles\n  WHERE upper(friend_code) = upper(trim(p_friend_code))\n  LIMIT 1;\n\n  IF NOT FOUND THEN\n    RETURN jsonb_build_object(\'status\', \'not_found\', \'friend_code\', p_friend_code);\n  END IF;\n\n  IF v_target.id = v_uid THEN\n    RETURN jsonb_build_object(\'status\', \'self_code_not_allowed\');\n  END IF;\n\n  -- Create mutual study buddy link\n  INSERT INTO public.friendships (user_id, friend_id)\n  VALUES (v_uid, v_target.id)\n  ON CONFLICT DO NOTHING;\n\n  INSERT INTO public.friendships (user_id, friend_id)\n  VALUES (v_target.id, v_uid)\n  ON CONFLICT DO NOTHING;\n\n  RETURN jsonb_build_object(\n    \'status\', \'claimed\',\n    \'friend\', jsonb_build_object(\n      \'id\', v_target.id,\n      \'username\', v_target.username,\n      \'friend_code\', v_target.friend_code,\n      \'avatar_badge\', v_target.avatar_badge,\n      \'league_tier\', v_target.league_tier,\n      \'total_xp\', v_target.total_xp,\n      \'streak_days\', v_target.streak_days\n    )\n  );\nEND;\n$$;\n\n-- ----------------------------------------------------------------------------\n-- 10. WEEKLY COURSE LEADERBOARD RPC: `get_course_leaderboard`\n-- ----------------------------------------------------------------------------\nCREATE OR REPLACE FUNCTION public.get_course_leaderboard(\n  p_course_id TEXT DEFAULT \'20594_os\',\n  p_limit INTEGER DEFAULT 30\n)\nRETURNS TABLE (\n  rank_num BIGINT,\n  user_id UUID,\n  username TEXT,\n  friend_code TEXT,\n  avatar_badge TEXT,\n  league_tier TEXT,\n  weekly_xp INTEGER,\n  total_xp INTEGER,\n  streak_days INTEGER,\n  stars_earned INTEGER\n)\nLANGUAGE sql\nSTABLE\nSECURITY DEFINER\nSET search_path = public\nAS $$\n  SELECT\n    ROW_NUMBER() OVER (ORDER BY p.weekly_xp DESC, COALESCE(cm.stars_earned, 0) DESC, p.total_xp DESC) AS rank_num,\n    p.id AS user_id,\n    p.username,\n    p.friend_code,\n    p.avatar_badge,\n    p.league_tier,\n    p.weekly_xp,\n    p.total_xp,\n    p.streak_days,\n    COALESCE(cm.stars_earned, 0) AS stars_earned\n  FROM public.profiles p\n  LEFT JOIN public.course_mastery cm\n    ON cm.user_id = p.id AND cm.course_id = p_course_id\n  WHERE p.active_course_id = p_course_id\n  ORDER BY p.weekly_xp DESC, COALESCE(cm.stars_earned, 0) DESC\n  LIMIT LEAST(100, GREATEST(1, p_limit));\n$$;\n';
+    const SW_SOURCE = "/**\n * OpenU Quest — Agent 14: Production Service Worker (sw.js)\n * Strategies:\n *   1. Cache-First: Static app shell, JS modules, CSS, SVG, fonts, and course JSON packs (*.quest.json, *.bank.json, *.deck.json)\n *   2. Network-First: Dynamic Supabase API, weekly leagues, leaderboards, and 1v1 duels (with graceful offline fallback)\n *   3. Background Sync: Triggers RITE outbox flush when device reconnects\n */\nconst CACHE_VERSION = 'v2.0.0';\nconst STATIC_CACHE = `openu-quest-static-${CACHE_VERSION}`;\nconst DATA_CACHE = `openu-quest-data-${CACHE_VERSION}`;\n\nconst PRECACHE_URLS = [\n  './',\n  './index.html',\n  './offline_db_rite_sync.module.js',\n  './a11y_bidi_themes_v2.module.js'\n];\n\nself.addEventListener('install', (event) => {\n  event.waitUntil(\n    caches.open(STATIC_CACHE)\n      .then((cache) => cache.addAll(PRECACHE_URLS).catch(() => {}))\n      .then(() => self.skipWaiting())\n  );\n});\n\nself.addEventListener('activate', (event) => {\n  event.waitUntil(\n    caches.keys().then((keys) =>\n      Promise.all(\n        keys\n          .filter((k) => k !== STATIC_CACHE && k !== DATA_CACHE)\n          .map((k) => caches.delete(k))\n      )\n    ).then(() => self.clients.claim())\n  );\n});\n\nfunction isDynamicLeagueOrApiRequest(url) {\n  const href = url.href;\n  return (\n    href.includes('/rest/v1/') ||\n    href.includes('/rpc/') ||\n    href.includes('/auth/v1/') ||\n    href.includes('supabase.co') ||\n    url.pathname.includes('/api/leagues') ||\n    url.pathname.includes('/api/leaderboard')\n  );\n}\n\nfunction isStaticOrCourseAsset(url) {\n  return (\n    /\\.(html|js|css|svg|png|jpg|jpeg|webp|woff2?|ttf|json)$/i.test(url.pathname) ||\n    url.pathname.includes('/courses/')\n  );\n}\n\nasync function cacheFirst(request) {\n  const cached = await caches.match(request);\n  if (cached) return cached;\n\n  try {\n    const networkResponse = await fetch(request);\n    if (networkResponse && networkResponse.ok && request.method === 'GET') {\n      const cache = await caches.open(STATIC_CACHE);\n      cache.put(request, networkResponse.clone());\n    }\n    return networkResponse;\n  } catch (err) {\n    return new Response(JSON.stringify({ offline: true, error: 'Resource unavailable offline' }), {\n      status: 503,\n      headers: { 'Content-Type': 'application/json; charset=utf-8' }\n    });\n  }\n}\n\nasync function networkFirst(request) {\n  try {\n    const networkResponse = await fetch(request);\n    if (networkResponse && networkResponse.ok && request.method === 'GET') {\n      const cache = await caches.open(DATA_CACHE);\n      cache.put(request, networkResponse.clone());\n    }\n    return networkResponse;\n  } catch (err) {\n    const cached = await caches.match(request);\n    if (cached) return cached;\n    return new Response(\n      JSON.stringify({\n        offline: true,\n        cached: false,\n        message: 'המכשיר במצב אופליין — הנתונים המקומיים נשמרים ב-IndexedDB ויסונכרנו בחיבור הבא.'\n      }),\n      { status: 503, headers: { 'Content-Type': 'application/json; charset=utf-8' } }\n    );\n  }\n}\n\nself.addEventListener('fetch', (event) => {\n  const req = event.request;\n  if (req.method !== 'GET') return;\n\n  const url = new URL(req.url);\n  if (isDynamicLeagueOrApiRequest(url)) {\n    event.respondWith(networkFirst(req));\n    return;\n  }\n\n  if (isStaticOrCourseAsset(url)) {\n    event.respondWith(cacheFirst(req));\n    return;\n  }\n\n  event.respondWith(networkFirst(req));\n});\n\nself.addEventListener('sync', (event) => {\n  if (event.tag === 'openu-rite-sync') {\n    event.waitUntil(\n      self.clients.matchAll({ includeUncontrolled: true, type: 'window' }).then((clients) => {\n        for (const client of clients) {\n          client.postMessage({ type: 'RITE_SYNC_REQUEST', source: 'service-worker' });\n        }\n      })\n    );\n  }\n});\n";
+
+    function logRite(msg) {
+      const box = document.getElementById('rite-sync-log');
+      box.textContent += '\n[' + new Date().toLocaleTimeString() + '] ' + msg;
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function refreshDbUI() {
+      const stats = await window.OpenU.OfflineDB.getDashboardStats();
+      document.getElementById('db-backend-badge').textContent = stats.backendMode;
+
+      const c = stats.counts;
+      const cards = [
+        ['userProfile', `XP: ${stats.profile.totalXp} | ❤️ ${stats.profile.hearts}`],
+        ['subchapterProgress', `${c.subchapterProgress} תתי-פרקים`],
+        ['fsrsCards', `${c.fsrsCards} כרטיסיות`],
+        ['mistakeBank', `${c.mistakeBank} טעויות`],
+        ['dailyQuests', `${c.dailyQuests} משימות יומיות`],
+        ['riteOutbox', `${c.riteOutboxPending} ממתינים / ${c.riteOutboxTotal} סה״כ`]
+      ];
+      document.getElementById('db-counts-grid').innerHTML = cards.map(([name, val]) => `
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 text-slate-900">
+          <div class="ltr-code font-bold text-sky-700">${name}</div>
+          <div class="font-extrabold mt-1">${val}</div>
+        </div>
+      `).join('');
+
+      const ob = document.getElementById('rite-outbox-list');
+      if (!stats.pendingOutbox.length) {
+        ob.innerHTML = '<div class="text-xs text-slate-500 p-3 bg-slate-50 rounded-xl">אין פעולות ממתינות בתור — הכל מסונכרן!</div>';
+      } else {
+        ob.innerHTML = stats.pendingOutbox.map(item => `
+          <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-slate-900 text-xs flex justify-between items-center gap-2">
+            <div>
+              <div class="font-bold">${item.actionType} (${item.courseId})</div>
+              <div class="ltr-code text-[10px] text-slate-600">idempotencyKey: ${item.idempotencyKey}</div>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-amber-200 font-bold text-[10px]">pending</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    document.getElementById('btn-add-stage').addEventListener('click', async () => {
+      const res = await window.OpenU.OfflineDB.recordSubchapterCompletion({ courseId: '20594_os', chapterId: 2, subchapterId: '2.3', stars: 3, score: 98, xpEarned: 50 });
+      logRite('Queued STAGE_COMPLETE with UUID: ' + res.outboxItem.idempotencyKey);
+      refreshDbUI();
+    });
+
+    document.getElementById('btn-add-fsrs').addEventListener('click', async () => {
+      await window.OpenU.OfflineDB.upsertFsrsCard({ courseId: '20594_os', chapterId: 3, itemId: 'card_' + Date.now(), s: 3.2, d: 4.5, reps: 2 });
+      logRite('Upserted FSRS card locally in 0ms');
+      refreshDbUI();
+    });
+
+    document.getElementById('btn-add-mistake').addEventListener('click', async () => {
+      await window.OpenU.OfflineDB.logMistake({ courseId: '20594_os', subchapterId: '6.5', itemId: 'banker_q1', questionText: 'האם מצב Unsafe הוא בהכרח Deadlock?' });
+      logRite('Logged mistake to mistakeBank for Weakness Radar');
+      refreshDbUI();
+    });
+
+    document.getElementById('btn-flush-rite').addEventListener('click', async () => {
+      const res = await window.OpenU.OfflineDB.flushRiteSync({ simulate: true, reason: 'manual_demo' });
+      logRite('RITE Flush result: ' + JSON.stringify(res));
+      refreshDbUI();
+    });
+
+    document.getElementById('btn-export-json').addEventListener('click', async () => {
+      const json = await window.OpenU.OfflineDB.exportBackupJson();
+      document.getElementById('backup-json-box').value = json;
+      logRite('Exported full 6-table JSON backup (' + json.length + ' chars)');
+    });
+
+    document.getElementById('btn-import-json').addEventListener('click', async () => {
+      const raw = document.getElementById('backup-json-box').value.trim();
+      if (!raw) return;
+      const res = await window.OpenU.OfflineDB.importBackupJson(raw);
+      logRite('Imported backup: ' + res.importedRows + ' rows restored!');
+      refreshDbUI();
+    });
+
+    // BiDi & Themes
+    document.querySelectorAll('[data-theme-pick]').forEach(btn => btn.addEventListener('click', () => {
+      window.OpenU.ThemeA11y.setTheme(btn.getAttribute('data-theme-pick'));
+    }));
+    document.getElementById('btn-font-inc').addEventListener('click', () => {
+      const px = window.OpenU.ThemeA11y.stepFontScale(1);
+      document.getElementById('font-px-label').textContent = px + 'px';
+    });
+    document.getElementById('btn-font-dec').addEventListener('click', () => {
+      const px = window.OpenU.ThemeA11y.stepFontScale(-1);
+      document.getElementById('font-px-label').textContent = px + 'px';
+    });
+    document.getElementById('btn-run-bidi').addEventListener('click', () => {
+      const count = window.OpenU.ThemeA11y.normalizeBiDi(document.getElementById('bidi-sample-box'));
+      document.getElementById('bidi-stats-out').textContent = '✅ בודדו ' + count + ' מונחי אנגלית/קוד/Hex עם unicode-bidi: isolate!';
+    });
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
+      const tid = btn.getAttribute('data-tab');
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(tid).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+    }));
+
+    document.getElementById('btn-copy-sql').addEventListener('click', () => {
+      try { navigator.clipboard.writeText(SQL_SOURCE); } catch (e) {}
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('sql-preview-box').textContent = SQL_SOURCE;
+      document.getElementById('sw-preview-box').textContent = SW_SOURCE;
+      refreshDbUI();
+    });
+  </script>
+</body>
+</html>

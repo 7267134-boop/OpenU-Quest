@@ -1,0 +1,110 @@
+{
+  "version": "9.0.0",
+  "auditedAt": "2026-11-21T20:43:52.157207+00:00",
+  "staticChecks": {
+    "fileSizeBytes": 8660605,
+    "zeroEval": true,
+    "zeroExternalCdn": true,
+    "hasAll9Wave9ModulesInOrchestrator": true
+  },
+  "e2eChecks": {
+    "engine": "Selenium Headless Chromium (4 Viewports: 360x800, 390x844, 412x915, 768x1024)",
+    "viewports4": {
+      "360x800": {
+        "horizontalOverflowPx": 0,
+        "pass": true
+      },
+      "390x844": {
+        "horizontalOverflowPx": 0,
+        "pass": true
+      },
+      "412x915": {
+        "horizontalOverflowPx": 0,
+        "pass": true
+      },
+      "768x1024": {
+        "horizontalOverflowPx": 0,
+        "pass": true
+      }
+    },
+    "crossAgentUpgradedApis": {
+      "hasGetMasteryMap": true,
+      "hasRenderUnitButtonCharacter": true,
+      "hasRepairMcq": true
+    },
+    "splashHidden": true,
+    "health": {
+      "modules": 12,
+      "ok": true,
+      "subchapters": 61,
+      "version": "9.0.0"
+    },
+    "wave9ModulesLoadedCount": 12,
+    "wave9ModulesLoaded": [
+      "RuntimeBugfixAndMCQPatch",
+      "AcademicAccuracyAuditor",
+      "DialogueFlowAndPronunciation",
+      "CastBubblesAndUnitButtons",
+      "StudioAudioAndVoices10x",
+      "SettingsAndModesHub",
+      "MicroVideosFactoryV9",
+      "PathWorldsAndSimPolish",
+      "SmartCurriculumAndExamCoach",
+      "PolishedDialoguesBundle",
+      "VisualUpgradeManifest",
+      "MasterSyncIntegrator"
+    ],
+    "mcqArenaTextLength": 461,
+    "mcqArenaButtonsCount": 22,
+    "videosTheaterTextLength": 2062,
+    "examCoachTextLength": 909,
+    "settingsVisible": true,
+    "forbiddenVisibleTerms": [],
+    "severeConsoleErrors": []
+  },
+  "modularWwwBuild": {
+    "zipBytes": 6480929,
+    "maxSingleChunkBytes": 4228224,
+    "underCloudflare25MiB": true
+  },
+  "androidBuild": {
+    "zipBytes": 6594323,
+    "replacedHtmlFiles": [
+      "OpenU_Quest_v8_Android_Studio_Project/android/app/src/main/assets/public/index.html"
+    ]
+  },
+  "wave9BundleSizes": {
+    "w9_02_patches": {
+      "rawBytes": 285963,
+      "gzB64Bytes": 59604
+    },
+    "w9_03_dialogues": {
+      "rawBytes": 3791487,
+      "gzB64Bytes": 663256
+    },
+    "w9_04_cast91": {
+      "rawBytes": 593705,
+      "gzB64Bytes": 408572
+    },
+    "w9_05_audio": {
+      "rawBytes": 3553,
+      "gzB64Bytes": 1936
+    },
+    "w9_06_settings": {
+      "rawBytes": 10679,
+      "gzB64Bytes": 3380
+    },
+    "w9_07_microvideos": {
+      "rawBytes": 986667,
+      "gzB64Bytes": 158116
+    },
+    "w9_08_visual": {
+      "rawBytes": 24959,
+      "gzB64Bytes": 4452
+    },
+    "w9_09_coach": {
+      "rawBytes": 49252,
+      "gzB64Bytes": 11036
+    }
+  }
+}

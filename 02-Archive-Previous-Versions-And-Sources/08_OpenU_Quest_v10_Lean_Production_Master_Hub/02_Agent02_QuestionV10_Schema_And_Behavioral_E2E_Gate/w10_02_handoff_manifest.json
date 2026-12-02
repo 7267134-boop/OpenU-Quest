@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "10.0.0",
+  "wave": 10,
+  "agentId": "w10_02",
+  "agentRole": "QuestionV10 Schema, 48-Question Surgical Repair & Behavioral Playwright E2E Gate",
+  "status": "COMPLETED_VERIFIED_PASS",
+  "targetDriveFolderId": "1u9sqw2HveDx9hj4QblWALVEeD_-x4XAc",
+  "deliverables": [
+    {
+      "filename": "w10_02_question_v10_schema.json",
+      "purpose": "Formal JSON Schema Draft-2020-12 contract for QuestionV10 (options: [{ id, labelHe, textHtml, isCorrect, explanationHtml }])."
+    },
+    {
+      "filename": "w10_02_question_v10_normalizer.py",
+      "purpose": "Surgical normalizer & Fail-Fast CI/CD Build Gate (exits non-zero on any silent stub, leaked spoiler, corrupted Hebrew word, forbidden meta-label, or broken schema)."
+    },
+    {
+      "filename": "w10_02_questions_v10_canonical.bundle.json",
+      "purpose": "Canonical QuestionV10 production bundle: 258 OS questions (chapters 1-10) + 11 multi-course questions + 36 OpenU exam sessions, 0 silent stubs, 0 Fail-Fast errors."
+    },
+    {
+      "filename": "w10_02_playwright_e2e_gate.spec.js",
+      "purpose": "CI/CD Behavioral Playwright E2E Gate covering 5 viewports (360x800..1280x800) + Night Mode across all 10 chapters, enforcing >=44px tap targets, WCAG >=4.5:1, XP increment, Settings, Micro-Video, and crisp white simulation canvas."
+    },
+    {
+      "filename": "w10_02_question_v10_verifier_harness.html",
+      "purpose": "Standalone 100%-offline interactive QuestionV10 verifier & practice harness embedding all 269 canonical questions, demand-paging simulation, process-lifecycle micro-video, and Settings Hub."
+    },
+    {
+      "filename": "w10_02_audit_and_e2e_report.json",
+      "purpose": "Live Headless Chromium Behavioral E2E verification report (5/5 viewports PASS, 50/50 chapter flows PASS, minTapHeight=60.0px, WCAG day=17.85 / night=13.57, 0px overflow, 0 console errors)."
+    },
+    {
+      "filename": "w10_02_handoff_manifest.json",
+      "purpose": "Integration contract and handoff manifest for Wave 10 Agent 01 (Vite Production Bundle) and Agent 10 (Release Gate)."
+    }
+  ],
+  "verifiedMetrics": {
+    "totalOsQuestions": 258,
+    "totalOtherCourseQuestions": 11,
+    "totalExamSessions36": 36,
+    "stub48ExamQuestionsRepaired": 48,
+    "wrongCorrectIndexFixed": 14,
+    "spoilersRemovedFromPrompts": 24,
+    "duplicatedPromptsCleaned": 52,
+    "corruptedHebrewWordsRepaired": 458,
+    "shallowExplanationsEnriched": 187,
+    "failFastValidationErrors": 0,
+    "e2eViewportsPassed": "5/5",
+    "e2eChapterFlowsPassed": "50/50",
+    "globalMinTapHeightPx": 60.0,
+    "globalMinWcagContrastDay": 17.85,
+    "globalMinWcagContrastNight": 13.57,
+    "maxHorizontalOverflowPx": 0,
+    "consoleSevereErrors": 0
+  },
+  "integrationInstructionsForAgent01": [
+    "Consume w10_02_questions_v10_canonical.bundle.json directly via Vite lazy chapter chunks using chapterQuestionIndex['1'..'10'].",
+    "Run `python3 w10_02_question_v10_normalizer.py --fail-fast` as a mandatory pre-build CI step before `vite build`.",
+    "Run `OPENU_QUEST_URL=http://localhost:4173 npx playwright test w10_02_playwright_e2e_gate.spec.js` against the production Vite preview build before release."
+  ]
+}

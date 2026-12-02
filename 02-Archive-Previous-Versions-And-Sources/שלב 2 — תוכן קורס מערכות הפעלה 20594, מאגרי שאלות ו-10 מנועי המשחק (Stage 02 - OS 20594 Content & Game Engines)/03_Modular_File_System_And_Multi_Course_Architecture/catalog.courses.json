@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.0.0",
+  "platformName": "OpenU Quest",
+  "defaultCourseId": "20594_os",
+  "courses": [
+    {
+      "courseId": "20594_os",
+      "courseNumber": "20594",
+      "title": "מערכות הפעלה",
+      "subtitle": "9 עולמות לימוד, 36 תתי-פרקים, 200 כרטיסיות ו-116 שאלות מבחנים",
+      "manifestPath": "/courses/20594_os/course.manifest.json",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1RTh8SyJMJSy-u4TE5mxwvg-lj1Rt7qaH",
+      "badge": "פעיל ומלא (100%)",
+      "themeColor": "#0284c7",
+      "worldsCount": 9,
+      "questionsCount": 116,
+      "flashcardsCount": 200
+    },
+    {
+      "courseId": "20109_linear_algebra_1",
+      "courseNumber": "20109",
+      "title": "אלגברה לינארית 1",
+      "subtitle": "חבילת הדגמה מודולרית: שדות, מערכות משוואות, מטריצות ומרחבים וקטוריים",
+      "manifestPath": "/courses/20109_linear_algebra_1/course.manifest.json",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1_hyh-kPP-MavudNDidLCqfJ4lTv7orKq",
+      "badge": "Plug & Play Pack",
+      "themeColor": "#4f46e5",
+      "worldsCount": 12,
+      "questionsCount": 86,
+      "flashcardsCount": 120
+    },
+    {
+      "courseId": "20474_infi_1",
+      "courseNumber": "20474",
+      "title": "חשבון אינפיניטסימלי 1",
+      "subtitle": "חבילת הדגמה מודולרית: סדרות, גבולות, רציפות, משפט קנטור ונגזרות",
+      "manifestPath": "/courses/20474_infi_1/course.manifest.json",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1gmm2npZRs19uykXd3mvaF-QXvSOAohWl",
+      "badge": "Plug & Play Pack",
+      "themeColor": "#059669",
+      "worldsCount": 8,
+      "questionsCount": 359,
+      "flashcardsCount": 140
+    },
+    {
+      "courseId": "20582_networks",
+      "courseNumber": "20582",
+      "title": "מבוא לרשתות תקשורת מחשבים",
+      "subtitle": "מודל 5 השכבות, TCP/IP, ניתוב BGP/OSPF ושכבת הקו",
+      "manifestPath": "/courses/20582_networks/course.manifest.json",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1n89f-gQjd4eTf3eeYoALy3WA9_hSpcNM",
+      "badge": "מוכן להמרה בפקודה אחת",
+      "themeColor": "#0d9488",
+      "worldsCount": 8,
+      "questionsCount": 95,
+      "flashcardsCount": 110
+    },
+    {
+      "courseId": "20906_oop",
+      "courseNumber": "20906",
+      "title": "תכנות מונחה עצמים (C++ / Java)",
+      "subtitle": "פולימורפיזם, טבלאות וירטואליות (vtable), תבניות עיצוב וניהול משאבים",
+      "manifestPath": "/courses/20906_oop/course.manifest.json",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1nq4OggqioIdbpb9VAd1ZO-jstowkqRCK",
+      "badge": "מוכן להמרה בפקודה אחת",
+      "themeColor": "#7c3aed",
+      "worldsCount": 13,
+      "questionsCount": 80,
+      "flashcardsCount": 95
+    },
+    {
+      "courseId": "20940_cyber",
+      "courseNumber": "20940",
+      "title": "מבוא לאבטחת המרחב המקוון",
+      "subtitle": "גלישת חוצץ (Buffer Overflow), קריפטוגרפיה, הזרקות SQL ואבטחת רשת",
+      "manifestPath": "/courses/20940_cyber/course.manifest.json",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1XyFYFaxhWDWgrBkew1VAMTnHcOWci4Y1",
+      "badge": "מוכן להמרה בפקודה אחת",
+      "themeColor": "#e11d48",
+      "worldsCount": 12,
+      "questionsCount": 90,
+      "flashcardsCount": 105
+    }
+  ]
+}

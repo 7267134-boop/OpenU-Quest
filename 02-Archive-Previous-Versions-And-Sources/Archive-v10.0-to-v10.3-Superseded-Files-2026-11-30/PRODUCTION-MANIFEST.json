@@ -1,0 +1,92 @@
+{
+  "project": "OpenU Quest — Operating Systems 20594 (אפליקציית מערכות הפעלה 20594)",
+  "reorganizedAt": "2026-11-30T08:45:00+02:00",
+  "canonicalStructure": "3-Folder Governance Model (modeled after Project Magen)",
+  "rootFolderId": "19IxyRujuvgQVQZVzlheq4JhBPjT8U0Z0",
+  "folders": {
+    "01_production": "1DohbPRaTGqAdJG8CJNxS5drjqIvpdYEi",
+    "02_archive": "1546cEjPme1bk4-eaBoterHlaqLLRWMpO",
+    "03_docs": "17zjMv_xQ1IXRZSzLNlr9eUw-GsXfeKZ8",
+    "03_docs_hebrew": "1MqEBHDyZ4T9fn0yt3ItbWR2Ft-GgDEs5",
+    "03_docs_english": "13QfefNujtzTbMS4ZSmMFUravAXBNGSYf",
+    "03_docs_historical_specs": "1rCqZtZVLn97OY7qtwI2qpDY9ae4CN0HQ"
+  },
+  "ironArchiveRule": "Whenever any file is modified, updated, or superseded, the previous version MUST NEVER remain in 01-Production-Final-Release and MUST NEVER be deleted. It must be moved to 02-Archive-Previous-Versions-And-Sources/Archive-vX.Y-YYYY-MM-DD before promoting the new file.",
+  "activeProductionFiles": [
+    {
+      "title": "OpenU_Quest_OS20594_v10_1_FINAL_Offline_App_HTML.zip",
+      "driveId": "1-3nieWQYk5RJRVa1gbDf62RFVjLZhsdv",
+      "version": "10.1.0-FINAL",
+      "modifiedTime": "2026-11-23T19:44:19Z",
+      "sizeBytes": 7039843,
+      "role": "PRIMARY_OFFLINE_APP",
+      "description": "Standalone 9.31MB single-file offline HTML app for OS 20594 (91-node 3D path, music/audio, 5 characters, speech, 304 micro-videos, 61 simulations, 24 C/POSIX/xv6 code labs, FSRS-6, 258 verified exam questions). Zero server required."
+    },
+    {
+      "title": "OpenU_Quest_OS20594_v10_1_FINAL_Android_Studio_Project.zip",
+      "driveId": "1Gonyh62UCiA4Eechf8jyktVmNy7tD3KL",
+      "version": "10.1.0-FINAL",
+      "modifiedTime": "2026-11-23T19:44:19Z",
+      "sizeBytes": 7096205,
+      "role": "ANDROID_STUDIO_BUILD",
+      "description": "Ready-to-build Android Studio / Capacitor project embedding v10.1-FINAL offline app."
+    },
+    {
+      "title": "OpenU_Quest_OS20594_v10_3_ULTIMATE_Web_Repo.zip",
+      "driveId": "173YbI82taIfLpEcxFhuX7YQWEIx4b120",
+      "version": "10.3.0-ULTIMATE",
+      "modifiedTime": "2026-11-23T20:14:59Z",
+      "sizeBytes": 6740344,
+      "role": "ACTIVE_WEB_DEV_REPO_CANDIDATE",
+      "deliberationNote": "Newest Vite web repo (84 files) with v10.3 polish & voices; note it includes other_courses_pack.json (3.04MB). Compare with v10.1 Web Repo (archived in 02) if strict 20594-only lean repo is preferred."
+    },
+    {
+      "title": "w10_3_ultra_polish_animations_and_games.module.js",
+      "driveId": "1w6Dcu_-21MDlrCtSTlqLTrxvy6DNvxpb",
+      "version": "10.3.0",
+      "modifiedTime": "2026-11-23T20:14:57Z",
+      "sizeBytes": 41226,
+      "role": "ACTIVE_ANIMATION_POLISH_MODULE",
+      "description": "Latest standalone animation & game ultra-polish JS module from v10.3."
+    },
+    {
+      "title": "w10_3_real_human_voices_bank.json",
+      "driveId": "1Mz1obYChk5CZekFypNqZSrMaKupA4gd_",
+      "version": "10.3.0",
+      "modifiedTime": "2026-11-23T20:14:57Z",
+      "sizeBytes": 688196,
+      "role": "ACTIVE_VOICES_BANK",
+      "description": "Latest real human voices JSON bank (supersedes w10_2 bank)."
+    },
+    {
+      "title": "OpenU_Quest_v10_5_Natural_1x_Voice_Studio.html",
+      "driveId": "1KXVX9LgrbGNm_tNdrygakh5Ld2eShMwP",
+      "version": "10.5.0-KINETIC",
+      "modifiedTime": "2026-11-24T23:00:22Z",
+      "sizeBytes": 1086641,
+      "role": "LATEST_VOICE_STUDIO_PREVIEW",
+      "description": "Latest standalone 40 Natural Voices (1.0x) Studio preview (supersedes v10.2 & v10.3 voice previews)."
+    },
+    {
+      "title": "Maayan_Kinetic_720p_Animations_v2_Ch01_to_Ch10",
+      "driveId": "1wnw5JUSK-2VqlbvZOzDA2H5AMKND3Y8P",
+      "version": "2.0-KINETIC",
+      "modifiedTime": "2026-11-24T22:59:44Z",
+      "type": "folder",
+      "itemCount": 10,
+      "role": "LATEST_720P_CHAPTER_VIDEOS",
+      "description": "10 kinetic 720p MP4 chapter explainer animations (ch01_kinetic_720p.mp4 to ch10_kinetic_720p.mp4), superseding v1 Maayan videos."
+    }
+  ],
+  "pendingUserDeliberation": [
+    {
+      "topic": "Single Canonical Active Dev File / Repo",
+      "options": [
+        "Option A (Recommended for immediate single-file use & zero-server launch): OpenU_Quest_OS20594_v10_1_FINAL_Offline_App_HTML.zip (100% OS 20594, QA-verified 91/91 nodes, 0 crashes)",
+        "Option B (Recommended for active Vite/Cloudflare development): OpenU_Quest_OS20594_v10_3_ULTIMATE_Web_Repo.zip (newer v10.3 repo with ultra-polish animations + voices, includes 3MB other_courses_pack.json)",
+        "Option C (Strict 20594-only Vite repo): OpenU_Quest_OS20594_v10_1_FINAL_Web_Repo.zip (currently in 02-Archive/Archive-v10.0-to-v10.3-Superseded-Files-2026-11-30)",
+        "Option D (Merge into unified v10.6 Single Dev Master): Merge v10.5 Voice Studio + Maayan Kinetic v2 + v10.3 polish into a single v10.6 Offline HTML + Lean 20594 Vite Repo"
+      ]
+    }
+  ]
+}

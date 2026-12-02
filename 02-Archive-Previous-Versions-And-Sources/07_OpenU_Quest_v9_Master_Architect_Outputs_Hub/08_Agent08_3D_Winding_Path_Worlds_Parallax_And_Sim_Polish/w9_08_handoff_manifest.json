@@ -1,0 +1,52 @@
+{
+  "wave": "9.0.0",
+  "agentId": "w9_08",
+  "namespace": "window.OpenU.Wave9.PathWorldsAndSimPolish",
+  "status": "READY_FOR_INTEGRATION",
+  "producedFiles": [
+    {
+      "filename": "w9_08_3d_path_worlds_and_sim_polish.module.js",
+      "role": "module",
+      "targetIntegrationSlot": "window.OpenU.Wave9.PathWorldsAndSimPolish (post-w8_01/w8_04/w8_06 visual & UX polish layer)"
+    },
+    {
+      "filename": "w9_08_visual_upgrade_manifest.json",
+      "role": "bundle",
+      "targetIntegrationSlot": "window.OpenU.Wave9.VisualUpgradeManifest"
+    },
+    {
+      "filename": "w9_08_3d_path_and_sim_polish_showcase.html",
+      "role": "demo",
+      "targetIntegrationSlot": "Standalone interactive visual verification showcase"
+    },
+    {
+      "filename": "w9_08_handoff_manifest.json",
+      "role": "report",
+      "targetIntegrationSlot": "Agent 10 Master Sync Integrator registry"
+    }
+  ],
+  "replacesOrExtendsWave8": [
+    "Extends w8_01_core_shell_map_and_transitions.module.js (additive 3D bevel, 91 character slots, mastery crowns, Chapter Elevator, Shared-Element Zoom)",
+    "Extends w8_04_dynamic_world_backdrop_engine.module.js (additive 3-layer scroll Parallax + reduced-motion support)",
+    "Extends w8_06_61_nextgen_interactive_sims.module.js (additive MutationObserver white-surface enforcement + unified mobile control dock)"
+  ],
+  "goBeyondUpgrades": [
+    "Smart Chapter Elevator (10-floor bottom-to-top quick compass synced with IntersectionObserver)",
+    "91 Dedicated Character Button Slots ([data-char-slot]) for seamless Agent 04 integration",
+    "Mastery Crown Badges (gold / silver / active pulsing ring) synced with EventBus",
+    "GPU-Accelerated Shared-Element Zoom Portal from 3D path node into unit view",
+    "Reduced-Motion aware 3-layer Parallax PCB/World Backdrop Engine with 0-leak cleanup",
+    "Full Agent 06 nested settings:changed support (motionLevel + backdropParallax pause/resume) + auto-sync of 3D Mastery Crowns from Agent 09 getMasteryMap()"
+  ],
+  "qaChecksPassed": {
+    "passed": 10,
+    "failed": 0,
+    "notes": "Verified with node --check + Headless Chromium across 360x800, 390x844, 412x915, 768x1024 in Day & Night modes; 0 console errors, 0 resource leaks, 0 meta-label leaks."
+  },
+  "crossAgentNotes": [
+    "Agent 04 (CastBubblesAndUnitButtons): Mount 91 unit-specific character illustrations into [data-char-slot=\"<nodeId>\"] or expose renderUnitButtonCharacter(slotEl, nodeId) for automatic binding.",
+    "Agent 06 (SettingsAndModesHub): Emit settings:changed with { motionLevel: 'full'|'balanced'|'reduced' } to control Parallax & Shared-Element Zoom in real time.",
+    "Agent 09 (SmartCurriculumAndExamCoach): Pass masteryMap ({ '1.1': 'gold'|'silver'|'active' }) to init()/mount() or emit topic:completed to update 3D Mastery Crowns automatically.",
+    "Agent 10 (MasterSyncIntegrator): Load w9_08_3d_path_worlds_and_sim_polish.module.js after w8_01, w8_04, w8_06 and call window.OpenU.Wave9.PathWorldsAndSimPolish.mount(document.body, { masteryMap })."
+  ]
+}

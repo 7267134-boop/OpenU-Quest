@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0.0",
+  "courseId": "20474_infi_1",
+  "courseNumber": "20474",
+  "title": "חשבון אינפיניטסימלי 1 (Infinitesimal Calculus I)",
+  "institution": "האוניברסיטה הפתוחה",
+  "author": "יאיר קורצמן",
+  "driveRootUrl": "https://drive.google.com/drive/folders/1gmm2npZRs19uykXd3mvaF-QXvSOAohWl",
+  "summaryPortalDriveUrl": "https://drive.google.com/file/d/19w1BVN6TVdbhPVu_9GdVWmL3oQ--i_lZ/view?usp=drivesdk",
+  "worlds": [
+    {
+      "worldId": 1,
+      "chapterId": 1,
+      "questId": "ch01_real_numbers",
+      "questFile": "/courses/20474_infi_1/quests/ch01_real_numbers.quest.json",
+      "title": "עולם 1: המספרים הממשיים, חסמים ואקסיומת השלמות",
+      "bossTitle": "שומר הסופרמום ותכונת ארכימדס",
+      "subchapterIds": [
+        "1.1",
+        "1.2",
+        "1.3"
+      ]
+    },
+    {
+      "worldId": 2,
+      "chapterId": 2,
+      "questId": "ch02_sequences",
+      "questFile": "/courses/20474_infi_1/quests/ch02_sequences.quest.json",
+      "title": "עולם 2: סדרות וגבולות לפי קושי",
+      "bossTitle": "אדון אפסילון ומשפט הסנדוויץ'",
+      "subchapterIds": [
+        "2.1",
+        "2.2",
+        "2.3"
+      ]
+    },
+    {
+      "worldId": 5,
+      "chapterId": 5,
+      "questId": "ch05_continuity",
+      "questFile": "/courses/20474_infi_1/quests/ch05_continuity.quest.json",
+      "title": "עולם 5: פונקציות רציפות, ערך הביניים, ויירשטראס וקנטור",
+      "bossTitle": "טיטאן הרציפות במידה שווה (משפט קנטור 5.48)",
+      "subchapterIds": [
+        "5.1",
+        "5.2",
+        "5.3"
+      ]
+    }
+  ]
+}

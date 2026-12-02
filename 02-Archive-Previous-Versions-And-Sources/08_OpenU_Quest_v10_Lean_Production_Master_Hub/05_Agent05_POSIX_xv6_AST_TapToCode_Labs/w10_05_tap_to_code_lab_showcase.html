@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>OpenU Quest v10 — מעבדות Tap-to-Code ל-C / POSIX / xv6 / Docker</title>
+  <style>
+    :root {
+      --bg-page: rgb(246, 249, 252);
+      --bg-card: rgb(255, 255, 255);
+      --bg-soft: rgb(241, 245, 249);
+      --text-main: rgb(15, 23, 42);
+      --text-muted: rgb(71, 85, 105);
+      --border: rgb(226, 232, 240);
+      --green: rgb(88, 204, 2);
+      --green-lip: rgb(70, 163, 2);
+      --blue: rgb(28, 176, 246);
+      --blue-lip: rgb(24, 153, 214);
+      --purple: rgb(124, 58, 237);
+      --coral: rgb(239, 68, 68);
+    }
+
+    body.w10-night {
+      --bg-page: rgb(11, 18, 32);
+      --bg-card: rgb(20, 30, 50);
+      --bg-soft: rgb(30, 41, 66);
+      --text-main: rgb(241, 245, 249);
+      --text-muted: rgb(148, 163, 184);
+      --border: rgb(51, 65, 95);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; max-width: 100%; overflow-x: hidden;
+      background: var(--bg-page); color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Rubik", "Heebo", Arial, sans-serif;
+    }
+
+    .w10-topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: var(--bg-card); border-bottom: 2px solid var(--border);
+      padding: 10px 12px;
+    }
+    .w10-topbar-inner {
+      max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px;
+    }
+    .w10-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .w10-brand { font-size: 15px; font-weight: 900; }
+    .w10-hud { display: flex; align-items: center; gap: 6px; }
+    .w10-pill {
+      padding: 5px 10px; border-radius: 999px; background: var(--bg-soft);
+      border: 1.5px solid var(--border); font-size: 12.5px; font-weight: 800; white-space: nowrap;
+    }
+    .w10-icon-btn {
+      width: 34px; height: 34px; border-radius: 10px; border: 2px solid var(--border);
+      background: var(--bg-card); color: var(--text-main); cursor: pointer; font-size: 15px;
+    }
+
+    .w10-filters { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+    .w10-filter-btn {
+      min-height: 36px; padding: 6px 12px; border-radius: 11px; border: 2px solid var(--border);
+      background: var(--bg-soft); color: var(--text-main); font-size: 12.5px; font-weight: 800;
+      font-family: inherit; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .w10-filter-btn.is-active {
+      background: var(--blue); border-color: var(--blue-lip); color: rgb(255, 255, 255);
+    }
+
+    .w10-main {
+      max-width: 780px; margin: 0 auto; padding: 14px 12px 54px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+
+    .w10-lab-picker {
+      background: var(--bg-card); border: 2px solid var(--border);
+      border-radius: 20px; padding: 12px;
+    }
+    .w10-picker-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+      max-height: 220px; overflow-y: auto; padding-left: 2px;
+    }
+    @media (max-width: 520px) { .w10-picker-grid { grid-template-columns: 1fr; } }
+    .w10-lab-tile {
+      min-height: 48px; text-align: right; padding: 9px 11px; border-radius: 13px;
+      border: 2px solid var(--border); background: var(--bg-soft); color: var(--text-main);
+      font-size: 12.5px; font-weight: 800; font-family: inherit; cursor: pointer;
+      display: flex; flex-direction: column; gap: 3px;
+    }
+    .w10-lab-tile.is-current { border-color: var(--blue); background: rgba(28, 176, 246, 0.12); }
+    .w10-lab-tile.is-done { border-color: var(--green); }
+    .w10-tile-meta { font-size: 11px; color: var(--text-muted); font-weight: 700; }
+
+    /* LAB CARD */
+    .w10-lab-card {
+      background: var(--bg-card); border: 2px solid var(--border);
+      border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .w10-lab-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+    .w10-badge-ch { padding: 3px 9px; border-radius: 999px; background: rgb(224, 242, 254); color: rgb(3, 105, 161); font-size: 11.5px; font-weight: 900; }
+    .w10-badge-mode { padding: 3px 9px; border-radius: 999px; background: rgb(243, 232, 255); color: rgb(107, 33, 168); font-size: 11.5px; font-weight: 900; }
+    .w10-badge-mmn { padding: 3px 9px; border-radius: 999px; background: rgb(254, 243, 199); color: rgb(146, 64, 14); font-size: 11.5px; font-weight: 900; }
+    .w10-lab-title { margin: 0 0 4px; font-size: 17px; font-weight: 900; line-height: 1.35; }
+    .w10-lab-brief { margin: 0; font-size: 14px; color: var(--text-muted); line-height: 1.5; font-weight: 600; }
+
+    .w10-hint-btn {
+      min-height: 44px; padding: 6px 13px; border-radius: 12px;
+      border: 1.5px solid rgb(251, 191, 36); background: rgb(255, 251, 235); color: rgb(146, 64, 14);
+      font-size: 13px; font-weight: 800; font-family: inherit; cursor: pointer;
+    }
+    .w10-hint-box {
+      margin-top: 6px; padding: 9px 12px; border-radius: 12px;
+      background: rgb(254, 249, 195); color: rgb(113, 63, 18); font-size: 13px; font-weight: 700;
+    }
+
+    /* CODE EDITOR AREA */
+    .w10-code-box {
+      background: rgb(15, 23, 42); color: rgb(226, 232, 240);
+      border-radius: 16px; padding: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px; line-height: 1.75; overflow-x: auto; max-width: 100%;
+    }
+    .w10-code-line { display: flex; align-items: center; gap: 10px; white-space: pre; }
+    .w10-ln { color: rgb(100, 116, 139); min-width: 18px; text-align: right; user-select: none; }
+
+    .w10-slot-btn {
+      display: inline-block; min-width: 58px; min-height: 30px; padding: 2px 10px; margin: 0 2px;
+      border-radius: 8px; border: 2px dashed rgb(56, 189, 248); background: rgba(56, 189, 248, 0.14);
+      color: rgb(125, 211, 252); font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .w10-slot-btn.is-active { border-style: solid; border-color: rgb(250, 204, 21); background: rgba(250, 204, 21, 0.22); color: rgb(254, 240, 138); }
+    .w10-slot-btn.is-filled { border-style: solid; border-color: rgb(88, 204, 2); background: rgba(88, 204, 2, 0.2); color: rgb(187, 247, 208); }
+
+    .w10-token-tray {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;
+    }
+    .w10-token-chip {
+      min-height: 44px; padding: 8px 14px; border-radius: 13px;
+      border: 2px solid var(--blue); background: rgb(240, 249, 255); color: rgb(12, 74, 110);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13.5px; font-weight: 800; cursor: pointer; box-shadow: 0 3px 0 var(--blue-lip);
+    }
+
+    .w10-bug-line-btn {
+      width: 100%; min-height: 38px; text-align: left; display: flex; align-items: center; gap: 10px;
+      background: transparent; border: 1.5px solid transparent; border-radius: 8px; padding: 4px 6px;
+      color: rgb(226, 232, 240); font-family: inherit; font-size: 12.5px; cursor: pointer; white-space: pre;
+    }
+    .w10-bug-line-btn:hover { background: rgba(255, 255, 255, 0.06); }
+    .w10-bug-line-btn.is-selected { background: rgba(239, 68, 68, 0.24); border-color: rgb(248, 113, 113); }
+
+    .w10-patch-hint { margin-top: 8px; font-size: 13px; font-weight: 800; color: var(--text-muted); }
+    .w10-patch-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .w10-patch-btn {
+      width: 100%; min-height: 46px; text-align: left; padding: 10px 12px; border-radius: 13px;
+      border: 2px solid var(--border); background: var(--bg-soft); color: var(--text-main);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px; font-weight: 700; cursor: pointer; overflow-x: auto;
+    }
+    .w10-patch-btn.is-selected { border-color: var(--green); background: rgba(88, 204, 2, 0.14); }
+    .w10-patch-btn.is-used { opacity: 0.45; cursor: not-allowed; }
+
+    .w10-wire-slots { display: flex; flex-direction: column; gap: 6px; }
+    .w10-wire-slot {
+      padding: 9px 12px; border-radius: 12px; border: 2px dashed var(--border);
+      background: var(--bg-soft); font-family: ui-monospace, monospace; font-size: 12.5px; color: var(--text-muted);
+    }
+    .w10-wire-slot.is-filled {
+      border-style: solid; border-color: var(--green); background: rgb(240, 253, 244); color: rgb(20, 83, 45);
+    }
+
+    .w10-action-row { display: flex; gap: 8px; }
+    .w10-run-btn {
+      flex: 1; min-height: 48px; border: none; border-radius: 15px;
+      background: linear-gradient(180deg, var(--green), rgb(76, 182, 2));
+      color: rgb(255, 255, 255); font-size: 15px; font-weight: 900; font-family: inherit;
+      cursor: pointer; box-shadow: 0 5px 0 var(--green-lip);
+    }
+    .w10-reset-btn {
+      min-height: 48px; padding: 0 16px; border-radius: 15px;
+      border: 2px solid var(--border); background: var(--bg-soft); color: var(--text-main);
+      font-size: 14px; font-weight: 800; font-family: inherit; cursor: pointer;
+    }
+
+    .w10-diag-box { padding: 12px 14px; border-radius: 14px; font-size: 13.5px; line-height: 1.5; }
+    .w10-diag-box.is-ok { background: rgb(240, 253, 244); border: 2px solid var(--green); color: rgb(20, 83, 45); }
+    .w10-diag-box.is-err { background: rgb(254, 242, 242); border: 2px solid var(--coral); color: rgb(153, 27, 27); }
+
+    /* WHITE-SURFACE KERNEL VISUALIZER (ALWAYS rgb(255,255,255) EVEN IN NIGHT MODE!) */
+    .w10-vis-card {
+      background: rgb(255, 255, 255) !important; color: rgb(15, 23, 42) !important;
+      border: 2px solid rgb(203, 213, 225); border-radius: 18px; padding: 12px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .w10-vis-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 13px; font-weight: 900; color: rgb(15, 23, 42);
+    }
+    .w10-step-btn {
+      min-height: 40px; padding: 6px 12px; border-radius: 11px; border: none;
+      background: var(--blue); color: rgb(255, 255, 255); font-size: 12.5px; font-weight: 800;
+      font-family: inherit; cursor: pointer; box-shadow: 0 3px 0 var(--blue-lip);
+    }
+    .w10-vis-canvas {
+      display: block; width: 100%; height: 156px;
+      background: rgb(255, 255, 255) !important; border: 1.5px solid rgb(226, 232, 240); border-radius: 12px;
+    }
+    .w10-stdout-strip {
+      padding: 8px 11px; border-radius: 10px; background: rgb(15, 23, 42); color: rgb(74, 222, 128);
+      font-family: ui-monospace, monospace; font-size: 12px; font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <header class="w10-topbar">
+    <div class="w10-topbar-inner">
+      <div class="w10-row">
+        <span class="w10-brand">💻 OpenU Quest v10 — מעבדות Tap-to-Code (C / POSIX / xv6)</span>
+        <div class="w10-hud">
+          <span class="w10-pill">⚡ <span id="w10-xp">0</span> XP</span>
+          <span class="w10-pill">✅ <span id="w10-done">0</span>/24</span>
+          <button type="button" class="w10-icon-btn" id="w10-sound-btn" aria-label="צליל">🔊</button>
+          <button type="button" class="w10-icon-btn" id="w10-night-btn" aria-label="מצב לילה">🌙</button>
+        </div>
+      </div>
+      <nav class="w10-filters" aria-label="סינון מעבדות">
+        <button type="button" class="w10-filter-btn is-active" data-filter="all">הכל (24)</button>
+        <button type="button" class="w10-filter-btn" data-filter="2">פרק 2: fork ו-Mutex (8)</button>
+        <button type="button" class="w10-filter-btn" data-filter="4">פרק 4: pipe ו-dup2 (8)</button>
+        <button type="button" class="w10-filter-btn" data-filter="10">פרק 10: xv6 ו-Docker (8)</button>
+        <button type="button" class="w10-filter-btn" data-filter="mmn">📌 ממ״נים 11–13 (7)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="w10-main">
+    <section class="w10-lab-picker">
+      <div class="w10-picker-grid" id="w10-picker-grid"></div>
+    </section>
+    <section id="w10-lab-mount"></section>
+  </main>
+
+  <script>
+    window.OpenU = window.OpenU || {};
+    window.OpenU.Wave10 = window.OpenU.Wave10 || {};
+    window.OpenU.Wave10.CodingChallengesBundle = {"wave":"10.0.0","bundleId":"w10_05_20_coding_challenges","agentId":"w10_05","namespace":"window.OpenU.Wave10.TapToCodePosixXv6","courseId":"20594","metrics":{"totalChallenges":24,"chapter2Count":8,"chapter4Count":8,"chapter10Count":8,"modes":{"tap_fill":12,"bug_hunter":7,"wire_pipeline":5},"mmnLinkedCount":7},"challenges":[{"challengeId":"lab_ch02_01_fork_branch","chapterId":2,"subchapterId":"2.1","mmnTag":null,"mode":"tap_fill","visualizer":"process_tree","difficulty":"easy","xpReward":25,"titleHe":"פיצול תהליך עם <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">fork()</span> והבחנה בין אב לבן","briefHe":"השלימו את שני התנאים כך שתהליך הבן ידפיס <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Child</span> ותהליך האב ידפיס <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Parent</span>.","hintHe":"בקריאת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">fork()</span>, הבן מקבל ערך החזרה 0 ואילו האב מקבל את ה-PID החיובי של הבן.","codeLines":["pid_t pid = fork();","if (pid ___0___) {","    printf(\"Child PID=%d\\n\", getpid());","} else if (pid ___1___) {","    printf(\"Parent of %d\\n\", pid);","}"],"slots":[{"slotIndex":0,"expected":"== 0"},{"slotIndex":1,"expected":"> 0"}],"tokenBank":["== 0","> 0","< 0","== 1"],"wrongDiagnostics":{"< 0":"ערך שלילי מוחזר רק כאשר fork() נכשל (למשל מחוסר זיכרון), לא בתהליך הבן.","== 1":"1 הוא ה-PID של init, לא ערך ההחזרה של fork() לבן."},"simSteps":[{"label":"Parent (PID 100) calls fork()","stdout":"","state":"FORK"},{"label":"Kernel duplicates PCB → Child (PID 101)","stdout":"","state":"CLONE"},{"label":"Child sees pid==0 → prints Child","stdout":"Child PID=101","state":"CHILD_RUN"},{"label":"Parent sees pid==101 (>0) → prints Parent","stdout":"Parent of 101","state":"PARENT_RUN"}],"takeawayHe":"זכרו תמיד: <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">fork() == 0</span> הוא הבן, <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">fork() > 0</span> הוא האב (מקבל את ה-PID של הבן), ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">< 0</span> היא שגיאה."},{"challengeId":"lab_ch02_02_waitpid_zombie","chapterId":2,"subchapterId":"2.1","mmnTag":null,"mode":"tap_fill","visualizer":"process_tree","difficulty":"medium","xpReward":30,"titleHe":"מניעת תהליך זומבי עם <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">waitpid()</span>","briefHe":"השלימו את קריאת ההמתנה של האב ואת המאקרו שבודק שהבן סיים בצורה תקינה.","hintHe":"הפונקציה <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">waitpid</span> מקבלת כתובת של <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">status</span>, והמאקרו <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">WIFEXITED</span> בודק יציאה רגילה.","codeLines":["int status;","pid_t pid = fork();","if (pid == 0) { _exit(42); }","___0___(pid, &status, 0);","if (___1___(status)) {","    printf(\"Exit=%d\\n\", WEXITSTATUS(status));","}"],"slots":[{"slotIndex":0,"expected":"waitpid"},{"slotIndex":1,"expected":"WIFEXITED"}],"tokenBank":["waitpid","WIFEXITED","kill","WTERMSIG"],"wrongDiagnostics":{"kill":"kill() שולח אות לתהליך אך אינו אוסף את רשומת ה-PCB של זומבי.","WTERMSIG":"WTERMSIG בודק איזה אות הרג את התהליך, לא יציאה רגילה."},"simSteps":[{"label":"Child (101) calls _exit(42) → ZOMBIE","stdout":"","state":"ZOMBIE"},{"label":"Parent calls waitpid(101, &status, 0)","stdout":"","state":"REAP"},{"label":"PCB of 101 freed! WEXITSTATUS=42","stdout":"Exit=42","state":"DONE"}],"takeawayHe":"ללא <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">wait / waitpid</span>, תהליך שסיים נשאר כ-Zombie בטבלת התהליכים עד שהאב אוסף את קוד היציאה שלו."},{"challengeId":"lab_ch02_03_double_fork_tree","chapterId":2,"subchapterId":"2.1","mmnTag":null,"mode":"tap_fill","visualizer":"process_tree","difficulty":"medium","xpReward":30,"titleHe":"עץ תהליכים בשתי קריאות <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">fork()</span> רצופות","briefHe":"השלימו את הקוד כך שרק התהליך המקורי ייצור בדיוק שני בנים ישירים (3 תהליכים סה״כ, לא 4!).","hintHe":"כדי למנוע מהבן הראשון לבצע גם הוא את ה-fork השני, מריצים את ה-fork השני רק בענף של האב!","codeLines":["pid_t p1 = fork();","if (p1 ___0___) {","    pid_t p2 = ___1___();","    if (p2 == 0) printf(\"Child 2\\n\");","}"],"slots":[{"slotIndex":0,"expected":"> 0"},{"slotIndex":1,"expected":"fork"}],"tokenBank":["> 0","fork","== 0","exec"],"wrongDiagnostics":{"== 0":"אם נבדוק == 0, הבן הראשון ייצור נכד במקום שהאב ייצור בן שני.","exec":"exec() מחליף את תוכן התהליך הנוכחי ואינו יוצר תהליך חדש."},"simSteps":[{"label":"Root (100) forks Child 1 (101)","stdout":"","state":"FORK"},{"label":"Child 1 skips if(p1 > 0)","stdout":"","state":"CHILD_RUN"},{"label":"Root (100) forks Child 2 (102) → 3 procs total","stdout":"Child 2","state":"DONE"}],"takeawayHe":"קריאת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">fork()</span> בתוך <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">if (p1 > 0)</span> מגבילה את הפיצול לאב בלבד ומונעת הכפלה מעריכית."},{"challengeId":"lab_ch02_04_cow_isolation","chapterId":2,"subchapterId":"2.1","mmnTag":null,"mode":"bug_hunter","visualizer":"process_tree","difficulty":"medium","xpReward":30,"titleHe":"ציד באגים: בידוד זיכרון (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Copy-on-Write</span>) מול שיתוף","briefHe":"הסטודנט רצה שהבן יעדכן משתנה x והאב יראה את הערך החדש 99, אך האב עדיין מדפיס 10. הקישו על השורה שבה מונחת הנחה שגויה ותקנו אותה.","hintHe":"אחרי <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">fork()</span> כל שינוי בזיכרון מפעיל <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Copy-on-Write</span> ויוצר עותק פרטי; לשיתוף זיכרון דרוש <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">pthread</span> או <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">pipe/shm</span>.","codeLines":["int x = 10;","if (fork() == 0) {","    x = 99; /* expects parent to see 99 */","    _exit(0);","}","wait(NULL);","printf(\"Parent x=%d\\n\", x);"],"buggyLineIndex":2,"patchOptions":[{"id":"p1","code":"write(pfd[1], &val99, sizeof(int)); /* send via IPC pipe */","isCorrect":true,"explanation":"מדויק! תהליכים נפרדים אינם חולקים משתנים גלובליים אחרי fork() (COW); מעבירים נתונים ב-pipe או Shared Memory."},{"id":"p2","code":"x = x + 89; /* modifies parent RAM directly */","isCorrect":false,"explanation":"שגוי. כל כתיבה של הבן מפעילה Copy-on-Write ומשנה רק את העותק של הבן."},{"id":"p3","code":"volatile int x = 99;","isCorrect":false,"explanation":"שגוי. volatile אינו עוקף את בידוד מרחבי הכתובות של ה-MMU."}],"simSteps":[{"label":"fork() shares page as Read-Only (COW)","stdout":"","state":"CLONE"},{"label":"Child writes → Page Fault → Private Copy","stdout":"","state":"CHILD_RUN"},{"label":"IPC Pipe delivers 99 safely to Parent","stdout":"Parent x=99","state":"DONE"}],"takeawayHe":"תהליכים אחרי <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">fork()</span> מבודדים ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Copy-on-Write</span>; לתקשורת ביניהם נדרש מנגנון <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">IPC</span>."},{"challengeId":"lab_ch02_05_pthread_mutex","chapterId":2,"subchapterId":"2.3","mmnTag":null,"mode":"tap_fill","visualizer":"process_tree","difficulty":"easy","xpReward":25,"titleHe":"הגנה על קטע קריטי בתהליכונים עם <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">pthread_mutex</span>","briefHe":"השלימו את הנעילה והשחרור סביב עדכון המונה המשותף כדי למנוע מרוץ בין תהליכונים.","hintHe":"נועלים לפני הכניסה לקטע הקריטי עם <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">pthread_mutex_lock</span> ומשחררים מיד אחריו.","codeLines":["void* worker(void* arg) {","    ___0___(&mtx);","    shared_counter++;","    ___1___(&mtx);","    return NULL;","}"],"slots":[{"slotIndex":0,"expected":"pthread_mutex_lock"},{"slotIndex":1,"expected":"pthread_mutex_unlock"}],"tokenBank":["pthread_mutex_lock","pthread_mutex_unlock","pthread_exit","fork"],"wrongDiagnostics":{"pthread_exit":"pthread_exit מסיים את התהליכון במקום לנעול או לשחרר את הקטע הקריטי.","fork":"fork יוצר תהליך חדש ואינו מסנכרן תהליכונים."},"simSteps":[{"label":"Thread 1 acquires mtx → enters critical section","stdout":"","state":"LOCKED"},{"label":"Thread 2 waits on mtx queue (no Race Condition)","stdout":"","state":"WAIT"},{"label":"Thread 1 unlocks mtx → Thread 2 proceeds safely","stdout":"counter=2","state":"DONE"}],"takeawayHe":"פעולת counter++ אינה אטומית (Load-Add-Store) ולכן מחייבת מנעול Mutex סביבה."},{"challengeId":"lab_ch02_06_cond_while_bug","chapterId":2,"subchapterId":"2.3","mmnTag":null,"mode":"bug_hunter","visualizer":"process_tree","difficulty":"hard","xpReward":35,"titleHe":"מלכודת מבחן: <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">while</span> מול <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">if</span> ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">pthread_cond_wait</span>","briefHe":"בקוד הצרכן יש באג סנכרון קלאסי שעלול לגרום לשליפה מחוצץ ריק. מצאו את השורה ותקנו אותה.","hintHe":"ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Mesa Semantics</span> ייתכנו <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Spurious Wakeups</span> או צרכן אחר שגנב את הפריט לפני שרכשנו מחדש את המנעול.","codeLines":["pthread_mutex_lock(&mtx);","if (count == 0) {","    pthread_cond_wait(&not_empty, &mtx);","}","int item = pop_buf();","pthread_mutex_unlock(&mtx);"],"buggyLineIndex":1,"patchOptions":[{"id":"p1","code":"while (count == 0) {","isCorrect":true,"explanation":"מדויק! לולאת while בודקת מחדש את התנאי אחרי כל התעוררות ומגינה מפני Spurious Wakeups."},{"id":"p2","code":"if (count <= 1) {","isCorrect":false,"explanation":"שגוי. עדיין מדובר ב-if בודד שאינו בודק שוב לאחר החזרה מ-wait."},{"id":"p3","code":"pthread_mutex_unlock(&mtx);","isCorrect":false,"explanation":"שגוי. שחרור ידני לפני wait יגרום ל-Race Condition ואינו תקין."}],"simSteps":[{"label":"Consumer sleeps atomically releasing mtx","stdout":"","state":"WAIT"},{"label":"Spurious wakeup → while re-checks count==0","stdout":"","state":"LOCKED"},{"label":"Producer pushes item → Consumer pops safely","stdout":"item=OK","state":"DONE"}],"takeawayHe":"תמיד עוטפים <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">pthread_cond_wait</span> בלולאת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">while</span>, לעולם לא ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">if</span>."},{"challengeId":"lab_ch02_07_lock_ordering_deadlock","chapterId":2,"subchapterId":"2.3","mmnTag":null,"mode":"bug_hunter","visualizer":"process_tree","difficulty":"hard","xpReward":35,"titleHe":"ציד באגים: שבירת קיפאון (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Deadlock</span>) בסדר נעילה","briefHe":"תהליכון A נועל m1 ואז m2, ותהליכון B נועל בסדר הפוך ויוצר קיפאון. תקנו את שורת הנעילה הראשונה של תהליכון B.","hintHe":"אכיפת סדר נעילה גלובלי אחיד (Lock Ordering) שוברת את תנאי ההמתנה המעגלית.","codeLines":["/* Thread A locks m1 then m2 */","/* Thread B: */","pthread_mutex_lock(&m2);","pthread_mutex_lock(&m1);","transfer_funds();","pthread_mutex_unlock(&m1);","pthread_mutex_unlock(&m2);"],"buggyLineIndex":2,"patchOptions":[{"id":"p1","code":"pthread_mutex_lock(&m1); /* then lock m2 on next line */","isCorrect":true,"explanation":"מצוין! כאשר שני התהליכונים נועלים m1 לפני m2, תנאי Circular Wait נשבר לחלוטין."},{"id":"p2","code":"sleep(1); pthread_mutex_lock(&m2);","isCorrect":false,"explanation":"שגוי. sleep() אינו פותר קיפאון דטרמיניסטית."},{"id":"p3","code":"pthread_mutex_unlock(&m1);","isCorrect":false,"explanation":"שגוי. אסור לשחרר מנעול שלא נעלת."}],"simSteps":[{"label":"Thread A & B both request m1 first","stdout":"","state":"LOCKED"},{"label":"Thread A acquires m1, m2 → finishes & unlocks","stdout":"","state":"PARENT_RUN"},{"label":"Thread B acquires m1, m2 → Zero Deadlock!","stdout":"Transfer OK","state":"DONE"}],"takeawayHe":"סדר נעילה קבוע (Lock Ordering) הוא הפתרון ההנדסי הנקי ביותר לשבירת המתנה מעגלית."},{"challengeId":"lab_ch02_08_producer_consumer_sem","chapterId":2,"subchapterId":"2.3","mmnTag":null,"mode":"wire_pipeline","visualizer":"process_tree","difficulty":"hard","xpReward":35,"titleHe":"חיווט יצרן-צרכן עם סמפורים (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">sem_wait / sem_post</span>)","briefHe":"סדרו את 4 שורות קוד היצרן בסדר המדויק שמונע קיפאון (זכרו: לא נועלים mutex לפני בדיקת empty!).","hintHe":"קודם ממתינים למקום פנוי (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">empty</span>), אחר כך נועלים <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">mutex</span>, מכניסים פריט, משחררים <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">mutex</span> ומעדכנים <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">full</span>.","steps":[{"id":"s1","code":"sem_wait(&empty);"},{"id":"s2","code":"sem_wait(&mutex);"},{"id":"s3","code":"insert_item(buf, x);"},{"id":"s4","code":"sem_post(&mutex); sem_post(&full);"}],"simSteps":[{"label":"sem_wait(&empty) reserves free buffer slot","stdout":"","state":"WAIT"},{"label":"sem_wait(&mutex) locks buffer exclusively","stdout":"","state":"LOCKED"},{"label":"Item pushed → mutex & full posted","stdout":"Produced OK","state":"DONE"}],"takeawayHe":"הפיכת סדר <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">sem_wait(&empty)</span> ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">sem_wait(&mutex)</span> היא מלכודת מבחן קלאסית שגורמת לקיפאון מיידי כשהחוצץ מלא!"},{"challengeId":"lab_ch04_01_open_flags","chapterId":4,"subchapterId":"4.1","mmnTag":null,"mode":"tap_fill","visualizer":"fdt_sft_inode","difficulty":"easy","xpReward":25,"titleHe":"פתיחת קובץ לכתיבה ויצירה עם <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">open()</span>","briefHe":"השלימו את דגלי הפתיחה והרשאות היצירה כך שהקובץ ייווצר אם אינו קיים ויימחק תוכנו הקודם.","hintHe":"משלבים <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">O_WRONLY | O_CREAT | O_TRUNC</span> עם מצב הרשאות אוקטלי <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">0644</span>.","codeLines":["int fd = open(\"out.log\",","    O_WRONLY | ___0___ | O_TRUNC,","    ___1___);","write(fd, \"OK\\n\", 3);","close(fd);"],"slots":[{"slotIndex":0,"expected":"O_CREAT"},{"slotIndex":1,"expected":"0644"}],"tokenBank":["O_CREAT","0644","O_RDONLY","O_DIRECTORY"],"wrongDiagnostics":{"O_RDONLY":"O_RDONLY פותח לקריאה בלבד וסותר כתיבה.","O_DIRECTORY":"O_DIRECTORY נכשל אם הנתיב אינו ספרייה."},"simSteps":[{"label":"open() allocates FDT[3] → SFT(offset=0) → Inode","stdout":"","state":"OPEN"},{"label":"write(3, \"OK\\n\", 3) advances SFT offset → 3","stdout":"out.log: OK","state":"WRITE"},{"label":"close(3) decrements SFT refcnt → 0","stdout":"FD 3 closed","state":"DONE"}],"takeawayHe":"הקצאת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">fd</span> תמיד בוחרת את המספר הפנוי הנמוך ביותר בטבלת ה-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">FDT</span> (לרוב 3 אחרי 0, 1, 2)."},{"challengeId":"lab_ch04_02_pipe_ipc","chapterId":4,"subchapterId":"4.3","mmnTag":null,"mode":"tap_fill","visualizer":"fdt_sft_inode","difficulty":"medium","xpReward":30,"titleHe":"תקשורת בן לאב דרך <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">pipe(fd)</span>","briefHe":"השלימו את אינדקסי הצינור: <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">fd[0]</span> לקריאה ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">fd[1]</span> לכתיבה.","hintHe":"זכרו: 0 כמו stdin (קריאה), 1 כמו stdout (כתיבה)!","codeLines":["int fd[2]; pipe(fd);","if (fork() == 0) {","    close(fd[0]);","    write(fd[___0___], \"HI\", 2);","    _exit(0);","}","close(fd[1]);","read(fd[___1___], buf, 2);"],"slots":[{"slotIndex":0,"expected":"1"},{"slotIndex":1,"expected":"0"}],"tokenBank":["1","0","2","-1"],"wrongDiagnostics":{"2":"למערך pipe(fd) יש רק שתי כניסות: 0 (קריאה) ו-1 (כתיבה).","-1":"אינדקס שלילי אינו חוקי במערך."},"simSteps":[{"label":"pipe(fd) allocates fd[0]=Read, fd[1]=Write","stdout":"","state":"OPEN"},{"label":"Child writes \"HI\" into Kernel Pipe Buffer","stdout":"","state":"PIPE_FLOW"},{"label":"Parent reads \"HI\" from fd[0] cleanly","stdout":"buf=\"HI\"","state":"DONE"}],"takeawayHe":"ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">pipe(fd)</span>: תמיד <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">fd[0]</span> הוא קצה הקריאה ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">fd[1]</span> הוא קצה הכתיבה."},{"challengeId":"lab_ch04_03_pipe_eof_hang_bug","chapterId":4,"subchapterId":"4.3","mmnTag":null,"mode":"bug_hunter","visualizer":"fdt_sft_inode","difficulty":"hard","xpReward":35,"titleHe":"מלכודת מבחן: תקיעת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">read()</span> אינסופית ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">pipe</span>","briefHe":"הבן סיים לכתוב ויצא, אבל לולאת ה-read() באב נתקעת לנצח ולא מקבלת EOF (0). מצאו את השורה הבעייתית באב ותקנו אותה.","hintHe":"<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">read()</span> מחזיר EOF רק כאשר **כל** קצוות הכתיבה של הצינור סגורים — כולל העותק של <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">fd[1]</span> אצל האב!","codeLines":["int fd[2]; pipe(fd);","if (fork() == 0) {","    close(fd[0]); write(fd[1], \"DATA\", 4); close(fd[1]); _exit(0);","}","/* Parent forgot to close unused write end! */","while (read(fd[0], buf, sizeof(buf)) > 0) {","    process(buf);","}"],"buggyLineIndex":4,"patchOptions":[{"id":"p1","code":"close(fd[1]); /* Parent closes write-end so EOF triggers */","isCorrect":true,"explanation":"בול! ברגע שהאב סוגר את fd[1], יציאת הבן מורידה את מונה הכותבים ל-0 ו-read() מחזיר EOF."},{"id":"p2","code":"close(fd[0]);","isCorrect":false,"explanation":"שגוי. סגירת fd[0] תכשיל את ה-read() של האב עצמו (EBADF)."},{"id":"p3","code":"sleep(2);","isCorrect":false,"explanation":"שגוי. המתנה אינה סוגרת את קצה הכתיבה הפתוח באב."}],"simSteps":[{"label":"Parent closes fd[1] → only Child holds write-end","stdout":"","state":"OPEN"},{"label":"Child writes DATA & exits → writers count = 0","stdout":"","state":"PIPE_FLOW"},{"label":"Parent read() receives EOF (0) & exits loop!","stdout":"EOF reached","state":"DONE"}],"takeawayHe":"כלל זהב ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">pipe</span>: כל תהליך חייב לסגור מיד את הקצה שאינו בשימוש כדי לאפשר <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">EOF</span> ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">SIGPIPE</span>."},{"challengeId":"lab_ch04_04_dup2_stdout_redirect","chapterId":4,"subchapterId":"4.3","mmnTag":null,"mode":"wire_pipeline","visualizer":"fdt_sft_inode","difficulty":"medium","xpReward":30,"titleHe":"הפניית פלט (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">stdout > file.txt</span>) באמצעות <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">dup2</span>","briefHe":"סדרו את 4 השלבים להפניית הפלט התקני לקובץ כמו שמבצע Shell בפקודה `echo hi > file.txt`.","hintHe":"פותחים קובץ, משכפלים את ה-fd שלו על גבי 1 (STDOUT), סוגרים את ה-fd הזמני, ואז מדפיסים!","steps":[{"id":"s1","code":"int f = open(\"file.txt\", O_WRONLY|O_CREAT|O_TRUNC, 0644);"},{"id":"s2","code":"dup2(f, 1);"},{"id":"s3","code":"close(f);"},{"id":"s4","code":"printf(\"Redirected to file!\\n\");"}],"simSteps":[{"label":"open() maps FDT[3] → SFT(file.txt)","stdout":"","state":"OPEN"},{"label":"dup2(3, 1) points FDT[1] to same SFT!","stdout":"","state":"DUP2"},{"label":"close(3) cleans temp fd; printf writes via FDT[1]","stdout":"file.txt updated","state":"DONE"}],"takeawayHe":"<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">dup2(oldfd, newfd)</span> גורמת ל-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">FDT[newfd]</span> להצביע לאותה רשומת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">SFT</span> של <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">oldfd</span>."},{"challengeId":"lab_ch04_05_fork_shared_sft","chapterId":4,"subchapterId":"4.3","mmnTag":null,"mode":"tap_fill","visualizer":"fdt_sft_inode","difficulty":"hard","xpReward":35,"titleHe":"שיתוף <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">File Offset</span> ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">SFT</span> בין אב לבן","briefHe":"הקובץ מכיל `ABCDEFGH` ונפתח לפני `fork()`. הבן קורא 3 בתים (`ABC`) ומסיים. השלימו מה יקרא האב ומאיזה היסט.","hintHe":"כיון ש-open() בוצע לפני fork(), שתי טבלאות ה-FDT מצביעות לאותה רשומה ב-SFT שבה נשמר ה-Offset!","codeLines":["int fd = open(\"abc.txt\", O_RDONLY); /* \"ABCDEFGH\" */","if (fork() == 0) { read(fd, b, 3); _exit(0); }","wait(NULL);","/* SFT offset is now ___0___ */","read(fd, b, 3); /* Parent reads ___1___ */"],"slots":[{"slotIndex":0,"expected":"3"},{"slotIndex":1,"expected":"\"DEF\""}],"tokenBank":["3","\"DEF\"","0","\"ABC\""],"wrongDiagnostics":{"0":"ה-Offset אינו מתאפס ב-fork() כי האב והבן חולקים את אותה רשומת SFT.","\"ABC\"":"הבן כבר קידם את ה-Offset המשותף ל-3, ולכן האב ממשיך מ-DEF."},"simSteps":[{"label":"open() creates shared SFT (offset=0, refcnt=1)","stdout":"","state":"OPEN"},{"label":"fork() increments SFT refcnt → 2; Child reads 3B → offset=3","stdout":"Child: ABC","state":"WRITE"},{"label":"Parent reads from shared SFT offset=3 → \"DEF\"","stdout":"Parent: DEF","state":"DONE"}],"takeawayHe":"מיקום ה-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Offset</span> הוא תמיד ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">SFT</span>, לא ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">FDT</span> ולא ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Inode</span>."},{"challengeId":"lab_ch04_06_separate_sft_after_fork","chapterId":4,"subchapterId":"4.3","mmnTag":null,"mode":"bug_hunter","visualizer":"fdt_sft_inode","difficulty":"medium","xpReward":30,"titleHe":"פתיחה נפרדת אחרי <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">fork()</span> — דריסת נתונים בקובץ","briefHe":"אב ובן פותחים שניהם את אותו קובץ לוג אחרי fork() ודורסים זה לזה את ההתחלה. תקנו את שורת הפתיחה כדי שכל כתיבה תתווסף אטומית לסוף הקובץ.","hintHe":"הדגל <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">O_APPEND</span> מבטיח שהקרנל מעדכן אטומית את ה-Offset לסוף הקובץ לפני כל <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">write()</span>.","codeLines":["fork();","int fd = open(\"shared.log\", O_WRONLY | O_CREAT, 0644);","write(fd, \"LINE\\n\", 5);","close(fd);"],"buggyLineIndex":1,"patchOptions":[{"id":"p1","code":"int fd = open(\"shared.log\", O_WRONLY | O_CREAT | O_APPEND, 0644);","isCorrect":true,"explanation":"מדויק! O_APPEND מונע דריסה הדדית בין שתי רשומות SFT נפרדות."},{"id":"p2","code":"int fd = open(\"shared.log\", O_WRONLY | O_TRUNC, 0644);","isCorrect":false,"explanation":"שגוי. O_TRUNC ימחק את מה שהתהליך השני כתב!"},{"id":"p3","code":"int fd = open(\"shared.log\", O_RDONLY, 0644);","isCorrect":false,"explanation":"שגוי. O_RDONLY אינו מאפשר כתיבה."}],"simSteps":[{"label":"Two separate SFT entries point to same Inode","stdout":"","state":"OPEN"},{"label":"O_APPEND atomically seeks to EOF before each write","stdout":"","state":"WRITE"},{"label":"Both lines preserved cleanly without overwrite","stdout":"2 lines saved","state":"DONE"}],"takeawayHe":"בשתי קריאות <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">open()</span> נפרדות נוצרות שתי רשומות <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">SFT</span> עצמאיות; <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">O_APPEND</span> שומר על כתיבה אטומית לסוף."},{"challengeId":"lab_ch04_07_shell_pipe_ls_wc","chapterId":4,"subchapterId":"4.3","mmnTag":null,"mode":"wire_pipeline","visualizer":"fdt_sft_inode","difficulty":"hard","xpReward":35,"titleHe":"בניית צינור Shell אמיתי (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">ls | wc -l</span>)","briefHe":"סדרו את 4 הפעולות בבן הראשון שמריץ את `ls` ומעביר את הפלט שלו אל הצינור.","hintHe":"מפנים את stdout (1) לקצה הכתיבה של הצינור, סוגרים את שני קצוות הצינור המקוריים, ואז מריצים execvp!","steps":[{"id":"s1","code":"dup2(pfd[1], STDOUT_FILENO);"},{"id":"s2","code":"close(pfd[0]);"},{"id":"s3","code":"close(pfd[1]);"},{"id":"s4","code":"execvp(\"ls\", ls_argv);"}],"simSteps":[{"label":"dup2(pfd[1], 1) wires ls stdout → Pipe","stdout":"","state":"DUP2"},{"label":"Unused pfd[0] & pfd[1] closed cleanly","stdout":"","state":"PIPE_FLOW"},{"label":"execvp(\"ls\") streams directory list to wc -l","stdout":"14 files","state":"DONE"}],"takeawayHe":"טבלת ה-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">FDT</span> שורדת את <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">execvp()</span>, ולכן הפניית <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">dup2</span> לפני <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">exec</span> עובדת אוטומטית."},{"challengeId":"lab_ch04_08_unlink_open_inode","chapterId":4,"subchapterId":"4.2","mmnTag":null,"mode":"tap_fill","visualizer":"fdt_sft_inode","difficulty":"medium","xpReward":30,"titleHe":"מחיקת קובץ פתוח (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">unlink</span>) ומוני <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Inode</span>","briefHe":"הקובץ פתוח אצל התהליך ואז נקראת `unlink()`. השלימו את ערכי מוני ה-Inode ומתי הבלוקים משתחררים בפועל.","hintHe":"unlink מוריד רק את Link Count ל-0; הבלוקים נמחקים רק לאחר ש-close() מוריד גם את Open Count ל-0.","codeLines":["int fd = open(\"tmp.bin\", O_RDWR|O_CREAT, 0600);","unlink(\"tmp.bin\"); /* LinkCount=___0___, OpenCount=1 */","write(fd, \"OK\", 2); /* Still works! */","___1___(fd); /* OpenCount=0 → Inode & Blocks freed */"],"slots":[{"slotIndex":0,"expected":"0"},{"slotIndex":1,"expected":"close"}],"tokenBank":["0","close","1","fork"],"wrongDiagnostics":{"1":"unlink מוחק את שם הקובץ מהספרייה ולכן LinkCount יורד מ-1 ל-0.","fork":"fork דווקא היה מעלה את OpenCount ל-2 במקום לשחרר את הקובץ."},"simSteps":[{"label":"open() sets LinkCount=1, OpenCount=1","stdout":"","state":"OPEN"},{"label":"unlink() sets LinkCount=0 (file still readable via fd!)","stdout":"","state":"WRITE"},{"label":"close(fd) sets OpenCount=0 → Disk blocks reclaimed","stdout":"Inode freed","state":"DONE"}],"takeawayHe":"קובץ נמחק פיזית מהדיסק רק כאשר <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">LinkCount == 0</span> וגם <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">OpenCount == 0</span>."},{"challengeId":"lab_ch10_01_xv6_6file_wiring","chapterId":10,"subchapterId":"10.1","mmnTag":"ממ״ן 11","mode":"wire_pipeline","visualizer":"xv6_6files","difficulty":"hard","xpReward":40,"titleHe":"חיווט 6 קובצי <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">xv6</span> להוספת קריאת מערכת חדשה (ממ״ן 11)","briefHe":"סדרו את רצף הקריאה והחיווט של 6 הקבצים ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">xv6</span> מהצהרת המשתמש ועד למימוש בקרנל עבור קריאת המערכת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">cps190()</span>.","hintHe":"מתחילים בממשק המשתמש (user.h + usys.S), עוברים למספר הקריאה וטבלת השיגור (syscall.h + syscall.c), ומסיימים במעטפת והמימוש (sysproc.c + proc.c).","steps":[{"id":"s1","code":"user.h & usys.S  →  int cps190(void);  SYSCALL(cps190) (INT 64)"},{"id":"s2","code":"syscall.h        →  #define SYS_cps190 22"},{"id":"s3","code":"syscall.c        →  [SYS_cps190] sys_cps190,"},{"id":"s4","code":"sysproc.c & proc.c → sys_cps190() calls cps190() on ptable"}],"simSteps":[{"label":"User calls cps190() → usys.S loads %eax=22 & INT 64","stdout":"","state":"TRAP"},{"label":"syscall.c dispatches syscalls[22] → sys_cps190()","stdout":"","state":"DISPATCH"},{"label":"proc.c prints active ptable processes safely","stdout":"PID 1 init SLEEPING","state":"DONE"}],"takeawayHe":"בכל שאלת הוספת קריאת מערכת ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">xv6</span> (ממ״ן 11), עוברים תמיד על 6 הקבצים: <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">user.h, usys.S, syscall.h, syscall.c, sysproc.c, proc.c</span>."},{"challengeId":"lab_ch10_02_xv6_argint","chapterId":10,"subchapterId":"10.1","mmnTag":"ממ״ן 11","mode":"tap_fill","visualizer":"xv6_6files","difficulty":"medium","xpReward":30,"titleHe":"שליפת פרמטר ממרחב המשתמש ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">xv6</span> עם <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">argint</span>","briefHe":"ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">xv6</span>, פונקציות <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">sys_*</span> אינן מקבלות פרמטרים ישירות בחתימה אלא שולפות אותם מהמחסנית. השלימו את השליפה הבטוחה של הפרמטר הראשון.","hintHe":"משתמשים ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">argint(0, &n)</span>; אם היא מחזירה <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">< 0</span> מחזירים שגיאה <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">-1</span>.","codeLines":["int sys_set_prio(void) {","    int prio;","    if (___0___(0, &prio) < 0)","        return ___1___;","    return set_prio(prio);","}"],"slots":[{"slotIndex":0,"expected":"argint"},{"slotIndex":1,"expected":"-1"}],"tokenBank":["argint","-1","scanf","0"],"wrongDiagnostics":{"scanf":"scanf היא פונקציית ספרייה של User Mode ואינה קיימת בקרנל xv6.","0":"0 מסמל הצלחה בקרנל, בעוד כשל בשליפת פרמטר חייב להחזיר -1."},"simSteps":[{"label":"sys_set_prio() inspects user trapframe %esp","stdout":"","state":"TRAP"},{"label":"argint(0, &prio) validates user address & reads int","stdout":"","state":"DISPATCH"},{"label":"Kernel updates proc->priority safely","stdout":"prio=5 OK","state":"DONE"}],"takeawayHe":"בקרנל <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">xv6</span>, לעולם לא סומכים ישירות על מצביע משתמש — תמיד שולפים דרך <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">argint / argptr / argstr</span>."},{"challengeId":"lab_ch10_03_xv6_ptable_lock","chapterId":10,"subchapterId":"10.2","mmnTag":"ממ״ן 11","mode":"bug_hunter","visualizer":"xv6_6files","difficulty":"hard","xpReward":35,"titleHe":"ציד באגים ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">xv6</span>: נעילת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">ptable.lock</span> לפני סריקת תהליכים","briefHe":"הפונקציה סורקת את `ptable.proc` וגורמת ל-Kernel Panic כי היא שוכחת לשחרר את המנעול ביציאה מוקדמת. מצאו ותקנו את השורה.","hintHe":"לפני כל <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">return</span> מתוך קטע מוגן ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">ptable.lock</span>, חובה לקרוא ל-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">release(&ptable.lock)</span>!","codeLines":["acquire(&ptable.lock);","for (p = ptable.proc; p < &ptable.proc[NPROC]; p++) {","    if (p->pid == target) {","        return p->state; /* BUG: lock still held! */","    }","}","release(&ptable.lock);"],"buggyLineIndex":3,"patchOptions":[{"id":"p1","code":"int st = p->state; release(&ptable.lock); return st;","isCorrect":true,"explanation":"מדויק! שמירת הערך ושחרור ptable.lock לפני return מונעת קיפאון ו-Panic."},{"id":"p2","code":"acquire(&ptable.lock); return p->state;","isCorrect":false,"explanation":"שגוי! נעילה כפולה של Spinlock גורמת מיד ל-panic(\"acquire\")."},{"id":"p3","code":"p->state = ZOMBIE; return 0;","isCorrect":false,"explanation":"שגוי. עדיין שוכחים לשחרר את המנעול."}],"simSteps":[{"label":"acquire(&ptable.lock) disables interrupts on core","stdout":"","state":"LOCK"},{"label":"Found target PID → copies state & calls release()","stdout":"","state":"DISPATCH"},{"label":"Interrupts restored → Zero Kernel Panic!","stdout":"state=RUNNABLE","state":"DONE"}],"takeawayHe":"ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">xv6</span>, יציאה עם <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">ptable.lock</span> נעול מקפיאה את הליבה או גורמת ל-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">panic</span> מיידי."},{"challengeId":"lab_ch10_04_xv6_swtch_callee","chapterId":10,"subchapterId":"10.2","mmnTag":null,"mode":"tap_fill","visualizer":"xv6_6files","difficulty":"hard","xpReward":35,"titleHe":"החלפת הקשר בקרנל <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">xv6</span> עם <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">swtch()</span>","briefHe":"השלימו את סדר הפעולות בפונקציית `swtch(struct context **old, struct context *new)` שמחליפה בין מחסניות הקרנל.","hintHe":"שומרים את מצביע המחסנית הנוכחי ב-*old וטוענים את המצביע new למחסנית המעבד (%esp).","codeLines":["/* swtch(&p->context, mycpu()->scheduler) */","/* 1. Save ___0___ registers on current stack */","/* 2. Switch stack pointer: *old = %esp; %esp = ___1___; */","/* 3. Pop new registers & ret to scheduler! */"],"slots":[{"slotIndex":0,"expected":"callee-saved"},{"slotIndex":1,"expected":"new"}],"tokenBank":["callee-saved","new","caller-saved","CR3"],"wrongDiagnostics":{"caller-saved":"אוגרי caller-saved כבר נשמרו על ידי הקומפיילר לפי מוסכמת C לפני הקריאה ל-swtch.","CR3":"החלפת טבלת דפים (CR3) מתבצעת ב-switchuvm, לא בתוך swtch."},"simSteps":[{"label":"Push callee-saved (%ebp, %ebx, %esi, %edi)","stdout":"","state":"LOCK"},{"label":"Swap %esp from proc stack → scheduler stack","stdout":"","state":"DISPATCH"},{"label":"ret jumps directly into scheduler loop!","stdout":"Context Switched","state":"DONE"}],"takeawayHe":"הסוד של <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">swtch()</span>: החלפת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">%esp</span> בלבד ואז פקודת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">ret</span> מחליפה באלגנטיות את זרימת הביצוע."},{"challengeId":"lab_ch10_05_pid_namespace_clone","chapterId":10,"subchapterId":"10.7","mmnTag":"ממ״ן 12","mode":"tap_fill","visualizer":"docker_ns","difficulty":"medium","xpReward":30,"titleHe":"יצירת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">PID Namespace</span> מבודד עם <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">clone()</span> (ממ״ן 12)","briefHe":"השלימו את הדגל ליצירת מרחב תהליכים מבודד ואת ה-PID שיקבל תהליך הבן הראשון בתוך הקונטיינר.","hintHe":"הדגל הוא <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">CLONE_NEWPID</span>, והתהליך הראשון במרחב החדש תמיד מקבל <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">PID = 1</span>.","codeLines":["clone(container_init, stack_top,","      ___0___ | SIGCHLD, NULL);","/* Inside container_init: */","/* getpid() returns ___1___ (while Host sees e.g. 4182) */"],"slots":[{"slotIndex":0,"expected":"CLONE_NEWPID"},{"slotIndex":1,"expected":"1"}],"tokenBank":["CLONE_NEWPID","1","CLONE_VM","0"],"wrongDiagnostics":{"CLONE_VM":"CLONE_VM גורם לשיתוף מרחב כתובות (כמו תהליכונים), לא לבידוד PID.","0":"0 הוא ערך ההחזרה של fork(), לא התוצאה של getpid()."},"simSteps":[{"label":"Host calls clone(CLONE_NEWPID) → Host PID 4182","stdout":"","state":"HOST"},{"label":"Inside new PID NS → Child sees getpid() == 1","stdout":"Container PID=1","state":"ISOLATED"},{"label":"kill() from container cannot see host processes","stdout":"Isolated OK","state":"DONE"}],"takeawayHe":"ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">PID Namespace</span> חדש, הבן הראשון הוא <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">PID 1</span> (תהליך ה-init של הקונטיינר), אך במארח יש לו PID רגיל."},{"challengeId":"lab_ch10_06_mount_namespace_isolation","chapterId":10,"subchapterId":"10.7","mmnTag":"ממ״ן 13","mode":"bug_hunter","visualizer":"docker_ns","difficulty":"hard","xpReward":35,"titleHe":"בידוד <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Mount Namespace</span> ומניעת זליגת עגינות למארח (ממ״ן 13)","briefHe":"הקונטיינר יצר `CLONE_NEWNS`, אך עגינות חדשות עדיין זולגות למארח כי שורש העגינה נשאר `MS_SHARED`. תקנו את השורה.","hintHe":"לאחר <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">unshare(CLONE_NEWNS)</span> חובה להפוך את שורש העגינות לפרטי עם <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">MS_REC | MS_PRIVATE</span>.","codeLines":["unshare(CLONE_NEWNS);","mount(NULL, \"/\", NULL, MS_SHARED, NULL);","mount(\"proc\", \"/proc\", \"proc\", 0, NULL);"],"buggyLineIndex":1,"patchOptions":[{"id":"p1","code":"mount(NULL, \"/\", NULL, MS_REC | MS_PRIVATE, NULL);","isCorrect":true,"explanation":"מדויק! MS_REC | MS_PRIVATE מנתק את הפצת העגינות כך ששינויים בקונטיינר לא ידלפו למארח."},{"id":"p2","code":"mount(NULL, \"/\", NULL, MS_RDONLY, NULL);","isCorrect":false,"explanation":"שגוי. MS_RDONLY רק הופך לקריאה-בלבד ואינו מבטל הפצת עגינות משותפת."},{"id":"p3","code":"umount(\"/\");","isCorrect":false,"explanation":"שגוי. אי אפשר לנתק את שורש מערכת הקבצים הפעיל."}],"simSteps":[{"label":"unshare(CLONE_NEWNS) clones mount table","stdout":"","state":"HOST"},{"label":"MS_REC | MS_PRIVATE isolates mount propagation","stdout":"","state":"ISOLATED"},{"label":"Private /proc mounted cleanly inside container","stdout":"Mount Isolated","state":"DONE"}],"takeawayHe":"ללא <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">MS_REC | MS_PRIVATE</span>, אירועי <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">mount</span> ב-Mount Namespace חדש עלולים להמשיך להתפשט אל המארח."},{"challengeId":"lab_ch10_07_cgroups_cpu_ram","chapterId":10,"subchapterId":"10.7","mmnTag":"ממ״ן 13","mode":"wire_pipeline","visualizer":"docker_ns","difficulty":"medium","xpReward":30,"titleHe":"הגבלת משאבי קונטיינר באמצעות <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">cgroups v2</span>","briefHe":"סדרו את 4 הפעולות ב-`cgroups v2` כדי ליצור קבוצה, להגביל ל-128MB זיכרון ו-50% מעבד, ולשייך אליה תהליך.","hintHe":"יוצרים ספריית cgroup, קובעים memory.max ו-cpu.max, ולבסוף כותבים את ה-PID אל cgroup.procs.","steps":[{"id":"s1","code":"mkdir /sys/fs/cgroup/openu_box"},{"id":"s2","code":"echo 134217728 > /sys/fs/cgroup/openu_box/memory.max"},{"id":"s3","code":"echo \"50000 100000\" > /sys/fs/cgroup/openu_box/cpu.max"},{"id":"s4","code":"echo $PID > /sys/fs/cgroup/openu_box/cgroup.procs"}],"simSteps":[{"label":"Created cgroup v2 hierarchy node openu_box","stdout":"","state":"HOST"},{"label":"Enforced RAM=128MB & CPU=50% quota limits","stdout":"","state":"ISOLATED"},{"label":"Attached PID → Kernel enforces hard limits","stdout":"cgroup active","state":"DONE"}],"takeawayHe":"<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Namespaces</span> מבודדים ראייה, ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">cgroups</span> מגבילים פיזית צריכת CPU, RAM ו-I/O."},{"challengeId":"lab_ch10_08_docker_overlayfs_layers","chapterId":10,"subchapterId":"10.7","mmnTag":"ממ״ן 13","mode":"tap_fill","visualizer":"docker_ns","difficulty":"easy","xpReward":25,"titleHe":"שכבות <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">OverlayFS</span> ומנגנון <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Copy-Up</span> ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Docker</span>","briefHe":"השלימו את שמות השכבות במערכת הקבצים השכבתית של Docker כאשר הקונטיינר עורך קובץ מתוך האימג׳.","hintHe":"שכבות האימג׳ הן לקריאה בלבד (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">lowerdir</span>), וכל שינוי מועתק ונכתב אל שכבת הכתיבה (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">upperdir</span>).","codeLines":["mount -t overlay overlay \\","  -o ___0___=/img_ro,___1___=/container_rw,workdir=/work \\","  /merged_rootfs"],"slots":[{"slotIndex":0,"expected":"lowerdir"},{"slotIndex":1,"expected":"upperdir"}],"tokenBank":["lowerdir","upperdir","swapdir","procdir"],"wrongDiagnostics":{"swapdir":"אין אופציה בשם swapdir ב-OverlayFS.","procdir":"proc היא מערכת קבצים וירטואלית לתהליכים, לא שכבת OverlayFS."},"simSteps":[{"label":"lowerdir mounted Read-Only (shared across containers)","stdout":"","state":"HOST"},{"label":"Container modifies file → Copy-Up into upperdir","stdout":"","state":"ISOLATED"},{"label":"merged_rootfs presents unified view cleanly","stdout":"OverlayFS Ready","state":"DONE"}],"takeawayHe":"בזכות <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">OverlayFS Copy-Up</span>, עשרות קונטיינרים חולקים אותה שכבת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">lowerdir</span> בלי לשכפל ג׳יגה-בייטים בדיסק."}]};
+  </script>
+  <script>
+/**
+ * OpenU Quest — Wave 10 Agent 05:
+ * Lean Offline C / POSIX / xv6 / Docker AST Tap-to-Code Interactive Labs Engine
+ *
+ * Canonical Namespace: window.OpenU.Wave10.TapToCodePosixXv6
+ * Contract: version "10.0.0", agentId "w10_05", init(appContext), mount(containerEl, params), cleanup(), getHealthStatus()
+ * 100% Static AST Execution (OWASP Safe), Zero external CDN dependencies, Pure White Surface Kernel Visualizers.
+ */
+(function initWave10Agent05TapToCodePosixXv6(globalObj) {
+  'use strict';
+
+  const OpenU = globalObj.OpenU = globalObj.OpenU || {};
+  OpenU.Wave10 = OpenU.Wave10 || {};
+
+  if (!OpenU.EventBus) {
+    const listeners = new Map();
+    OpenU.EventBus = {
+      on(ev, fn) {
+        if (!listeners.has(ev)) listeners.set(ev, new Set());
+        listeners.get(ev).add(fn);
+        return () => listeners.get(ev) && listeners.get(ev).delete(fn);
+      },
+      emit(ev, payload) {
+        const set = listeners.get(ev);
+        if (set) set.forEach((fn) => { try { fn(payload); } catch (_) {} });
+      }
+    };
+  }
+
+  // Tracked resources for zero-leak cleanup()
+  const activeRafs = new Set();
+  const activeTimers = new Set();
+  let audioCtx = null;
+  let isMuted = false;
+
+  function safeRaf(fn) {
+    const id = requestAnimationFrame((ts) => {
+      activeRafs.delete(id);
+      fn(ts);
+    });
+    activeRafs.add(id);
+    return id;
+  }
+
+  function safeTimeout(fn, ms) {
+    const id = setTimeout(() => {
+      activeTimers.delete(id);
+      fn();
+    }, ms);
+    activeTimers.add(id);
+    return id;
+  }
+
+  function cleanup() {
+    activeRafs.forEach((id) => { try { cancelAnimationFrame(id); } catch (_) {} });
+    activeRafs.clear();
+    activeTimers.forEach((id) => { try { clearTimeout(id); } catch (_) {} });
+    activeTimers.clear();
+  }
+
+  function playTone(kind) {
+    if (isMuted || typeof window === 'undefined') return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      if (kind === 'success') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(523.25, now);
+        osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.14);
+        gain.gain.setValueAtTime(0.07, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+        osc.start(now); osc.stop(now + 0.25);
+      } else if (kind === 'error') {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(210, now);
+        osc.frequency.linearRampToValueAtTime(165, now + 0.15);
+        gain.gain.setValueAtTime(0.04, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+        osc.start(now); osc.stop(now + 0.19);
+      } else {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(480, now);
+        gain.gain.setValueAtTime(0.03, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+        osc.start(now); osc.stop(now + 0.07);
+      }
+    } catch (_) {}
+  }
+
+  // =========================================================================
+  // 1. LIGHTWEIGHT OFFLINE C / POSIX / xv6 AST TOKENIZER & VALIDATOR
+  // =========================================================================
+  const POSIX_SYSCALLS = new Set([
+    'fork', 'wait', 'waitpid', 'execvp', 'exec', '_exit', 'exit',
+    'open', 'read', 'write', 'close', 'pipe', 'dup2', 'unlink',
+    'pthread_mutex_lock', 'pthread_mutex_unlock', 'pthread_cond_wait',
+    'sem_wait', 'sem_post', 'clone', 'unshare', 'mount',
+    'argint', 'acquire', 'release', 'swtch', 'cps190', 'getpid'
+  ]);
+
+  const C_KEYWORDS = new Set([
+    'int', 'void', 'if', 'else', 'while', 'for', 'return', 'struct', 'pid_t', 'NULL'
+  ]);
+
+  function tokenizeC(codeStr) {
+    const tokens = [];
+    const rx = /\/\*[\s\S]*?\*\/|"(?:\\.|[^"])*"|\b[A-Za-z_][A-Za-z0-9_]*\b|\b\d+\b|==|!=|<=|>=|->|[{}()[\];,|&=<>+\-*/]/g;
+    let m;
+    while ((m = rx.exec(codeStr)) !== null) {
+      const val = m[0];
+      let type = 'punct';
+      if (val.startsWith('/*')) type = 'comment';
+      else if (val.startsWith('"')) type = 'string';
+      else if (/^\d+$/.test(val)) type = 'number';
+      else if (POSIX_SYSCALLS.has(val)) type = 'syscall';
+      else if (C_KEYWORDS.has(val)) type = 'keyword';
+      else if (/^[A-Za-z_]/.test(val)) type = 'ident';
+      tokens.push({ type, val });
+    }
+    return tokens;
+  }
+
+  function checkSyntaxBalance(tokens) {
+    let parens = 0, braces = 0;
+    tokens.forEach((t) => {
+      if (t.val === '(') parens++;
+      else if (t.val === ')') parens--;
+      else if (t.val === '{') braces++;
+      else if (t.val === '}') braces--;
+    });
+    return parens === 0 && braces === 0;
+  }
+
+  function validateSubmission(challenge, submission) {
+    if (!challenge) return { ok: false, messageHe: 'אתגר לא נמצא.' };
+
+    if (challenge.mode === 'tap_fill') {
+      const answers = (submission && submission.slots) || {};
+      const slots = challenge.slots || [];
+      for (let i = 0; i < slots.length; i++) {
+        const s = slots[i];
+        const got = answers[s.slotIndex];
+        if (!got) {
+          return { ok: false, messageHe: 'יש למלא את כל השדות החסרים בקוד לפני ההרצה.' };
+        }
+        if (got !== s.expected) {
+          const diag = (challenge.wrongDiagnostics && challenge.wrongDiagnostics[got])
+            || `האסימון "${got}" אינו מתאים למיקום זה בקוד.`;
+          return { ok: false, wrongSlot: s.slotIndex, messageHe: diag };
+        }
+      }
+      // Build full assembled code & run AST tokenizer
+      const assembled = (challenge.codeLines || []).map((ln) =>
+        ln.replace(/___(\d+)___/g, (_, idx) => answers[Number(idx)] || '')
+      ).join('\n');
+      const tokens = tokenizeC(assembled);
+      const syscalls = [...new Set(tokens.filter((t) => t.type === 'syscall').map((t) => t.val))];
+      return {
+        ok: true,
+        assembledCode: assembled,
+        astTokensCount: tokens.length,
+        syntaxBalanced: checkSyntaxBalance(tokens),
+        syscallsDetected: syscalls,
+        messageHe: 'קומפילציה ואימות AST עברו בהצלחה! מריצים סימולציית קרנל...'
+      };
+    }
+
+    if (challenge.mode === 'bug_hunter') {
+      const lineIdx = submission && submission.selectedLine;
+      const patchId = submission && submission.patchId;
+      if (lineIdx !== challenge.buggyLineIndex) {
+        return {
+          ok: false,
+          messageHe: `שורה ${Number(lineIdx) + 1} תקינה — חפשו את השורה שבה מתרחש הבאג ההנדסי.`
+        };
+      }
+      const patch = (challenge.patchOptions || []).find((p) => p.id === patchId);
+      if (!patch) return { ok: false, messageHe: 'בחרו תיקון קוד לשורה הבעייתית.' };
+      if (!patch.isCorrect) {
+        return { ok: false, messageHe: patch.explanation || 'תיקון זה אינו פותר את הבעיה.' };
+      }
+      const patchedLines = [...(challenge.codeLines || [])];
+      patchedLines[challenge.buggyLineIndex] = patch.code;
+      const assembled = patchedLines.join('\n');
+      const tokens = tokenizeC(assembled);
+      return {
+        ok: true,
+        assembledCode: assembled,
+        astTokensCount: tokens.length,
+        syntaxBalanced: checkSyntaxBalance(tokens),
+        syscallsDetected: [...new Set(tokens.filter((t) => t.type === 'syscall').map((t) => t.val))],
+        messageHe: patch.explanation
+      };
+    }
+
+    if (challenge.mode === 'wire_pipeline') {
+      const order = (submission && submission.stepIds) || [];
+      const expected = (challenge.steps || []).map((s) => s.id);
+      if (order.length !== expected.length) {
+        return { ok: false, messageHe: 'יש לסדר את כל 4 השלבים לפני ההרצה.' };
+      }
+      for (let i = 0; i < expected.length; i++) {
+        if (order[i] !== expected[i]) {
+          return {
+            ok: false,
+            messageHe: `סדר השלב #${i + 1} אינו תקין — בדקו את התלות בין קריאות המערכת.`
+          };
+        }
+      }
+      const assembled = (challenge.steps || []).map((s) => s.code).join('\n');
+      const tokens = tokenizeC(assembled);
+      return {
+        ok: true,
+        assembledCode: assembled,
+        astTokensCount: tokens.length,
+        syntaxBalanced: true,
+        syscallsDetected: [...new Set(tokens.filter((t) => t.type === 'syscall').map((t) => t.val))],
+        messageHe: 'החיווט מדויק! סדר הקריאות מאומת ומוכן להרצה.'
+      };
+    }
+
+    return { ok: false, messageHe: 'סוג מעבדה לא מזוהה.' };
+  }
+
+  // =========================================================================
+  // 2. 4 BESPOKE WHITE-SURFACE KERNEL STATE-MACHINE VISUALIZERS
+  // =========================================================================
+  function mountKernelVisualizer(canvasEl, kind, getActiveStepObj) {
+    if (!canvasEl) return () => {};
+    const ctx = canvasEl.getContext('2d');
+    if (!ctx) return () => {};
+    const w = canvasEl.width;
+    const h = canvasEl.height;
+    let t = 0;
+    let stopped = false;
+
+    function box(x, y, bw, bh, stroke, fill, title, sub) {
+      ctx.fillStyle = fill || 'rgb(248, 250, 252)';
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(x, y, bw, bh, 10);
+      else ctx.rect(x, y, bw, bh);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = '#0F172A';
+      ctx.font = 'bold 11px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(title, x + bw / 2, y + (sub ? 19 : bh / 2 + 4));
+      if (sub) {
+        ctx.fillStyle = '#475569';
+        ctx.font = 'bold 9.5px monospace';
+        ctx.fillText(sub, x + bw / 2, y + 34);
+      }
+    }
+
+    function draw() {
+      if (stopped) return;
+      t += 0.045;
+      const stepObj = getActiveStepObj ? getActiveStepObj() : { label: 'Ready', state: 'IDLE', stdout: '' };
+      const st = stepObj.state || 'IDLE';
+
+      ctx.fillStyle = 'rgb(255, 255, 255)';
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = 'rgba(203, 213, 225, 0.35)';
+      ctx.lineWidth = 1;
+      for (let gx = 24; gx < w; gx += 32) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke(); }
+      for (let gy = 20; gy < h; gy += 28) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke(); }
+
+      if (kind === 'process_tree') {
+        const activeChild = st === 'CHILD_RUN' || st === 'CLONE' || st === 'ZOMBIE' || st === 'DONE';
+        ctx.strokeStyle = '#64748B'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(w / 2, 54); ctx.lineTo(135, 92); ctx.moveTo(w / 2, 54); ctx.lineTo(w - 135, 92); ctx.stroke();
+        box(w / 2 - 75, 14, 150, 40, '#0284C7', 'rgb(224, 242, 254)', 'Parent / Root (PID 100)', st === 'LOCKED' ? 'Mutex: LOCKED' : 'State: RUNNING');
+        box(60, 90, 150, 42, st === 'ZOMBIE' ? '#DC2626' : (activeChild ? '#16A34A' : '#94A3B8'),
+          st === 'ZOMBIE' ? 'rgb(254, 226, 226)' : 'rgb(240, 253, 244)', 'Child / T1 (PID 101)', st === 'ZOMBIE' ? 'ZOMBIE (wait!)' : (st === 'DONE' ? 'REAPED / OK' : st));
+        box(w - 210, 90, 150, 42, st === 'WAIT' ? '#D97706' : '#4F46E5',
+          'rgb(238, 242, 255)', 'Child 2 / T2 (PID 102)', st === 'WAIT' ? 'BLOCKED on Sync' : 'READY');
+      } else if (kind === 'fdt_sft_inode') {
+        const xs = [18, 178, 338];
+        ctx.strokeStyle = '#0284C7'; ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(xs[0] + 122, 66); ctx.lineTo(xs[1], 66);
+        ctx.moveTo(xs[1] + 122, 66); ctx.lineTo(xs[2], 66);
+        ctx.stroke();
+        const px = (xs[0] + 122) + ((t * 0.45) % 1) * (xs[2] - (xs[0] + 122));
+        ctx.fillStyle = '#F59E0B';
+        ctx.beginPath(); ctx.arc(px, 66, 6, 0, Math.PI * 2); ctx.fill();
+        box(xs[0], 34, 122, 64, '#0284C7', 'rgb(240, 249, 255)', 'FDT (Process)', st === 'DUP2' ? 'fd[1] => fd[3]' : 'fd[0],fd[1],fd[3]');
+        box(xs[1], 34, 122, 64, '#7C3AED', 'rgb(245, 243, 255)', 'SFT (Kernel)', st === 'PIPE_FLOW' ? 'Pipe RingBuf' : 'offset / refcnt');
+        box(xs[2], 34, 122, 64, '#15803D', 'rgb(240, 253, 244)', 'Inode & Disk', st === 'DONE' ? 'Synced / Clean' : 'Link & Open Cnt');
+      } else if (kind === 'xv6_6files') {
+        const files = ['user.h/usys.S', 'syscall.h', 'syscall.c', 'sysproc/proc.c'];
+        const activeIdx = st === 'TRAP' ? 0 : (st === 'LOCK' ? 1 : (st === 'DISPATCH' ? 2 : 3));
+        files.forEach((fn, i) => {
+          const bx = 14 + i * 114;
+          const lit = i <= activeIdx;
+          box(bx, 38, 104, 52, lit ? '#7C3AED' : '#CBD5E1', lit ? 'rgb(245, 243, 255)' : 'rgb(248, 250, 252)', fn, i === 0 ? 'INT 64' : (i === 3 ? 'ptable.lock' : 'Kernel'));
+          if (i < 3) {
+            ctx.strokeStyle = lit ? '#7C3AED' : '#CBD5E1'; ctx.lineWidth = 2.2;
+            ctx.beginPath(); ctx.moveTo(bx + 104, 64); ctx.lineTo(bx + 114, 64); ctx.stroke();
+          }
+        });
+      } else {
+        // docker_ns
+        box(22, 24, 196, 86, '#334155', 'rgb(241, 245, 249)', 'Linux Host Kernel', 'Host PID=4182 • lowerdir (RO)');
+        box(258, 24, 196, 86, st === 'ISOLATED' || st === 'DONE' ? '#16A34A' : '#0284C7',
+          'rgb(240, 253, 244)', 'Isolated Container', 'PID=1 • cgroups • upperdir (RW)');
+        ctx.strokeStyle = '#16A34A'; ctx.lineWidth = 2.5;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath(); ctx.moveTo(238, 18); ctx.lineTo(238, 118); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      // Bottom active step caption
+      ctx.fillStyle = '#1E293B';
+      ctx.font = 'bold 11px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText((stepObj.label || 'Tap to Run Kernel Step').slice(0, 64), w / 2, h - 10);
+
+      safeRaf(draw);
+    }
+
+    draw();
+    return () => { stopped = true; };
+  }
+
+  // =========================================================================
+  // 3. STATE & INTERACTIVE TAP-TO-CODE LAB UI RENDERER
+  // =========================================================================
+  const state = {
+    initialized: false,
+    bundle: null,
+    completedIds: new Set()
+  };
+
+  function escapeHtml(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function mount(containerEl, params) {
+    if (!containerEl) return { cleanup };
+    cleanup();
+
+    const opts = params || {};
+    const challenges = (state.bundle && state.bundle.challenges) || [];
+    const challenge = opts.challenge
+      || challenges.find((c) => c.challengeId === opts.challengeId)
+      || challenges.find((c) => Number(c.chapterId) === Number(opts.chapterId))
+      || challenges[0];
+
+    if (!challenge) {
+      containerEl.innerHTML = '<div style="padding:16px;text-align:center;font-weight:700;">לא נמצאה מעבדת קוד.</div>';
+      return { cleanup };
+    }
+
+    // Local interaction state for this lab
+    const local = {
+      slots: {},
+      activeSlot: 0,
+      selectedLine: null,
+      selectedPatchId: null,
+      wiredOrder: [],
+      simStepIdx: 0,
+      solved: false
+    };
+
+    let stopVis = null;
+
+    function getStepObj() {
+      const steps = challenge.simSteps || [];
+      return steps[local.simStepIdx] || { label: 'Ready', state: 'IDLE', stdout: '' };
+    }
+
+    function renderLab() {
+      if (stopVis) { stopVis(); stopVis = null; }
+      const modeBadge = challenge.mode === 'tap_fill'
+        ? '🧩 השלמת קוד במגע'
+        : (challenge.mode === 'bug_hunter' ? '🐞 ציד ותיקון באג' : '🔌 חיווט סדר קריאות');
+
+      containerEl.innerHTML = `
+        <div class="w10-lab-card">
+          <div class="w10-lab-head">
+            <div class="w10-lab-badges">
+              <span class="w10-badge-ch">פרק ${challenge.chapterId} • ${challenge.subchapterId}</span>
+              <span class="w10-badge-mode">${modeBadge}</span>
+              ${challenge.mmnTag ? `<span class="w10-badge-mmn">📌 ${challenge.mmnTag}</span>` : ''}
+            </div>
+            <h3 class="w10-lab-title">${challenge.titleHe}</h3>
+            <p class="w10-lab-brief">${challenge.briefHe}</p>
+          </div>
+
+          <div class="w10-hint-wrap">
+            <button type="button" class="w10-hint-btn" id="w10-hint-btn">💡 רמז קרנל</button>
+            <div class="w10-hint-box" id="w10-hint-box" style="display:none;">${challenge.hintHe || ''}</div>
+          </div>
+
+          <div class="w10-editor-area" id="w10-editor-area"></div>
+
+          <div class="w10-action-row">
+            <button type="button" class="w10-run-btn" id="w10-run-btn">▶ בדוק והרץ בקרנל</button>
+            <button type="button" class="w10-reset-btn" id="w10-reset-btn">↺ נקה</button>
+          </div>
+
+          <div class="w10-diag-box" id="w10-diag-box" style="display:none;"></div>
+
+          <div class="w10-vis-card">
+            <div class="w10-vis-bar">
+              <span>🔬 מצב הקרנל בזמן אמת</span>
+              <button type="button" class="w10-step-btn" id="w10-sim-step-btn">⏭ צעד הבא בסימולציה</button>
+            </div>
+            <canvas class="w10-vis-canvas" id="w10-vis-canvas" width="476" height="156"></canvas>
+            <div class="w10-stdout-strip" dir="ltr" id="w10-stdout-strip">$ stdout: (waiting for execution...)</div>
+          </div>
+        </div>
+      `;
+
+      const elHintBtn = containerEl.querySelector('#w10-hint-btn');
+      const elHintBox = containerEl.querySelector('#w10-hint-box');
+      elHintBtn.addEventListener('click', () => {
+        playTone('tap');
+        elHintBox.style.display = elHintBox.style.display === 'none' ? 'block' : 'none';
+      });
+
+      const elEditor = containerEl.querySelector('#w10-editor-area');
+      const elRunBtn = containerEl.querySelector('#w10-run-btn');
+      const elResetBtn = containerEl.querySelector('#w10-reset-btn');
+      const elDiag = containerEl.querySelector('#w10-diag-box');
+      const elCanvas = containerEl.querySelector('#w10-vis-canvas');
+      const elSimStepBtn = containerEl.querySelector('#w10-sim-step-btn');
+      const elStdout = containerEl.querySelector('#w10-stdout-strip');
+
+      stopVis = mountKernelVisualizer(elCanvas, challenge.visualizer, getStepObj);
+
+      function updateStdout() {
+        const st = getStepObj();
+        elStdout.textContent = st.stdout ? `$ stdout: ${st.stdout}` : `$ step ${local.simStepIdx + 1}/${(challenge.simSteps || []).length}: ${st.label}`;
+      }
+
+      elSimStepBtn.addEventListener('click', () => {
+        playTone('tap');
+        const len = (challenge.simSteps || []).length || 1;
+        local.simStepIdx = (local.simStepIdx + 1) % len;
+        updateStdout();
+      });
+
+      function renderEditorContent() {
+        if (challenge.mode === 'tap_fill') {
+          const linesHtml = (challenge.codeLines || []).map((ln, li) => {
+            const rendered = escapeHtml(ln).replace(/___(\d+)___/g, (_, idxStr) => {
+              const sIdx = Number(idxStr);
+              const val = local.slots[sIdx];
+              const isAct = local.activeSlot === sIdx;
+              return `<button type="button" class="w10-slot-btn ${val ? 'is-filled' : ''} ${isAct ? 'is-active' : ''}" data-slot="${sIdx}">${val ? escapeHtml(val) : '___'}</button>`;
+            });
+            return `<div class="w10-code-line"><span class="w10-ln">${li + 1}</span><span>${rendered}</span></div>`;
+          }).join('');
+
+          const tokensHtml = (challenge.tokenBank || []).map((tok) =>
+            `<button type="button" class="w10-token-chip" data-tok="${escapeHtml(tok)}">${escapeHtml(tok)}</button>`
+          ).join('');
+
+          elEditor.innerHTML = `
+            <div class="w10-code-box" dir="ltr">${linesHtml}</div>
+            <div class="w10-token-tray" dir="ltr">${tokensHtml}</div>
+          `;
+
+          elEditor.querySelectorAll('.w10-slot-btn').forEach((b) => {
+            b.addEventListener('click', () => {
+              playTone('tap');
+              const sIdx = Number(b.getAttribute('data-slot'));
+              if (local.slots[sIdx]) {
+                delete local.slots[sIdx];
+              }
+              local.activeSlot = sIdx;
+              renderEditorContent();
+            });
+          });
+
+          elEditor.querySelectorAll('.w10-token-chip').forEach((b) => {
+            b.addEventListener('click', () => {
+              playTone('tap');
+              const tok = b.getAttribute('data-tok');
+              local.slots[local.activeSlot] = tok;
+              // Auto-advance to next empty slot
+              const nextEmpty = (challenge.slots || []).find((s) => !local.slots[s.slotIndex]);
+              if (nextEmpty) local.activeSlot = nextEmpty.slotIndex;
+              renderEditorContent();
+            });
+          });
+        } else if (challenge.mode === 'bug_hunter') {
+          const linesHtml = (challenge.codeLines || []).map((ln, li) => {
+            const isSel = local.selectedLine === li;
+            return `<button type="button" class="w10-bug-line-btn ${isSel ? 'is-selected' : ''}" data-line="${li}"><span class="w10-ln">${li + 1}</span><span>${escapeHtml(ln)}</span></button>`;
+          }).join('');
+
+          const patchHtml = local.selectedLine !== null
+            ? `<div class="w10-patch-list">${(challenge.patchOptions || []).map((p) =>
+                `<button type="button" class="w10-patch-btn ${local.selectedPatchId === p.id ? 'is-selected' : ''}" data-patch="${p.id}" dir="ltr">${escapeHtml(p.code)}</button>`
+              ).join('')}</div>`
+            : '<div class="w10-patch-hint">👆 הקישו תחילה על השורה הבעייתית בקוד למעלה</div>';
+
+          elEditor.innerHTML = `
+            <div class="w10-code-box" dir="ltr">${linesHtml}</div>
+            ${patchHtml}
+          `;
+
+          elEditor.querySelectorAll('.w10-bug-line-btn').forEach((b) => {
+            b.addEventListener('click', () => {
+              playTone('tap');
+              local.selectedLine = Number(b.getAttribute('data-line'));
+              renderEditorContent();
+            });
+          });
+          elEditor.querySelectorAll('.w10-patch-btn').forEach((b) => {
+            b.addEventListener('click', () => {
+              playTone('tap');
+              local.selectedPatchId = b.getAttribute('data-patch');
+              renderEditorContent();
+            });
+          });
+        } else if (challenge.mode === 'wire_pipeline') {
+          const steps = challenge.steps || [];
+          const shuffled = [...steps].reverse();
+          if (shuffled.length >= 3) {
+            const tmp = shuffled[0]; shuffled[0] = shuffled[1]; shuffled[1] = tmp;
+          }
+          const slotsHtml = steps.map((_, i) => {
+            const chosenId = local.wiredOrder[i];
+            const found = steps.find((s) => s.id === chosenId);
+            return `<div class="w10-wire-slot ${found ? 'is-filled' : ''}" dir="ltr"><strong>${i + 1}.</strong> ${found ? escapeHtml(found.code) : 'Tap next step below...'}</div>`;
+          }).join('');
+
+          const poolHtml = shuffled.map((st) => {
+            const used = local.wiredOrder.includes(st.id);
+            return `<button type="button" class="w10-patch-btn ${used ? 'is-used' : ''}" data-step-id="${st.id}" dir="ltr" ${used ? 'disabled' : ''}>${escapeHtml(st.code)}</button>`;
+          }).join('');
+
+          elEditor.innerHTML = `
+            <div class="w10-wire-slots">${slotsHtml}</div>
+            <div class="w10-patch-list">${poolHtml}</div>
+          `;
+
+          elEditor.querySelectorAll('[data-step-id]').forEach((b) => {
+            b.addEventListener('click', () => {
+              playTone('tap');
+              local.wiredOrder.push(b.getAttribute('data-step-id'));
+              renderEditorContent();
+            });
+          });
+        }
+      }
+
+      elResetBtn.addEventListener('click', () => {
+        playTone('tap');
+        local.slots = {};
+        local.activeSlot = 0;
+        local.selectedLine = null;
+        local.selectedPatchId = null;
+        local.wiredOrder = [];
+        local.simStepIdx = 0;
+        elDiag.style.display = 'none';
+        renderEditorContent();
+        updateStdout();
+      });
+
+      elRunBtn.addEventListener('click', () => {
+        const sub = challenge.mode === 'tap_fill'
+          ? { slots: local.slots }
+          : (challenge.mode === 'bug_hunter'
+            ? { selectedLine: local.selectedLine, patchId: local.selectedPatchId }
+            : { stepIds: local.wiredOrder });
+
+        const res = validateSubmission(challenge, sub);
+        elDiag.style.display = 'block';
+        if (res.ok) {
+          playTone('success');
+          local.solved = true;
+          const isFirstSolve = !state.completedIds.has(challenge.challengeId);
+          state.completedIds.add(challenge.challengeId);
+          elDiag.className = 'w10-diag-box is-ok';
+          elDiag.innerHTML = `
+            <div><strong>✓ ${res.messageHe}</strong></div>
+            <div style="margin-top:5px;">🎓 ${challenge.takeawayHe}</div>
+            <div style="margin-top:4px;font-size:12px;opacity:0.85;">AST: ${res.astTokensCount} tokens • Syscalls: ${(res.syscallsDetected || []).join(', ') || 'verified'}</div>
+          `;
+          // Auto-play kernel simulation steps
+          local.simStepIdx = 0;
+          updateStdout();
+          const totalSteps = (challenge.simSteps || []).length;
+          for (let s = 1; s < totalSteps; s++) {
+            safeTimeout(() => {
+              local.simStepIdx = s;
+              updateStdout();
+            }, s * 750);
+          }
+
+          if (isFirstSolve) {
+            OpenU.EventBus.emit('xp:gained', { amount: challenge.xpReward || 30, source: 'tap_to_code_lab', challengeId: challenge.challengeId });
+          }
+          OpenU.EventBus.emit('lab:completed', { challengeId: challenge.challengeId, chapterId: challenge.chapterId, xp: challenge.xpReward });
+          OpenU.EventBus.emit('db:sync', { domain: 'coding_labs', completedIds: Array.from(state.completedIds) });
+          if (typeof opts.onComplete === 'function') opts.onComplete({ challenge, result: res });
+        } else {
+          playTone('error');
+          elDiag.className = 'w10-diag-box is-err';
+          elDiag.innerHTML = `<strong>✗ ${res.messageHe}</strong>`;
+        }
+      });
+
+      renderEditorContent();
+      updateStdout();
+    }
+
+    renderLab();
+    return { cleanup };
+  }
+
+  // =========================================================================
+  // 4. PUBLIC API EXPORT (window.OpenU.Wave10.TapToCodePosixXv6)
+  // =========================================================================
+  const TapToCodePosixXv6 = {
+    version: '10.0.0',
+    agentId: 'w10_05',
+    init(appContext) {
+      const ctx = appContext || {};
+      if (ctx.bundle) state.bundle = ctx.bundle;
+      else if (OpenU.Wave10.CodingChallengesBundle) state.bundle = OpenU.Wave10.CodingChallengesBundle;
+      state.initialized = true;
+      return this;
+    },
+    setBundle(b) { state.bundle = b; return this; },
+    getBundle() { return state.bundle; },
+    getChallengeById(id) {
+      return ((state.bundle && state.bundle.challenges) || []).find((c) => c.challengeId === id) || null;
+    },
+    getChallengesByChapter(chNum) {
+      return ((state.bundle && state.bundle.challenges) || []).filter((c) => Number(c.chapterId) === Number(chNum));
+    },
+    mount,
+    cleanup,
+    setMuted(m) { isMuted = Boolean(m); },
+    tokenizeC,
+    validateSubmission,
+    mountKernelVisualizer,
+    getHealthStatus() {
+      return {
+        ok: true,
+        wave: '10.0.0',
+        agentId: 'w10_05',
+        initialized: state.initialized,
+        challengesLoaded: ((state.bundle && state.bundle.challenges) || []).length,
+        completedCount: state.completedIds.size
+      };
+    }
+  };
+
+  OpenU.Wave10.TapToCodePosixXv6 = TapToCodePosixXv6;
+  OpenU.CodeLabV10 = TapToCodePosixXv6;
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = TapToCodePosixXv6;
+  }
+})(typeof window !== 'undefined' ? window : globalThis);
+
+  </script>
+  <script>
+  (function bootWave10Showcase() {
+    'use strict';
+
+    const Lab = window.OpenU.Wave10.TapToCodePosixXv6;
+    const Bundle = window.OpenU.Wave10.CodingChallengesBundle;
+    Lab.init({ bundle: Bundle });
+
+    const st = {
+      filter: 'all',
+      currentId: Bundle.challenges[0].challengeId,
+      xp: 0,
+      done: new Set(),
+      muted: false,
+      night: false
+    };
+
+    const elGrid = document.getElementById('w10-picker-grid');
+    const elMount = document.getElementById('w10-lab-mount');
+    const elXp = document.getElementById('w10-xp');
+    const elDone = document.getElementById('w10-done');
+    const elSound = document.getElementById('w10-sound-btn');
+    const elNight = document.getElementById('w10-night-btn');
+
+    window.OpenU.EventBus.on('xp:gained', (ev) => {
+      st.xp += (ev && ev.amount) || 0;
+      elXp.textContent = String(st.xp);
+    });
+
+    window.OpenU.EventBus.on('lab:completed', (ev) => {
+      if (ev && ev.challengeId) {
+        st.done.add(ev.challengeId);
+        elDone.textContent = String(st.done.size);
+        renderPicker();
+      }
+    });
+
+    elSound.addEventListener('click', () => {
+      st.muted = !st.muted;
+      Lab.setMuted(st.muted);
+      elSound.textContent = st.muted ? '🔇' : '🔊';
+    });
+
+    elNight.addEventListener('click', () => {
+      st.night = !st.night;
+      document.body.classList.toggle('w10-night', st.night);
+      elNight.textContent = st.night ? '☀️' : '🌙';
+    });
+
+    document.querySelectorAll('.w10-filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        st.filter = btn.getAttribute('data-filter');
+        document.querySelectorAll('.w10-filter-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
+        renderPicker();
+      });
+    });
+
+    function getFiltered() {
+      if (st.filter === 'all') return Bundle.challenges;
+      if (st.filter === 'mmn') return Bundle.challenges.filter((c) => Boolean(c.mmnTag));
+      return Bundle.challenges.filter((c) => String(c.chapterId) === st.filter);
+    }
+
+    function renderPicker() {
+      const list = getFiltered();
+      elGrid.innerHTML = '';
+      list.forEach((c) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'w10-lab-tile' +
+          (c.challengeId === st.currentId ? ' is-current' : '') +
+          (st.done.has(c.challengeId) ? ' is-done' : '');
+        b.innerHTML = `<span>${st.done.has(c.challengeId) ? '✅ ' : ''}${c.titleHe}</span><span class="w10-tile-meta">פרק ${c.chapterId} • ${c.subchapterId}${c.mmnTag ? ' • ' + c.mmnTag : ''}</span>`;
+        b.addEventListener('click', () => {
+          st.currentId = c.challengeId;
+          renderPicker();
+          Lab.mount(elMount, { challengeId: st.currentId });
+        });
+        elGrid.appendChild(b);
+      });
+    }
+
+    window.addEventListener('beforeunload', () => Lab.cleanup());
+
+    renderPicker();
+    Lab.mount(elMount, { challengeId: st.currentId });
+  })();
+  </script>
+</body>
+</html>

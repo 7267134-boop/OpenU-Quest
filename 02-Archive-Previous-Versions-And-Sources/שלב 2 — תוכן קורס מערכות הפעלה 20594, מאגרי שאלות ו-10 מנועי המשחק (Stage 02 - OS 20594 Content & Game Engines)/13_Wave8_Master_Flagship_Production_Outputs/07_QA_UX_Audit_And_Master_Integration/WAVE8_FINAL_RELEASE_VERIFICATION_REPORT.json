@@ -1,0 +1,136 @@
+{
+  "schemaVersion": "8.0.0",
+  "agentId": "agent_15",
+  "namespace": "window.OpenU.Wave8.MasterFlagshipAssembler",
+  "releasedAt": "2026-11-19T10:20:10.152005+00:00",
+  "deliverables": {
+    "flagshipHtml": {
+      "filename": "OpenU_Quest_v8_Flagship_Master_App.html",
+      "sizeBytes": 6049088,
+      "sizeMB": 5.77
+    },
+    "androidStudioZip": {
+      "filename": "OpenU_Quest_v8_Android_Studio_Project.zip",
+      "sizeBytes": 4076904,
+      "sizeMB": 3.89
+    }
+  },
+  "integratedModulesCount": 11,
+  "integratedBundlesCount": 9,
+  "modules": [
+    {
+      "agent": "agent_03",
+      "file": "w8_03_character_director_engine.module.js",
+      "bytes": 16514
+    },
+    {
+      "agent": "agent_04",
+      "file": "w8_04_dynamic_world_backdrop_engine.module.js",
+      "bytes": 21815
+    },
+    {
+      "agent": "agent_05",
+      "file": "w8_05_animated_video_clips_engine.module.js",
+      "bytes": 28951
+    },
+    {
+      "agent": "agent_06",
+      "file": "w8_06_61_nextgen_interactive_sims.module.js",
+      "bytes": 399885
+    },
+    {
+      "agent": "agent_09",
+      "file": "w8_09_pedagogy_fsrs_and_questions_engine.module.js",
+      "bytes": 72098
+    },
+    {
+      "agent": "agent_10",
+      "file": "w8_10_flagship_games_ch01_to_ch05.module.js",
+      "bytes": 102631
+    },
+    {
+      "agent": "agent_11",
+      "file": "w8_11_flagship_games_ch06_to_ch10.module.js",
+      "bytes": 86495
+    },
+    {
+      "agent": "agent_12",
+      "file": "w8_12_adaptive_audio_music_and_5voices.module.js",
+      "bytes": 33122
+    },
+    {
+      "agent": "agent_13",
+      "file": "w8_13_databases_local_and_competitive_sync.module.js",
+      "bytes": 35254
+    },
+    {
+      "agent": "agent_02",
+      "file": "w8_02_cumulative_dialogue_feed_player.module.js",
+      "bytes": 48922
+    },
+    {
+      "agent": "agent_01",
+      "file": "w8_01_core_shell_map_and_transitions.module.js",
+      "bytes": 204960
+    }
+  ],
+  "bundles": {
+    "castAtlas": {
+      "file": "w8_03_nanobanana_cast_150_poses_atlas.bundle.json",
+      "rawBytes": 2360689,
+      "gzB64Bytes": 2350300
+    },
+    "bgAtlas": {
+      "file": "w8_04_nanobanana_100_cs_backgrounds_atlas.bundle.json",
+      "rawBytes": 1338509,
+      "gzB64Bytes": 1306792
+    },
+    "clipsLib": {
+      "file": "w8_05_40_animated_clips_library.bundle.json",
+      "rawBytes": 130843,
+      "gzB64Bytes": 67188
+    },
+    "simGuides": {
+      "file": "w8_06_sims_maayan_guides.bundle.json",
+      "rawBytes": 117171,
+      "gzB64Bytes": 34140
+    },
+    "dialoguesCh1to5": {
+      "file": "w8_07_dialogues_ch01_to_ch05.bundle.json",
+      "rawBytes": 2338500,
+      "gzB64Bytes": 440796
+    },
+    "dialoguesCh6to10": {
+      "file": "w8_08_dialogues_ch06_to_ch10.bundle.json",
+      "rawBytes": 1325142,
+      "gzB64Bytes": 179684
+    },
+    "questions36": {
+      "file": "w8_09_master_questions_and_36_exams.bundle.json",
+      "rawBytes": 3998269,
+      "gzB64Bytes": 594992
+    },
+    "audioPresets": {
+      "file": "w8_12_audio_presets_and_sfx.bundle.json",
+      "rawBytes": 11523,
+      "gzB64Bytes": 2700
+    },
+    "dbSpec": {
+      "file": "w8_13_db_schema_and_leaderboard_spec.json",
+      "rawBytes": 6631,
+      "gzB64Bytes": 2236
+    }
+  },
+  "postAssemblyQa": {
+    "overallScore": 100.0,
+    "totalChecksExecuted": 118,
+    "totalPassed": 118,
+    "totalWarnings": 0,
+    "totalFailures": 0,
+    "chromiumAudit": {
+      "available": false,
+      "note": "Playwright not installed; static HTML checks executed",
+      "pages": []
+    }
+  }
+}

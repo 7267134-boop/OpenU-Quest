@@ -1,0 +1,1014 @@
+{
+  "schemaVersion": "2.0.0",
+  "bundleId": "ch10_full_mobile_unit",
+  "courseId": "20594_os",
+  "courseTitle": "מערכות הפעלה (20594) — האוניברסיטה הפתוחה",
+  "chapterNumber": 10,
+  "chapterTitle": "פרק 10 והרחבות מעשיות: מבוא ללינוקס, מערכת ההפעלה xv6, ממ\"נים 11–13 ו-Docker",
+  "strictTerminologyRule": "חובה להשתמש במונח תהליכונים עבור Threads (לעולם לא חוטי ליבה או נימים)",
+  "noExternalBookReferences": true,
+  "simulationCanvasBackground": "#ffffff",
+  "sourceFiles": [
+    {
+      "fileName": "chapter_10.html",
+      "driveFileId": "1x1CmX2SS7qjTbuptMH2yAEV2YLEBcjD8",
+      "driveUrl": "https://drive.google.com/file/d/1x1CmX2SS7qjTbuptMH2yAEV2YLEBcjD8/view?usp=drivesdk"
+    },
+    {
+      "fileName": "full_summary.html",
+      "driveFileId": "1GBHme9F9tbIDanUpaGMrK_VSjgDYPM2H",
+      "driveUrl": "https://drive.google.com/file/d/1GBHme9F9tbIDanUpaGMrK_VSjgDYPM2H/view?usp=drivesdk"
+    }
+  ],
+  "totalSubchapters": 7,
+  "totalEstimatedReadMinutes": 75,
+  "subchapters": [
+    {
+      "id": "10.1",
+      "subchapterId": "10.1",
+      "title": "לינוקס — עקרונות ומשפחות (Linux & Distributions)",
+      "subtitle": "פילוסופיית UNIX, ההפרדה בין הגרעין (Kernel) להפצה (Distro), קוד פתוח, משפחות ההפצות ו-FHS (/proc, /sys, /dev)",
+      "icon": "🐧",
+      "xpReward": 120,
+      "sourceRefs": [
+        {
+          "title": "chapter_10.html — פרק 10.1: מבוא ללינוקס ולשורת הפקודה (חלק 1 + שאלות 10.1.1–10.1.4, 10.1.6–10.1.7, 10.1.9–10.1.10)",
+          "url": "https://drive.google.com/file/d/1x1CmX2SS7qjTbuptMH2yAEV2YLEBcjD8/view?usp=drivesdk"
+        },
+        {
+          "title": "full_summary.html — תת-פרק 10.1: לינוקס: עקרונות ומשפחות",
+          "url": "https://drive.google.com/file/d/1GBHme9F9tbIDanUpaGMrK_VSjgDYPM2H/view?usp=drivesdk"
+        }
+      ],
+      "eyeLevelHtml": "\n<div class=\"space-y-4 text-slate-800 leading-relaxed\">\n  <p class=\"text-base\">\n    בדיוק כמו Windows או macOS, לינוקס היא מערכת הפעלה שמנהלת את החומרה של המחשב (מעבד, זיכרון RAM, דיסק קשיח) ומאפשרת לתוכניות ולתהליכונים לרוץ עליו בבטחה. אבל כאן מגיע הטוויסט הראשון שחייבים להבין: <strong>לינוקס, כשלעצמה, היא רק ה\"גרעין\" (Kernel)</strong>.\n  </p>\n  <p class=\"text-base\">\n    הגרעין הוא המנוע הפנימי ביותר שרץ ברמת הרשאה עליונה (Ring 0), מדבר ישירות עם החומרה ומחליט איזה תהליך או תהליכון יקבל זמן מעבד. מכיוון שאי אפשר לנסוע על מנוע חשוף לבדו, עוטפים את גרעין הלינוקס בכלי תוכנה ממרחב המשתמש (User Space): ספריות מערכת (<code>glibc</code>), שורת פקודה (Shell), מנהל חבילות וממשק גרפי. לחבילה השלמה הזו קוראים <strong>הפצה (Distribution / Distro)</strong> — כמו Ubuntu, Debian או Fedora.\n  </p>\n\n  <div class=\"bg-amber-50 border-r-4 border-amber-500 p-3.5 rounded-xl shadow-sm\">\n    <div class=\"font-black text-amber-900 text-sm mb-1\">💡 אינטואיציה מהירה: מנוע לעומת מכונית שלמה</div>\n    <p class=\"text-xs text-amber-800 leading-relaxed\">\n      הגרעין (Linux Kernel) הוא מנוע הבנזין של הרכב — בלעדיו שום גלגל לא מסתובב. ההפצה (כמו Ubuntu 24.04 שבה אתם מריצים את הממ\"נים) היא המכונית המלאה שיוצאת מפס הייצור עם שלדה, הגה, דוושות, מזגן ולוח מחוונים מוכן לנסיעה.\n    </p>\n  </div>\n\n  <h4 class=\"font-black text-slate-900 text-base pt-2\">פילוסופיית UNIX ומודל הקוד הפתוח (Open Source)</h4>\n  <p class=\"text-base\">\n    לינוקס נבנתה בהשראת פילוסופיית UNIX הקלאסית שנשענת על שני עקרונות גאוניים:\n  </p>\n  <ul class=\"list-disc pr-5 space-y-1.5 text-sm\">\n    <li><strong>\"הכל הוא קובץ\" (Everything is a file):</strong> מסמכים, תיקיות, כוננים קשיחים, מקלדת, מסך ואפילו נתוני ליבה פנימיים בזיכרון מוצגים כולם כקבצים בעץ אחד שמתחיל בשורש <code>/</code>. כך אפשר לקרוא מידע מהמעבד או מהמקלדת באותן פקודות בסיסיות שבהן קוראים קובץ טקסט!</li>\n    <li><strong>כלים קטנים שעושים דבר אחד היטב:</strong> במקום תוכנת-ענק מסורבלת, בונים תוכניות קטנות וממוקדות (אחת ממיינת, אחת מסננת, אחת סופרת) ומחברים ביניהן בצינורות (Pipes).</li>\n  </ul>\n  <p class=\"text-base\">\n    בניגוד ל-Windows ו-macOS שהן מערכות קנייניות בקוד סגור, לינוקס משוחררת בקוד פתוח תחת רישיון GPL (Copyleft). כל סטודנט ומהנדס בעולם יכול לפתוח את מכסה המנוע, לקרוא את קוד המקור של מתזמן התהליכים או מנהל הזיכרון, ולשנות אותו. באבטחת מידע פועל כאן <strong>חוק לינוס</strong> (\"Given enough eyeballs, all bugs are shallow\"): אלפי חוקרים בוחנים את הקוד ומאתרים פרצות ודליפות זיכרון מהר בהרבה ממערכת שמסתמכת על הסתרה (Security through Obscurity).\n  </p>\n\n  <h4 class=\"font-black text-slate-900 text-base pt-2\">4 משפחות ההפצות: יציבות מול חדשנות</h4>\n  <p class=\"text-base\">\n    מכיוון שהגרעין פתוח, קהילות וחברות בנו סביבו הפצות שונות שנבדלות בבחירה ההנדסית בין <strong>יציבות מוחלטת (Stability)</strong> לבין <strong>חוד החנית הטכנולוגי (Bleeding Edge)</strong>:\n  </p>\n  <ul class=\"list-disc pr-5 space-y-2 text-sm\">\n    <li><strong>משפחת Debian (מנהל חבילות <code>apt</code> / קובצי <code>.deb</code>):</strong> האמא הוותיקה של היציבות. <strong>Debian Stable</strong> מקפיאה גרסאות לשנים עבור שרתים קריטיים. <strong>Ubuntu</strong> (שעליה מבוססת סביבת הממ\"נים בקורס) בנויה מעל דביאן בגישת \"Just Works\" עם גרסאות תמיכה ארוכות טווח (LTS כל שנתיים). <strong>Linux Mint</strong> מוסיפה ממשק Cinnamon דמוי Windows למעבר חלק.</li>\n    <li><strong>משפחת Red Hat (מנהל חבילות <code>dnf</code> / <code>rpm</code>):</strong> הסטנדרט של תאגידים ובנקים. <strong>RHEL</strong> (Red Hat Enterprise Linux) היא קוד פתוח אך דורשת מנוי מסחרי לתמיכה ואחריות. <strong>Fedora</strong> היא מעבדת החדשנות החינמית שבה נבחנות טכנולוגיות חדשות לפני כניסתן ל-RHEL.</li>\n    <li><strong>משפחת Arch (מנהל חבילות <code>pacman</code> / <code>AUR</code>):</strong> \"ארץ המשוגעים\" של חובבי השליטה המוחלטת. <strong>Arch Linux</strong> נבנית בשיטת עשה-זאת-בעצמך (DIY) מהטרמינל ופועלת במודל <strong>Rolling Release</strong> (מתעדכנת מדי יום ברציפות ללא גרסאות קבועות). <strong>Manjaro</strong> עוטפת את Arch בהתקנה גרפית נוחה.</li>\n    <li><strong>הפצות ייעודיות (Specialty):</strong> <strong>Kali Linux</strong> (מבוססת דביאן, מותקנת מראש עם מאות כלי סייבר ומבדקי חדירה) ו-<strong>Raspberry Pi OS</strong> (מותאמת למעבדי ARM חסכוניים במיני-מחשבים ורובוטיקה).</li>\n  </ul>\n\n  <div class=\"bg-rose-50 border-r-4 border-rose-500 p-3.5 rounded-xl shadow-sm\">\n    <div class=\"font-black text-rose-900 text-sm mb-1\">⚠️ מוקש נפוץ במבחן: אל תעתיקו את תיקיית <code>/proc</code> לגיבוי!</div>\n    <p class=\"text-xs text-rose-800 leading-relaxed\">\n      התיקיות <code>/proc</code> ו-<code>/sys</code> אינן שמורות על הדיסק הקשיח ותופסות 0 בתים בדיסק! הן מערכות קבצים וירטואליות (Pseudo-Filesystems) שהגרעין מייצר בזמן אמת ב-RAM בכל פעם שקוראים מהן (למשל <code>cat /proc/meminfo</code>). ניסיון להעתיק אותן עם <code>cp -r /proc /backup</code> ייתקע על קבצים וירטואליים אינסופיים!\n    </p>\n  </div>\n</div>\n",
+      "formalHtml": "\n<div class=\"space-y-4 text-slate-800 leading-relaxed\">\n  <h4 class=\"font-black text-slate-900 text-base\">1. הגדרה פורמלית: ליבת מערכת ההפעלה (Kernel) לעומת הפצה (Distribution)</h4>\n  <div class=\"bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs space-y-2\">\n    <p><strong>הגרעין (Linux Kernel):</strong> רכיב התוכנה הפועל במצב מיוחס בחומרה (Kernel Mode / Ring 0). תפקידיו: ניהול טבלאות הדפים של הזיכרון הווירטואלי (MMU/Paging), תזמון תהליכים ותהליכונים על המעבד, טיפול בפסיקות חומרה (Interrupts), ואספקת ממשק קריאות מערכת (System Calls) לתוכניות במרחב המשתמש.</p>\n    <p><strong>הפצת לינוקס (GNU/Linux Distribution):</strong> מערכת הפעלה שלמה המשלבת את גרעין לינוקס עם רכיבי מרחב המשתמש (User Space / Ring 3):</p>\n    <div class=\"formula-box bg-white border border-slate-200 rounded-lg p-2.5 font-mono text-center text-slate-900\" style=\"direction: ltr !important;\">\n      Distro = Linux Kernel (Ring 0) + C Library (glibc/musl) + Coreutils (GNU) + Init System (systemd) + Shell (bash/sh) + Package Manager\n    </div>\n  </div>\n\n  <h4 class=\"font-black text-slate-900 text-base\">2. השוואה הנדסית: משפחות הפצות ומודלי שחרור</h4>\n  <div class=\"grid grid-cols-1 gap-2.5 text-xs\">\n    <div class=\"bg-white border border-slate-200 rounded-xl p-3 shadow-sm\">\n      <div class=\"font-black text-blue-700 mb-1\">משפחת Debian (Debian, Ubuntu, Linux Mint, Kali)</div>\n      <div class=\"text-slate-700 space-y-0.5\">\n        <div><strong>מנהל חבילות ופורמט:</strong> <code>APT / dpkg</code> (חבילות <code>.deb</code>)</div>\n        <div><strong>מודל שחרור:</strong> Point Release (הקפאת גרסאות API/ABI, Ubuntu LTS כל שנתיים עם 5 שנות תמיכה).</div>\n        <div><strong>ייעוד מרכזי:</strong> שרתי ייצור יציבים, פיתוח ענן, תחנות עבודה אקדמיות ומחקר אבטחה.</div>\n      </div>\n    </div>\n    <div class=\"bg-white border border-slate-200 rounded-xl p-3 shadow-sm\">\n      <div class=\"font-black text-indigo-700 mb-1\">משפחת Red Hat (RHEL, Fedora, Rocky Linux)</div>\n      <div class=\"text-slate-700 space-y-0.5\">\n        <div><strong>מנהל חבילות ופורמט:</strong> <code>DNF / YUM / rpm</code> (חבילות <code>.rpm</code>)</div>\n        <div><strong>מודל שחרור:</strong> Fedora בחזית הטכנולוגיה (Upstream); RHEL במודל Enterprise יציב עם חוזה תמיכה מסחרי.</div>\n        <div><strong>ייעוד מרכזי:</strong> ארגוני Enterprise, בנקים, מערכות ענן מבוקרות (SELinux מובנה).</div>\n      </div>\n    </div>\n    <div class=\"bg-white border border-slate-200 rounded-xl p-3 shadow-sm\">\n      <div class=\"font-black text-emerald-700 mb-1\">משפחת Arch (Arch Linux, Manjaro)</div>\n      <div class=\"text-slate-700 space-y-0.5\">\n        <div><strong>מנהל חבילות ופורמט:</strong> <code>pacman</code> + מאגר קהילתי <code>AUR</code></div>\n        <div><strong>מודל שחרור:</strong> Rolling Release (עדכון מתמיד ורציף לגרסת הגרעין והחבילות האחרונה ללא גרסאות מספר).</div>\n        <div><strong>ייעוד מרכזי:</strong> הרכבה עצמית (DIY), לימוד מעמיק של רכיבי המערכת וחומרה חדישה.</div>\n      </div>\n    </div>\n  </div>\n\n  <h4 class=\"font-black text-slate-900 text-base\">3. תקן היררכיית מערכת הקבצים (FHS) ומערכות קבצים פסאודו-וירטואליות</h4>\n  <div class=\"grid grid-cols-1 gap-2 text-xs\">\n    <div class=\"bg-slate-50 border border-slate-200 rounded-xl p-3\">\n      <div class=\"font-mono font-bold text-slate-900\" style=\"direction: ltr !important;\">/proc (Process Information Pseudo-Filesystem)</div>\n      <p class=\"mt-1 text-slate-700\">מערכת וירטואלית ב-RAM בלבד (0 בתים בדיסק). כל תהליך פעיל מיוצג בתיקייה <code>/proc/&lt;PID&gt;/</code> (כגון <code>status</code>, <code>maps</code>, <code>fd/</code>). קריאת קובץ מפעילה פונקציית גרעין המתרגמת את ה-PCB בזמן אמת לטקסט. כוללת גם <code>/proc/cpuinfo</code> ו-<code>/proc/meminfo</code>.</p>\n    </div>\n    <div class=\"bg-slate-50 border border-slate-200 rounded-xl p-3\">\n      <div class=\"font-mono font-bold text-slate-900\" style=\"direction: ltr !important;\">/sys (sysfs — Kernel Objects &amp; Drivers Hierarchy)</div>\n      <p class=\"mt-1 text-slate-700\">חושפת את מודל ההתקנים הפנימי של הגרעין (<code>kobjects</code>), אפיקי PCI, מצב ליבות המעבד, בקרת צריכת חשמל והגדרות דרייברים בזמן אמת.</p>\n    </div>\n    <div class=\"bg-slate-50 border border-slate-200 rounded-xl p-3\">\n      <div class=\"font-mono font-bold text-slate-900\" style=\"direction: ltr !important;\">/dev (Device Special Files — Block &amp; Character Devices)</div>\n      <p class=\"mt-1 text-slate-700\">צומתי התקנים המאפשרים גישה לחומרה דרך קריאות מערכת סטנדרטיות (<code>open</code>, <code>read</code>, <code>write</code>, <code>ioctl</code>): התקני בלוק (<code>/dev/sda</code>) והתקני תווים (<code>/dev/tty</code>, <code>/dev/urandom</code>, <code>/dev/null</code> — משמיד כל כתיבה ומחזיר EOF בקריאה, ו-<code>/dev/zero</code> — מחזיר רצף אינסופי של בתי <code>0x00</code>).</p>\n    </div>\n  </div>\n\n  <h4 class=\"font-black text-slate-900 text-base\">4. עקרון קירכהוף (Kerckhoffs's Principle) וחוק לינוס</h4>\n  <pre class=\"bg-slate-900 text-slate-100 p-3 rounded-xl text-xs font-mono overflow-x-auto\" style=\"direction: ltr !important;\">/* Linus's Law (Eric S. Raymond, The Cathedral and the Bazaar):\n * \"Given enough eyeballs, all bugs are shallow.\"\n *\n * Kerckhoffs's Principle in OS Security:\n * A system must be secure by its architectural design and access-control\n * mechanisms (Ring 0/3 separation, page permissions), NOT by hiding its source code.\n */\n$ cat /proc/version\nLinux version 6.8.0-generic (gcc (Ubuntu 13.2.0) #35-Ubuntu SMP PREEMPT_DYNAMIC)\n$ ls -l /dev/null /dev/zero\ncrw-rw-rw- 1 root root 1, 3 Nov 15 12:00 /dev/null\ncrw-rw-rw- 1 root root 1, 5 Nov 15 12:00 /dev/zero</pre>\n</div>\n",
+      "summaryCheatSheetHtml": "\n<div class=\"space-y-2.5 text-xs text-slate-800\">\n  <div class=\"bg-blue-50 border border-blue-200 rounded-xl p-3\">\n    <div class=\"font-black text-blue-900 mb-1\">📌 חוקי ברזל למבחן — תת-פרק 10.1</div>\n    <ul class=\"list-disc pr-4 space-y-1 text-blue-950\">\n      <li><strong>לינוקס = הגרעין (Kernel) בלבד (Ring 0).</strong> הפצה (Distro) = גרעין + ספריות (glibc) + כלי GNU + מעטפת (Shell) + מנהל חבילות.</li>\n      <li><strong>פילוסופיית UNIX:</strong> (1) <em>Everything is a file</em> תחת שורש יחיד <code>/</code>; (2) כלים קטנים וממוקדים המתחברים בצינורות.</li>\n      <li><strong>Stable במילון של Debian/RHEL:</strong> פירושו שממשקי התוכנה והגרסאות קבועים ולא ישברו תאימות לאחור, גם אם החבילות אינן החדשות ביותר.</li>\n      <li><strong><code>/proc</code> ו-<code>/sys</code>:</strong> מערכות קבצים פסאודו-וירטואליות ב-RAM (0 בתים בדיסק) — נוצרות דינמית ע\"י הגרעין בעת קריאה.</li>\n      <li><strong><code>/dev/null</code> מול <code>/dev/zero</code>:</strong> כתיבה ל-<code>/dev/null</code> נזרקת וקריאה ממנו מחזירה <code>EOF</code> מיידי (0 בתים נקראו); קריאה מ-<code>/dev/zero</code> מחזירה זרם אינסופי של אפסים בינאריים.</li>\n    </ul>\n  </div>\n</div>\n",
+      "interactiveSim": {
+        "simId": "sim_10_1_distro_fhs",
+        "title": "סימולטור 10.1: בוחן שכבות לינוקס (Ring 0/3) וצוהר מערכת הקבצים הווירטואלית (/proc & /dev)",
+        "background": "#ffffff",
+        "stepsCount": 5,
+        "description": "לחצו על כל נתיב או רכיב מערכת כדי לראות בזמן אמת באיזו טבעת הרשאה (Ring 0 או Ring 3) הוא פועל, האם הוא תופס מקום בדיסק או מיוצר דינמית מה-PCB ב-RAM, ואיזו הפצה מתאימה לכל תרחיש הנדסי."
+      },
+      "guidingQuestions": [
+        {
+          "id": "10.1.1",
+          "question": "הגרעין (Kernel) לעומת הפצת לינוקס (Distribution) – מדוע לינוקס כשלעצמה אינה מערכת הפעלה שלמה?",
+          "shortAnswer": "לינוקס כשלעצמה היא גרעין בלבד (Kernel) המנהל משאבי חומרה ומתזמן תהליכים ותהליכונים. כדי להפוך למערכת הפעלה שלמה נדרשים כלי מעטפת ב-User Space: ספריות בסיס (glibc), שורת פקודה (Shell), מנהל חבילות וממשק משתמש — החבילה הכוללת נקראת הפצה (Distro).",
+          "analogy": "הגרעין הוא מנוע של מכונית — בלעדיו שום דבר לא זז, אך אי אפשר לנסוע על מנוע בלבד ללא שלדה, הגה, גלגלים ולוח מחוונים (ההפצה).",
+          "deepAnalysis": "הגרעין פועל ב-Ring 0 ומספק קריאות מערכת. רכיבי ההפצה ב-Ring 3 כוללים את כלי GNU (ls, cp, grep), מערכת אתחול (systemd/init), ומנהלי חבילות (APT, DNF, Pacman).",
+          "pitfall": "לחשוב ש-Ubuntu ו-Debian מריצות ליבות שונות מהותית; שתיהן מבוססות על גרעין לינוקס ונבדלות בכלי המעטפת ומחזורי השחרור."
+        },
+        {
+          "id": "10.1.2",
+          "question": "עקרון הקוד הפתוח (Open Source) – כיצד שקיפות הקוד משפיעה על מהימנות, אבטחה וחינוך אקדמי?",
+          "shortAnswer": "שקיפות הקוד מאפשרת ביקורת עמיתים עולמית (חוק לינוס: Given enough eyeballs, all bugs are shallow), מונעת הסתמכות שגויה על אבטחה דרך עמימות (Security through Obscurity), ומאפשרת לסטודנטים לחקור ולשנות את קוד המקור של הקרנל.",
+          "analogy": "קוד סגור הוא מתכון סודי נעול בכספת; קוד פתוח הוא ספר בישול עולמי שבו אלפי שפים בודקים כל מרכיב ומשפרים אותו.",
+          "deepAnalysis": "רישיון GPL מחייב שחרור שינויים בחזרה לקהילה (Copyleft). עקרון קירכהוף קובע שמערכת חייבת להיות מאובטחת בזכות תכנונה הארכיטקטוני גם כשהתוקף מכיר את כל קוד המקור.",
+          "pitfall": "להניח שקוד פתוח פירושו חוסר תמיכה מסחרית — חברות כמו Red Hat מספקות תמיכת Enterprise במיליארדי דולרים."
+        },
+        {
+          "id": "10.1.3",
+          "question": "משפחות ההפצות הנפוצות (Debian, Red Hat, Arch) – מהו הטרייד-אוף ההנדסי בין יציבות לחדשנות?",
+          "shortAnswer": "הטרייד-אוף הוא בין הקפאת גרסאות ליציבות מקסימלית וללא שבירת תאימות (Debian Stable / RHEL במודל Point Release) לבין קבלת גרסאות תוכנה וגרעין חדישות מיידית (Arch Linux / Fedora במודל Rolling או Upstream).",
+          "analogy": "Debian היא גשר בטון מזוין שנבנה ל-100 שנה ללא שינוי; Arch היא מכונית מרוץ שבה מחליפים רכיבים ניסיוניים מדי שבוע.",
+          "deepAnalysis": "Debian/Ubuntu משתמשות ב-APT (.deb), משפחת Red Hat/Fedora ב-DNF/RPM (.rpm), ומשפחת Arch ב-pacman ובמאגר ה-AUR במודל עדכון מתמיד (Rolling Release).",
+          "pitfall": "בלבול בין Stable כ'לא קורס' לבין Stable כ'ממשקים וגרסאות קפואים שאינם משתנים'."
+        },
+        {
+          "id": "10.1.4",
+          "question": "מבנה מערכת הקבצים ההיררכית (FHS) – מהו תפקידן של תיקיות השורש /proc, /sys ו-/dev?",
+          "shortAnswer": "לפי עקרון 'הכל הוא קובץ', /proc ו-/sys הן מערכות קבצים פסאודו-וירטואליות ב-RAM החושפות בזמן אמת את מבני הנתונים של הגרעין והתהליכים, בעוד /dev מכילה קובצי התקן (Block ו-Character devices) לתקשורת עם חומרה.",
+          "analogy": "קבצים ב-/home הם מסמכים בתא הכפפות, /proc הוא מד הסל\"ד והחום בלוח המחוונים בזמן אמת, ו-/dev הוא שקע ה-OBD להתחברות ישירה למכלולי הרכב.",
+          "deepAnalysis": "/proc/<pid> מפיקה מידע ישירות מה-PCB של התהליך בעת קריאה. /dev/null משמיד כל כתיבה ומחזיר EOF בקריאה, ו-/dev/zero מספק זרם אפסים.",
+          "pitfall": "ניסיון לגבות את /proc עם cp -r /proc ינסה לקרוא מבני זיכרון דינמיים כקבצים פיזיים."
+        }
+      ],
+      "mcqs": [
+        {
+          "id": "10.1.6",
+          "question": "מהי ההגדרה המדויקת ביותר של המונח 'לינוקס' במובנו הטכנולוגי המקורי?",
+          "options": [
+            "מערכת הפעלה מלאה הכוללת שולחן עבודה, כלי עריכה, שורת פקודה וספריות מערכת.",
+            "גרעין המערכת (Kernel) בלבד, המנהל חומרה, זיכרון ותהליכים.",
+            "סביבת פיתוח מהודרת (IDE) המשמשת לכתיבת שפת C ומהדר GCC.",
+            "ממשק שורת פקודה (Terminal Shell) המתרגם פקודות טקסט של המשתמש."
+          ],
+          "correctIndex": 1,
+          "explanation": "לינוקס שפותחה ע\"י לינוס טורבאלדס בשנת 1991 היא הגרעין (Kernel) בלבד. כל שאר הכלים (ספריות, מעטפת, כלי שירות) מקורם בפרויקט GNU ובפרויקטים משלימים שיוצרים יחד הפצה (Distribution)."
+        },
+        {
+          "id": "10.1.7",
+          "question": "מה מייחד את מערכת הקבצים הפסאודו-וירטואלית /proc בלינוקס בהשוואה לקבצים רגילים?",
+          "options": [
+            "הקבצים ב-/proc שמורים בדיסק הקשיח במחיצה מוצפנת ומיוחדת של מנהל המערכת.",
+            "היא משמשת אך ורק לאחסון קובצי יומן (Logs) והודעות שגיאה של שרתי אינטרנט.",
+            "הקבצים אינם תופסים מקום בדיסק, אלא נוצרים דינמית בזיכרון RAM כצוהר ישיר לנתוני הגרעין.",
+            "זוהי תיקייה זמנית הנמחקת בכל פעם שהמשתמש סוגר את חלון הטרמינל הנוכחי."
+          ],
+          "correctIndex": 2,
+          "explanation": "מערכת /proc היא Pseudo-Filesystem. כל קריאה מקובץ בתוכה גורמת לקוד בגרעין לתרגם את מבני הנתונים הפנימיים (PCB, מצב זיכרון ומעבד) לטקסט חי בזמן אמת."
+        },
+        {
+          "id": "10.1.9",
+          "question": "מהו ההבדל המרכזי בין מודל שחרור מסוג Point Release (כמו Ubuntu LTS) לבין Rolling Release (כמו Arch Linux)?",
+          "options": [
+            "ב-Point Release הקוד סגור, בעוד שב-Rolling Release הקוד פתוח.",
+            "ב-Point Release המערכת משוחררת בגרסאות קבועות מראש וגרסאות החבילות מוקפאות, בעוד שב-Rolling Release המערכת מתעדכנת ברציפות לגרסה האחרונה.",
+            "ב-Rolling Release אי אפשר להתקין ספריות תוכנה חיצוניות, אלא רק להשתמש בפקודות מובנות.",
+            "ב-Point Release הגרעין אינו מאפשר ריבוי תהליכים (Multitasking), בעוד שב-Rolling Release הוא תומך בכך."
+          ],
+          "correctIndex": 1,
+          "explanation": "Point Release מספקת גרסה מוגדרת היטב שבה גרסאות התוכנה קבועות ומקבלות עדכוני אבטחה לטובת יציבות שרתים, בעוד Rolling Release מתעדכנת באופן רציף ויומיומי."
+        },
+        {
+          "id": "10.1.10",
+          "question": "לאיזו מטרה משמש הקובץ המיוחד /dev/null בלינוקס?",
+          "options": [
+            "יצירת מצביעים ריקים (Null Pointers) בתוכניות C במהלך הקימפול.",
+            "כיבוי מיידי של המחשב ללא שמירת קבצים פתוחים.",
+            "\"בור שחור\" המשמיד כל פלט שנכתב אליו ומחזיר EOF (סוף קובץ) בכל ניסיון קריאה.",
+            "שמירת סיסמאות משתמשים בצורה מוצפנת לפני כתיבתן ל-/etc/shadow."
+          ],
+          "correctIndex": 2,
+          "explanation": "/dev/null הוא התקן תווים וירטואלי המשמש להשתקת פלט בלתי רצוי (למשל cmd > /dev/null 2>&1), כך שכל נתון שנכתב אליו מושלך מיד."
+        }
+      ],
+      "readingTime": {
+        "hebrewWords": 707,
+        "technicalEnglishTerms": 240,
+        "totalWords": 947,
+        "codeLinesOrFormulas": 13,
+        "interactiveSimSteps": 5,
+        "readSeconds": 533,
+        "estimatedReadMinutes": 9,
+        "readingTimeBadge": "⏱️ זמן קריאה משוער: 9 דק' (947 מילים + סימולציה אינטראקטיבית)",
+        "formulaLatex": "\\text{ReadSeconds} = \\left\\lceil \\frac{\\text{HebrewWords}}{3.0} + \\frac{\\text{TechnicalEnglishTerms}}{1.8} + (\\text{CodeLinesOrFormulas} \\times 8) + (\\text{InteractiveSimSteps} \\times 12) \\right\\rceil"
+      },
+      "estimatedReadMinutes": 9,
+      "readingTimeBadge": "⏱️ זמן קריאה משוער: 9 דק' (947 מילים + סימולציה אינטראקטיבית)"
+    },
+    {
+      "id": "10.2",
+      "subchapterId": "10.2",
+      "title": "שורת הפקודה (The Terminal)",
+      "subtitle": "ניווט בעץ הקבצים, ניהול קבצים ותהליכים (ps, top, kill), הפניית קלט/פלט (>, >>, <, 2>&1) וצינורות (|) ברמת מתארי הקבצים",
+      "icon": "💻",
+      "xpReward": 130,
+      "sourceRefs": [
+        {
+          "title": "chapter_10.html — פרק 10.1 חלק 2 + סימולטור 10.1 + שאלות 10.1.5, 10.1.8 + תרחיש Shell מעשי",
+          "url": "https://drive.google.com/file/d/1x1CmX2SS7qjTbuptMH2yAEV2YLEBcjD8/view?usp=drivesdk"
+        },
+        {
+          "title": "full_summary.html — תת-פרק 10.2: שורת הפקודה (The Terminal)",
+          "url": "https://drive.google.com/file/d/1GBHme9F9tbIDanUpaGMrK_VSjgDYPM2H/view?usp=drivesdk"
+        }
+      ],
+      "eyeLevelHtml": "\n<div class=\"space-y-4 text-slate-800 leading-relaxed\">\n  <p class=\"text-base\">\n    אמנם ללינוקס מודרנית יש ממשק חלונות גרפי (GUI), אבל הלב הפועם של המערכת הוא <strong>שורת הפקודה (הטרמינל / The Terminal)</strong>. ב-Windows המחשב מחולק לכוננים נפרדים (<code>C:\\</code>, <code>D:\\</code>), אבל בלינוקס הכל מתחיל מ<strong>שורש אחד ויחיד (Root)</strong> שמסומן בלוכסן <code>/</code>. כל הכוננים, התיקיות והתקני החומרה מתחברים כענפים תחת אותו עץ היררכי יחיד.\n  </p>\n\n  <h4 class=\"font-black text-slate-900 text-base pt-1\">השילוש הקדוש של הניווט וניהול הקבצים</h4>\n  <ul class=\"list-disc pr-5 space-y-1.5 text-sm\">\n    <li><strong>איפה אני נמצא? <code>pwd</code> (Print Working Directory):</strong> מדפיסה את הנתיב המלא מהשורש ועד התיקייה הנוכחית (למשל <code>/home/student/xv6</code>).</li>\n    <li><strong>מה יש סביבי? <code>ls</code> (List):</strong> מציגה את הקבצים והתיקיות. הוספת הדגל <code>ls -l</code> מציגה גם הרשאות קריאה/כתיבה/ביצוע (<code>rwx</code>), בעלים וגודל.</li>\n    <li><strong>מעבר תיקייה: <code>cd</code> (Change Directory):</strong> למשל <code>cd xv6</code>. כדי לעלות קומה אחת למעלה להורה מקלידים <code>cd ..</code>, וכדי לחזור לתיקיית הבית מקלידים <code>cd ~</code>.</li>\n    <li><strong>יצירה, העתקה ומחיקה:</strong> <code>mkdir</code> ליצירת תיקייה, <code>touch</code> ליצירת קובץ ריק, <code>cp</code> להעתקה, <code>mv</code> להזזה או שינוי שם, ו-<code>rm</code> למחיקה (עם <code>rm -r</code> למחיקה רקורסיבית של תיקייה ותוכנה). <strong>זהירות:</strong> בטרמינל אין \"סל מיחזור\" — קובץ שנמחק ב-<code>rm</code> נמחק לצמיתות!</li>\n    <li><strong>הצצה לתוכן קבצים:</strong> <code>cat</code> שופכת את כל הקובץ למסך; <code>less</code> פותחת ממשק גלילה נוח לקבצים ארוכים (יוצאים בלחיצה על <code>q</code>); <code>head</code> ו-<code>tail</code> מציגות את 10 השורות הראשונות או האחרונות (מעולה לבדיקת שגיאות בלוגים).</li>\n    <li><strong>ניהול תהליכים וגלגל הצלה:</strong> <code>ps</code> מציגה את רשימת התהליכים הפעילים וה-<code>PID</code> שלהם; <code>top</code> פותחת טבלת ניטור חיה של צריכת CPU וזיכרון (כמו Task Manager, יוצאים עם <code>q</code>); <code>kill &lt;PID&gt;</code> שולחת אות לסגירת תהליך שנתקע (כמו אמולטור QEMU); ו-<code>man &lt;cmd&gt;</code> פותחת את ספר ההוראות הרשמי (Manual) של כל פקודה.</li>\n  </ul>\n\n  <div class=\"bg-amber-50 border-r-4 border-amber-500 p-3.5 rounded-xl shadow-sm\">\n    <div class=\"font-black text-amber-900 text-sm mb-1\">💡 אינטואיציה מהירה: למה <code>cd</code> חייבת להיות פקודה פנימית ב-Shell?</div>\n    <p class=\"text-xs text-amber-800 leading-relaxed\">\n      פקודות רגילות (כמו <code>ls</code> או <code>cat</code>) רצות כתהליך בן חדש שהמעטפת יוצרת עם <code>fork()</code> ו-<code>exec()</code>. אבל אם <code>cd</code> הייתה רצה בתהליך בן, רק הבן היה משנה את תיקיית העבודה שלו (<code>cwd</code>) ומיד מת, בעוד שהמעטפת שלכם הייתה נשארת באותה תיקייה! לכן <code>cd</code> ממומשת בתוך קוד המעטפת עצמו (<code>sh.c</code>) שקורא ישירות לקריאת המערכת <code>chdir()</code>.\n    </p>\n  </div>\n\n  <h4 class=\"font-black text-slate-900 text-base pt-2\">הפניית קלט/פלט (Redirection) וצינורות (Pipes)</h4>\n  <p class=\"text-base\">\n    כל תהליך בלינוקס וב-xv6 נולד עם 3 ערוצי תקשורת פתוחים בטבלת מתארי הקבצים שלו (File Descriptors): <strong><code>0</code> לקלט רגיל (<code>stdin</code>)</strong>, <strong><code>1</code> לפלט רגיל (<code>stdout</code>)</strong>, ו-<strong><code>2</code> לפלט שגיאות (<code>stderr</code>)</strong>.\n  </p>\n  <p class=\"text-base\">\n    המעטפת מאפשרת לנו לחווט מחדש את הערוצים האלה בלי לשנות שורת קוד אחת בתוכנית הרצה! בעזרת <code>&gt;</code> נפנה את הפלט לקובץ בדריסה, בעזרת <code>&gt;&gt;</code> נוסיף לסוף קובץ קיים, בעזרת <code>&lt;</code> נקרא קלט מקובץ, ובעזרת <code>2&gt;&amp;1</code> נאחד את ערוץ השגיאות (2) לתוך ערוץ הפלט הרגיל (1). וכשנכתוב <code>cmd1 | cmd2</code> (צינור / Pipe), שני התהליכים <strong>רצים במקביל בזמן אמת</strong>: הפלט של הראשון זורם דרך חוצץ זיכרון בגרעין ישירות לקלט של השני, בלי לשמור שום קובץ זמני על הדיסק!\n  </p>\n\n  <div class=\"bg-rose-50 border-r-4 border-rose-500 p-3.5 rounded-xl shadow-sm\">\n    <div class=\"font-black text-rose-900 text-sm mb-1\">⚠️ מוקש נפוץ במבחן: צינור אינו סדרתי ואינו כותב לדיסק!</div>\n    <p class=\"text-xs text-rose-800 leading-relaxed\">\n      בשאלות מבחן מנסים לבלבל ולומר ש-<code>cmd1 | cmd2</code> מריץ קודם את <code>cmd1</code> עד הסוף, שומר קובץ זמני בדיסק, ורק אז מפעיל את <code>cmd2</code>. זו טעות מוחלטת! שתי הפקודות נוצרות ב-<code>fork()</code> ורצות במקביל (Streaming) על גבי חוצץ זיכרון מעגלי בגרעין.\n    </p>\n  </div>\n</div>\n",
+      "formalHtml": "\n<div class=\"space-y-4 text-slate-800 leading-relaxed\">\n  <h4 class=\"font-black text-slate-900 text-base\">1. טבלת פקודות הטרמינל ומימושן במערכת ההפעלה</h4>\n  <div class=\"grid grid-cols-1 gap-2 text-xs\">\n    <div class=\"bg-slate-50 border border-slate-200 rounded-xl p-3\">\n      <div class=\"font-bold text-slate-900 mb-1\">ניווט וחקירת מערכת הקבצים</div>\n      <div class=\"font-mono text-slate-700 space-y-1\" style=\"direction: ltr !important;\">\n        <div><strong>pwd</strong> : Print current working directory (inode path to /)</div>\n        <div><strong>ls [-l -a]</strong> : Read directory entries (dirent structs) and stat() metadata</div>\n        <div><strong>cd &lt;dir&gt;</strong> : Built-in shell command invoking chdir() syscall on shell PCB</div>\n      </div>\n    </div>\n    <div class=\"bg-slate-50 border border-slate-200 rounded-xl p-3\">\n      <div class=\"font-bold text-slate-900 mb-1\">ניהול קבצים, צפייה בתוכן וניהול תהליכים</div>\n      <div class=\"font-mono text-slate-700 space-y-1\" style=\"direction: ltr !important;\">\n        <div><strong>mkdir / touch / cp / mv / rm [-r]</strong> : Directory &amp; inode link/unlink operations</div>\n        <div><strong>cat / less / head / tail [-n]</strong> : Sequential &amp; buffered file stream readers</div>\n        <div><strong>ps / top / kill &lt;pid&gt; / man</strong> : Process table inspection &amp; signal dispatch</div>\n      </div>\n    </div>\n  </div>\n\n  <h4 class=\"font-black text-slate-900 text-base\">2. מתארי קבצים סטנדרטיים (Standard File Descriptors) והפניות (Redirection)</h4>\n  <div class=\"grid grid-cols-1 gap-2 text-xs\">\n    <div class=\"bg-white border border-slate-200 rounded-xl p-3\">\n      <ul class=\"space-y-1.5\">\n        <li><code>FD 0 (stdin)</code> — קלט סטנדרטי (מקלדת כברירת מחדל). הפניית קלט: <code>cmd &lt; input.txt</code> (סגירת 0 או שימוש ב-<code>dup2(fd, 0)</code>).</li>\n        <li><code>FD 1 (stdout)</code> — פלט סטנדרטי (מסך). הפניה בדריסה: <code>cmd &gt; out.txt</code> (פתיחה עם <code>O_WRONLY | O_CREAT | O_TRUNC</code> ו-<code>dup2(fd, 1)</code>). הפניה בהוספה: <code>cmd &gt;&gt; out.txt</code> (עם <code>O_APPEND</code>).</li>\n        <li><code>FD 2 (stderr)</code> — פלט שגיאות לא ממוכן. הפניה: <code>cmd 2&gt; err.log</code>. איחוד שגיאות לפלט רגיל: <code>cmd &gt; all.log 2&gt;&amp;1</code> (העתקת מתאר 1 לתא 2 באמצעות <code>dup2(1, 2)</code>).</li>\n      </ul>\n    </div>\n  </div>\n\n  <h4 class=\"font-black text-slate-900 text-base\">3. מימוש צינור (<code>cmd1 | cmd2</code>) ברמת קריאות המערכת (POSIX / xv6)</h4>\n  <p class=\"text-xs text-slate-700\">\n    קריאת המערכת <code>pipe(int p[2])</code> מקצה חוצץ מעגלי בזיכרון הגרעין (Bounded Buffer, בלינוקס 64KB, ב-xv6 <code>PIPESIZE = 512</code> בתים) ומחזירה שני מתארי קבצים: <code>p[0]</code> לקריאה בלבד ו-<code>p[1]</code> לכתיבה בלבד:\n  </p>\n  <pre class=\"bg-slate-900 text-slate-100 p-3 rounded-xl text-xs font-mono overflow-x-auto\" style=\"direction: ltr !important;\">int p[2];\npipe(p); // p[0] = read end, p[1] = write end\n\nif (fork() == 0) {\n    // Left child (cmd1): redirect stdout (1) -> pipe write end p[1]\n    close(1);\n    dup(p[1]);       // In xv6 dup() takes lowest free FD (1); in Linux dup2(p[1], 1)\n    close(p[0]);     // CRITICAL: close unused read end\n    close(p[1]);\n    exec(\"cmd1\", argv1);\n}\nif (fork() == 0) {\n    // Right child (cmd2): redirect stdin (0) -> pipe read end p[0]\n    close(0);\n    dup(p[0]);       // FD 0 now points to pipe read end\n    close(p[0]);\n    close(p[1]);     // CRITICAL: if p[1] stays open, cmd2 will NEVER get EOF!\n    exec(\"cmd2\", argv2);\n}\nclose(p[0]);\nclose(p[1]);\nwait(0);\nwait(0);</pre>\n\n  <h4 class=\"font-black text-slate-900 text-base\">4. ניתוח תרחיש מעבדה משולב: צינור מרובה שלבים והפרדת שגיאות</h4>\n  <pre class=\"bg-slate-900 text-emerald-300 p-3 rounded-xl text-xs font-mono overflow-x-auto\" style=\"direction: ltr !important;\">$ cat /etc/passwd | grep \"/bin/bash\" | cut -d: -f1 | sort &gt; users.txt 2&gt; errors.log</pre>\n  <ul class=\"list-disc pr-5 text-xs space-y-1 text-slate-700\">\n    <li><strong>4 תהליכים מקבילים</strong> נוצרים ע\"י ה-Shell ומחוברים ב-<strong>3 צינורות בזיכרון הגרעין</strong>.</li>\n    <li><code>cat /etc/passwd</code> קורא את קובץ המשתמשים ל-<code>stdout</code> $\\to$ <code>grep \"/bin/bash\"</code> מסנן שורות רלוונטיות $\\to$ <code>cut -d: -f1</code> מחלץ את העמודה הראשונה לפי מפריד <code>:</code> $\\to$ <code>sort</code> ממיין אלפביתית וכותב את הפלט ל-<code>users.txt</code>, בעוד שגיאות מנותבות ל-<code>errors.log</code>.</li>\n  </ul>\n</div>\n",
+      "summaryCheatSheetHtml": "\n<div class=\"space-y-2.5 text-xs text-slate-800\">\n  <div class=\"bg-blue-50 border border-blue-200 rounded-xl p-3\">\n    <div class=\"font-black text-blue-900 mb-1\">📌 חוקי ברזל למבחן — תת-פרק 10.2</div>\n    <ul class=\"list-disc pr-4 space-y-1 text-blue-950\">\n      <li><strong>מתארי ברירת מחדל:</strong> <code>0 = stdin</code>, <code>1 = stdout</code>, <code>2 = stderr</code>. הקריאה <code>dup(fd)</code> ב-xv6 משכפלת את המתאר לתא הפנוי הנמוך ביותר בטבלת <code>p-&gt;ofile</code>.</li>\n      <li><strong>חובת סגירת קצה הכתיבה בצינור:</strong> תהליך הקורא מצינור מקבל <code>EOF</code> (<code>read() == 0</code>) <strong>אך ורק כאשר כל מתארי הקבצים המצביעים לקצה הכתיבה <code>p[1]</code> נסגרו</strong> בכל התהליכים (כולל האב והקורא עצמו!).</li>\n      <li><strong>סנכרון חוצץ הצינור:</strong> אם החוצץ מלא — הכותב נחסם (<code>sleep(&amp;p-&gt;nwrite)</code>); אם החוצץ ריק ויש כותב פתוח — הקורא נחסם (<code>sleep(&amp;p-&gt;nread)</code>).</li>\n      <li><strong><code>&gt;</code> לעומת <code>&gt;&gt;</code>:</strong> <code>&gt;</code> מאפס את הקובץ הקיים (<code>O_TRUNC</code>); <code>&gt;&gt;</code> מוסיף לסוף הקובץ (<code>O_APPEND</code>).</li>\n    </ul>\n  </div>\n</div>\n",
+      "interactiveSim": {
+        "simId": "sim_10_2_terminal_pipe",
+        "title": "סימולטור 10.2: נווט עץ התיקיות, הטרמינל וחיווט מתארי הקבצים בצינור (Terminal & dup2 Pipe Lab)",
+        "background": "#ffffff",
+        "stepsCount": 6,
+        "description": "הריצו פקודות ניווט בעץ התיקיות (pwd, ls, cd, mkdir, cat) ובדקו את טבלת מתארי הקבצים (FD 0, 1, 2) בזמן אמת בעת ביצוע הפניות (>, 2>&1) וצינור (cmd1 | cmd2)."
+      },
+      "guidingQuestions": [
+        {
+          "id": "10.1.5",
+          "question": "צינורות (Pipes) והפניות (Redirection) – כיצד המעטפת (Shell) מחברת בין תהליכים ברמת קריאות המערכת?",
+          "shortAnswer": "המעטפת יוצרת חוצץ בגרעין באמצעות pipe(), משכפלת שני תהליכי בן באמצעות fork(), ומנתבת את ה-stdout (מתאר 1) של הראשון לקצה הכתיבה של הצינור ואת ה-stdin (מתאר 0) של השני לקצה הקריאה באמצעות dup/dup2. שני התהליכים רצים במקביל.",
+          "analogy": "מסוע ישיר במפעל המעביר חלקים מפועל החיתוך (cmd1) ישירות לפועל הצביעה (cmd2) בזמן אמת, ללא אחסון ביניים במחסן חיצוני.",
+          "deepAnalysis": "חוצץ הצינור מוגבל במקום (Bounded Buffer). כשהוא מתמלא הכותב נחסם, וכשהוא ריק הקורא נחסם. סגירת כל מצביעי קצה הכתיבה הכרחית כדי שהקורא יזהה EOF.",
+          "pitfall": "לחשוב ש-cmd1 מסתיים לחלוטין וכותב לדיסק לפני ש-cmd2 מתחיל לרוץ."
+        }
+      ],
+      "mcqs": [
+        {
+          "id": "10.1.8",
+          "question": "כיצד ממומש צינור (Pipe) בין שתי פקודות (cmd1 | cmd2) ברמת הגרעין ומערכת ההפעלה?",
+          "options": [
+            "cmd1 כותב קובץ זמני בדיסק הקשיח, מסתיים, ורק אז cmd2 מופעל וקורא את הקובץ מהדיסק.",
+            "cmd1 מעביר את הנתונים ישירות דרך כרטיס הרשת בלולאת המשוב המקומית (Loopback 127.0.0.1).",
+            "שני התהליכים רצים במקביל ומתקשרים דרך חוצץ זיכרון בגרעין, תוך שימוש בקריאת dup/dup2 לחיבור stdout ל-stdin.",
+            "cmd2 מעתיק ישירות את מרחב הכתובות של cmd1 ללא כל התערבות או חציצה של הגרעין."
+          ],
+          "correctIndex": 2,
+          "explanation": "המעטפת קוראת ל-pipe(), מייצרת שני תהליכים בעזרת fork(), ומשתמשת ב-dup/dup2 כדי לנתב את מתאר 1 של הראשון למתאר 0 של השני על גבי חוצץ מעגלי בזיכרון הגרעין."
+        }
+      ],
+      "readingTime": {
+        "hebrewWords": 563,
+        "technicalEnglishTerms": 222,
+        "totalWords": 785,
+        "codeLinesOrFormulas": 23,
+        "interactiveSimSteps": 6,
+        "readSeconds": 567,
+        "estimatedReadMinutes": 9,
+        "readingTimeBadge": "⏱️ זמן קריאה משוער: 9 דק' (785 מילים + סימולציה אינטראקטיבית)",
+        "formulaLatex": "\\text{ReadSeconds} = \\left\\lceil \\frac{\\text{HebrewWords}}{3.0} + \\frac{\\text{TechnicalEnglishTerms}}{1.8} + (\\text{CodeLinesOrFormulas} \\times 8) + (\\text{InteractiveSimSteps} \\times 12) \\right\\rceil"
+      },
+      "estimatedReadMinutes": 9,
+      "readingTimeBadge": "⏱️ זמן קריאה משוער: 9 דק' (785 מילים + סימולציה אינטראקטיבית)"
+    },
+    {
+      "id": "10.3",
+      "subchapterId": "10.3",
+      "title": "מערכת ההפעלה הלימודית xv6",
+      "subtitle": "מבנה קוד המקור של xv6 (MIT), תהליך האתחול, תמונות xv6.img ו-fs.img, טבלת ptable, מבנה struct proc והחלפת הקשר (swtch)",
+      "icon": "⚙️",
+      "xpReward": 140,
+      "sourceRefs": [
+        {
+          "title": "chapter_10.html — פרק 10.2 חלק 3 + שאלות 10.2.1, 10.2.4, 10.2.7, 10.3.1, 10.3.2, 10.3.4, 10.3.6, 10.3.7",
+          "url": "https://drive.google.com/file/d/1x1CmX2SS7qjTbuptMH2yAEV2YLEBcjD8/view?usp=drivesdk"
+        },
+        {
+          "title": "full_summary.html — תת-פרק 10.3: מערכת ההפעלה xv6",
+          "url": "https://drive.google.com/file/d/1GBHme9F9tbIDanUpaGMrK_VSjgDYPM2H/view?usp=drivesdk"
+        }
+      ],
+      "eyeLevelHtml": "\n<div class=\"space-y-4 text-slate-800 leading-relaxed\">\n  <p class=\"text-base\">\n    למה אנחנו לומדים בקורס על מערכת הפעלה בשם <strong>xv6</strong> במקום לפתוח ישירות את הקוד של לינוקס? כי גרעין לינוקס המודרני התנפח למפלצת של מעל 30 מיליון שורות קוד עם אלפי דרייברים ואופטימיזציות שמסתירים את העקרונות הבסיסיים. בשנות ה-70 מעבדות Bell פיתחו את <strong>Unix Version 6</strong> הקלאסית והאלגנטית, וב-2006 חוקרים מ-MIT כתבו אותה מחדש ב-ANSI C מודרנית ונקייה (כ-10,000 שורות קוד בלבד!) עבור מעבדי x86 ו-RISC-V — וקראו לה <strong>xv6</strong>.\n  </p>\n  <p class=\"text-base\">\n    חשוב להבין: xv6 אינה סימולציה ואינה צעצוע! היא מערכת הפעלה אמיתית לחלוטין שמתקמפלת לקוד מכונה, כוללת מתזמן תהליכים, זיכרון וירטואלי וטבלאות דפים, מערכת קבצים מבוססת i-nodes עם Journaling, ומנגנון פסיקות וקריאות מערכת. בממ\"נים שלנו היא רצה בתוך אמולטור החומרה <strong>QEMU</strong>, ויש בה חוסרים ובאגים מכוונים (כמו היעדר פקודת <code>ps</code> בממ\"ן 11/01) כדי שנלכלך את הידיים וננתח את הקרנל מבפנים.\n  </p>\n\n  <div class=\"bg-amber-50 border-r-4 border-amber-500 p-3.5 rounded-xl shadow-sm\">\n    <div class=\"font-black text-amber-900 text-sm mb-1\">💡 אינטואיציה מהירה: למה מתקמפלים עם <code>-nostdinc</code> ושתי תמונות כונן?</div>\n    <p class=\"text-xs text-amber-800 leading-relaxed\">\n      כשמקמפלים את xv6 על אובונטו, המהדר GCC מקבל דגלים כמו <code>-fno-builtin</code> ו-<code>-nostdinc</code> כדי לאסור עליו להשתמש בספריות של לינוקס המארחת — כי xv6 היא מערכת הפעלה עצמאית לגמרי! תוצאת הבנייה היא שני קובצי תמונת דיסק: <strong><code>xv6.img</code></strong> (שמכיל את ה-Bootloader ואת קוד הגרעין) ו-<strong><code>fs.img</code></strong> (שמכיל את מערכת הקבצים של מרחב המשתמש עם תוכניות כמו <code>_ls</code>, <code>_cat</code> ו-<code>_sh</code>).\n    </p>\n  </div>\n\n  <h4 class=\"font-black text-slate-900 text-base pt-2\">איך xv6 שומרת ומנהלת תהליכים? (<code>ptable</code> ו-<code>struct proc</code>)</h4>\n  <p class=\"text-base\">\n    במרחב הגרעין (בקובץ <code>proc.c</code>), המערכת מנהלת קלסר סודי אחד שנקרא <strong><code>ptable</code></strong>. הקלסר הזה מכיל מנעול ספין (<code>struct spinlock lock</code>) ומערך בגודל קבוע של 64 תאים (<code>struct proc proc[NPROC]</code>). כל תא במערך הוא ה-<strong>PCB (Process Control Block)</strong> של תהליך אחד, שמוגדר ב-<code>proc.h</code> כמבנה <strong><code>struct proc</code></strong>.\n  </p>\n  <p class=\"text-base\">\n    בכל רגע נתון, כל תא בטבלה נמצא באחד מ-6 מצבים (<code>enum procstate</code>): <strong><code>UNUSED</code></strong> (תא פנוי), <strong><code>EMBRYO</code></strong> (תהליך ברגעי לידתו ב-<code>fork</code>), <strong><code>SLEEPING</code></strong> (ממתין לקלט/פלט או אירוע), <strong><code>RUNNABLE</code></strong> (מוכן להרצה ומחכה שהמתזמן יבחר בו), <strong><code>RUNNING</code></strong> (רץ כרגע על המעבד), או <strong><code>ZOMBIE</code></strong> (תהליך שסיים ב-<code>exit()</code> ומחכה שאביו יקרא ל-<code>wait()</code> כדי לאסוף אותו).\n  </p>\n\n  <h4 class=\"font-black text-slate-900 text-base pt-2\">איך עובד מעבר הקשר (Context Switch) ב-xv6?</h4>\n  <p class=\"text-base\">\n    ב-xv6 תהליך משתמש א' לעולם לא קופץ ישירות לתהליך משתמש ב'! המעבר תמיד מתבצע בשני דילוגים דרך <strong>מחסנית המתזמן של המעבד (<code>scheduler</code>)</strong>: כאשר מגיעה פסיקת טיימר (כל 10ms), התהליך קורא ל-<code>yield()</code> $\\to$ נועל את <code>ptable.lock</code> $\\to$ משנה מצב ל-<code>RUNNABLE</code> $\\to$ וקורא ל-<code>swtch()</code> שמחליפה את מצביע המחסנית למתזמן של הליבה. המתזמן בוחר את התהליך הבא, מחליף את טבלת הדפים ב-<code>CR3</code> (<code>switchuvm</code>), וקורא שוב ל-<code>swtch()</code> אל התהליך החדש!\n  </p>\n\n  <div class=\"bg-rose-50 border-r-4 border-rose-500 p-3.5 rounded-xl shadow-sm\">\n    <div class=\"font-black text-rose-900 text-sm mb-1\">⚠️ מוקש נפוץ במבחן: ההבדל בין <code>tf</code> (Trapframe) לבין <code>context</code>!</div>\n    <p class=\"text-xs text-rose-800 leading-relaxed\">\n      סטודנטים רבים מבלבלים בין שני השדות ב-<code>struct proc</code>: השדה <strong><code>tf</code> (<code>struct trapframe*</code>)</strong> שומר את <strong>אוגרי מרחב המשתמש</strong> כשחוצים את הגבול מ-User Mode ל-Kernel Mode ב-Trap. לעומתו, השדה <strong><code>context</code> (<code>struct context*</code>)</strong> שומר רק <strong>5 אוגרי גרעין (Callee-saved: <code>edi, esi, ebx, ebp, eip</code>)</strong> בעת החלפת מחסניות פנימית בתוך הגרעין בפונקציה <code>swtch()</code>!\n    </p>\n  </div>\n</div>\n",
+      "formalHtml": "\n<div class=\"space-y-4 text-slate-800 leading-relaxed\">\n  <h4 class=\"font-black text-slate-900 text-base\">1. מבנה ה-PCB המלא ב-xv6 (<code>struct proc</code> בקובץ <code>proc.h</code>)</h4>\n  <pre class=\"bg-slate-900 text-slate-100 p-3.5 rounded-xl text-xs font-mono overflow-x-auto\" style=\"direction: ltr !important;\">enum procstate { UNUSED, EMBRYO, SLEEPING, RUNNABLE, RUNNING, ZOMBIE };\n\n// Saved registers for kernel context switches (swtch.S)\nstruct context {\n  uint edi;\n  uint esi;\n  uint ebx;\n  uint ebp;\n  uint eip;\n};\n\n// Per-process state (PCB in proc.h)\nstruct proc {\n  uint sz;                     // Size of process memory (bytes)\n  pde_t* pgdir;                // Page Directory pointer (loaded into CR3)\n  char *kstack;                // Bottom of kernel stack for this process\n  enum procstate state;        // Process state (UNUSED..ZOMBIE)\n  int pid;                     // Process ID (or ns_pid in container-aware xv6)\n  struct proc *parent;         // Parent process pointer\n  struct trapframe *tf;        // Trap frame for current syscall / interrupt\n  struct context *context;     // swtch() here to run process in kernel\n  void *chan;                  // If non-zero, sleeping on chan\n  int killed;                  // If non-zero, have been killed\n  struct file *ofile[NOFILE];  // Open files table (NOFILE = 16)\n  struct inode *cwd;           // Current working directory inode\n  char name[16];               // Process name (debugging / ps)\n};</pre>\n\n  <h4 class=\"font-black text-slate-900 text-base\">2. טבלת התהליכים <code>ptable</code> וכלל נעילת <code>ptable.lock</code> במעבר הקשר</h4>\n  <div class=\"bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs space-y-2\">\n    <div class=\"font-mono text-slate-900 bg-white p-2 rounded border border-slate-200\" style=\"direction: ltr !important;\">\n      struct { struct spinlock lock; struct proc proc[NPROC]; } ptable; // NPROC = 64\n    </div>\n    <p><strong>כלל הסנכרון הייחודי של <code>ptable.lock</code> ב-<code>swtch()</code>:</strong> ב-xv6 תהליך שמוותר על המעבד ב-<code>yield()</code> או <code>sleep()</code> רוכש את <code>ptable.lock</code> <strong>לפני</strong> הקריאה ל-<code>sched()</code> $\\to$ <code>swtch()</code>. המנעול נשאר נעול בזמן החלפת המחסניות ב-<code>swtch()</code> ומשוחרר אך ורק ע\"י הצד השני (לולאת ה-<code>scheduler()</code> או התהליך החדש ב-<code>forkret()</code>). הסיבה: מניעת מצב שבו ליבה אחרת ב-SMP תראה את התהליך כ-<code>RUNNABLE</code> ותריץ אותו בזמן שהליבה הראשונה עדיין משתמשת במחסנית הגרעין שלו (<code>kstack</code>)!</p>\n  </div>\n\n  <h4 class=\"font-black text-slate-900 text-base\">3. תהליך האתחול וניפוי שגיאות מרחוק (QEMU + GDB)</h4>\n  <div class=\"grid grid-cols-1 gap-2 text-xs\">\n    <div class=\"bg-white border border-slate-200 rounded-xl p-3\">\n      <div class=\"font-bold text-slate-900 mb-1\">שרשרת האתחול (Boot Sequence)</div>\n      <p class=\"text-slate-700\"><code>BIOS</code> $\\to$ סקטור האתחול <code>bootasm.S</code> (מעבר מ-Real Mode 16-bit ל-Protected Mode 32-bit) $\\to$ <code>bootmain.c</code> (טעינת תמונת ה-ELF של הגרעין מהדיסק לזיכרון) $\\to$ <code>entry.S</code> (הפעלת דפדוף ראשוני 4MB) $\\to$ <code>main.c</code> (אתחול <code>kinit</code>, <code>pinit</code>, <code>tvinit</code>, <code>binit</code>, <code>fileinit</code>, <code>ideinit</code>) $\\to$ <code>userinit()</code> (יצירת התהליך הראשון <code>initcode.S</code> שמבצע <code>exec(\"/init\")</code> עם <code>PID = 1</code>) $\\to$ <code>scheduler()</code>.</p>\n    </div>\n    <div class=\"bg-white border border-slate-200 rounded-xl p-3\">\n      <div class=\"font-bold text-slate-900 mb-1\">Remote Debugging עם GDB וטבלאות סמלים (Symbol Tables)</div>\n      <p class=\"text-slate-700\">הרצת <code>make qemu-gdb</code> מקפיאה את QEMU לפני ההוראה הראשונה ומאזינה בפורט <code>26000</code> (או <code>.gdbinit</code>). טעינת קובצי הסמלים (<code>symbol-file kernel</code>, <code>symbol-file _ls</code>) ממפה כתובות מכונה הקסדצימליות חזרה לשמות הפונקציות והשורות בקוד ה-C.</p>\n    </div>\n  </div>\n</div>\n",
+      "summaryCheatSheetHtml": "\n<div class=\"space-y-2.5 text-xs text-slate-800\">\n  <div class=\"bg-blue-50 border border-blue-200 rounded-xl p-3\">\n    <div class=\"font-black text-blue-900 mb-1\">📌 חוקי ברזל למבחן — תת-פרק 10.3</div>\n    <ul class=\"list-disc pr-4 space-y-1 text-blue-950\">\n      <li><strong>6 מצבי התהליך ב-xv6:</strong> <code>UNUSED</code> (פנוי), <code>EMBRYO</code> (בהקצאה), <code>SLEEPING</code> (ישן על <code>chan</code>), <code>RUNNABLE</code> (מוכן להרצה), <code>RUNNING</code> (רץ על ליבה), <code>ZOMBIE</code> (סיים ב-<code>exit</code> וממתין ל-<code>wait</code> של ההורה).</li>\n      <li><strong>מעבר הקשר דו-שלבי:</strong> תהליך A $\\xrightarrow{\\text{swtch}}$ מתזמן הליבה (<code>cpu-&gt;scheduler</code>) $\\xrightarrow{\\text{swtch}}$ תהליך B. לעולם אין מעבר ישיר מ-A ל-B.</li>\n      <li><strong><code>struct trapframe</code> מול <code>struct context</code>:</strong> <code>tf</code> שומר את כל אוגרי המשתמש בחציית Ring 3 $\\leftrightarrow$ Ring 0; <code>context</code> שומר רק 5 אוגרי Callee-saved בגרעין (<code>edi, esi, ebx, ebp, eip</code>) עבור <code>swtch()</code>.</li>\n      <li><strong>שתי תמונות הדיסק:</strong> <code>xv6.img</code> (Bootloader + Kernel) ו-<code>fs.img</code> (מערכת הקבצים ותוכניות המשתמש).</li>\n    </ul>\n  </div>\n</div>\n",
+      "interactiveSim": {
+        "simId": "sim_10_3_proc_states",
+        "title": "סימולטור 10.3: מכונת מצבי התהליך ב-xv6, מבנה ה-PCB ומחליף ההקשר (swtch & ptable.lock)",
+        "background": "#ffffff",
+        "stepsCount": 6,
+        "description": "העבירו תהליך בין כל 6 המצבים (UNUSED -> EMBRYO -> RUNNABLE -> RUNNING -> SLEEPING -> ZOMBIE -> UNUSED) וצפו כיצד שדות ה-struct proc (tf, context, kstack, pgdir, state) והמנעול ptable.lock מתעדכנים בכל שלב."
+      },
+      "guidingQuestions": [
+        {
+          "id": "10.2.1",
+          "question": "מבנה xv6 והצדקתה הפדגוגית – מדוע חוקרים ומלמדים מערכת הפעלה זו במקום גרעין לינוקס המודרני?",
+          "shortAnswer": "גרעין לינוקס מכיל מעל 30 מיליון שורות קוד, בעוד ש-xv6 (שפותחה ב-MIT) היא מימוש מחדש של Unix V6 ב-ANSI C בהיקף של כ-10,000 שורות קוד בלבד, המכיל את כל מנגנוני הליבה האמיתיים (Paging, תזמון, Spinlocks, מערכת קבצים עם Journaling וקריאות מערכת).",
+          "analogy": "ללמוד הנדסת מנועים על מנוע קארטינג חד-צילינדרי חשוף וברור במקום לפרק מנוע סילון של בואינג 787.",
+          "deepAnalysis": "xv6 מקומפלת לבינארי עצמאי (Freestanding) ורצה על QEMU או חומרת x86/RISC-V אמיתית עם תמיכה ב-SMP וחיבור מלא ל-GDB.",
+          "pitfall": "לחשוב ש-xv6 היא סימולטור תוכנתי — היא מערכת הפעלה אמיתית הרצה ב-Ring 0."
+        },
+        {
+          "id": "10.2.4",
+          "question": "טבלת התהליכים וה-PCB ב-xv6 – מדוע חובה להחזיק ב-ptable.lock בעת סריקת תהליכים?",
+          "shortAnswer": "במערכת מרובת ליבות (SMP), ליבות אחרות עלולות לשנות מצבי תהליכים, ליצור תהליכים ב-fork() או לפנות תהליכי ZOMBIE ב-wait() במקביל לסריקה. נעילת ptable.lock מבטיחה תמונת מצב אטומית ומונעת Race Conditions.",
+          "analogy": "נעילת שערי המחסן בזמן ספירת מלאי כדי שפועלים לא יוציאו ויכניסו ארגזים באמצע הספירה.",
+          "deepAnalysis": "המנעול מגן גם על שלמות מחסנית הגרעין (kstack) במהלך החלפת הקשר ב-swtch().",
+          "pitfall": "שכחה לשחרר את ptable.lock לפני יציאה מהפונקציה תגרום לקיפאון מיידי של כל המערכת (Deadlock)."
+        },
+        {
+          "id": "10.3.2",
+          "question": "מעבר הקשר (Context Switch) – כיצד פועלת הפונקציה swtch() ומדוע יש מעבר ביניים דרך המתזמן?",
+          "shortAnswer": "swtch() דוחפת את 5 אוגרי ה-Callee-saved למחסנית הגרעין הנוכחית, מחליפה את אוגר המחסנית %esp למחסנית היעד, ושולפת ממנה את האוגרים החדשים. המעבר עובר תמיד דרך מחסנית המתזמן של הליבה כדי לספק סביבת ריצה ניטרלית ובטוחה גם כשתהליך ישן או מת.",
+          "analogy": "טיסת קונקשן שעוברת דרך טרמינל מרכזי בשדה התעופה במקום להעביר נוסעים באוויר ממטוס למטוס.",
+          "deepAnalysis": "ב-swtch.S מבוצעות הוראות pushl לאוגרים %ebp, %ebx, %esi, %edi, החלפת %esp והוראת ret הקופצת ל-%eip השמור במחסנית החדשה.",
+          "pitfall": "בלבול בין trapframe (מעבר User-Kernel) לבין context (מעבר Kernel-Scheduler)."
+        }
+      ],
+      "mcqs": [
+        {
+          "id": "10.2.7",
+          "question": "באיזה מצב (State) נמצא תהליך ב-xv6 שסיים את ריצתו באמצעות exit(), אך תהליך האב שלו טרם קרא ל-wait()?",
+          "options": [
+            "UNUSED",
+            "SLEEPING",
+            "ZOMBIE",
+            "EMBRYO"
+          ],
+          "correctIndex": 2,
+          "explanation": "תהליך שסיים ב-exit() עובר למצב ZOMBIE: משאביו נסגרים, אך רשומת ה-PCB ומחסנית הגרעין נשמרות עד שהאב יקרא ל-wait() ויאסוף אותו (או ש-init יאמץ וינקה אותו)."
+        },
+        {
+          "id": "10.3.6",
+          "question": "מה שומרת ומשחזרת פונקציית האסמבלי swtch() ב-xv6?",
+          "options": [
+            "את כל אוגרי המעבד כולל EAX, ECX, EDX וטבלת הדפים CR3.",
+            "רק את אוגרי ה-Callee-saved (EBP, EBX, ESI, EDI, ESP) וכתובת החזרה EIP של קריאת הפונקציה בגרעין.",
+            "את תוכן זיכרון ה-Heap וה-Stack של מרחב המשתמש.",
+            "את טבלת הקבצים הפתוחים ומצביעי ה-Inodes של התהליך."
+          ],
+          "correctIndex": 1,
+          "explanation": "מאחר ש-swtch() נקראת כפונקציית C רגילה בגרעין, מוסכמת הקריאה ב-x86 (cdecl) מחייבת לשמור רק את אוגרי ה-Callee-saved ואת מצביע המחסנית."
+        },
+        {
+          "id": "10.3.7",
+          "question": "מה תפקידה של הפונקציה yield() ב-proc.c?",
+          "options": [
+            "חיסול מיידי של התהליך ושחרור כל דפי הזיכרון שלו.",
+            "רכישת המנעול ptable.lock, שינוי מצב התהליך הנוכחי ל-RUNNABLE, וקריאה ל-sched() כדי לוותר על המעבד.",
+            "הרדמת התהליך על גבי ערוץ סנכרון (Wait Channel) עד להגעת אות חיצוני.",
+            "החלפת תוכנית התהליך בקובץ בינארי חדש מהדיסק."
+          ],
+          "correctIndex": 1,
+          "explanation": "yield() מוותרת על המעבד בתום קוונטום הזמן של פסיקת השעון: רוכשת את ptable.lock, מעבירה את התהליך מ-RUNNING ל-RUNNABLE וקוראת ל-sched()."
+        }
+      ],
+      "readingTime": {
+        "hebrewWords": 523,
+        "technicalEnglishTerms": 216,
+        "totalWords": 739,
+        "codeLinesOrFormulas": 25,
+        "interactiveSimSteps": 6,
+        "readSeconds": 567,
+        "estimatedReadMinutes": 9,
+        "readingTimeBadge": "⏱️ זמן קריאה משוער: 9 דק' (739 מילים + סימולציה אינטראקטיבית)",
+        "formulaLatex": "\\text{ReadSeconds} = \\left\\lceil \\frac{\\text{HebrewWords}}{3.0} + \\frac{\\text{TechnicalEnglishTerms}}{1.8} + (\\text{CodeLinesOrFormulas} \\times 8) + (\\text{InteractiveSimSteps} \\times 12) \\right\\rceil"
+      },
+      "estimatedReadMinutes": 9,
+      "readingTimeBadge": "⏱️ זמן קריאה משוער: 9 דק' (739 מילים + סימולציה אינטראקטיבית)"
+    },
+    {
+      "id": "10.4",
+      "subchapterId": "10.4",
+      "title": "מבנה הגרעין וקריאות מערכת ב-xv6 (ממ\"ן 11 — הוספת קריאת מערכת ופקודת ps)",
+      "subtitle": "מנגנון ה-TRAP (int $T_SYSCALL), מסלול 6 הקבצים (user.h, usys.S, syscall.h, syscall.c, sysproc.c, proc.c), אימות ארגומנטים (argint/argptr) וסיגנלים/תהליכונים",
+      "icon": "🛠️",
+      "xpReward": 160,
+      "sourceRefs": [
+        {
+          "title": "chapter_10.html — פרק 10.2 חלקים 4–5 + סימולטור 10.2 + שאלות 10.2.2, 10.2.3, 10.2.5, 10.2.6, 10.2.8–10.2.10 + ממ\"ן 01",
+          "url": "https://drive.google.com/file/d/1x1CmX2SS7qjTbuptMH2yAEV2YLEBcjD8/view?usp=drivesdk"
+        },
+        {
+          "title": "full_summary.html — תת-פרק 10.4: מבנה הגרעין וקריאות מערכת (ממ\"ן 01 - פקודת ps)",
+          "url": "https://drive.google.com/file/d/1GBHme9F9tbIDanUpaGMrK_VSjgDYPM2H/view?usp=drivesdk"
+        },
+        {
+          "title": "Maman01.pdf + קובצי המקור ps.c, user.h, usys.S, syscall.h, syscall.c, sysproc.c, proc.c",
+          "url": "https://drive.google.com/file/d/1Kq3D8idRpTWoUGKrY2D4qbWUho4kPW_w/view?usp=drivesdk"
+        }
+      ],
+      "eyeLevelHtml": "\n<div class=\"space-y-4 text-slate-800 leading-relaxed\">\n  <p class=\"text-base\">\n    בממ\"ן 11 (ממ\"ן 01) אתם מתבקשים להוסיף ל-xv6 את הפקודה החסרה <strong><code>ps</code></strong> שמדפיסה את טבלת התהליכים הפעילים במערכת. הבעיה הקונספטואלית: התוכנית <code>ps.c</code> רצה במרחב המשתמש (User Space, Ring 3) — היא חיה בתוך מרחב כתובות וירטואלי פרטי ואין לה שום הרשאה לגשת לטבלת <code>ptable.proc</code> השמורה בזיכרון הגרעין (Kernel Space, Ring 0). אם היא תנסה לקרוא כתובת גרעין ישירות, חומרת ה-MMU תזרוק מיד Page Fault והתהליך יחוסל!\n  </p>\n  <p class=\"text-base\">\n    הפתרון הוא <strong>קריאת מערכת (System Call)</strong>: גשר רשמי ומאובטח שחוצה את הגבול בעזרת פסיקת תוכנה יזומה שנקראת <strong>TRAP</strong>. במטלה אנו יוצרים קריאת מערכת חדשה בשם <strong><code>cps1XX</code></strong> (כאשר <code>XX</code> הן שתי הספרות האחרונות של תעודת הזהות, למשל <code>cps190</code> עם מזהה <code>190</code>; האות <code>c</code> בשם <code>cps</code> מסמלת הדפסה ישירה ל-Console עם <code>cprintf</code> מתוך הגרעין!).\n  </p>\n\n  <h4 class=\"font-black text-slate-900 text-base pt-2\">מסלול 6 הקבצים המלא להוספת קריאת מערכת ב-xv6</h4>\n  <ol class=\"list-decimal pr-5 space-y-2 text-sm\">\n    <li><strong><code>user.h</code> (הצהרה למרחב המשתמש):</strong> מוסיפים את חתימת הפונקציה <code>int cps190(void);</code> כדי שהמהדר יכיר אותה בעת קימפול תוכנית המשתמש <code>ps.c</code>.</li>\n    <li><strong><code>usys.S</code> (גשר האסמבלי במרחב המשתמש):</strong> מוסיפים <code>SYSCALL(cps190)</code>. המקרו מייצר פונקציית אסמבלי קצרה שטוענת את מספר הקריאה לאוגר <code>%eax</code> ומבצעת את פקודת החומרה <code>int $T_SYSCALL</code> (פסיקה 64) שמעבירה את המעבד ל-Ring 0!</li>\n    <li><strong><code>syscall.h</code> (קבוע מספר הקריאה):</strong> מגדירים <code>#define SYS_cps190 190</code>. <em>(הערה לימודית: בממ\"ן 01 שבו נאסר לגעת ב-<code>syscall.h</code>, עוקפים זאת ע\"י כתיבת המספר <code>190</code> ישירות ב-<code>usys.S</code> ובאינדקס המערך ב-<code>syscall.c</code>, כדי להבין שקבועי ה-<code>#define</code> הם רק שמות נוחים למספרים באינדקס מערך המצביעים!).</em></li>\n    <li><strong><code>syscall.c</code> (נתב קריאות המערכת בגרעין):</strong> מוסיפים הצהרת <code>extern int sys_cps190(void);</code> וממפים במערך מצביעי הפונקציות <code>syscalls[]</code> את התא <code>[SYS_cps190] sys_cps190</code>. הפונקציה <code>syscall()</code> קוראת את המספר מ-<code>curproc-&gt;tf-&gt;eax</code>, מפעילה את הפונקציה מהמערך, וכותבת את ערך ההחזרה חזרה ל-<code>curproc-&gt;tf-&gt;eax</code>.</li>\n    <li><strong><code>sysproc.c</code> (מעטפת הגרעין ושליפת ארגומנטים):</strong> כותבים את <code>sys_cps190(void)</code> שקוראת למימוש האמיתי ב-<code>proc.c</code>. כאשר קריאת מערכת מקבלת ארגומנטים מהמשתמש (למשל ב-<code>get_procs(int max, struct uproc *table)</code> או <code>kill(int pid)</code>), שולפים אותם ממחסנית המשתמש בעזרת <strong><code>argint</code></strong>, <strong><code>argptr</code></strong> ו-<strong><code>argstr</code></strong> שמאמתות שהמצביע אינו חורג מ-<code>curproc-&gt;sz</code>!</li>\n    <li><strong><code>proc.c</code> (+ הצהרה ב-<code>defs.h</code>, תוכנית <code>ps.c</code> ו-<code>Makefile</code>):</strong> נועלים את <code>acquire(&amp;ptable.lock)</code>, מדפיסים כותרת מדויקת עם <code>cprintf</code>, סורקים את כל 64 התאים ב-<code>ptable.proc</code>, מדלגים על <code>UNUSED</code>, מדפיסים <code>RUNNING</code> או <code>SLEEPING</code>, מזהים את תהליך <code>init</code> (מדפיסים עבורו <code>PPID = 0</code>), ומשחררים את <code>release(&amp;ptable.lock)</code>. לבסוף מוסיפים את <code>_ps</code> ל-<code>UPROGS</code> ב-<code>Makefile</code>!</li>\n  </ol>\n\n  <div class=\"bg-amber-50 border-r-4 border-amber-500 p-3.5 rounded-xl shadow-sm\">\n    <div class=\"font-black text-amber-900 text-sm mb-1\">💡 אינטואיציה מהירה: מונוליתי מול מיקרו-קרנל, סיגנלים ומודלי תהליכונים (החלק העיוני בממ\"ן 11)</div>\n    <p class=\"text-xs text-amber-800 leading-relaxed\">\n      בחלק העיוני של הממ\"ן נשאלים 3 נושאי ליבה שמופיעים גם בבחינות: (1) ב<strong>מיקרו-קרנל</strong> מספר קריאות המערכת וה-TRAPs גדול משמעותית מאשר בקרנל מונוליתי (כמו לינוקס ו-xv6), כי מערכת הקבצים והדרייברים רצים כתהליכי משתמש נפרדים וכל בקשה ביניהם דורשת IPC דרך הקרנל! (2) ב<strong>מודל תהליכונים M:1</strong> (User-Level Threads) הקרנל לא מכיר את התהליכונים ולכן חסימת תהליכון אחד בקריאת מערכת חוסמת את כל התהליך ואין ניצול של מספר ליבות; ב<strong>מודל 1:1</strong> ו-<strong>M:M</strong> ניתן לנצל מספר ליבות במקביל!\n    </p>\n  </div>\n\n  <div class=\"bg-rose-50 border-r-4 border-rose-500 p-3.5 rounded-xl shadow-sm\">\n    <div class=\"font-black text-rose-900 text-sm mb-1\">⚠️ מוקש נפוץ במבחן: היפוך סדר השורות בפתרון פיטרסון (Instruction Reordering)</div>\n    <p class=\"text-xs text-rose-800 leading-relaxed\">\n      בפתרון פיטרסון לשני תהליכים, חובה לבצע קודם <code>interested[process] = TRUE;</code> ורק אחר כך <code>turn = process;</code>. אם מהדר או מעבד מודרני הופכים את הסדר (קודם <code>turn = process</code> ואז <code>interested[process] = TRUE</code>), שני התהליכים עלולים להיכנס יחד לקטע הקריטי ולהפר מניעה הדדית!\n    </p>\n  </div>\n</div>\n",
+      "formalHtml": "\n<div class=\"space-y-4 text-slate-800 leading-relaxed\">\n  <h4 class=\"font-black text-slate-900 text-base\">1. הקוד המלא של 6 הקבצים (+ <code>defs.h</code> ו-<code>ps.c</code>) ב-xv6</h4>\n  <pre class=\"bg-slate-900 text-slate-100 p-3.5 rounded-xl text-xs font-mono overflow-x-auto\" style=\"direction: ltr !important;\">/* 1. user.h — הצהרה למרחב המשתמש */\nint cps190(void);\n\n/* 2. usys.S — מקרו האסמבלי שמחולל TRAP (int $64) */\n#define SYSCALL(name) \\\n  .globl name; \\\n  name: \\\n    movl $SYS_ ## name, %eax; \\\n    int $T_SYSCALL; \\\n    ret\nSYSCALL(cps190)\n\n/* 3. syscall.h — הגדרת קבוע מספר הקריאה */\n#define SYS_cps190 190\n\n/* 4. syscall.c — ניתוב הקריאה במערך מצביעי הפונקציות */\nextern int sys_cps190(void);\nstatic int (*syscalls[])(void) = {\n  // ...\n  [SYS_cps190] sys_cps190,\n};\n\nvoid syscall(void) {\n  int num;\n  struct proc *curproc = myproc();\n  num = curproc->tf->eax;\n  if(num > 0 && num < NELEM(syscalls) && syscalls[num]) {\n    curproc->tf->eax = syscalls[num]();\n  } else {\n    cprintf(\"%d %s: unknown sys call %d\\n\", curproc->pid, curproc->name, num);\n    curproc->tf->eax = -1;\n  }\n}\n\n/* 5. sysproc.c — פונקציית המעטפת בגרעין */\nint sys_cps190(void) {\n  return cps190();\n}\n\n/* 6. proc.c — סריקת ptable.proc תחת נעילת ptable.lock (גרסת ממ\"ן 01) */\nint cps190(void) {\n  struct proc *p;\n  cprintf(\"name \\t pid \\t state \\t \\t ppid \\t size \\n\");\n  acquire(&ptable.lock);\n  for(p = ptable.proc; p < &ptable.proc[NPROC]; p++){\n    if(p->state == UNUSED)\n      continue;\n    char *state = (p->state == RUNNING) ? \"RUNNING\" : \"SLEEPING\";\n    int ppid = (p->pid == 1 || p->parent == 0) ? 0 : p->parent->pid;\n    cprintf(\"%s \\t %d \\t %s \\t \\t %d \\t %d \\n\",\n            p->name, p->pid, state, ppid, p->sz);\n  }\n  release(&ptable.lock);\n  return 0;\n}</pre>\n\n  <h4 class=\"font-black text-slate-900 text-base\">2. שליפת ארגומנטים ואימות מצביעים במחסנית המשתמש (<code>argint</code>, <code>argptr</code>, <code>argstr</code>)</h4>\n  <div class=\"bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs space-y-2\">\n    <p>לפי מוסכמת הקריאה ב-x86 (<code>cdecl</code>), אוגר המחסנית השמור ב-<code>myproc()-&gt;tf-&gt;esp</code> מצביע על כתובת החזרה של הפונקציה ב-User Space, והארגומנט ה-$n$ נמצא בכתובת:</p>\n    <div class=\"formula-box bg-white border border-slate-200 rounded-lg p-2 font-mono text-center text-slate-900\" style=\"direction: ltr !important;\">\n      $$\\text{ArgAddress}(n) = \\text{myproc}()\\to\\text{tf}\\to\\text{esp} + 4 + 4n \\quad (n = 0, 1, 2, \\dots)$$\n    </div>\n    <p>הפונקציה <code>argptr(int n, char **pp, int size)</code> שולפת את הכתובת $i$ באמצעות <code>argint(n, &amp;i)</code> ומאמתת תקינות גבולות קפדנית מול גודל זיכרון התהליך <code>curproc-&gt;sz</code> כדי למנוע מתוכנית משתמש זדונית להעביר כתובת במרחב הגרעין (כגון <code>0x80100000</code>):</p>\n    <div class=\"formula-box bg-white border border-slate-200 rounded-lg p-2 font-mono text-center text-slate-900\" style=\"direction: ltr !important;\">\n      $$\\text{ValidPointer}(i, \\text{size}) \\iff (\\text{size} \\ge 0) \\land (\\text{uint})i < \\text{curproc}\\to\\text{sz} \\land (\\text{uint})i + \\text{size} \\le \\text{curproc}\\to\\text{sz}$$\n    </div>\n  </div>\n\n  <h4 class=\"font-black text-slate-900 text-base\">3. מימוש סמפור בינארי בין תהליכונים באמצעות סיגנל סינכרוני (<code>sigwait</code> — ממ\"ן 11)</h4>\n  <pre class=\"bg-slate-900 text-slate-100 p-3.5 rounded-xl text-xs font-mono overflow-x-auto\" style=\"direction: ltr !important;\">#include &lt;signal.h&gt;\n#include &lt;unistd.h&gt;\n\nsigset_t sem_sigset; // Global signal set for synchronous waiting\n\nvoid sem_init(int status) {\n  sigemptyset(&amp;sem_sigset);\n  sigaddset(&amp;sem_sigset, SIGUSR1);\n  // Block SIGUSR1 across the process (inherited by all created threads / תהליכונים)\n  sigprocmask(SIG_BLOCK, &amp;sem_sigset, NULL);\n  if (status == 1) {\n    kill(getpid(), SIGUSR1); // Mark binary semaphore as initially available (open)\n  }\n}\n\nvoid sem_down(void) {\n  int sig;\n  sigwait(&amp;sem_sigset, &amp;sig); // Atomically waits for &amp; consumes pending SIGUSR1\n}\n\nvoid sem_up(void) {\n  kill(getpid(), SIGUSR1);    // Sends SIGUSR1 to the process; wakes one waiting thread\n}</pre>\n</div>\n",
+      "summaryCheatSheetHtml": "\n<div class=\"space-y-2.5 text-xs text-slate-800\">\n  <div class=\"bg-blue-50 border border-blue-200 rounded-xl p-3\">\n    <div class=\"font-black text-blue-900 mb-1\">📌 חוקי ברזל למבחן — תת-פרק 10.4 (ממ\"ן 11 / 01)</div>\n    <ul class=\"list-disc pr-4 space-y-1 text-blue-950\">\n      <li><strong>שרשרת 6 הקבצים ב-Syscall:</strong> <code>user.h</code> (הצהרה) $\\to$ <code>usys.S</code> (<code>movl $SYS_x, %eax; int $T_SYSCALL</code>) $\\to$ <code>syscall.h</code> (קבוע <code>SYS_x</code>) $\\to$ <code>syscall.c</code> (טבלת <code>syscalls[]</code>) $\\to$ <code>sysproc.c</code> (מעטפת + <code>argint/argptr</code>) $\\to$ <code>proc.c</code> (לוגיקה תחת <code>ptable.lock</code>).</li>\n      <li><strong>למה חובה TRAP ולא קריאת פונקציה רגילה (`call`)?</strong> קריאת פונקציה רגילה אינה משנה את רמת ההרשאה במעבד (נשארת ב-Ring 3), אינה מחליפה למחסנית הגרעין (<code>kstack</code>), ואינה כופה כניסה דרך שער מבוקר ב-IDT.</li>\n      <li><strong>חובת שימוש ב-<code>argptr</code>:</strong> קריאה/כתיבה ישירה למצביע שהועבר מהמשתמש ללא בדיקת $\\text{addr} + \\text{size} \\le \\text{proc}\\to\\text{sz}$ מאפשרת לתהליך משתמש לדרוס את זיכרון הגרעין (Ring 0).</li>\n      <li><strong>תהליכונים (Threads) במודלים <code>M:1</code>, <code>1:1</code>, <code>M:M</code>:</strong> במודל <code>M:1</code> חסימת תהליכון אחד בקריאת מערכת חוסמת את כל התהליך ואין מקביליות על מספר ליבות; במודלים <code>1:1</code> ו-<code>M:M</code> תהליכונים שונים של אותו תהליך רצים במקביל על ליבות שונות.</li>\n    </ul>\n  </div>\n</div>\n",
+      "interactiveSim": {
+        "simId": "sim_10_4_syscall_diver",
+        "title": "סימולטור 10.4: צוללן קריאות המערכת ב-6 קבצים ובודק גבולות הזיכרון (Syscall Diver & argptr Guard)",
+        "background": "#ffffff",
+        "stepsCount": 6,
+        "description": "עקבו צעד-אחר-צעד אחר מסלול הקריאה מ-ps.c דרך usys.S, trapasm.S, syscall.c, sysproc.c ו-proc.c, ובחנו כיצד argptr חוסמת הזרקת מצביעים לזיכרון הגרעין."
+      },
+      "guidingQuestions": [
+        {
+          "id": "10.2.2",
+          "question": "מנגנון ה-TRAP – כיצד מתבצע המעבר המאובטח ממרחב המשתמש (User Space) למרחב הגרעין (Kernel Space)?",
+          "shortAnswer": "תוכנית המשתמש מציבה את מספר קריאת המערכת ב-%eax ומבצעת int $T_SYSCALL (פסיקה 64). החומרה עוברת מ-Ring 3 ל-Ring 0 לפי שער ה-IDT, מחליפה למחסנית הגרעין של התהליך, שומרת את אוגרי המשתמש ב-trapframe וקופצת ל-trap() -> syscall().",
+          "analogy": "אזרח הניגש לאשנב משוריין במשרד הפנים במקום לפרוץ למשרדי ההנהלה הפנימיים.",
+          "deepAnalysis": "בסיום הקריאה, ערך ההחזרה נכתב ל-curproc->tf->eax והוראת iret משחזרת את אוגרי המשתמש ומורידה חזרה את רמת ההרשאה ל-Ring 3.",
+          "pitfall": "לחשוב שקריאת מערכת היא קריאת פונקציה רגילה (call) ללא מעורבות חומרה והחלפת מחסנית."
+        },
+        {
+          "id": "10.2.3",
+          "question": "מסלול הוספת קריאת מערכת חדשה (System Call) – אילו קבצים יש לעדכן ב-xv6 ומה תפקיד כל אחד?",
+          "shortAnswer": "6 קובצי ליבה: user.h (הצהרה למשתמש), usys.S (מקרו SYSCALL באסמבלי), syscall.h (קבוע מספרי), syscall.c (טבלת מצביעי הפונקציות syscalls[]), sysproc.c (פונקציית מעטפת ושליפת ארגומנטים), ו-proc.c (+ defs.h) למימוש הלוגיקה.",
+          "analogy": "הוספת מנה חדשה למסעדה: עדכון תפריט הלקוח (user.h), קוד הזמנה למלצר (usys.S/syscall.h), ניתוב במחשב המטבח (syscall.c) והכנת המנה ע\"י השף (sysproc.c/proc.c).",
+          "deepAnalysis": "שכחה של usys.S תגרום לשגיאת Linker (undefined reference) בעת הידור תוכנית המשתמש, ושכחה של הוספת _ps ל-UPROGS ב-Makefile תמנע את הכללת התוכנית ב-fs.img.",
+          "pitfall": "שימוש ב-printf של מרחב המשתמש בתוך proc.c במקום ב-cprintf של הגרעין."
+        },
+        {
+          "id": "10.2.5",
+          "question": "העברת ארגומנטים ובדיקת זיכרון – כיצד הגרעין קורא פרמטרים מתוכנית משתמש בבטחה (argint, argptr)?",
+          "shortAnswer": "הגרעין שולף ארגומנטים ממחסנית המשתמש דרך tf->esp + 4 + 4*n באמצעות argint(), ומאמת כל מצביע באמצעות argptr() שמוודאת שהטווח [addr, addr+size) נמצא כולו מתחת ל-curproc->sz.",
+          "analogy": "שיקוף ביטחוני בכניסה למתקן מסווג שבודק שכל חבילה שייכת למבקר ואינה מכילה כתובת אסורה בתוך המתקן.",
+          "deepAnalysis": "ללא בדיקת argptr, תוכנית משתמש הייתה יכולה להעביר כתובת גרעין כגון 0x80100000 לקריאת read() ולדרוס את קוד הגרעין הפעיל.",
+          "pitfall": "ביצוע Dereference ישיר למצביע שהגיע מהמשתמש ללא העברתו ב-argptr או argstr."
+        }
+      ],
+      "mcqs": [
+        {
+          "id": "10.2.6",
+          "question": "מה תפקידו המדויק של הקובץ usys.S במערכת xv6?",
+          "options": [
+            "אתחול מנהלי ההתקנים של המקלדת והמסך במהלך עליית המחשב.",
+            "יצירת פונקציות המעטפת (Stubs) באסמבלי בצד המשתמש, הטוענות את מספר הקריאה ל-EAX ומבצעות את פקודת ה-Trap.",
+            "הגדרת טבלת הפסיקות (IDT) של המעבד במרחב הכתובות של הגרעין.",
+            "ניהול הקצאת דפי זיכרון ופינוי עמודים לדיסק ההחלפה (Swap)."
+          ],
+          "correctIndex": 1,
+          "explanation": "usys.S מייצר בעזרת המקרו SYSCALL(name) את ה-Stub באסמבלי שטוען את SYS_name לאוגר %eax ומפעיל את int $T_SYSCALL."
+        },
+        {
+          "id": "10.2.8",
+          "question": "מדוע אסור לפונקציית גרעין ב-xv6 לקרוא ישירות מכתובת שקיבלה כפרמטר מהמשתמש ללא שימוש ב-argptr()?",
+          "options": [
+            "כי ב-xv6 זיכרון המשתמש מוצפן ברמת החומרה ודורש מפתח פענוח מיוחד.",
+            "כי פונקציות גרעין רצות ב-Ring 3 ולכן אין להן הרשאת קריאה מזיכרון המשתמש.",
+            "כדי למנוע מתוכנית משתמש זדונית או פגומה להעביר כתובת השייכת לגרעין או כתובת מחוץ לגבולות התהליך, מה שיוביל לקריסת המערכת או פריצת אבטחה.",
+            "כדי לאפשר לחומרה להמיר את הכתובת מ-Big Endian ל-Little Endian."
+          ],
+          "correctIndex": 2,
+          "explanation": "argptr() מוודאת שהכתובת והגודל המבוקשים נמצאים כולם בתוך גבולות הזיכרון החוקי של התהליך (curproc->sz)."
+        },
+        {
+          "id": "10.2.9",
+          "question": "איזה קובץ ב-xv6 מכיל את מערך מצביעי הפונקציות syscalls[] הממפה מספרי קריאות לפונקציות המימוש בגרעין?",
+          "options": [
+            "user.h",
+            "main.c",
+            "syscall.c",
+            "bootmain.c"
+          ],
+          "correctIndex": 2,
+          "explanation": "הקובץ syscall.c מכיל את מערך מצביעי הפונקציות static int (*syscalls[])(void) ואת הפונקציה syscall() המנתבת את הקריאה."
+        },
+        {
+          "id": "10.2.10",
+          "question": "מה תפקידו של ה-Trapframe ב-xv6?",
+          "options": [
+            "שמירת היסטוריית פקודות הטרמינל שהמשתמש הקליד בעבר.",
+            "שמירת מצב כל אוגרי החומרה של המעבד במחסנית הגרעין בעת המעבר ממרחב משתמש למרחב גרעין, כדי לאפשר חזרה מדויקת בסיום ה-Trap.",
+            "ניהול רשימת התקני הקלט/פלט המחוברים ללוח האם.",
+            "שמירת קובצי המערכת במקרה של ניתוק פתאומי מזרם החשמל."
+          ],
+          "correctIndex": 1,
+          "explanation": "מבנה struct trapframe שומר את כל אוגרי המעבד של מרחב המשתמש על גבי מחסנית הגרעין בעת כניסה ל-Trap, ומשוחזר ע\"י trapret/iret."
+        }
+      ],
+      "readingTime": {
+        "hebrewWords": 529,
+        "technicalEnglishTerms": 231,
+        "totalWords": 760,
+        "codeLinesOrFormulas": 68,
+        "interactiveSimSteps": 6,
+        "readSeconds": 921,
+        "estimatedReadMinutes": 15,
+        "readingTimeBadge": "⏱️ זמן קריאה משוער: 15 דק' (760 מילים + סימולציה אינטראקטיבית)",
+        "formulaLatex": "\\text{ReadSeconds} = \\left\\lceil \\frac{\\text{HebrewWords}}{3.0} + \\frac{\\text{TechnicalEnglishTerms}}{1.8} + (\\text{CodeLinesOrFormulas} \\times 8) + (\\text{InteractiveSimSteps} \\times 12) \\right\\rceil"
+      },
+      "estimatedReadMinutes": 15,
+      "readingTimeBadge": "⏱️ זמן קריאה משוער: 15 דק' (760 מילים + סימולציה אינטראקטיבית)"
+    },
+    {
+      "id": "10.5",
+      "subchapterId": "10.5",
+      "title": "קונטיינרים ווירטואליזציה ב-xv6 (ממ\"ן 12 — עולם הבועות ו-PID Namespaces)",
+      "subtitle": "בידוד תהליכים עם PID Namespace, זהות כפולה (PID מול EXTPID), מבנה nsproxy, קשרי הורה-ילד ב-pouch start, מתזמן עדיפויות (Aging) וזיכרון וירטואלי בממ\"ן 12",
+      "icon": "🫧",
+      "xpReward": 170,
+      "sourceRefs": [
+        {
+          "title": "chapter_10.html — פרק 10.3 חלקים 6–7 + סימולטור 10.3 + שאלות 10.3.3, 10.3.5, 10.3.8–10.3.10 + ממ\"ן 02",
+          "url": "https://drive.google.com/file/d/1x1CmX2SS7qjTbuptMH2yAEV2YLEBcjD8/view?usp=drivesdk"
+        },
+        {
+          "title": "full_summary.html — תת-פרק 10.5: קונטיינרים ווירטואליזציה (ממ\"ן 02 - עולם הבועות)",
+          "url": "https://drive.google.com/file/d/1GBHme9F9tbIDanUpaGMrK_VSjgDYPM2H/view?usp=drivesdk"
+        },
+        {
+          "title": "maman02.txt + ex02_answers.md + proc.c + דוח מחקר קונטיינרים וזיכרון וירטואלי ב-xv6",
+          "url": "https://drive.google.com/file/d/1Iow7kDMbVpoAD1qoj0OSMl_YZagbK3AW/view?usp=drivesdk"
+        }
+      ],
+      "eyeLevelHtml": "\n<div class=\"space-y-4 text-slate-800 leading-relaxed\">\n  <p class=\"text-base\">\n    הסוד הגדול של עולם הקונטיינרים הוא שברמת הגרעין (Kernel) <strong>אין דבר כזה \"אובייקט קונטיינר\"</strong>! כשמריצים קונטיינר, מערכת ההפעלה יוצרת תהליך רגיל לחלוטין (באמצעות <code>clone()</code> או <code>unshare()</code> עם דגלים כמו <code>CLONE_NEWPID</code> או <code>PID_NS</code>), אבל עוטפת אותו ב<strong>\"בועה\" של מרחבי שמות (Namespaces)</strong> שמייצרת אשליה כאילו הוא רץ לבדו על מחשב פרטי משלו.\n  </p>\n\n  <h4 class=\"font-black text-slate-900 text-base pt-1\">מהעולם השטוח לעולם הבועות: <code>PID</code> מול <code>EXTPID</code></h4>\n  <p class=\"text-base\">\n    בממ\"ן 11 (ממ\"ן 01) המערכת הייתה \"שטוחה\": חדר אחד גדול שבו לכל תהליך יש <code>PID</code> אחד ויחיד שכולם רואים. בממ\"ן 12 (ממ\"ן 02) הוסיפו ל-xv6 תמיכה בקונטיינרים בעזרת כלי שנקרא <strong><code>pouch</code></strong> ומימוש של <strong><code>PID Namespace</code></strong>.\n  </p>\n  <p class=\"text-base\">\n    כאשר אנחנו מריצים <code>$ pouch start c1</code>, תהליך ה-<code>pouch</code> (נניח שמספרו במארח הוא <code>7</code>) מבקש מהגרעין ליצור בועת <code>PID Namespace</code> חדשה ולהפעיל בתוכה מעטפת <code>sh</code>. המעטפת מתעוררת בתוך הבועה, מסתכלת סביבה, רואה שהיא התהליך הראשון בבועה — ולכן בטוחה ש<strong>ה-<code>PID</code> הפנימי שלה הוא <code>1</code></strong>! אבל הגרעין המארח שומר גם את האמת האובייקטיבית: מחוץ לבועה, היא התהליך ה-<code>8</code> במערכת (<strong><code>EXTPID = 8</code></strong>).\n  </p>\n\n  <div class=\"bg-amber-50 border-r-4 border-amber-500 p-3.5 rounded-xl shadow-sm\">\n    <div class=\"font-black text-amber-900 text-sm mb-1\">💡 אינטואיציה מהירה: מיהו האבא (<code>PPID</code>) של תהליך מספר 1 בתוך הקונטיינר?</div>\n    <p class=\"text-xs text-amber-800 leading-relaxed\">\n      המעטפת <code>sh</code> בתוך קונטיינר <code>c1</code> מחזיקה בזהות כפולה: <code>PID = 1</code> (בתוך הבועה) ו-<code>EXTPID = 8</code> (בעולם החיצוני). מי יצר אותה? תהליך ה-<code>pouch</code> החיצוני שמספרו <code>7</code>! לכן הגרעין לא משקר לגבי ההיסטוריה המשפחתית: ה-<code>sh</code> של הקונטיינר מדווח <strong><code>PPID = 7</code></strong>!\n    </p>\n  </div>\n\n  <div class=\"bg-rose-50 border-r-4 border-rose-500 p-3.5 rounded-xl shadow-sm\">\n    <div class=\"font-black text-rose-900 text-sm mb-1\">⚠️ מוקש נפוץ במבחן ובממ\"ן 12: הבאג הלוגי של <code>if (p-&gt;pid == 1)</code>!</div>\n    <p class=\"text-xs text-rose-800 leading-relaxed\">\n      בממ\"ן 11 בדקנו <code>if (p-&gt;pid == 1) ppid = 0;</code> כדי להדפיס 0 עבור <code>init</code>. בעולם של קונטיינרים, <strong>לכל קונטיינר יש תהליך שה-<code>ns_pid</code> הפנימי שלו הוא 1!</strong> אם תבדקו את ה-PID הפנימי, תדפיסו בטעות שגם ל-<code>sh</code> של הקונטיינר אין אבא (<code>ppid = 0</code> במקום <code>7</code>) ותיכשלו בבדיקות! הזיהוי הנכון של <code>init</code> המקורי של המחשב כולו הוא אך ורק לפי <strong><code>extpid == 1</code></strong> (או בדיקה האם <code>p-&gt;parent == 0</code>)!\n    </p>\n  </div>\n\n  <h4 class=\"font-black text-slate-900 text-base pt-2\">השלמות ליבה מממ\"ן 12 ומפרק 10.3: תזמון עדיפויות (Aging) וזיכרון וירטואלי (NRU, Working Set ודפדוף)</h4>\n  <ul class=\"list-disc pr-5 space-y-1.5 text-sm\">\n    <li><strong>Network Namespace:</strong> מאפשר לכל קונטיינר להחזיק כרטיס רשת וירטואלי עצמאי (<code>veth</code>) וכתובת IP פרטית (כגון <code>172.17.0.2</code>), כך ששני קונטיינרים יכולים להאזין לפורט <code>8080</code> במקביל ללא התנגשות.</li>\n    <li><strong>מתזמן עדיפויות ומניעת הרעבה (Aging) ו-CFS בלינוקס:</strong> במתזמן עדיפויות קשיח, תהליכים בעדיפות נמוכה עלולים לסבול מ<strong>הרעבה (Starvation)</strong>. הפתרון הוא <strong>הזדקנות (Aging)</strong> — העלאת הציון של תהליך שממתין במצב <code>RUNNABLE</code> בכל טיק שעון. בלינוקס המודרנית משתמשים במתזמן <strong>CFS (Completely Fair Scheduler)</strong> שמנהל עץ אדום-שחור ממוין לפי <code>vruntime</code> ובוחר ב-$O(1)$ את התהליך השמאלי ביותר (ולכן מעניק עדיפות טבעית לתהליכי I/O-Bound שישנו זמן רב!).</li>\n    <li><strong>החלפת דפים (NRU), קבוצת העבודה (Working Set) ו-Aliasing בטבלת הדפים:</strong> בחלק העיוני של ממ\"ן 12 מנתחים את אלגוריתם <strong>NRU</strong> (שמעדיף לפנות דפים עם סיבית <code>Modified M=0</code> כדי לחסוך כתיבת I/O יקרה לדיסק; החומרה MMU מדליקה את <code>R</code> ו-<code>M</code>, ומערכת ההפעלה מכבה אותם), את מודל <strong>Working Set</strong> $W(t,\\tau)$ של פיטר דנינג למניעת <strong>Thrashing</strong>, ואת תרגום הכתובות בדפים של <code>1024B</code> ו-<code>4MB</code> (22 סיביות Offset ו-10 סיביות VPN) כולל זיהוי <strong>Aliasing</strong> (שני דפים וירטואליים המצביעים לאותה מסגרת פיזית)!</li>\n  </ul>\n</div>\n",
+      "formalHtml": "\n<div class=\"space-y-4 text-slate-800 leading-relaxed\">\n  <h4 class=\"font-black text-slate-900 text-base\">1. מבנה ה-PCB המורחב לקונטיינרים ב-xv6 ומימוש <code>cps190()</code> בממ\"ן 12</h4>\n  <p class=\"text-xs text-slate-700\">\n    בגרסת הקונטיינרים של xv6, השדה הישיר <code>pid</code> הוחלף ב-<code>ns_pid</code> ובמצביע לאובייקט המתווך <code>struct nsproxy *nsproxy</code> (המחזיק מצביעים ל-<code>pid_ns</code> ול-<code>mount_ns</code>). בנוסף מתווספת הדרישה לעדכן את <code>syscall.h</code> כחלק מ\"דרך המלך\" התקנית:\n  </p>\n  <pre class=\"bg-slate-900 text-slate-100 p-3.5 rounded-xl text-xs font-mono overflow-x-auto\" style=\"direction: ltr !important;\">int cps190(void) {\n  struct proc *p;\n  static char *states[] = {\n    [UNUSED]   \"UNUSED\",\n    [EMBRYO]   \"SLEEPING\",\n    [SLEEPING] \"SLEEPING\",\n    [RUNNABLE] \"SLEEPING\",\n    [RUNNING]  \"RUNNING\",\n    [ZOMBIE]   \"SLEEPING\"\n  };\n\n  // Exact header format required by runtests.exp in MMN 02 / 12:\n  cprintf(\"name \\t pid \\t state \\t \\t extpid \\t ppid \\t size \\t cputime \\n\");\n\n  acquire(&amp;ptable.lock);\n  for(p = ptable.proc; p &lt; &amp;ptable.proc[NPROC]; p++){\n    if(p-&gt;state == UNUSED)\n      continue;\n    char *state = (p-&gt;state &gt;= 0 &amp;&amp; p-&gt;state &lt; NELEM(states)) ? states[p-&gt;state] : \"???\";\n\n    int pid = p-&gt;ns_pid; // Internal Virtual PID inside the container's PID Namespace\n    int extpid = get_pid_for_ns(p, initproc-&gt;nsproxy-&gt;pid_ns); // Global Host PID\n    int ppid = p-&gt;parent ? p-&gt;parent-&gt;ns_pid : 0; // Only real init (extpid==1) has parent==0!\n\n    cprintf(\"%s \\t %d \\t %s \\t \\t %d \\t %d \\t %d \\t %d \\n\",\n            p-&gt;name, pid, state, extpid, ppid, p-&gt;sz, p-&gt;cpu_time);\n  }\n  release(&amp;ptable.lock);\n  return 0;\n}</pre>\n\n  <h4 class=\"font-black text-slate-900 text-base\">2. השוואת פלט <code>ps</code> במרחב הגלובלי לעומת בתוך קונטיינר (<code>pouch start c1</code>)</h4>\n  <div class=\"grid grid-cols-1 gap-2 text-xs\">\n    <div class=\"bg-slate-50 border border-slate-200 rounded-xl p-3 font-mono\" style=\"direction: ltr !important;\">\n      <div class=\"text-blue-700 font-bold mb-1\"># 1. Global Host Namespace ($ ps): pid == extpid</div>\n      <div>name &nbsp;&nbsp; pid &nbsp; state &nbsp;&nbsp;&nbsp;&nbsp; extpid &nbsp; ppid &nbsp; size &nbsp;&nbsp; cputime</div>\n      <div>init &nbsp;&nbsp; 1 &nbsp;&nbsp;&nbsp; SLEEPING &nbsp; 1 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 0 &nbsp;&nbsp;&nbsp;&nbsp; 16384 &nbsp; 2</div>\n      <div>sh &nbsp;&nbsp;&nbsp;&nbsp; 2 &nbsp;&nbsp;&nbsp; SLEEPING &nbsp; 2 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1 &nbsp;&nbsp;&nbsp;&nbsp; 16384 &nbsp; 1</div>\n      <div>ps &nbsp;&nbsp;&nbsp;&nbsp; 3 &nbsp;&nbsp;&nbsp; RUNNING &nbsp;&nbsp; 3 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 2 &nbsp;&nbsp;&nbsp;&nbsp; 12288 &nbsp; 0</div>\n    </div>\n    <div class=\"bg-emerald-50 border border-emerald-200 rounded-xl p-3 font-mono\" style=\"direction: ltr !important;\">\n      <div class=\"text-emerald-800 font-bold mb-1\"># 2. Inside Container c1 ($ pouch start c1 -&gt; (c1)$ ps):</div>\n      <div>name &nbsp;&nbsp; pid &nbsp; state &nbsp;&nbsp;&nbsp;&nbsp; extpid &nbsp; ppid &nbsp; size &nbsp;&nbsp; cputime</div>\n      <div>sh &nbsp;&nbsp;&nbsp;&nbsp; 1 &nbsp;&nbsp;&nbsp; SLEEPING &nbsp; 8 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 7 &nbsp;&nbsp;&nbsp;&nbsp; 16384 &nbsp; 1</div>\n      <div>ps &nbsp;&nbsp;&nbsp;&nbsp; 2 &nbsp;&nbsp;&nbsp; RUNNING &nbsp;&nbsp; 9 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1 &nbsp;&nbsp;&nbsp;&nbsp; 12288 &nbsp; 0</div>\n    </div>\n  </div>\n\n  <h4 class=\"font-black text-slate-900 text-base\">3. נוסחאות תזמון עדיפויות (Aging), Working Set ותרגום כתובות (ממ\"ן 12)</h4>\n  <div class=\"bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs space-y-2.5\">\n    <div class=\"formula-box bg-white border border-slate-200 rounded-lg p-2 font-mono text-center text-slate-900\" style=\"direction: ltr !important;\">\n      $$\\text{Score}(p) = p\\to\\text{priority} \\times W_{\\text{prio}} + p\\to\\text{wait\\_ticks} \\times W_{\\text{age}}$$\n    </div>\n    <p><strong>מודל קבוצת העבודה (Working Set — Peter Denning, 1968):</strong> קבוצת העבודה $W(t, \\tau)$ היא קבוצת הדפים הייחודיים שהתהליך ניגש אליהם בחלון הזמן $[t-\\tau, t]$. למניעת Thrashing, מערכת ההפעלה מחזיקה בזיכרון קבוצת איזון (Balance Set) כך שסכום גדלי קבוצות העבודה לא יחרוג ממספר המסגרות הפיזיות $M$: $\\sum_{i \\in \\text{BalanceSet}} |W_i(t, \\tau)| \\le M$.</p>\n    <p><strong>אלגוריתם החלפת דפים NRU (Not Recently Used):</strong> החומרה (MMU) מדליקה את סיבית הגישה $R=1$ בכל קריאה/כתיבה ואת סיבית השינוי $M=1$ (Dirty Bit) בכל כתיבה. מערכת ההפעלה מאפסת את $R=0$ מחזורית (בכל פסיקת שעון), ומכבה את $M=0$ רק לאחר כתיבת הדף לדיסק. NRU מעדיף לפנות דף עם $M=0$ כי פינויו אינו דורש פעולת I/O של כתיבה לדיסק!</p>\n    <div class=\"formula-box bg-white border border-slate-200 rounded-lg p-2 font-mono text-center text-slate-900\" style=\"direction: ltr !important;\">\n      $$\\text{VPN} = \\left\\lfloor \\frac{\\text{VirtualAddress}}{\\text{PageSize}} \\right\\rfloor, \\quad \\text{Offset} = \\text{VirtualAddress} \\bmod \\text{PageSize}, \\quad \\text{PA} = \\text{PFN} \\times \\text{PageSize} + \\text{Offset}$$\n    </div>\n    <p><strong>דוגמאות החישוב המדויקות מממ\"ן 12 (עבור $\\text{PageSize} = 1024\\text{B}$):</strong></p>\n    <ul class=\"list-disc pr-4 space-y-1\">\n      <li>כתובת <code>942</code>: $\\text{VPN} = \\lfloor 942 / 1024 \\rfloor = 0$, $\\text{Offset} = 942$. דף 0 תקף ($\\text{Valid}=1$) וממופה למסגרת $\\text{PFN}=2 \\implies \\text{PA} = 2 \\times 1024 + 942 = 2990$.</li>\n      <li>כתובת <code>2211</code>: $\\text{VPN} = \\lfloor 2211 / 1024 \\rfloor = 2$, $\\text{Offset} = 163$. בדף 2 סיבית הנוכחות היא $\\text{Valid}=0 \\implies$ <strong>Page Fault!</strong></li>\n      <li>כתובת <code>5399</code>: $\\text{VPN} = \\lfloor 5399 / 1024 \\rfloor = 5$, $\\text{Offset} = 279$. דף 5 תקף ($\\text{Valid}=1$) וממופה למסגרת $\\text{PFN}=2 \\implies \\text{PA} = 2 \\times 1024 + 279 = 2327$.</li>\n      <li><strong>שגיאת ה-Aliasing בטבלה:</strong> גם דף 0 וגם דף 5 הם בעלי $\\text{Valid}=1$ ומצביעים לאותה מסגרת פיזית (מסגרת 2) — כתיבה לדף 0 תדרוס את נתוני דף 5!</li>\n      <li><strong>דפי ענק של $\\text{4MB} = 2^{22}\\text{B}$ בכתובת של 32 סיביות:</strong> ההיסט הפנימי תופס $\\log_2(2^{22}) = 22$ סיביות, ומספר הדף הווירטואלי (VPN) תופס $32 - 22 = 10$ סיביות בלבד ($2^{10} = 1024$ כניסות בטבלה חד-שלבית ללא צורך בטבלאות משנה!).</li>\n    </ul>\n  </div>\n</div>\n",
+      "summaryCheatSheetHtml": "\n<div class=\"space-y-2.5 text-xs text-slate-800\">\n  <div class=\"bg-blue-50 border border-blue-200 rounded-xl p-3\">\n    <div class=\"font-black text-blue-900 mb-1\">📌 חוקי ברזל למבחן — תת-פרק 10.5 (ממ\"ן 12 / 02)</div>\n    <ul class=\"list-disc pr-4 space-y-1 text-blue-950\">\n      <li><strong>זהות כפולה ב-<code>PID Namespace</code>:</strong> <code>pid</code> (`p->ns_pid`) הוא המזהה הווירטואלי בתוך הבועה (מתחיל מ-<code>1</code>); <code>extpid</code> הוא המזהה הגלובלי הייחודי במארח.</li>\n      <li><strong>זיהוי <code>init</code> האמיתי:</strong> אך ורק לפי <code>extpid == 1</code> (או <code>p-&gt;parent == 0</code>), לעולם לא לפי <code>pid == 1</code>!</li>\n      <li><strong>מתזמן CFS בלינוקס:</strong> ממיין תהליכים בעץ אדום-שחור לפי <code>vruntime</code>; שליפת המינימום ב-$O(1)$, הכנסה/עדכון ב-$O(\\log N)$. תהליכי I/O-Bound מקבלים קדימות טבעית כי ה-<code>vruntime</code> שלהם לא גדל בזמן שינה.</li>\n      <li><strong>סיביות <code>R</code> ו-<code>M</code> ב-NRU:</strong> נדלקות ע\"י חומרת ה-MMU; <code>R</code> מאופסת מחזורית ע\"י ה-OS, ו-<code>M</code> מאופסת ע\"י ה-OS רק לאחר כתיבת הדף לדיסק.</li>\n    </ul>\n  </div>\n</div>\n",
+      "interactiveSim": {
+        "simId": "sim_10_5_pid_namespace",
+        "title": "סימולטור 10.5: מטריצת הזהות הכפולה (PID מול EXTPID) ומחשבון תרגום הכתובות של ממ\"ן 12",
+        "background": "#ffffff",
+        "stepsCount": 6,
+        "description": "צרו קונטיינרים עם pouch start, לחצו על תהליכים במארח ובקונטיינר כדי לראות את מיפוי ה-nsproxy (PID, EXTPID, PPID), ובדקו את מחשבון תרגום הדפים וזיהוי ה-Aliasing."
+      },
+      "guidingQuestions": [
+        {
+          "id": "10.3.3",
+          "question": "מתזמן עדיפויות בממ\"ן 02 – כיצד מרחיבים את ה-PCB וכיצד מונעים הרעבה (Starvation)?",
+          "shortAnswer": "מוסיפים ל-struct proc שדות priority ו-wait_ticks. בלולאת scheduler() בוחרים את התהליך ה-RUNNABLE עם הציון המשוקלל הגבוה ביותר, ובכל סבב מגדילים את wait_ticks לתהליכים הממתינים (מנגנון Aging) ומאפסים אותו לתהליך שנבחר.",
+          "analogy": "תור במיון שבו מטופל שממתין שעות רבות עולה אוטומטית בדרגת הדחיפות כדי שלא יורעב לנצח.",
+          "deepAnalysis": "יש לאפס את מונה ההמתנה כאשר תהליך נכנס ל-SLEEPING כדי שלא יצבור נקודות הזדקנות בזמן שהוא ממתין לקלט/פלט.",
+          "pitfall": "בחירה חמדנית לפי עדיפות בלבד ללא Aging תגרום להרעבה מוחלטת של תהליכים בעדיפות נמוכה."
+        },
+        {
+          "id": "10.3.5",
+          "question": "השוואה למערכות מודרניות – מ-xv6 Round-Robin ל-Completely Fair Scheduler (CFS) בלינוקס",
+          "shortAnswer": "CFS מודד לכל תהליך את זמן הריצה הווירטואלי המנורמל (vruntime) ומארגן את התהליכים המוכנים בעץ אדום-שחור. המתזמן בוחר תמיד את האיבר השמאלי ביותר בעץ (ה-vruntime הנמוך ביותר) בזמן O(1).",
+          "analogy": "חלוקת מים שבה מי ששתה הכי פחות עד כה מקבל ראשון את הברז.",
+          "deepAnalysis": "תהליכים מוטי קלט/פלט (I/O-Bound) ישנים רוב הזמן ולכן ה-vruntime שלהם נשאר נמוך מאוד, מה שמבטיח להם תגובה מיידית (Low Latency) ברגע שהם מתעוררים.",
+          "pitfall": "לחשוב ש-CFS מחזיק תורים נפרדים לכל עדיפות כמו מתזמן O(1) הישן."
+        }
+      ],
+      "mcqs": [
+        {
+          "id": "10.3.8",
+          "question": "אם נממש מתזמן עדיפויות קשיח שבוחר תמיד בתהליך בעל העדיפות הגבוהה ביותר, מה עלול לקרות לתהליכים בעלי עדיפות נמוכה?",
+          "options": [
+            "הם יגרמו מיד ל-Page Fault ויפילו את הגרעין.",
+            "הם יקבלו עדיפות כפולה באופן אוטומטי מהחומרה.",
+            "הם יסבלו מ\"הרעבה\" (Starvation) ולעולם לא יקבלו זמן מעבד כל עוד קיימים תהליכים מוכנים בעדיפות גבוהה יותר.",
+            "הם יועברו אוטומטית לדיסק ה-Swap."
+          ],
+          "correctIndex": 2,
+          "explanation": "ללא מנגנון הזדקנות (Aging), רצף מתמיד של תהליכים בעדיפות גבוהה ימנע מתהליך בעדיפות נמוכה לקבל זמן מעבד אי פעם."
+        },
+        {
+          "id": "10.3.9",
+          "question": "כיצד מתזמן ה-CFS בלינוקס בוחר את התהליך הבא להרצה?",
+          "options": [
+            "הגרלה פסאודו-אקראית בין כל התהליכים בזיכרון.",
+            "שליפת התהליך בעל ערך ה-vruntime הנמוך ביותר (האיבר השמאלי ביותר בעץ האדום-שחור).",
+            "בחירת התהליך שצורך הכי הרבה זיכרון RAM כדי לפנות מקום למערכת.",
+            "בחירה לפי מזהה התהליך (PID) הקטן ביותר בטבלה."
+          ],
+          "correctIndex": 1,
+          "explanation": "CFS שומר את התהליכים בעץ אדום-שחור ממוין לפי vruntime ושולף את האיבר המינימלי (rb_leftmost) ב-O(1)."
+        },
+        {
+          "id": "10.3.10",
+          "question": "מדוע תהליכים מוטי קלט/פלט (I/O-Bound) מקבלים העדפה טבעית במתזמן CFS?",
+          "options": [
+            "מכיוון שהם מבלים זמן רב בהמתנה לאירועים חיצוניים ואינם צורכים מעבד, ערך ה-vruntime שלהם מפגר אחרי תהליכים חישוביים, ולכן בהתעוררותם הם מובילים בתור.",
+            "מכיוון שמערכת הקבצים שולחת אות ביטול למתזמן בכל קריאת קובץ.",
+            "מכיוון שהם רצים תמיד ברמת הרשאה של Kernel Space בלבד.",
+            "מכיוון שהם משתמשים במדריך דפים מיוחד שאינו דורש תרגום כתובות ב-TLB."
+          ],
+          "correctIndex": 0,
+          "explanation": "בזמן שתהליך I/O ישן, ה-vruntime שלו קפוא; כשהוא מתעורר, ערכו קטן משל תהליכים חישוביים ולכן הוא נכנס לצד השמאלי של העץ האדום-שחור."
+        }
+      ],
+      "readingTime": {
+        "hebrewWords": 606,
+        "technicalEnglishTerms": 305,
+        "totalWords": 911,
+        "codeLinesOrFormulas": 28,
+        "interactiveSimSteps": 6,
+        "readSeconds": 668,
+        "estimatedReadMinutes": 11,
+        "readingTimeBadge": "⏱️ זמן קריאה משוער: 11 דק' (911 מילים + סימולציה אינטראקטיבית)",
+        "formulaLatex": "\\text{ReadSeconds} = \\left\\lceil \\frac{\\text{HebrewWords}}{3.0} + \\frac{\\text{TechnicalEnglishTerms}}{1.8} + (\\text{CodeLinesOrFormulas} \\times 8) + (\\text{InteractiveSimSteps} \\times 12) \\right\\rceil"
+      },
+      "estimatedReadMinutes": 11,
+      "readingTimeBadge": "⏱️ זמן קריאה משוער: 11 דק' (911 מילים + סימולציה אינטראקטיבית)"
+    },
+    {
+      "id": "10.6",
+      "subchapterId": "10.6",
+      "title": "אקולוגיה של משאבים (ממ\"ן 13 — Mount Namespace ומערכת קבצים מבודדת)",
+      "subtitle": "מימוש mount ו-umount, הפרדת נקודות עגינה ב-Mount Namespace, תיקון דליפת המשאבים ב-mnt_ns.c (Reference Counting) ומנגנוני סנכרון בגרעין (Spinlock, Sleep/Wakeup, Semaphore)",
+      "icon": "📂",
+      "xpReward": 175,
+      "sourceRefs": [
+        {
+          "title": "chapter_10.html — פרק 10.4 חלק 8 + סימולטור 10.4 + שאלות 10.4.1–10.4.10 + ממ\"ן 03",
+          "url": "https://drive.google.com/file/d/1x1CmX2SS7qjTbuptMH2yAEV2YLEBcjD8/view?usp=drivesdk"
+        },
+        {
+          "title": "full_summary.html — תת-פרק 10.6: אקולוגיה של משאבים (ממ\"ן 03 - Mount Namespace)",
+          "url": "https://drive.google.com/file/d/1GBHme9F9tbIDanUpaGMrK_VSjgDYPM2H/view?usp=drivesdk"
+        },
+        {
+          "title": "maman03_extracted.txt + הקובץ המקורי mnt_ns.c מתיקיית ממ\"ן 03",
+          "url": "https://drive.google.com/file/d/173uxAzWHcjvpXu2MD5ZMeckO0Bcc1vdQ/view?usp=drivesdk"
+        }
+      ],
+      "eyeLevelHtml": "\n<div class=\"space-y-4 text-slate-800 leading-relaxed\">\n  <p class=\"text-base\">\n    בממ\"ן 12 נתנו לקונטיינר אשליה של מזהי תהליכים משלו (<code>PID Namespace</code>). אבל אם תהליך בתוך קונטיינר א' יכול לראות ולמחוק את הקבצים של קונטיינר ב' או של המחשב המארח, הבידוד שלנו שווה לקליפת השום! כדי להשלים את האשליה, כל קונטיינר חייב לקבל עץ תיקיות ונקודות עגינה פרטיות משלו באמצעות <strong><code>Mount Namespace</code> (מרחב שמות של נקודות עגינה)</strong>.\n  </p>\n\n  <h4 class=\"font-black text-slate-900 text-base pt-1\">התעלומה של ממ\"ן 13 (ממ\"ן 03): למה <code>mounttest</code> עוברת בפעם הראשונה וקורסת בפעם השנייה?</h4>\n  <p class=\"text-base\">\n    במערכת של ממ\"ן 13 הגרעין מחזיק מאגר סטטי ומוגבל של אובייקטי מרחבי עגינה (<code>mountnstable.mount_ns[NNAMESPACE]</code>) ורשימות של נקודות עגינה (<code>struct mount_list</code>). כשמריצים את תוכנית הבדיקה <code>$ mounttest</code> בפעם הראשונה — הכל עובר בהצלחה! אבל כשמקלידים <code>$ mounttest</code> <strong>בפעם השנייה ברציפות</strong>, המערכת מתרסקת מיד ב-<strong><code>kernel panic: out of mount_list objects</code> / <code>out of mount_ns objects</code></strong>!\n  </p>\n  <p class=\"text-base\">\n    למה? כי נשתל בקובץ <strong><code>mnt_ns.c</code></strong> באג מכוון של <strong>דליפת משאבים (Resource Leak)</strong>: הפונקציה <strong><code>mount_nsleave(struct mount_ns* mount_ns)</code></strong> שנקראת כשקונטיינר או תהליך מסיימים להשתמש במרחב העגינה הושארה כמעט ריקה! האובייקטים נשארים תפוסים בזיכרון הגרעין כ\"זומבים\", ובהרצה השנייה המאגר מתמלא עד אפס מקום.\n  </p>\n\n  <div class=\"bg-amber-50 border-r-4 border-amber-500 p-3.5 rounded-xl shadow-sm\">\n    <div class=\"font-black text-amber-900 text-sm mb-1\">💡 אינטואיציה מהירה: מונה ייחוסים (Reference Counting) — רק האחרון מכבה את האור!</div>\n    <p class=\"text-xs text-amber-800 leading-relaxed\">\n      למה אי אפשר פשוט למחוק את כל נקודות העגינה בכל פעם שתהליך יוצא? כי בתוך אותו קונטיינר יכולים לרוץ 5 תהליכים (שנוצרו ב-<code>fork()</code>) שחולקים את אותו <code>Mount Namespace</code>! אם תהליך אחד מסיים, ל-4 האחרים עדיין אסור שהדיסק ייעלם מתחת לרגליים. לכן מתחזקים מונה משתמשים <strong><code>mount_ns-&gt;ref</code></strong>: בכל שכפול (<code>mount_nsdup</code>) מוסיפים <code>+1</code>, וביציאה (<code>mount_nsleave</code>) מחסירים <code>-1</code>. <strong>רק כשהמונה מתאפס ל-<code>0</code></strong>, קוראים ל-<code>umountlist()</code> ומאפסים את <code>mount_ns-&gt;list_mounts = 0</code>!\n    </p>\n  </div>\n\n  <div class=\"bg-rose-50 border-r-4 border-rose-500 p-3.5 rounded-xl shadow-sm\">\n    <div class=\"font-black text-rose-900 text-sm mb-1\">⚠️ מוקש נפוץ במבחן ובממ\"ן 13: אסור לקרוא ל-<code>umountlist()</code> כשמחזיקים את <code>mountnstable.lock</code>!</div>\n    <p class=\"text-xs text-rose-800 leading-relaxed\">\n      הפונקציה <code>umountlist()</code> קוראת ל-<code>umount()</code> שמבצעת פעולות על Inodes ודיסק ונועלת מנעול שינה (<code>sleeplock</code>). ב-xv6 אסור בתכלית האיסור לישון בזמן שמחזיקים <code>spinlock</code>! לכן ב-<code>mount_nsleave</code> חובה לשמור את המצביע <code>mounts = mount_ns-&gt;list_mounts</code>, <strong>לשחרר את <code>release(&amp;mountnstable.lock)</code></strong>, ורק אז לקרוא ל-<code>umountlist(mounts)</code>!\n    </p>\n  </div>\n\n  <h4 class=\"font-black text-slate-900 text-base pt-2\">מנגנוני הסנכרון בגרעין xv6 (פרק 10.4): Spinlock, Sleep/Wakeup, Semaphore ו-Priority Inversion</h4>\n  <ul class=\"list-disc pr-5 space-y-1.5 text-sm\">\n    <li><strong>Spinlock והוראת <code>xchg</code> האטומית:</strong> לפני נעילת ספינלוק חובה לבטל פסיקות בליבה הנוכחית באמצעות <code>pushcli()</code> (שמנהלת מונה קינון <code>cpu-&gt;ncli</code>). אם לא נבטל פסיקות, שגרת פסיקה שתנסה לרכוש את אותו מנעול על אותה ליבה תיכנס לספינינג אינסופי (Deadlock של ליבה יחידה!).</li>\n    <li><strong>מניעת Lost Wakeup ב-<code>sleep(chan, lk)</code>:</strong> הפונקציה <code>sleep</code> מקבלת את המנעול השומר על התנאי ומשחררת אותו <strong>רק אחרי</strong> שרכשה את <code>ptable.lock</code> וסימנה את התהליך כ-<code>SLEEPING</code>. ותמיד חובה לקרוא ל-<code>sleep</code> בתוך לולאת <strong><code>while (!cond)</code></strong> ולא <code>if</code>, כי <code>wakeup(chan)</code> מעירה את כל הממתינים על אותו ערוץ (Mesa Semantics).</li>\n    <li><strong>היפוך עדיפויות (Priority Inversion) וסדר נעילה (Lock Ordering):</strong> כאשר תהליך בעדיפות נמוכה $L$ מחזיק מנעול שנדרש לתהליך בעדיפות גבוהה $H$, ותהליך בעדיפות בינונית $M$ חוטף את המעבד מ-$L$, נוצר היפוך עדיפויות (כמו בגשושית Mars Pathfinder ב-1997). הפתרון הוא <strong>Priority Inheritance</strong> ($L$ יורש זמנית את העדיפות של $H$). וכדי למנוע Deadlock בגרעין, אוכפים <strong>סדר רכישת מנעולים גלובלי קבוע</strong> השובר המתנה מעגלית (Circular Wait).</li>\n  </ul>\n</div>\n",
+      "formalHtml": "\n<div class=\"space-y-4 text-slate-800 leading-relaxed\">\n  <h4 class=\"font-black text-slate-900 text-base\">1. התיקון הכירורגי בקובץ <code>mnt_ns.c</code> (ממ\"ן 13 / 03)</h4>\n  <p class=\"text-xs text-slate-700\">\n    להלן המימוש המדויק של <code>mount_nsleave</code> בקובץ <code>mnt_ns.c</code> יחד עם הפונקציות <code>allocmount_ns</code> ו-<code>umountlist</code> המראות מדוע כל 3 הפעולות הכרחיות:\n  </p>\n  <pre class=\"bg-slate-900 text-slate-100 p-3.5 rounded-xl text-xs font-mono overflow-x-auto\" style=\"direction: ltr !important;\">void umountlist(struct mount_list* mounts) {\n  while (mounts != 0) {\n    struct mount_list* next = mounts->next;\n    if (mounts->mnt.parent == 0) {\n      // Root mount needs only reference reset\n      mounts->mnt.ref = 0;\n    } else if (umount(&amp;mounts->mnt) != 0) {\n      panic(\"failed to umount upon namespace close\");\n    }\n    mounts = next;\n  }\n}\n\nvoid mount_nsleave(struct mount_ns* mount_ns) {\n  acquire(&amp;mountnstable.lock);\n  mount_ns->ref--;                 // [פעולה 1]: הקטנת מונה הייחוסים ב-1\n\n  if (mount_ns->ref &gt; 0) {\n    release(&amp;mountnstable.lock);\n    return;                        // עדיין קיימים תהליכים חיים בקונטיינר — לא מנקים!\n  }\n\n  struct mount_list* mounts = mount_ns->list_mounts;\n  release(&amp;mountnstable.lock);     // חובה לשחרר spinlock לפני umountlist שעלולה לישון!\n\n  umountlist(mounts);              // [פעולה 2]: שחרור כל אובייקטי ה-mount_list למאגר\n  mount_ns->list_mounts = 0;       // [פעולה 3]: איפוס המצביע כדי ש-allocmount_ns יזהה תא פנוי!\n}\n\nstatic struct mount_ns* allocmount_ns() {\n  acquire(&amp;mountnstable.lock);\n  for (int i = 0; i &lt; NNAMESPACE; i++) {\n    // שימו לב: allocmount_ns בודקת גם ref == 0 וגם list_mounts == 0!\n    if (mountnstable.mount_ns[i].ref == 0 &amp;&amp; mountnstable.mount_ns[i].list_mounts == 0) {\n      struct mount_ns* mount_ns = &amp;mountnstable.mount_ns[i];\n      mount_ns->ref = 1;\n      release(&amp;mountnstable.lock);\n      return mount_ns;\n    }\n  }\n  release(&amp;mountnstable.lock);\n  panic(\"out of mount_ns objects\");\n}</pre>\n\n  <h4 class=\"font-black text-slate-900 text-base\">2. מימוש Counting Semaphore בגרעין xv6 ומניעת Lost Wakeup</h4>\n  <pre class=\"bg-slate-900 text-slate-100 p-3.5 rounded-xl text-xs font-mono overflow-x-auto\" style=\"direction: ltr !important;\">struct sem {\n  int val;\n  int allocated;\n  struct spinlock lock;\n};\nstruct sem semtab[MAX_SEM];\n\nvoid sem_down(struct sem *s) {\n  acquire(&amp;s->lock);\n  while (s->val &lt;= 0) {\n    // sleep() acquires ptable.lock, sets state=SLEEPING, and releases s->lock atomically!\n    sleep(s, &amp;s->lock);\n  }\n  s->val--;\n  release(&amp;s->lock);\n}\n\nvoid sem_up(struct sem *s) {\n  acquire(&amp;s->lock);\n  s->val++;\n  wakeup(s); // Wakes all processes sleeping on channel s\n  release(&amp;s->lock);\n}</pre>\n\n  <h4 class=\"font-black text-slate-900 text-base\">3. השוואה הנדסית: <code>spinlock</code> לעומת <code>sleeplock</code> ב-xv6</h4>\n  <div class=\"grid grid-cols-1 gap-2 text-xs\">\n    <div class=\"bg-white border border-slate-200 rounded-xl p-3\">\n      <div class=\"font-bold text-rose-700 mb-1\">Spinlock (<code>spinlock.c</code> — <code>acquire</code> / <code>release</code>)</div>\n      <p class=\"text-slate-700\">משתמש בלולאת המתנה פעילה (Busy-Waiting) עם הוראת חומרה אטומית <code>xchg(&amp;lk-&gt;locked, 1)</code> ומבטל פסיקות בליבה המקומית (<code>pushcli()</code>). מיועד למקטעים קריטיים קצרים מאוד בזיכרון (כגון עדכון <code>ptable</code> או <code>mountnstable</code>). <strong>אסור בתכלית האיסור לקרוא ל-<code>sleep()</code> או לבצע I/O לדיסק בזמן החזקת Spinlock!</strong></p>\n    </div>\n    <div class=\"bg-white border border-slate-200 rounded-xl p-3\">\n      <div class=\"font-bold text-emerald-700 mb-1\">Sleeplock (<code>sleeplock.c</code> — <code>acquiresleep</code> / <code>releasesleep</code>)</div>\n      <p class=\"text-slate-700\">ממומש מעל Spinlock קצר + <code>sleep()</code>/<code>wakeup()</code>. מרדים תהליכים ממתינים ומשאיר את הפסיקות פתוחות ואת המעבד פנוי לתהליכים אחרים. מיועד לפעולות ממושכות כגון קריאה וכתיבה לדיסק ונעילת <code>inode</code> (<code>ilock</code>).</p>\n    </div>\n  </div>\n</div>\n",
+      "summaryCheatSheetHtml": "\n<div class=\"space-y-2.5 text-xs text-slate-800\">\n  <div class=\"bg-blue-50 border border-blue-200 rounded-xl p-3\">\n    <div class=\"font-black text-blue-900 mb-1\">📌 חוקי ברזל למבחן — תת-פרק 10.6 (ממ\"ן 13 / 03)</div>\n    <ul class=\"list-disc pr-4 space-y-1 text-blue-950\">\n      <li><strong>3 הפעולות ב-<code>mount_nsleave</code> (ממ\"ן 13):</strong> (1) <code>mount_ns-&gt;ref--</code> תחת המנעול; (2) אם <code>ref == 0</code>, שחרור המנעול וקריאה ל-<code>umountlist(mounts)</code>; (3) איפוס <code>mount_ns-&gt;list_mounts = 0</code>. (הגשה בממ\"ן 03: רק <code>mnt_ns.c</code>, <code>Dockerfile</code> והחלק העיוני!).</li>\n      <li><strong>למה <code>pushcli()</code> ב-Spinlock?</strong> כדי שפסיקת חומרה באותה ליבה לא תנסה לרכוש מנעול שהליבה כבר מחזיקה ותגרום ל-Deadlock עצמי.</li>\n      <li><strong>למה <code>sleep(chan, lk)</code> מקבלת מנעול?</strong> כדי למנוע <em>Lost Wakeup</em> בין בדיקת התנאי לבין הכניסה למצב <code>SLEEPING</code>.</li>\n      <li><strong>למה <code>while</code> ולא <code>if</code> סביב <code>sleep()</code>?</strong> כי <code>wakeup(chan)</code> מעירה את כל התהליכים הממתינים על הערוץ (Spurious Wakeups).</li>\n      <li><strong>Priority Inversion:</strong> נפתר ע\"י <em>Priority Inheritance</em> (תהליך $L$ יורש זמנית את העדיפות של $H$ הממתין למנעול שלו).</li>\n    </ul>\n  </div>\n</div>\n",
+      "interactiveSim": {
+        "simId": "sim_10_6_mount_refcount",
+        "title": "סימולטור 10.6: מבקר זליגות ה-Mount Namespace ומונה הייחוסים (Reference Counter & Zombie Leak Lab)",
+        "background": "#ffffff",
+        "stepsCount": 6,
+        "description": "הריצו שכפול קונטיינרים (mount_nsdup), פתיחת קבצים ב-/mnt/data ועזיבת מרחב שמות (mount_nsleave), ובדקו מתי הרצה חוזרת של mounttest עוברת בהצלחה ומתי היא קורסת ב-Kernel Panic!"
+      },
+      "guidingQuestions": [
+        {
+          "id": "10.4.1",
+          "question": "מנגנון ה-Spinlock ב-xv6 – כיצד פועלת ההוראה האטומית xchg ומדוע חייבים לבטל פסיקות?",
+          "shortAnswer": "acquire() מבטלת פסיקות מקומיות עם pushcli() ומשתמשת בהוראת החומרה האטומית xchg() כדי להחליף בבת אחת בין 1 לבין lk->locked. חובה לבטל פסיקות כדי ששגרת פסיקה באותה ליבה לא תנסה לרכוש את אותו מנעול ותיכנס לספינינג אינסופי.",
+          "analogy": "מנתח שנועל את הדלת ומכבה את הטלפון לפני ניתוח לב פתוח כדי שלא יופרע באמצע פעולה שאינה ניתנת לעצירה.",
+          "deepAnalysis": "xv6 סופרת קינון נעילות ב-cpu->ncli, ורק כאשר כל המנעולים שוחררו (ncli == 0) הפונקציה popcli() מפעילה מחדש פסיקות עם sti.",
+          "pitfall": "קריאה ל-sleep() בזמן החזקת Spinlock תגרום ל-panic(\"sched locks\")."
+        },
+        {
+          "id": "10.4.2",
+          "question": "מנגנון Sleep & Wakeup – תופעת ה-'Lost Wakeup' ומדוע sleep() חייבת לקבל מנעול?",
+          "shortAnswer": "אם תהליך היה משחרר את מנעול התנאי לפני הקריאה ל-sleep(), ליבה אחרת הייתה עלולה לשנות את התנאי ולקרוא ל-wakeup() בדיוק ברווח הזמן שלפני שינוי המצב ל-SLEEPING, והתהליך היה נרדם לנצח. sleep() רוכשת את ptable.lock לפני שחרור lk וכך מונעת Lost Wakeup.",
+          "analogy": "להחזיק את ידית הדלת עד שהראש מונח על הכרית כדי לא לפספס את דפיקת השליח בדלת.",
+          "deepAnalysis": "wakeup() מחזיקה את ptable.lock בעת סריקת הטבלה, ולכן לא ייתכן ש-wakeup תרוץ בין רכישת ptable.lock ב-sleep לבין סימון p->state = SLEEPING.",
+          "pitfall": "שחרור המנעול ידנית לפני הקריאה ל-sleep(chan, lk)."
+        },
+        {
+          "id": "10.4.4",
+          "question": "היפוך עדיפויות (Priority Inversion) – כיצד הוא נוצר ומהו פרוטוקול Priority Inheritance?",
+          "shortAnswer": "היפוך עדיפויות נוצר כשתהליך בעדיפות נמוכה (L) מחזיק מנעול שנדרש לתהליך בעדיפות גבוהה (H), ותהליך בעדיפות בינונית (M) שאינו זקוק למנעול עוקף את L במעבד ומונע ממנו לשחרר את המנעול עבור H. ב-Priority Inheritance, תהליך L יורש זמנית את העדיפות הגבוהה של H עד לשחרור המנעול.",
+          "analogy": "משאית איטית (L) חוסמת צומת של אמבולנס (H), ורכבים פרטיים (M) לא נותנים למשאית לפנות את הצומת.",
+          "deepAnalysis": "תקלה מפורסמת זו התרחשה בגשושית Mars Pathfinder של נאס\"א בשנת 1997 במערכת ההפעלה VxWorks ונפתרה ע\"י הפעלת דגל Priority Inheritance.",
+          "pitfall": "לחשוב שתהליך בעדיפות בינונית אינו יכול לעכב תהליך בעדיפות גבוהה."
+        }
+      ],
+      "mcqs": [
+        {
+          "id": "10.4.6",
+          "question": "מה עלול להתרחש אם ליבה תחזיק Spinlock מבלי לבטל פסיקות מקומיות?",
+          "options": [
+            "מהירות השעון של המעבד תרד בחצי באופן אוטומטי.",
+            "פסיקת חומרה עשויה להפסיק את הקוד, ושגרת הטיפול בפסיקה שתנסה לקחת את אותו מנעול תיכנס ללולאת ספינינג אינסופית ותנעל את הליבה (Deadlock).",
+            "כל התהליכים ברקע יימחקו מטבלת ה-PCB.",
+            "שגיאת Page Fault בלתי הפיכה בטבלת ה-GDT."
+          ],
+          "correctIndex": 1,
+          "explanation": "שגרת הפסיקה לעולם לא תוכל להשלים את ריצתה כי היא מסתובבת בהמתנה למנעול שמוחזק ע\"י הקוד שהופסק על אותה ליבה."
+        },
+        {
+          "id": "10.4.9",
+          "question": "מה ההבדל המרכזי בין Spinlock לבין Sleeplock?",
+          "options": [
+            "Spinlock מיועד רק למעבדים בודדים ו-Sleeplock מיועד ל-SMP.",
+            "Spinlock משאיר את המעבד בלולאת המתנה פעילה ומבטל פסיקות, בעוד ש-Sleeplock מוותר על המעבד ומרדים את התהליך עד לשחרור המנעול.",
+            "Sleeplock משתמש בהצפנת חומרה של מעבדי אינטל.",
+            "אין שום הבדל; מדובר בשמות נרדפים לאותה פונקציה."
+          ],
+          "correctIndex": 1,
+          "explanation": "Spinlock מיועד למקטעים קצרים מאוד ללא שינה, ואילו Sleeplock מרדים את התהליך הממתין ומתאים לפעולות דיסק ו-Inodes."
+        },
+        {
+          "id": "10.4.10",
+          "question": "מדוע חובה להשתמש בלולאת while בבדיקת תנאי או סמפור לפני קריאה ל-sleep() ולא במשפט if?",
+          "options": [
+            "כי כאשר מבוצעת קריאה ל-wakeup(), כל התהליכים הממתינים מתעוררים, ותהליך אחר עשוי לתפוס את המשאב לפני שהתהליך שהתעורר מספיק לרוץ (Spurious Wakeup).",
+            "כי שפת C אינה מאפשרת קריאה לפונקציות גרעין מתוך משפט if.",
+            "כי לולאת while מאפסת אוטומטית את האוגרים במעבד.",
+            "כדי למנוע יצירת תהליכי זומבי בטבלת ה-PCB."
+          ],
+          "correctIndex": 0,
+          "explanation": "wakeup() מעירה את כל התהליכים הישנים על אותו ערוץ chan. רק הראשון שירכוש את המנעול יקבל את המשאב, והשאר חייבים לבדוק שוב את התנאי בלולאת while ולחזור לישון."
+        }
+      ],
+      "readingTime": {
+        "hebrewWords": 500,
+        "technicalEnglishTerms": 176,
+        "totalWords": 676,
+        "codeLinesOrFormulas": 59,
+        "interactiveSimSteps": 6,
+        "readSeconds": 809,
+        "estimatedReadMinutes": 13,
+        "readingTimeBadge": "⏱️ זמן קריאה משוער: 13 דק' (676 מילים + סימולציה אינטראקטיבית)",
+        "formulaLatex": "\\text{ReadSeconds} = \\left\\lceil \\frac{\\text{HebrewWords}}{3.0} + \\frac{\\text{TechnicalEnglishTerms}}{1.8} + (\\text{CodeLinesOrFormulas} \\times 8) + (\\text{InteractiveSimSteps} \\times 12) \\right\\rceil"
+      },
+      "estimatedReadMinutes": 13,
+      "readingTimeBadge": "⏱️ זמן קריאה משוער: 13 דק' (676 מילים + סימולציה אינטראקטיבית)"
+    },
+    {
+      "id": "10.7",
+      "subchapterId": "10.7",
+      "title": "מבוא ל-Docker במציאות",
+      "subtitle": "וירטואליזציה ברמת ה-OS מול VM, ארכיטקטורת Docker (dockerd, containerd, runc), שכבות OverlayFS ו-Copy-on-Write, בניית Dockerfile, הגבלת cgroups (--cpus=0.1) ו-Codespaces",
+      "icon": "🐳",
+      "xpReward": 185,
+      "sourceRefs": [
+        {
+          "title": "chapter_10.html — פרק 10.5 חלק 9 + סימולטור 10.5 + שאלות 10.5.1–10.5.10",
+          "url": "https://drive.google.com/file/d/1x1CmX2SS7qjTbuptMH2yAEV2YLEBcjD8/view?usp=drivesdk"
+        },
+        {
+          "title": "full_summary.html — תת-פרק 10.7: מבוא ל-Docker (דוקר) במציאות",
+          "url": "https://drive.google.com/file/d/1GBHme9F9tbIDanUpaGMrK_VSjgDYPM2H/view?usp=drivesdk"
+        },
+        {
+          "title": "docker_extracted.txt + ex02_answers.md + Dockerfile של הקורס",
+          "url": "https://drive.google.com/file/d/1A_uTCi0yxRPUJzoxKGFYAgOq_Ks3nU3v/view?usp=drivesdk"
+        }
+      ],
+      "eyeLevelHtml": "\n<div class=\"space-y-4 text-slate-800 leading-relaxed\">\n  <p class=\"text-base\">\n    אחרי שבנינו בעצמנו קונטיינרים ב-xv6, הגיע הזמן לצאת לתעשייה ולהבין איך <strong>Docker</strong> פתר את אחת הבעיות הכואבות ביותר בהנדסת תוכנה: <em>\"אבל אצלי במחשב זה עבד!\"</em> (כמו שקורה כשמנסים לקמפל את קוד ה-32 ביט של xv6 על Ubuntu 24.04 מודרנית והקומפילציה קורסת בגלל גרסת GCC חדשה מדי!).\n  </p>\n\n  <h4 class=\"font-black text-slate-900 text-base pt-1\">מכונה וירטואלית (VM) לעומת קונטיינר של Docker</h4>\n  <p class=\"text-base\">\n    בעבר, כדי לבודד אפליקציות השתמשו ב<strong>מכונות וירטואליות (VMs)</strong>: תוכנת Hypervisor שמדמה חומרה שלמה (מעבד, RAM, כרטיס רשת) ומריצה מעליה <strong>עותק מלא ונפרד של מערכת הפעלה (Guest OS Kernel)</strong> לכל מכונה. להריץ 5 אפליקציות דרש להריץ 5 קרנלים כבדים שזוללים גיגה-בייטים של RAM ולוקחים דקה לעלות.\n  </p>\n  <p class=\"text-base\">\n    <strong>Docker מבצע וירטואליזציה ברמת מערכת ההפעלה (OS-Level Virtualization):</strong> אין Hypervisor ואין Guest Kernel! כל הקונטיינרים חולקים את <strong>אותו גרעין לינוקס מארח (Host Kernel)</strong>, והבידוד ביניהם מושג באמצעות שני מנגנוני גרעין שלמדנו:\n  </p>\n  <ul class=\"list-disc pr-5 space-y-1.5 text-sm\">\n    <li><strong><code>Namespaces</code> (מרחבי שמות):</strong> אחראים על <strong>הבידוד והאשליה</strong> (מה התהליך רואה) — <code>PID Namespace</code> (מזהי תהליכים), <code>Mount Namespace</code> (עץ תיקיות), <code>Network Namespace</code> (רשת וירטואלית), <code>IPC</code>, <code>UTS</code> ו-<code>User</code>.</li>\n    <li><strong><code>cgroups</code> (Control Groups):</strong> אחראים על <strong>הגבלת משאבים פיזיים</strong> (כמה מותר לתהליך לצרוך) — תקרות CPU (כמו הדגל <code>--cpus=\"0.1\"</code> בניסוי הממ\"ן שמגביל את הקונטיינר ל-10% מליבה אחת ומאריך פי 10 את זמן הקומפילציה של <code>make qemu-nox</code>!), תקרות RAM ומכסות I/O.</li>\n  </ul>\n\n  <h4 class=\"font-black text-slate-900 text-base pt-2\">השילוש הקדוש של דוקר ומערכת הקבצים השכבתית (OverlayFS &amp; Copy-on-Write)</h4>\n  <ul class=\"list-disc pr-5 space-y-1.5 text-sm\">\n    <li><strong><code>Dockerfile</code> (המתכון):</strong> קובץ טקסט המכיל גם הגדרות (<code>ENV</code>, <code>WORKDIR</code>) וגם פקודות הרצה (<code>FROM</code>, <code>RUN</code>, <code>COPY</code>, <code>CMD</code>). הוא משפיע ישירות <strong>אך ורק על יצירת ה-Image</strong> בזמן הבנייה!</li>\n    <li><strong><code>Image</code> (התבנית הקפואה):</strong> אוסף שכבות סטטיות <strong>לקריאה בלבד (Read-Only Layers)</strong> שנוצר ע\"י הפקודה <code>docker build</code>. <strong>שימו לב:</strong> הפקודה <code>docker build</code> אינה יוצרת קונטיינר פועל!</li>\n    <li><strong><code>Container</code> (המופע החי):</strong> נוצר ע\"י <code>docker run</code>. דוקר מניח מעל שכבות ה-Read-Only של ה-Image <strong>שכבה דקיקה אחת לקריאה וכתיבה (Read-Write Layer / Upperdir)</strong> ומריץ את תהליך ה-<code>CMD</code>/<code>ENTRYPOINT</code>. לא כל כלי או ספרייה שקיימים ב-Image בהכרח רצים כשמפעילים קונטיינר!</li>\n  </ul>\n\n  <div class=\"bg-amber-50 border-r-4 border-amber-500 p-3.5 rounded-xl shadow-sm\">\n    <div class=\"font-black text-amber-900 text-sm mb-1\">💡 אינטואיציה מהירה: איך Copy-on-Write (CoW) ב-OverlayFS חוסך עשרות גיגה-בייט?</div>\n    <p class=\"text-xs text-amber-800 leading-relaxed\">\n      אם נריץ 100 קונטיינרים מאותה תמונת Ubuntu (ששוקלת 200MB), השכבות של Ubuntu נשמרות בדיסק <strong>פעם אחת בלבד</strong> במצב Read-Only (<code>lowerdir</code>) ומשותפות לכולם! כשקונטיינר רק קורא קובץ, הוא קורא ישירות משכבת הבסיס. רק ברגע שקונטיינר מנסה <strong>לערוך</strong> קובץ קיים, OverlayFS מבצעת <strong>Copy-Up</strong>: מעתיקה את הקובץ לשכבת ה-Read-Write האישית שלו (<code>upperdir</code>) ועורכת אותו שם, בלי לגעת בשכבת הבסיס!\n    </p>\n  </div>\n\n  <div class=\"bg-rose-50 border-r-4 border-rose-500 p-3.5 rounded-xl shadow-sm\">\n    <div class=\"font-black text-rose-900 text-sm mb-1\">⚠️ מוקש נפוץ במבחן: סדר השכבות ב-Dockerfile (Layer Caching) וניקוי בפקודת <code>RUN</code> אחת!</div>\n    <p class=\"text-xs text-rose-800 leading-relaxed\">\n      כל שורה ב-Dockerfile יוצרת שכבה קפואה חדשה ונשמרת במטמון (Cache). ברגע ששורה אחת משתנה, <strong>כל השכבות שאחריה מאבדות את ה-Cache ונבנות מחדש!</strong> לכן תמיד מעתיקים ומתקינים ספריות (<code>COPY package.json</code> $\\to$ <code>RUN npm install</code>) <strong>לפני</strong> העתקת קוד המקור (<code>COPY . .</code>). ובנוסף: ב-Dockerfile של הקורס מוחקים את <code>git</code> ומנקים את <code>/var/lib/apt/lists/*</code> <strong>באותה פקודת <code>RUN</code> עם <code>&amp;&amp;</code></strong> — כי אם תמחקו קובץ בשורת <code>RUN</code> נפרדת, הקובץ עדיין יישאר שמור בשכבה התחתונה וגודל ה-Image לא יקטן!\n    </p>\n  </div>\n</div>\n",
+      "formalHtml": "\n<div class=\"space-y-4 text-slate-800 leading-relaxed\">\n  <h4 class=\"font-black text-slate-900 text-base\">1. ארכיטקטורת Docker המודולרית (OCI) והקבלה מלאה בין Docker ל-xv6</h4>\n  <div class=\"bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs space-y-2\">\n    <div class=\"font-mono bg-white border border-slate-200 rounded-lg p-2 text-center text-slate-900\" style=\"direction: ltr !important;\">\n      Docker CLI (Client) &rarr; REST API (UNIX Socket) &rarr; dockerd (Daemon) &rarr; containerd (+ shim) &rarr; runc (OCI: clone/unshare/pivot_root)\n    </div>\n    <p>הפרדת <code>containerd-shim</code> מ-<code>dockerd</code> מאפשרת לשדרג או לאתחל את ה-Docker Daemon מבלי להפיל קונטיינרים פעילים. להלן טבלת ההקבלה המדויקת מתוך חלק ב' של הממ\"נים:</p>\n  </div>\n\n  <div class=\"grid grid-cols-1 gap-2 text-xs\">\n    <div class=\"bg-white border border-slate-200 rounded-xl p-3\">\n      <div class=\"font-bold text-blue-800\">1. יצירת תבנית: <code>docker build -t my-xv6 .</code></div>\n      <p class=\"text-slate-700 mt-0.5\">קוראת את ה-<code>Dockerfile</code>, מריצה פקודות בנייה זמניות ויוצרת שכבות Read-Only של ה-<strong>Image</strong>. <strong>אינה יוצרת קונטיינר חי!</strong></p>\n    </div>\n    <div class=\"bg-white border border-slate-200 rounded-xl p-3\">\n      <div class=\"font-bold text-emerald-800\">2. הרצת קונטיינר: <code>docker run -it [--cpus=\"0.1\"] &lt;Image ID&gt;</code> $\\Longleftrightarrow$ ב-xv6: <code>pouch start c1</code> (או <code>fork + unshare + exec</code>)</div>\n      <p class=\"text-slate-700 mt-0.5\">מקצה שכבת <code>Read-Write</code> עליונה (Upperdir), יוצרת מרחבי שמות חדשים (PID, Mount, Network), מגדירה מגבלות <code>cgroups</code> ומפעילה את פקודת ה-<code>CMD</code>. סגירת QEMU מתבצעת עם <code>Ctrl+A X</code> ויציאה מהמעטפת עם <code>exit</code>.</p>\n    </div>\n    <div class=\"bg-white border border-slate-200 rounded-xl p-3\">\n      <div class=\"font-bold text-rose-800\">3. עצירה והשמדת קונטיינר ותמונה: <code>docker stop &lt;ID&gt; &amp;&amp; docker rm &lt;ID&gt;</code> $\\Longleftrightarrow$ ב-xv6: <code>pouch destroy c1</code></div>\n      <p class=\"text-slate-700 mt-0.5\"><code>docker ps -a</code> מציגה את כל הקונטיינרים (כולל כבויים). <code>docker rm</code> מוחקת מופע קונטיינר כבוי (ואת שכבת ה-Read-Write שלו), ואילו <code>docker rmi &lt;Image ID&gt;</code> מוחקת תבנית Image.</p>\n    </div>\n  </div>\n\n  <h4 class=\"font-black text-slate-900 text-base\">2. קובץ ה-<code>Dockerfile</code> הרשמי של הקורס לקימפול xv6 ואופטימיזציית גודל</h4>\n  <pre class=\"bg-slate-900 text-slate-100 p-3.5 rounded-xl text-xs font-mono overflow-x-auto\" style=\"direction: ltr !important;\">FROM ubuntu:16.04\n\nRUN apt-get -qq update &amp;&amp; \\\n    apt-get install -y --no-install-recommends --reinstall ca-certificates \\\n                    git \\\n                    make \\\n                    gcc-multilib \\\n                    qemu-system \\\n    &amp;&amp; git clone https://github.com/mit-pdos/xv6-public.git xv6 \\\n    &amp;&amp; chmod +x xv6/*.pl \\\n    # 5 lines of general cleaning in the SAME RUN layer (-15% to -20% image size):\n    &amp;&amp; apt-get purge -qq git \\\n    &amp;&amp; apt-get autoremove --purge -qq \\\n    &amp;&amp; apt-get clean -qq &amp;&amp; rm -rf /var/lib/apt/lists/* \\\n    &amp;&amp; rm -rf /tmp/* /var/tmp/* \\\n    &amp;&amp; rm -rf /usr/share/man/* /usr/share/doc/*\n\nWORKDIR /xv6\nCMD [\"/bin/bash\"]</pre>\n\n  <h4 class=\"font-black text-slate-900 text-base\">3. מנגנון <code>OverlayFS</code> (<code>lowerdir</code>, <code>upperdir</code>, <code>merged</code>), <code>Multi-Stage Build</code> ו-<code>Volumes</code></h4>\n  <div class=\"bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs space-y-2\">\n    <div class=\"formula-box bg-white border border-slate-200 rounded-lg p-2 font-mono text-center text-slate-900\" style=\"direction: ltr !important;\">\n      $$\\text{TotalDisk}(N \\text{ Containers}) = \\text{Size}(\\text{Shared Read-Only Base Layers}) + \\sum_{i=1}^{N} \\text{Size}(\\text{Upperdir Diff}_i)$$\n    </div>\n    <ul class=\"list-disc pr-4 space-y-1 text-slate-700\">\n      <li><strong><code>Copy-on-Write (Copy-Up)</code>:</strong> כתיבה לקובץ שנמצא ב-<code>lowerdir</code> (Read-Only) גורמת ל-OverlayFS להעתיק אותו אל <code>upperdir</code> (Read-Write) ולעדכן רק את העותק העליון.</li>\n      <li><strong>מחיקה באמצעות <code>Whiteout</code>:</strong> מחיקת קובץ משכבה תחתונה אינה משנה את ה-<code>lowerdir</code>, אלא יוצרת ב-<code>upperdir</code> קובץ מיוחד מסוג <code>Character Device 0/0</code> (Whiteout) שמסתיר את הקובץ בתצוגת ה-<code>merged</code>.</li>\n      <li><strong><code>Multi-Stage Build</code>:</strong> שימוש במספר בלוקים של <code>FROM</code> ב-Dockerfile (שלב ראשון עם קומפיילר וכלי בנייה כבדים, ושלב שני עם תמונת בסיס זעירה כמו Alpine המעתיקה רק את הקובץ הבינארי עם <code>COPY --from=builder</code>) מצמצם דרמטית את גודל ה-Image ואת משטח התקיפה (Attack Surface).</li>\n      <li><strong><code>Volumes</code> מול שכבת הקונטיינר:</strong> שכבת הקונטיינר היא ארעית (Ephemeral — נמחקת ב-<code>docker rm</code>) ואיטית בכתיבות כבדות בגלל תקורת ה-CoW. לכן מסדי נתונים נשמרים תמיד ב-<strong>Volumes</strong> העוקפים את ה-UnionFS ונשמרים ישירות במערכת הקבצים של המארח.</li>\n    </ul>\n  </div>\n</div>\n",
+      "summaryCheatSheetHtml": "\n<div class=\"space-y-2.5 text-xs text-slate-800\">\n  <div class=\"bg-blue-50 border border-blue-200 rounded-xl p-3\">\n    <div class=\"font-black text-blue-900 mb-1\">📌 חוקי ברזל למבחן — תת-פרק 10.7 (Docker &amp; Cloud)</div>\n    <ul class=\"list-disc pr-4 space-y-1 text-blue-950\">\n      <li><strong>VM מול Container:</strong> VM מדמה חומרה ומריצה <code>Guest OS Kernel</code> מלא מעל Hypervisor; קונטיינר הוא תהליך מבודד החולק את ה-<code>Host Kernel</code> ומשתמש ב-<code>Namespaces</code> (בידוד ראות) + <code>cgroups</code> (הגבלת משאבים).</li>\n      <li><strong>5 שאלות הזהב של חלק ב' בממ\"נים:</strong> (1) <code>docker build</code> יוצרת <strong>Image בלבד</strong> (לא קונטיינר!); (2) המקבילה ב-xv6 ל-<code>docker run</code> היא <code>pouch start</code> (או <code>fork+unshare+exec</code>); (3) המקבילה בדוקר ל-<code>pouch destroy</code> היא <code>docker rm</code> (אחרי <code>docker stop</code>); (4) לא כל מה שב-Image רץ בקונטיינר (רק מה שמופעל מ-<code>CMD</code>/<code>ENTRYPOINT</code>); (5) <code>Dockerfile</code> מכיל גם הגדרות וגם פקודות ומשפיע ישירות רק על ה-Image.</li>\n      <li><strong>ניסוי ה-<code>cgroups</code> (<code>--cpus=\"0.1\"</code>):</strong> מגביל את הקונטיינר ל-10% מזמן ליבת CPU בודדת, מה שמאריך פי ~10 את זמן הקומפילציה ומוכיח הגנה מפני הרעבת השרת המארח.</li>\n    </ul>\n  </div>\n</div>\n",
+      "interactiveSim": {
+        "simId": "sim_10_7_docker_overlay",
+        "title": "סימולטור 10.7: מאפיית השכבות של Docker, מנוע ה-Copy-on-Write (OverlayFS) ומגביל ה-cgroups",
+        "background": "#ffffff",
+        "stepsCount": 6,
+        "description": "בנו Docker Image משכבות קפואות (Read-Only), הריצו מספר קונטיינרים במקביל, בצעו כתיבה לקובץ כדי לצפות ב-Copy-Up לשכבת ה-Upperdir, ובדקו את השפעת תקרת ה-cgroups (--cpus=0.1) על זמן הבנייה."
+      },
+      "guidingQuestions": [
+        {
+          "id": "10.5.1",
+          "question": "וירטואליזציה ברמת ה-OS לעומת מכונות וירטואליות (VMs) – מה ההבדל הארכיטקטוני המהותי?",
+          "shortAnswer": "VM מדמה חומרה שלמה מעל Hypervisor ומריצה גרעין מערכת הפעלה נפרד (Guest OS) לכל מכונה. קונטיינר אינו מכיל גרעין משלו אלא חולק את גרעין המארח (Host Kernel) ומבודד באמצעות Namespaces ו-cgroups.",
+          "analogy": "VMs הן וילות פרטיות שלכל אחת גנרטור ותשתית נפרדת; קונטיינרים הם דירות בבניין החולקות יסודות וצנרת אך לכל דירה דלת נעולה (Namespaces) ומונה חשמל אישי (cgroups).",
+          "deepAnalysis": "קונטיינר הוא תהליך שנוצר ב-clone() ולכן עולה במילי-שניות וללא תקורת זיכרון של Guest OS כפול.",
+          "pitfall": "לחשוב שקונטיינר מריץ קרנל נפרד מהמארח."
+        },
+        {
+          "id": "10.5.3",
+          "question": "מנגנון השכבות (UnionFS / OverlayFS) ושכפול-בכתיבה (Copy-on-Write) – כיצד נחסך מקום אחסון?",
+          "shortAnswer": "תמונת ה-Image בנויה משכבות לקריאה בלבד (lowerdir) המשותפות לכל הקונטיינרים. כל קונטיינר מקבל שכבת כתיבה דקה משלו (upperdir). רק בעת שינוי קובץ מתבצעת העתקה שלו כלפי מעלה (Copy-up) לשכבת הכתיבה של אותו קונטיינר.",
+          "analogy": "כתיבה בטוש על שקף שקוף שמונח מעל ספר מודפס, כך שהספר המקורי נשאר נקי ומשותף לכולם.",
+          "deepAnalysis": "מחיקת קובץ משכבה תחתונה מיושמת באמצעות יצירת קובץ Whiteout בשכבה העליונה המסתיר את הקובץ המקורי.",
+          "pitfall": "שמירת מסדי נתונים כבדים בתוך שכבת הקונטיינר במקום ב-Volume חיצוני."
+        },
+        {
+          "id": "10.5.4",
+          "question": "אופטימיזציית Dockerfile – מדוע סדר הפקודות קריטי עבור Layer Caching ומהו Multi-stage Build?",
+          "shortAnswer": "ברגע ששכבה אחת ב-Dockerfile משתנה, כל השכבות שאחריה מאבדות את ה-Cache ונבנות מחדש. לכן ממקמים פעולות כבדות שכמעט לא משתנות (כמו התקנת חבילות) לפני העתקת קוד המקור שמשתנה תדיר. ב-Multi-stage Build מהדרים בשלב ראשון ומעתיקים רק את הבינארי לתמונה סופית רזה.",
+          "analogy": "בניית מגדל שבה היסודות הכבדים נמצאים למטה והאנטנה שמשנים כל יום נמצאת בקצה העליון.",
+          "deepAnalysis": "בנוסף, פקודות ניקוי (כגון apt-get clean ו-rm -rf) חייבות להתבצע באותה שורת RUN שבה הותקנו החבילות כדי שהקבצים הזמניים לא יישמרו בשכבה קפואה.",
+          "pitfall": "העתקת כל קוד המקור (COPY . .) לפני התקנת התלויות."
+        }
+      ],
+      "mcqs": [
+        {
+          "id": "10.5.6",
+          "question": "מהו ההבדל המרכזי בין מכונה וירטואלית (VM) לבין קונטיינר של Docker?",
+          "options": [
+            "VM אינה דורשת חומרה פיזית כלל, בעוד שקונטיינר יכול לרוץ רק ישירות על לוח האם ללא מערכת הפעלה.",
+            "VM מריצה גרעין מערכת הפעלה נפרד (Guest OS) מעל Hypervisor, בעוד שקונטיינר חולק את גרעין המארח ומבודד באמצעות Namespaces ו-cgroups.",
+            "קונטיינר מאפשר הרצת קוד בשפת מכונה בלבד, בעוד ש-VM מאפשרת הרצת שפות מפורשות כמו Python.",
+            "ב-VM כל תהליך מקבל PID זהה, בעוד שבקונטיינר תהליכים אינם משתמשים במזהי PID כלל."
+          ],
+          "correctIndex": 1,
+          "explanation": "VM מבצעת וירטואליזציה של החומרה ומריצה קרנל שלם לכל מכונה, בעוד שקונטיינר חולק את ה-Host Kernel ומשתמש ב-Namespaces ו-cgroups."
+        },
+        {
+          "id": "10.5.7",
+          "question": "כיצד פועל מנגנון שכפול-בכתיבה (Copy-on-Write) במערכת קבצים OverlayFS של דוקר?",
+          "options": [
+            "כל שינוי בקובץ משנה מיד את שכבת הבסיס לקריאה-בלבד, כך שכל שאר הקונטיינרים רואים את השינוי באופן מיידי.",
+            "כל פתיחה של קובץ לקריאה מחייבת יצירת עותק כפול בדיסק הקשיח.",
+            "שכבות התמונה המקוריות נשארות לקריאה בלבד; רק בעת ניסיון כתיבה לקובץ, הוא מועתק אל שכבת הקונטיינר העליונה (Copy-up) ושם נערך.",
+            "דוקר נועלת את מערכת הקבצים כולה ואינה מאפשרת כתיבה לשום קובץ במהלך ריצת הקונטיינר."
+          ],
+          "correctIndex": 2,
+          "explanation": "שכבות ה-Image הן Immutable (לקריאה בלבד). בעת כתיבה לקובץ קיים, OverlayFS מבצעת Copy-up לשכבת ה-Read-Write של הקונטיינר."
+        },
+        {
+          "id": "10.5.8",
+          "question": "מדוע מומלץ למקם פקודות כמו COPY package.json ו-RUN npm install לפני COPY . . ב-Dockerfile?",
+          "options": [
+            "כדי לנצל את מנגנון ה-Layer Caching, כך שהורדת הספריות לא תתבצע מחדש בכל שינוי קוד מקור.",
+            "משום שדוקר אינה מסוגלת לקרוא קובצי קוד מקור לפני שהותקנו חבילות תוכנה.",
+            "כדי למנוע דליפת זיכרון ב-Docker Daemon בזמן הבנייה.",
+            "זוהי דרישת תחביר חובה (Syntax Error) של מנוע דוקר."
+          ],
+          "correctIndex": 0,
+          "explanation": "שינוי בקובץ קוד מקור פוסל את ה-Cache של שכבת COPY . . וכל השכבות שאחריה; הצבת התקנת הספריות לפניה שומרת על ה-Cache של ההתקנה."
+        },
+        {
+          "id": "10.5.9",
+          "question": "מהי מטרתה העיקרית של טכניקת Multi-stage Build ב-Dockerfile?",
+          "options": [
+            "להריץ את אותו קונטיינר במספר שרתים במקביל לצורך שרידות (High Availability).",
+            "להפריד בין סביבת הבנייה המכילה מהדרים כבדים לבין תמונת הייצור הסופית, ובכך לצמצם דרסטית את גודל התמונה ואת משטח התקיפה.",
+            "לאפשר לקונטיינר להריץ מספר גרסאות שונות של גרעין לינוקס בו-זמנית.",
+            "להמיר קוד משפת C לשפת Java באופן אוטומטי במהלך הבנייה."
+          ],
+          "correctIndex": 1,
+          "explanation": "Multi-stage build מאפשר להדר את הקוד בתמונת בנייה עם קומפיילרים ולהעתיק רק את התוצר הבינארי לתמונת ייצור מינימלית."
+        },
+        {
+          "id": "10.5.10",
+          "question": "מדוע קובצי נתונים של מסדי נתונים נשמרים ב-Volumes ולא ישירות בשכבת הקונטיינר?",
+          "options": [
+            "כי שכבת הקונטיינר אינה מאפשרת כתיבה של מספרים אלא אותיות בלבד.",
+            "כי כרכים (Volumes) נמחקים אוטומטית ברגע שהקונטיינר נעצר, מה שמונע עומס בדיסק.",
+            "כדי להבטיח את עמידות הנתונים (Persistence) גם אם הקונטיינר נמחק, ולמנוע את פגיעת הביצועים של שכבת ה-Copy-on-Write.",
+            "משום שמסדי נתונים אינם מסוגלים לרוץ בתוך קונטיינר של דוקר."
+          ],
+          "correctIndex": 2,
+          "explanation": "Volumes עוקפים את תקורת ה-UnionFS/CoW ושומרים על הנתונים במערכת הקבצים של המארח גם לאחר מחיקת הקונטיינר."
+        }
+      ],
+      "readingTime": {
+        "hebrewWords": 625,
+        "technicalEnglishTerms": 260,
+        "totalWords": 885,
+        "codeLinesOrFormulas": 18,
+        "interactiveSimSteps": 6,
+        "readSeconds": 569,
+        "estimatedReadMinutes": 9,
+        "readingTimeBadge": "⏱️ זמן קריאה משוער: 9 דק' (885 מילים + סימולציה אינטראקטיבית)",
+        "formulaLatex": "\\text{ReadSeconds} = \\left\\lceil \\frac{\\text{HebrewWords}}{3.0} + \\frac{\\text{TechnicalEnglishTerms}}{1.8} + (\\text{CodeLinesOrFormulas} \\times 8) + (\\text{InteractiveSimSteps} \\times 12) \\right\\rceil"
+      },
+      "estimatedReadMinutes": 9,
+      "readingTimeBadge": "⏱️ זמן קריאה משוער: 9 דק' (885 מילים + סימולציה אינטראקטיבית)"
+    }
+  ],
+  "finaleGame": {
+    "gameId": "F10",
+    "engineId": "F10_Xv6SyscallAndContainerArchitect",
+    "title": "משחק הסיום של פרק 10: אדריכל הקרנל של xv6, בועות ה-Namespaces והנדסת Docker",
+    "subtitle": "סימולציית מכונת מצבים אינטראקטיבית ב-3 גלים (Waves) למסך מגע — ללא שאלות אמריקאיות!",
+    "noMcqGuarantee": true,
+    "maxXp": 450,
+    "starThresholds": {
+      "oneStar": 150,
+      "twoStars": 300,
+      "threeStars": 420
+    },
+    "stateMachineSpec": {
+      "states": [
+        "INIT_BRIEFING",
+        "WAVE_1_SYSCALL_WIREUP",
+        "WAVE_1_KERNEL_EMULATOR_RUN",
+        "WAVE_2_NAMESPACE_SANDBOX",
+        "WAVE_2_MOUNTTEST_VERIFY",
+        "WAVE_3_DOCKER_OVERLAY_ARCHITECT",
+        "WAVE_3_RUNTIME_STRESS_TEST",
+        "VICTORY_SUMMARY"
+      ],
+      "initialState": "WAVE_1_SYSCALL_WIREUP"
+    },
+    "waves": [
+      {
+        "waveId": "wave_1",
+        "waveNumber": 1,
+        "title": "Wave 1: The xv6 6-File Syscall Wire-Up (חיווט קריאת המערכת cps190 ב-6 קבצים)",
+        "xpReward": 150,
+        "goalDescription": "חברו בסדר הנכון ובהתאמה מדויקת את כל 6 קובצי הליבה של xv6 להוספת קריאת המערכת cps190(int max), כולל שליפת ארגומנט עם argint ונעילת ptable.lock, והריצו את אמולטור הקרנל לבדיקת הפקודה ps!",
+        "requiredFilesOrder": [
+          {
+            "step": 1,
+            "file": "user.h",
+            "space": "User Space Header",
+            "correctSnippet": "int cps190(int max);",
+            "distractorSnippets": [
+              {
+                "code": "extern int sys_cps190(void);",
+                "failureMode": "COMPILER_ERROR",
+                "kernelFeedback": "שגיאת קומפילציה ב-ps.c! הצהרת extern sys_cps190 שייכת למרחב הגרעין (syscall.c), ואילו תוכנית המשתמש ps.c מחפשת את החתימה int cps190(int max) בקובץ user.h."
+              },
+              {
+                "code": "SYSCALL(cps190)",
+                "failureMode": "SYNTAX_ERROR",
+                "kernelFeedback": "שגיאת תחביר C ב-user.h! המקרו SYSCALL שייך לקובץ האסמבלי usys.S ולא לקובץ הכותרת user.h."
+              }
+            ]
+          },
+          {
+            "step": 2,
+            "file": "usys.S",
+            "space": "User Space Assembly Stub",
+            "correctSnippet": "SYSCALL(cps190) /* movl $SYS_cps190, %eax; int $T_SYSCALL; ret */",
+            "distractorSnippets": [
+              {
+                "code": "call sys_cps190",
+                "failureMode": "PROTECTION_FAULT_TRAP_13",
+                "kernelFeedback": "קריסת General Protection Fault (Trap 13)! קוד במרחב המשתמש (Ring 3) אינו יכול לבצע call ישיר לכתובת במרחב הגרעין (Ring 0) ללא פסיקת תוכנה int $T_SYSCALL!"
+              },
+              {
+                "code": "movl $190, %ebx; iret",
+                "failureMode": "PRIVILEGED_INSTRUCTION_TRAP",
+                "kernelFeedback": "קריסת חומרה! מספר קריאת המערכת חייב להיטען לאוגר %eax (ולא %ebx), והוראת iret משמשת לחזרה מהגרעין למשתמש ולא לכניסה לגרעין."
+              }
+            ]
+          },
+          {
+            "step": 3,
+            "file": "syscall.h",
+            "space": "Shared Syscall Number Header",
+            "correctSnippet": "#define SYS_cps190 190",
+            "distractorSnippets": [
+              {
+                "code": "#define SYS_cps190 0",
+                "failureMode": "UNKNOWN_SYSCALL_0",
+                "kernelFeedback": "כשל בניתוב הקריאה! ב-syscall.c התנאי הוא if(num > 0 && ...). מספר קריאת מערכת 0 אינו חוקי ב-xv6 וגורם להדפסת unknown sys call 0."
+              }
+            ]
+          },
+          {
+            "step": 4,
+            "file": "syscall.c",
+            "space": "Kernel Trap Dispatcher",
+            "correctSnippet": "extern int sys_cps190(void);\n// Inside syscalls[]:\n[SYS_cps190] sys_cps190,",
+            "distractorSnippets": [
+              {
+                "code": "[SYS_cps190] cps190,",
+                "failureMode": "BYPASSED_ARG_VALIDATION",
+                "kernelFeedback": "שגיאת ארכיטקטורה בקרנל! טבלת syscalls[] חייבת להצביע לפונקציית המעטפת sys_cps190(void) ב-sysproc.c ששולפת ומאמתת ארגומנטים מהמחסנית, ולא ישירות לפונקציית הליבה."
+              }
+            ]
+          },
+          {
+            "step": 5,
+            "file": "sysproc.c",
+            "space": "Kernel Argument Wrapper",
+            "correctSnippet": "int sys_cps190(void) {\n  int max;\n  if (argint(0, &max) < 0) return -1;\n  return cps190(max);\n}",
+            "distractorSnippets": [
+              {
+                "code": "int sys_cps190(int max) {\n  return cps190(max);\n}",
+                "failureMode": "GARBAGE_STACK_READ",
+                "kernelFeedback": "באג קריטי בגרעין! פונקציות sys_* אינן מקבלות פרמטרים בחתימת C כי המעבר בוצע דרך Trap ומחסניות שונות! חובה לשלוף את הפרמטר ממחסנית המשתמש (tf->esp + 4) באמצעות argint(0, &max)."
+              }
+            ]
+          },
+          {
+            "step": 6,
+            "file": "proc.c",
+            "space": "Kernel Process Table Core",
+            "correctSnippet": "int cps190(int max) {\n  acquire(&ptable.lock);\n  for(p = ptable.proc; p < &ptable.proc[NPROC]; p++) {\n    if(p->state != UNUSED) cprintf(\"%s\\t%d\\n\", p->name, p->ns_pid);\n  }\n  release(&ptable.lock);\n  return 0;\n}",
+            "distractorSnippets": [
+              {
+                "code": "int cps190(int max) {\n  acquire(&ptable.lock);\n  for(p = ptable.proc; p < &ptable.proc[NPROC]; p++) {\n    if(p->state != UNUSED) cprintf(\"%s\\t%d\\n\", p->name, p->ns_pid);\n  }\n  return 0; // Forgot release(&ptable.lock)!\n}",
+                "failureMode": "KERNEL_SPINLOCK_DEADLOCK",
+                "kernelFeedback": "💥 KERNEL PANIC: sched locks / Spinlock Deadlock! שכחת לשחרר את release(&ptable.lock) לפני היציאה מ-cps190! כל ליבות המערכת קפאו לנצח."
+              },
+              {
+                "code": "int cps190(int max) {\n  for(p = ptable.proc; p < &ptable.proc[NPROC]; p++) {\n    printf(1, \"%s\\t%d\\n\", p->name, p->ns_pid);\n  }\n  return 0;\n}",
+                "failureMode": "RACE_CONDITION_AND_USER_PRINTF",
+                "kernelFeedback": "שתי שגיאות חמורות: (1) סריקת ptable.proc ללא acquire(&ptable.lock) חושפת את הקרנל ל-Race Condition ב-SMP; (2) בגרעין חובה להשתמש ב-cprintf ולא ב-printf של מרחב המשתמש!"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "waveId": "wave_2",
+        "waveNumber": 2,
+        "title": "Wave 2: PID & Mount Namespace Sandbox (מעבדת בועות הקונטיינרים ומוני הייחוסים ב-mnt_ns.c)",
+        "xpReward": 150,
+        "goalDescription": "הגדירו את טבלת המיפוי הדו-כיוונית (Virtual PID, Host EXTPID, PPID) עבור קונטיינרים ב-xv6, בצעו עגינה פרטית (/mnt/c1_data) בקונטיינר א' מבלי לדלוף לקונטיינר ב', והשלימו את 3 הפעולות ב-mount_nsleave כדי ש-mounttest תעבור פעמיים ברציפות ללא Kernel Panic!",
+        "processMappingChallenge": [
+          {
+            "procName": "init (Host Root)",
+            "namespace": "Global Host NS",
+            "expectedPid": 1,
+            "expectedExtPid": 1,
+            "expectedPpid": 0
+          },
+          {
+            "procName": "pouch (Container Launcher)",
+            "namespace": "Global Host NS",
+            "expectedPid": 7,
+            "expectedExtPid": 7,
+            "expectedPpid": 2
+          },
+          {
+            "procName": "sh (Container c1 Init)",
+            "namespace": "Container c1 NS",
+            "expectedPid": 1,
+            "expectedExtPid": 8,
+            "expectedPpid": 7
+          },
+          {
+            "procName": "ps (Inside Container c1)",
+            "namespace": "Container c1 NS",
+            "expectedPid": 2,
+            "expectedExtPid": 9,
+            "expectedPpid": 1
+          }
+        ],
+        "mountIsolationRules": {
+          "c1PrivateMount": "/mnt/c1_secret",
+          "visibleInHost": false,
+          "visibleInC2": false,
+          "visibleInC1": true,
+          "cleanupSteps": [
+            "mount_ns->ref-- (under mountnstable.lock)",
+            "release(&mountnstable.lock) before umountlist",
+            "umountlist(mounts) && mount_ns->list_mounts = 0"
+          ]
+        }
+      },
+      {
+        "waveId": "wave_3",
+        "waveNumber": 3,
+        "title": "Wave 3: Docker OverlayFS & cgroups Architect (אדריכל שכבות ה-OverlayFS ותקרות ה-cgroups)",
+        "xpReward": 150,
+        "goalDescription": "הרכיבו את שכבות ה-Docker Image בסדר האופטימלי לניצול Layer Caching, הגדירו תקרות cgroups לזיכרון (256MB) ול-CPU (--cpus=0.1), ונהלו בזמן אמת פעולות Read, Write (Copy-Up) ו-Delete (Whiteout) במערכת OverlayFS!",
+        "layersOrder": [
+          {
+            "order": 1,
+            "layerType": "Read-Only Base Layer (lowerdir 1)",
+            "instruction": "FROM ubuntu:16.04 (or alpine:3.19)",
+            "reason": "שכבת הבסיס של מערכת ההפעלה — משתנה לעיתים נדירות ביותר ולכן יושבת בתחתית ה-Cache."
+          },
+          {
+            "order": 2,
+            "layerType": "Read-Only Toolchain Layer (lowerdir 2)",
+            "instruction": "RUN apt-get update && apt-get install -y --no-install-recommends make gcc-multilib qemu-system && apt-get clean && rm -rf /var/lib/apt/lists/*",
+            "reason": "התקנת כלי הקומפילציה וניקוי קובצי ה-apt באותה שורת RUN כדי לחסוך 15%-20% מגודל ה-Image ולשמור ב-Cache."
+          },
+          {
+            "order": 3,
+            "layerType": "Read-Only App Binaries Layer (lowerdir 3)",
+            "instruction": "COPY ./xv6-src /xv6 && WORKDIR /xv6",
+            "reason": "העתקת קוד המקור שמשתנה בתדירות גבוהה ממוקמת מעל שכבת הכלים כדי לא לשבור את ה-Cache של ההתקנות."
+          },
+          {
+            "order": 4,
+            "layerType": "Writable Container Layer (upperdir)",
+            "instruction": "docker run -it --cpus=\"0.1\" --memory=\"256m\" xv6-env",
+            "reason": "שכבת הכתיבה האישית של הקונטיינר החי (Upperdir) עם אכיפת תקרות cgroups ל-CPU ול-RAM."
+          }
+        ],
+        "overlaySimEvents": [
+          {
+            "action": "READ /xv6/Makefile",
+            "expectedBehavior": "DIRECT_READ_LOWERDIR",
+            "explanation": "קריאה בלבד אינה מעתיקה את הקובץ! הקונטיינר קורא את Makefile ישירות משכבת ה-Read-Only (lowerdir) באפס תקורת דיסק."
+          },
+          {
+            "action": "WRITE /xv6/proc.c",
+            "expectedBehavior": "COPY_UP_TO_UPPERDIR",
+            "explanation": "מנגנון Copy-on-Write (CoW): OverlayFS מעתיקה את proc.c מ-lowerdir אל שכבת הכתיבה העליונה (upperdir) ועורכת אותו שם. שכבת ה-Image המקורית נשארת נקייה!"
+          },
+          {
+            "action": "DELETE /xv6/README",
+            "expectedBehavior": "CREATE_WHITEOUT_IN_UPPERDIR",
+            "explanation": "מכיוון ש-lowerdir היא לקריאה בלבד, OverlayFS יוצרת ב-upperdir קובץ Whiteout (char device 0/0) שמסתיר את README בתצוגת ה-merged!"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,112 @@
+name: OpenU Quest — Zero-Cost Android APK/AAB & Cloudflare Pages CI/CD
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*.*.*' ]
+  workflow_dispatch:
+    inputs:
+      course_filter:
+        description: 'קורס להמרה ובנייה (למשל 20594_os או all)'
+        required: false
+        default: 'all'
+
+permissions:
+  contents: write
+
+jobs:
+  build-android-and-pwa:
+    name: Build Course Packs + Signed APK & AAB (Ubuntu Free Runner)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: 2. Setup Python 3.12 (for HTML-to-Quest ETL Packager)
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 3. Run HTML-to-Quest ETL & Schema Validation
+        run: |
+          pip install beautifulsoup4 lxml
+          if [ -f "tools/html_to_quest_packager.py" ]; then
+            python3 tools/html_to_quest_packager.py
+          fi
+          if [ -f "tools/validate_course_schema.py" ]; then
+            python3 tools/validate_course_schema.py
+          fi
+
+      - name: 4. Setup Node.js 20 & Install Dependencies
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: 5. Build Web PWA Bundle & Sync Capacitor Android
+        run: |
+          npm ci
+          npm run build
+          if [ ! -d "android" ]; then
+            npx cap add android
+          else
+            npx cap sync android
+          fi
+
+      - name: 6. Setup Java JDK 21 (for Android Gradle Plugin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+          cache: 'gradle'
+
+      - name: 7. Decode Signing Keystore (or Generate Ephemeral Keystore if Secrets Not Set)
+        run: |
+          if [ -n "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" ]; then
+            echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 --decode > openu-quest-release.keystore
+          else
+            echo "Generating self-signed release keystore for immediate APK testing..."
+            keytool -genkeypair -v \
+              -keystore openu-quest-release.keystore \
+              -alias openu_key \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -storepass "openu20594" \
+              -keypass "openu20594" \
+              -dname "CN=Yair Kurtzman, OU=CS, O=OpenU Quest, L=Lod, S=Center, C=IL"
+          fi
+
+      - name: 8. Compile Signed Release APK & Play Store AAB Bundle
+        working-directory: android
+        env:
+          KEYSTORE_PATH: ${{ github.workspace }}/openu-quest-release.keystore
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD || 'openu20594' }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS || 'openu_key' }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD || 'openu20594' }}
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleRelease bundleRelease \
+            -Pandroid.injected.signing.store.file="$KEYSTORE_PATH" \
+            -Pandroid.injected.signing.store.password="$KEYSTORE_PASSWORD" \
+            -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
+            -Pandroid.injected.signing.key.password="$KEY_PASSWORD"
+
+      - name: 9. Upload Signed APK & AAB Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: OpenU-Quest-Android-Release-Package
+          path: |
+            android/app/build/outputs/apk/release/*.apk
+            android/app/build/outputs/bundle/release/*.aab
+            dist/
+
+      - name: 10. Publish APK & AAB to GitHub Releases (on Version Tag)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            android/app/build/outputs/apk/release/*.apk
+            android/app/build/outputs/bundle/release/*.aab
+          generate_release_notes: true

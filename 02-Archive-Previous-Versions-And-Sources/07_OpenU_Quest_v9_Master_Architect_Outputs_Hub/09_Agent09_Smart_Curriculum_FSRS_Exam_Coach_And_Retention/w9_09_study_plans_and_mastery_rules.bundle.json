@@ -1,0 +1,1515 @@
+{
+  "schemaVersion": "9.0.0-wave9-agent09",
+  "agentId": "w9_09",
+  "namespace": "window.OpenU.Wave9.SmartCurriculumAndExamCoach",
+  "courseId": "20594",
+  "studyPlanModes": [
+    {
+      "planId": "semester_steady",
+      "titleHe": "למידה שוטפת בסמסטר (20 דק׳ ביום)",
+      "subtitleHe": "תת-פרק חדש + 2 סרטוני חזרה קצרים + 5 שאלות שימור מפרקים קודמים",
+      "dailyMinutes": 20,
+      "dailyNewSubchapters": 1,
+      "dailyMicroVideos": 2,
+      "dailyRetentionQuestions": 5,
+      "dailyExamQuestions": 3,
+      "xpDailyGoal": 120
+    },
+    {
+      "planId": "exam_sprint_14d",
+      "titleHe": "ספרינט 14 יום למבחן 20594",
+      "subtitleHe": "כיסוי ממוקד של כל 10 הפרקים לפי משקל במבחן + תרגול מועדי עבר מדוד בזמן",
+      "dailyMinutes": 45,
+      "dailyNewSubchapters": 2,
+      "dailyMicroVideos": 2,
+      "dailyRetentionQuestions": 6,
+      "dailyExamQuestions": 12,
+      "xpDailyGoal": 260
+    },
+    {
+      "planId": "weakness_rescue",
+      "titleHe": "חיזוק פרקים חלשים בלבד",
+      "subtitleHe": "זיהוי אוטומטי של פרקים בסיכון ותרגול ממוקד עד הפיכתם לירוקים במפת החום",
+      "dailyMinutes": 25,
+      "dailyNewSubchapters": 0,
+      "dailyMicroVideos": 3,
+      "dailyRetentionQuestions": 8,
+      "dailyExamQuestions": 10,
+      "xpDailyGoal": 180
+    }
+  ],
+  "sprint14DaysSchedule": [
+    {
+      "day": 1,
+      "focusChapters": [
+        1
+      ],
+      "titleHe": "יסודות הקרנל, אוגרי PSW ופקודת TRAP",
+      "newSubchapters": [
+        "1.1",
+        "1.3",
+        "1.6"
+      ],
+      "microVideos": 2,
+      "retentionQuestions": 5,
+      "timedDrillCount": 8
+    },
+    {
+      "day": 2,
+      "focusChapters": [
+        2
+      ],
+      "titleHe": "תהליכים, תהליכונים (ULT/KLT) והחלפת הקשר",
+      "newSubchapters": [
+        "2.1",
+        "2.2"
+      ],
+      "microVideos": 2,
+      "retentionQuestions": 5,
+      "timedDrillCount": 10
+    },
+    {
+      "day": 3,
+      "focusChapters": [
+        2
+      ],
+      "titleHe": "סנכרון, מנעולים, סמפורים ותזמון מעבד",
+      "newSubchapters": [
+        "2.3",
+        "2.4",
+        "2.5"
+      ],
+      "microVideos": 2,
+      "retentionQuestions": 6,
+      "timedDrillCount": 12
+    },
+    {
+      "day": 4,
+      "focusChapters": [
+        3
+      ],
+      "titleHe": "זיכרון וירטואלי, MMU, TLB וחישובי EAT",
+      "newSubchapters": [
+        "3.1",
+        "3.2",
+        "3.3"
+      ],
+      "microVideos": 2,
+      "retentionQuestions": 6,
+      "timedDrillCount": 12
+    },
+    {
+      "day": 5,
+      "focusChapters": [
+        3
+      ],
+      "titleHe": "החלפת דפים (WSClock), COW ו-Thrashing",
+      "newSubchapters": [
+        "3.4",
+        "3.5",
+        "3.6"
+      ],
+      "microVideos": 2,
+      "retentionQuestions": 6,
+      "timedDrillCount": 12
+    },
+    {
+      "day": 6,
+      "focusChapters": [
+        4
+      ],
+      "titleHe": "מערכות קבצים, Inodes ו-3 הטבלאות",
+      "newSubchapters": [
+        "4.1",
+        "4.3",
+        "4.4"
+      ],
+      "microVideos": 2,
+      "retentionQuestions": 6,
+      "timedDrillCount": 12
+    },
+    {
+      "day": 7,
+      "focusChapters": [
+        5
+      ],
+      "titleHe": "קלט/פלט, DMA, תזמון דיסק ו-RAID 5",
+      "newSubchapters": [
+        "5.1",
+        "5.4",
+        "5.5"
+      ],
+      "microVideos": 2,
+      "retentionQuestions": 6,
+      "timedDrillCount": 10
+    },
+    {
+      "day": 8,
+      "focusChapters": [
+        6
+      ],
+      "titleHe": "קיפאון, גרף RAG ואלגוריתם הבנקאי",
+      "newSubchapters": [
+        "6.2",
+        "6.3",
+        "6.5"
+      ],
+      "microVideos": 2,
+      "retentionQuestions": 6,
+      "timedDrillCount": 12
+    },
+    {
+      "day": 9,
+      "focusChapters": [
+        7
+      ],
+      "titleHe": "וירטואליזציה: Popek-Goldberg, VT-x ו-EPT",
+      "newSubchapters": [
+        "7.2",
+        "7.7",
+        "7.8"
+      ],
+      "microVideos": 2,
+      "retentionQuestions": 6,
+      "timedDrillCount": 12
+    },
+    {
+      "day": 10,
+      "focusChapters": [
+        8
+      ],
+      "titleHe": "ריבוי מעבדים: UMA/NUMA, MESI ו-False Sharing",
+      "newSubchapters": [
+        "8.1.1",
+        "8.1.2",
+        "8.1.4"
+      ],
+      "microVideos": 2,
+      "retentionQuestions": 6,
+      "timedDrillCount": 10
+    },
+    {
+      "day": 11,
+      "focusChapters": [
+        9
+      ],
+      "titleHe": "מנגנוני הגנה: POLA, SETUID, ACL ו-Capabilities",
+      "newSubchapters": [
+        "9.2",
+        "9.2.1",
+        "9.2.3"
+      ],
+      "microVideos": 2,
+      "retentionQuestions": 6,
+      "timedDrillCount": 10
+    },
+    {
+      "day": 12,
+      "focusChapters": [
+        10
+      ],
+      "titleHe": "לינוקס, xv6 (ptable.lock) ומכולות Docker",
+      "newSubchapters": [
+        "10.2",
+        "10.4",
+        "10.6"
+      ],
+      "microVideos": 2,
+      "retentionQuestions": 6,
+      "timedDrillCount": 10
+    },
+    {
+      "day": 13,
+      "focusChapters": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "titleHe": "סימולציית בחינה מלאה #1 (פרקים 1–5) + תיקון טעויות",
+      "newSubchapters": [],
+      "microVideos": 3,
+      "retentionQuestions": 8,
+      "timedDrillCount": 20
+    },
+    {
+      "day": 14,
+      "focusChapters": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "titleHe": "סימולציית בחינה מלאה #2 (כל 10 הפרקים) + סגירת חולשות",
+      "newSubchapters": [],
+      "microVideos": 3,
+      "retentionQuestions": 10,
+      "timedDrillCount": 25
+    }
+  ],
+  "chapterWeights20594": [
+    {
+      "chapterNumber": 1,
+      "titleHe": "מבוא, חומרה וקריאות מערכת",
+      "bankQuestionCount": 13,
+      "examWeightRatio": 0.06,
+      "recommendedSubchaptersPerDay": 1
+    },
+    {
+      "chapterNumber": 2,
+      "titleHe": "תהליכים, תהליכונים וסנכרון",
+      "bankQuestionCount": 50,
+      "examWeightRatio": 0.194,
+      "recommendedSubchaptersPerDay": 2
+    },
+    {
+      "chapterNumber": 3,
+      "titleHe": "ניהול זיכרון, MMU ו-TLB",
+      "bankQuestionCount": 44,
+      "examWeightRatio": 0.171,
+      "recommendedSubchaptersPerDay": 2
+    },
+    {
+      "chapterNumber": 4,
+      "titleHe": "מערכות קבצים ו-Inodes",
+      "bankQuestionCount": 47,
+      "examWeightRatio": 0.182,
+      "recommendedSubchaptersPerDay": 2
+    },
+    {
+      "chapterNumber": 5,
+      "titleHe": "קלט/פלט, דיסקים ו-RAID",
+      "bankQuestionCount": 24,
+      "examWeightRatio": 0.093,
+      "recommendedSubchaptersPerDay": 1
+    },
+    {
+      "chapterNumber": 6,
+      "titleHe": "קיפאון ואלגוריתם הבנקאי",
+      "bankQuestionCount": 26,
+      "examWeightRatio": 0.101,
+      "recommendedSubchaptersPerDay": 1
+    },
+    {
+      "chapterNumber": 7,
+      "titleHe": "וירטואליזציה וענן (VT-x / EPT)",
+      "bankQuestionCount": 32,
+      "examWeightRatio": 0.124,
+      "recommendedSubchaptersPerDay": 2
+    },
+    {
+      "chapterNumber": 8,
+      "titleHe": "מערכות מרובות מעבדים (MESI)",
+      "bankQuestionCount": 6,
+      "examWeightRatio": 0.06,
+      "recommendedSubchaptersPerDay": 1
+    },
+    {
+      "chapterNumber": 9,
+      "titleHe": "מנגנוני הגנה (ACL / Capabilities)",
+      "bankQuestionCount": 7,
+      "examWeightRatio": 0.06,
+      "recommendedSubchaptersPerDay": 1
+    },
+    {
+      "chapterNumber": 10,
+      "titleHe": "לינוקס, xv6 ומכולות Docker",
+      "bankQuestionCount": 9,
+      "examWeightRatio": 0.06,
+      "recommendedSubchaptersPerDay": 1
+    }
+  ],
+  "coursesCatalog7": [
+    {
+      "courseNumber": "20594",
+      "titleHe": "מערכות הפעלה",
+      "englishTitle": "Operating Systems",
+      "palette": {
+        "primary": "#0284c7",
+        "lip": "#0369a1",
+        "accent": "#6366f1",
+        "surface": "#f0f9ff"
+      },
+      "chaptersCount": 10,
+      "chapters": [
+        {
+          "chapterNumber": 1,
+          "titleHe": "פרק 1: מבוא למערכות הפעלה, חומרה וקריאות מערכת",
+          "nodesCount": 8
+        },
+        {
+          "chapterNumber": 2,
+          "titleHe": "פרק 2: מעבד, תהליכים, תהליכונים, סנכרון ותזמון CPU",
+          "nodesCount": 6
+        },
+        {
+          "chapterNumber": 3,
+          "titleHe": "פרק 3: ניהול זיכרון, דפדוף (Paging), TLB ו-WSClock",
+          "nodesCount": 7
+        },
+        {
+          "chapterNumber": 4,
+          "titleHe": "פרק 4: מערכות קבצים, צמתי i-nodes, קישורים ו-fsck",
+          "nodesCount": 6
+        },
+        {
+          "chapterNumber": 5,
+          "titleHe": "פרק 5: קלט/פלט (I/O), בקר DMA, זרוע דיסק ו-RAID",
+          "nodesCount": 6
+        },
+        {
+          "chapterNumber": 6,
+          "titleHe": "פרק 6: קיפאון (Deadlock), תנאי קופמן ואלגוריתם הבנקאי",
+          "nodesCount": 8
+        },
+        {
+          "chapterNumber": 7,
+          "titleHe": "פרק 7: וירטואליזציה, משפט פופק-גולדברג, EPT וענן",
+          "nodesCount": 11
+        },
+        {
+          "chapterNumber": 8,
+          "titleHe": "פרק 8: מערכות מרובות מעבדים, קוהרנטיות MESI ו-Gang Scheduling",
+          "nodesCount": 6
+        },
+        {
+          "chapterNumber": 9,
+          "titleHe": "פרק 9: מנגנוני הגנה, תחומי הגנה, SETUID, ACL ו-C-Lists",
+          "nodesCount": 5
+        },
+        {
+          "chapterNumber": 10,
+          "titleHe": "פרק 10 והרחבות: לינוקס, xv6, ממ\"נים 11–13 ו-Docker",
+          "nodesCount": 8
+        }
+      ],
+      "defaultDailyMinutes": 20,
+      "recommendedTargetGrade": 90
+    },
+    {
+      "courseNumber": "20109",
+      "titleHe": "אלגברה לינארית 1",
+      "englishTitle": "Linear Algebra I",
+      "palette": {
+        "primary": "#e11d48",
+        "lip": "#be123c",
+        "accent": "#f43f5e",
+        "surface": "#f8fafc"
+      },
+      "chaptersCount": 13,
+      "chapters": [
+        {
+          "chapterNumber": 1,
+          "titleHe": "פרק 1: שדות ומספרים מרוכבים (F, C, הצגה קוטבית ומשפט דה-מואבר)",
+          "nodesCount": 2
+        },
+        {
+          "chapterNumber": 2,
+          "titleHe": "פרק 2: מערכות משוואות לינאריות ודירוג גאוס-ז'ורדן (פעולות שורה אלמנטריות, צורה קנונית, ניתוח תלות בפרמטרים a,b,k)",
+          "nodesCount": 2
+        },
+        {
+          "chapterNumber": 3,
+          "titleHe": "פרק 3: מטריצות ואלגברת מטריצות (כפל מטריצות, שחלוף, מטריצות הפיכות, מטריצות אלמנטריות ומציאת A^-1)",
+          "nodesCount": 2
+        },
+        {
+          "chapterNumber": 4,
+          "titleHe": "פרק 4: מרחבים וקטוריים ותתי-מרחבים (קריטריון לתת-מרחב, סכום וסכום ישר U ⊕ W)",
+          "nodesCount": 2
+        },
+        {
+          "chapterNumber": 5,
+          "titleHe": "פרק 5: תלות לינארית, פורש, בסיס וממד (הלמה של שטייניץ ומשפט הממדים dim(U+W)=dim U+dim W-dim(U∩W))",
+          "nodesCount": 2
+        },
+        {
+          "chapterNumber": 6,
+          "titleHe": "פרק 6: מרחב השורות, מרחב העמודות, מרחב האפס ודרגה (rank(A)+nullity(A)=n)",
+          "nodesCount": 1
+        },
+        {
+          "chapterNumber": 7,
+          "titleHe": "פרק 7: קואורדינטות ומטריצת מעבר בין בסיסים ([v]_C = M_B^C [v]_B)",
+          "nodesCount": 1
+        },
+        {
+          "chapterNumber": 8,
+          "titleHe": "פרק 8: דטרמיננטות (תמורות, פיתוח לפי שורה/עמודה, תכונות הדטרמיננטה, מטריצה מצורפת adj(A) וכלל קרמר)",
+          "nodesCount": 2
+        },
+        {
+          "chapterNumber": 9,
+          "titleHe": "פרק 9: העתקות לינאריות (גרעין ker T, תמונה Im T, משפט הממד להעתקות לינאריות ואיזומורפיזם)",
+          "nodesCount": 1
+        },
+        {
+          "chapterNumber": 10,
+          "titleHe": "פרק 10: המטריצה המייצגת של העתקה לינארית ([T]_B^C ודמיון מטריצות B=P^-1AP)",
+          "nodesCount": 1
+        },
+        {
+          "chapterNumber": 11,
+          "titleHe": "פרק 11: ערכים עצמיים, וקטורים עצמיים ולכסון (פולינום אופייני, ריבוי אלגברי מול ריבוי גיאומטרי)",
+          "nodesCount": 2
+        },
+        {
+          "chapterNumber": 12,
+          "titleHe": "פרק 12: מרחבי מכפלה פנימית (נורמה, אי-שוויון קושי-שוורץ, אורתוגונליות, תהליך גרם-שמידט והיטל אורתוגונלי)",
+          "nodesCount": 2
+        },
+        {
+          "chapterNumber": 13,
+          "titleHe": "פרק 13: לכסון אורתוגונלי של מטריצות סימטריות והרמיטיות",
+          "nodesCount": 1
+        }
+      ],
+      "defaultDailyMinutes": 20,
+      "recommendedTargetGrade": 90
+    },
+    {
+      "courseNumber": "20474",
+      "titleHe": "חשבון אינפיניטסימלי 1",
+      "englishTitle": "Calculus I",
+      "palette": {
+        "primary": "#059669",
+        "lip": "#047857",
+        "accent": "#10b981",
+        "surface": "#f8fafc"
+      },
+      "chaptersCount": 8,
+      "chapters": [
+        {
+          "chapterNumber": 1,
+          "titleHe": "פרק 1: המספרים הממשיים, חסמים (sup, inf) ואקסיומת השלמות",
+          "nodesCount": 2
+        },
+        {
+          "chapterNumber": 2,
+          "titleHe": "פרק 2: סדרות וגבול של סדרה (הגדרת ε-N_0, משפט הסנדוויץ', סדרות מונוטוניות, המספר e, הלמה של קנטור, משפט בולצאנו-ויירשטראס וקריטריון קושי)",
+          "nodesCount": 2
+        },
+        {
+          "chapterNumber": 3,
+          "titleHe": "פרק 3: גבולות של פונקציות (הגדרת היינה והגדרת קושי ε-δ, גבולות חד-צדדיים וגבולות באינסוף)",
+          "nodesCount": 2
+        },
+        {
+          "chapterNumber": 4,
+          "titleHe": "פרק 4: רציפות של פונקציות (משפט ערך הביניים, משפטי ויירשטראס הראשון והשני, רציפות במידה שווה ומשפט קנטור)",
+          "nodesCount": 2
+        },
+        {
+          "chapterNumber": 5,
+          "titleHe": "פרק 5: הנגזרת (הגדרת הנגזרת, גזירות ורציפות, כלל השרשרת ונגזרת של פונקציה הפוכה)",
+          "nodesCount": 1
+        },
+        {
+          "chapterNumber": 6,
+          "titleHe": "פרק 6: משפטי הערך הממוצע ושימושי החדו\"א (משפטי פרמה, רול, לגראנז' וקושי, כלל לופיטל, פולינום טיילור ושארית לגראנז')",
+          "nodesCount": 2
+        },
+        {
+          "chapterNumber": 7,
+          "titleHe": "פרק 7: האינטגרל המסוים והלא-מסוים (סכומי דארבו ורימן, אינטגרביליות והמשפט היסודי של החדו\"א)",
+          "nodesCount": 1
+        },
+        {
+          "chapterNumber": 8,
+          "titleHe": "פרק 8: טורים אינסופיים (מבחני השוואה, המנה, השורש, האינטגרל, טורים מתחלפים ומשפט לייבניץ)",
+          "nodesCount": 2
+        }
+      ],
+      "defaultDailyMinutes": 20,
+      "recommendedTargetGrade": 90
+    },
+    {
+      "courseNumber": "20551",
+      "titleHe": "מבוא לבינה מלאכותית",
+      "englishTitle": "Artificial Intelligence",
+      "palette": {
+        "primary": "#7c3aed",
+        "lip": "#5b21b6",
+        "accent": "#8b5cf6",
+        "surface": "#f8fafc"
+      },
+      "chaptersCount": 12,
+      "chapters": [
+        {
+          "chapterNumber": 1,
+          "titleHe": "פרק 1: סוכנים רציונליים ומודל <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">PEAS</span>",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 2,
+          "titleHe": "פרק 2: חיפוש לא-מיודע (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">BFS, UCS, DFS, IDS</span>)",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 3,
+          "titleHe": "פרק 3: חיפוש מיודע ויוריסטיקות (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">A*</span>, קבילות ועקביות)",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 4,
+          "titleHe": "פרק 4: חיפוש מקומי (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Hill Climbing, Simulated Annealing, Beam</span>, אלגוריתמים גנטיים)",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 5,
+          "titleHe": "פרק 5: חיפוש בעצי משחק (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Minimax</span>, גיזום אלפא-בטא ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Expectiminimax</span>)",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 6,
+          "titleHe": "פרק 6: בעיות סיפוק אילוצים <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">CSP (MRV, LCV, Forward Checking, AC-3)</span>",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 7,
+          "titleHe": "פרק 7: סוכנים לוגיים, <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Resolution</span> ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">DPLL</span> (לוגיקה פסוקית ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">FOL</span>)",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 8,
+          "titleHe": "פרק 8: תכנון קלאסי <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">STRIPS/PDDL</span> ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Graphplan</span>",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 9,
+          "titleHe": "פרק 9: רשתות בייסיאניות, <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">D-Separation</span> ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Variable Elimination</span>",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 10,
+          "titleHe": "פרק 10: תהליכי החלטה מרקוביים <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">MDP</span> ומשוואת בלמן",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 11,
+          "titleHe": "פרק 11: למידת חיזוק (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">TD, Q-Learning</span> מול <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">SARSA</span>)",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 12,
+          "titleHe": "פרק 12: עצי החלטה <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">ID3</span> ואנטרופיית שאנון",
+          "nodesCount": 4
+        }
+      ],
+      "defaultDailyMinutes": 20,
+      "recommendedTargetGrade": 90
+    },
+    {
+      "courseNumber": "20940",
+      "titleHe": "אבטחת המרחב המקוון",
+      "englishTitle": "Cybersecurity",
+      "palette": {
+        "primary": "#0891b2",
+        "lip": "#155e75",
+        "accent": "#06b6d4",
+        "surface": "#f8fafc"
+      },
+      "chaptersCount": 9,
+      "chapters": [
+        {
+          "chapterNumber": 1,
+          "titleHe": "פרק 1: עקרונות <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">CIA, Least Privilege</span> ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">TCB</span>",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 2,
+          "titleHe": "פרק 2: גלישת חוצץ <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Buffer Overflow</span> על המחסנית (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">EBP/ESP/RIP, NOP Sled, Shellcode</span>)",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 3,
+          "titleHe": "פרק 3: מנגנוני הגנה בזיכרון ועקיפתם (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Stack Canaries, NX/DEP, ASLR, Return-to-libc</span> ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">ROP</span>)",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 4,
+          "titleHe": "פרק 4: קריפטוגרפיה סימטרית (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">AES, ECB/CBC/CTR/GCM, SHA-256, HMAC</span>)",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 5,
+          "titleHe": "פרק 5: קריפטוגרפיה א-סימטרית (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Diffie-Hellman, RSA</span>, תעודות <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">X.509</span> ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">PKI</span>)",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 6,
+          "titleHe": "פרק 6: אבטחת רשתות (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">ARP Spoofing, SYN Flood & SYN Cookies, DNSSEC, TLS 1.3, Firewalls</span>)",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 7,
+          "titleHe": "פרק 7: אבטחת ווב (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Same-Origin Policy</span>, עוגיות <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">HttpOnly/SameSite, SQLi, XSS, CSRF</span>)",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 8,
+          "titleHe": "פרק 8: הזדהות וסיסמאות (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Salt + Argon2/bcrypt, MFA/FIDO2, OAuth 2.0/JWT, DAC/MAC/RBAC</span>)",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 9,
+          "titleHe": "פרק 9: נוזקות, <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Rootkits</span> וערוצים צדדיים (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Spectre/Meltdown</span>)",
+          "nodesCount": 4
+        }
+      ],
+      "defaultDailyMinutes": 20,
+      "recommendedTargetGrade": 90
+    },
+    {
+      "courseNumber": "20905",
+      "titleHe": "שפות תכנות",
+      "englishTitle": "Programming Languages",
+      "palette": {
+        "primary": "#4338ca",
+        "lip": "#312e81",
+        "accent": "#6366f1",
+        "surface": "#f8fafc"
+      },
+      "chaptersCount": 9,
+      "chapters": [
+        {
+          "chapterNumber": 1,
+          "titleHe": "פרק 1: תחביר מופשט <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">(AST)</span>, דקדוקי <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">BNF/EBNF</span> ורקורסיה מבנית <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">(Follow the Grammar)</span>",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 2,
+          "titleHe": "פרק 2: תכנות פונקציונלי ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">Scheme</span> — <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">cons/car/cdr</span>, רקורסיית זנב ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">map/filter/fold</span>",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 3,
+          "titleHe": "פרק 3: תחשיב הלמבדא <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">(λ-Calculus)</span>, הצרת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">α/β</span> וסדר נורמלי מול אפליקטיבי",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 4,
+          "titleHe": "פרק 4: שפות <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">LET, PROC</span> ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">LETREC</span> — טווחי הכרה <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">(Lexical vs Dynamic)</span> וסגירות <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">(Closures)</span>",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 5,
+          "titleHe": "פרק 5: מודל הסביבות <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">(Environment Model)</span> ומצב בר-שינוי <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">(EXPLICIT-REFS</span> ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">IMPLICIT-REFS)</span>",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 6,
+          "titleHe": "פרק 6: הסקת טיפוסים <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">(Hindley-Milner)</span>, בדיקת טיפוסים סטטית <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">(CHECKED)</span> ואיחוד <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">(Unification)</span>",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 7,
+          "titleHe": "פרק 7: שיטות העברת פרמטרים <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">(By-Value, By-Reference, By-Value-Result, By-Name/Need)</span>",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 8,
+          "titleHe": "פרק 8: ניהול זיכרון אוטומטי ואיסוף זבל <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">(Reference Counting, Mark-and-Sweep, Stop-and-Copy)</span>",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 9,
+          "titleHe": "פרק 9: המשכים <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">(Continuations)</span>, סגנון <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">CPS</span>, בקרת זרימה עם <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">call/cc</span> וטרמפולינה",
+          "nodesCount": 4
+        }
+      ],
+      "defaultDailyMinutes": 20,
+      "recommendedTargetGrade": 90
+    },
+    {
+      "courseNumber": "20906",
+      "titleHe": "תכנות מונחה עצמים",
+      "englishTitle": "Object-Oriented Programming",
+      "palette": {
+        "primary": "#9333ea",
+        "lip": "#7e22ce",
+        "accent": "#c026d3",
+        "surface": "#f8fafc"
+      },
+      "chaptersCount": 10,
+      "chapters": [
+        {
+          "chapterNumber": 1,
+          "titleHe": "פרק 1: פרדיגמת העצמים ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">Smalltalk/Squeak</span> — הכל הוא אובייקט, כימוס ומצב פנימי",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 2,
+          "titleHe": "פרק 2: תחביר <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">Smalltalk</span> והעברת הודעות <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">(Unary, Binary, Keyword</span>, קדימות ושרשור ;)",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 3,
+          "titleHe": "פרק 3: בלוקים וסגירות ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">Smalltalk (BlockClosure)</span>, מבני בקרה כמתודות, חזרה לא-מקומית (^) ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">SUnit</span>",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 4,
+          "titleHe": "פרק 4: היררכיית האוספים ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">Smalltalk (Collection, do:, select:, reject:, collect:, inject:into:)</span>",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 5,
+          "titleHe": "פרק 5: מחלקות, הורשה וקשירה דינמית — משתנים מדומים <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">self</span> מול <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">super</span> ומנגנון <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">Method Lookup</span>",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 6,
+          "titleHe": "פרק 6: היררכיית המטה-מחלקות ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">Smalltalk (Object -> Behavior -> ClassDescription -> Class -> Metaclass)</span>",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 7,
+          "titleHe": "פרק 7: רב-צורתיות <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">(Polymorphism)</span>, תת-טיפוס <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">(Subtyping vs Inheritance)</span> וטבלאות <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">vtable</span> ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">C++/Java/C#</span>",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 8,
+          "titleHe": "פרק 8: תבניות עיצוב <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">(Composite, Visitor & Double Dispatch, Observer, Strategy, Decorator)</span> ו-8 המלכות",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 9,
+          "titleHe": "פרק 9: שיקוף <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">(Reflection)</span>, אינטרוספקציה, <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">doesNotUnderstand</span>:, אובייקטי <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">Proxy</span> ועולם ה-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">Morphic</span>",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 10,
+          "titleHe": "פרק 10: עקרונות <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">SOLID</span>, חוק דמטר <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">(Law of Demeter)</span> והשוואה רב-שפתית <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">(Smalltalk</span> מול <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">C#</span> ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">Java)</span>",
+          "nodesCount": 4
+        }
+      ],
+      "defaultDailyMinutes": 20,
+      "recommendedTargetGrade": 90
+    }
+  ],
+  "examSessions36Index": [
+    {
+      "examId": "exam_2026א_97",
+      "year": "2026",
+      "semester": "2026א",
+      "moedTitle": "מועד 97",
+      "displayTitle": "2026א מועד 97",
+      "mcqIds": [
+        "mcq_2026א_97_q1",
+        "mcq_2026א_97_q2",
+        "mcq_2026א_97_q3",
+        "mcq_2026א_97_q4",
+        "mcq_2026א_97_q5",
+        "mcq_2026א_97_q6"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 6,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2026א_91",
+      "year": "2026",
+      "semester": "2026א",
+      "moedTitle": "מועד 91",
+      "displayTitle": "2026א מועד 91",
+      "mcqIds": [
+        "mcq_2026א_91_q1",
+        "mcq_2026א_91_q2",
+        "mcq_2026א_91_q3",
+        "mcq_2026א_91_q4",
+        "mcq_2026א_91_q5",
+        "mcq_2026א_91_q6"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 6,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2026א_85",
+      "year": "2026",
+      "semester": "2026א",
+      "moedTitle": "מועד 85",
+      "displayTitle": "2026א מועד 85",
+      "mcqIds": [
+        "mcq_2026א_85_q1",
+        "mcq_2026א_85_q2",
+        "mcq_2026א_85_q3",
+        "mcq_2026א_85_q4",
+        "mcq_2026א_85_q5",
+        "mcq_2026א_85_q6"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 6,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2026ב_81",
+      "year": "2026",
+      "semester": "2026ב",
+      "moedTitle": "מועד 81",
+      "displayTitle": "2026ב מועד 81",
+      "mcqIds": [
+        "mcq_2026ב_81_q1",
+        "mcq_2026ב_81_q2",
+        "mcq_2026ב_81_q3",
+        "mcq_2026ב_81_q4",
+        "mcq_2026ב_81_q5",
+        "mcq_2026ב_81_q6"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 6,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2026ב_86",
+      "year": "2026",
+      "semester": "2026ב",
+      "moedTitle": "מועד 86",
+      "displayTitle": "2026ב מועד 86",
+      "mcqIds": [
+        "mcq_2026ב_86_q1",
+        "mcq_2026ב_86_q2",
+        "mcq_2026ב_86_q3",
+        "mcq_2026ב_86_q4",
+        "mcq_2026ב_86_q5",
+        "mcq_2026ב_86_q6"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 6,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2026ב_98",
+      "year": "2026",
+      "semester": "2026ב",
+      "moedTitle": "מועד 98",
+      "displayTitle": "2026ב מועד 98",
+      "mcqIds": [
+        "mcq_2026ב_98_q1",
+        "mcq_2026ב_98_q2",
+        "mcq_2026ב_98_q3",
+        "mcq_2026ב_98_q4",
+        "mcq_2026ב_98_q5",
+        "mcq_2026ב_98_q6"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 6,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2025ב_95",
+      "year": "2025",
+      "semester": "2025ב",
+      "moedTitle": "מועד 95",
+      "displayTitle": "2025ב מועד 95",
+      "mcqIds": [
+        "mcq_2025ב_95_q1",
+        "mcq_2025ב_95_q2",
+        "mcq_2025ב_95_q3",
+        "mcq_2025ב_95_q4",
+        "mcq_2025ב_95_q5",
+        "mcq_2025ב_95_q6"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 6,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2025ב_86",
+      "year": "2025",
+      "semester": "2025ב",
+      "moedTitle": "מועד 86",
+      "displayTitle": "2025ב מועד 86",
+      "mcqIds": [
+        "mcq_2025ב_86_q1",
+        "mcq_2025ב_86_q2",
+        "mcq_2025ב_86_q3",
+        "mcq_2025ב_86_q4",
+        "mcq_2025ב_86_q5",
+        "mcq_2025ב_86_q6"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 6,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2025ב_83",
+      "year": "2025",
+      "semester": "2025ב",
+      "moedTitle": "מועד 83",
+      "displayTitle": "2025ב מועד 83",
+      "mcqIds": [
+        "mcq_2025ב_83_q1",
+        "mcq_2025ב_83_q2",
+        "mcq_2025ב_83_q3",
+        "mcq_2025ב_83_q4",
+        "mcq_2025ב_83_q5",
+        "mcq_2025ב_83_q6"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 6,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2025א_78",
+      "year": "2025",
+      "semester": "2025א",
+      "moedTitle": "מועד 78",
+      "displayTitle": "2025א מועד 78",
+      "mcqIds": [
+        "mcq_2025א_78_q1",
+        "mcq_2025א_78_q2",
+        "mcq_2025א_78_q3",
+        "mcq_2025א_78_q4",
+        "mcq_2025א_78_q5",
+        "mcq_2025א_78_q6"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 6,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2025א_92",
+      "year": "2025",
+      "semester": "2025א",
+      "moedTitle": "מועד 92",
+      "displayTitle": "2025א מועד 92",
+      "mcqIds": [
+        "mcq_2025א_92_q1",
+        "mcq_2025א_92_q2",
+        "mcq_2025א_92_q3",
+        "mcq_2025א_92_q4",
+        "mcq_2025א_92_q5",
+        "mcq_2025א_92_q6"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 6,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2025א_81",
+      "year": "2025",
+      "semester": "2025א",
+      "moedTitle": "מועד 81",
+      "displayTitle": "2025א מועד 81",
+      "mcqIds": [
+        "mcq_2025א_81_q1",
+        "mcq_2025א_81_q2",
+        "mcq_2025א_81_q3",
+        "mcq_2025א_81_q4",
+        "mcq_2025א_81_q5",
+        "mcq_2025א_81_q6"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 6,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2024ב_94",
+      "year": "2024",
+      "semester": "2024ב",
+      "moedTitle": "מועד 94",
+      "displayTitle": "2024ב מועד 94",
+      "mcqIds": [
+        "mcq_2024ב_94_q1",
+        "mcq_2024ב_94_q2",
+        "mcq_2024ב_94_q3",
+        "mcq_2024ב_94_q4",
+        "mcq_2024ב_94_q5",
+        "mcq_2024ב_94_q6"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 6,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2024ב_69",
+      "year": "2024",
+      "semester": "2024ב",
+      "moedTitle": "מועד 69",
+      "displayTitle": "2024ב מועד 69",
+      "mcqIds": [
+        "mcq_2024ב_69_q1",
+        "mcq_2024ב_69_q2",
+        "mcq_2024ב_69_q3",
+        "mcq_2024ב_69_q4",
+        "mcq_2024ב_69_q5",
+        "mcq_2024ב_69_q6"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 6,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2024ג_67",
+      "year": "2024",
+      "semester": "2024ג",
+      "moedTitle": "מועד 67",
+      "displayTitle": "2024ג מועד 67",
+      "mcqIds": [
+        "mcq_2024ג_67_q1",
+        "mcq_2024ג_67_q2",
+        "mcq_2024ג_67_q3",
+        "mcq_2024ג_67_q4",
+        "mcq_2024ג_67_q5",
+        "mcq_2024ג_67_q6"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 6,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2024א_92",
+      "year": "2024",
+      "semester": "2024א",
+      "moedTitle": "מועד 92",
+      "displayTitle": "2024א מועד 92",
+      "mcqIds": [
+        "mcq_2024א_92_q1",
+        "mcq_2024א_92_q2",
+        "mcq_2024א_92_q3",
+        "mcq_2024א_92_q4",
+        "mcq_2024א_92_q5",
+        "mcq_2024א_92_q6"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 6,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2024א_68",
+      "year": "2024",
+      "semester": "2024א",
+      "moedTitle": "מועד 68",
+      "displayTitle": "2024א מועד 68",
+      "mcqIds": [
+        "mcq_2024א_68_q1",
+        "mcq_2024א_68_q2",
+        "mcq_2024א_68_q3",
+        "mcq_2024א_68_q4",
+        "mcq_2024א_68_q5",
+        "mcq_2024א_68_q6"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 6,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2023ב_95",
+      "year": "2023",
+      "semester": "2023ב",
+      "moedTitle": "מועד 95",
+      "displayTitle": "2023ב מועד 95",
+      "mcqIds": [
+        "20594_mcq_104",
+        "20594_mcq_105",
+        "20594_mcq_106",
+        "20594_mcq_107",
+        "20594_mcq_108",
+        "20594_mcq_109"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 3,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2023א_92",
+      "year": "2023",
+      "semester": "2023א",
+      "moedTitle": "מועד 92",
+      "displayTitle": "2023א מועד 92",
+      "mcqIds": [
+        "20594_mcq_110",
+        "20594_mcq_111",
+        "20594_mcq_112",
+        "20594_mcq_113",
+        "20594_mcq_114",
+        "20594_mcq_115"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 2,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2023א_91",
+      "year": "2023",
+      "semester": "2023א",
+      "moedTitle": "מועד 91",
+      "displayTitle": "2023א מועד 91",
+      "mcqIds": [
+        "20594_mcq_116",
+        "20594_mcq_117",
+        "20594_mcq_002",
+        "20594_mcq_003",
+        "20594_mcq_004",
+        "20594_mcq_005"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 2,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2023ב_82",
+      "year": "2023",
+      "semester": "2023ב",
+      "moedTitle": "מועד 82",
+      "displayTitle": "2023ב מועד 82",
+      "mcqIds": [
+        "20594_mcq_006",
+        "20594_mcq_007",
+        "20594_mcq_008",
+        "20594_mcq_009",
+        "20594_mcq_010",
+        "20594_mcq_011"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 1,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2023ב_81",
+      "year": "2023",
+      "semester": "2023ב",
+      "moedTitle": "מועד 81",
+      "displayTitle": "2023ב מועד 81",
+      "mcqIds": [
+        "20594_mcq_012",
+        "20594_mcq_013",
+        "20594_mcq_014",
+        "20594_mcq_015",
+        "20594_mcq_016",
+        "20594_mcq_017"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 1,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2023א_72",
+      "year": "2023",
+      "semester": "2023א",
+      "moedTitle": "מועד 72",
+      "displayTitle": "2023א מועד 72",
+      "mcqIds": [
+        "20594_mcq_018",
+        "20594_mcq_019",
+        "20594_mcq_020",
+        "20594_mcq_021",
+        "20594_mcq_022",
+        "20594_mcq_023"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 1,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2023ב_61",
+      "year": "2023",
+      "semester": "2023ב",
+      "moedTitle": "מועד 61",
+      "displayTitle": "2023ב מועד 61",
+      "mcqIds": [
+        "20594_mcq_024",
+        "20594_mcq_025",
+        "20594_mcq_026",
+        "20594_mcq_027",
+        "20594_mcq_028",
+        "20594_mcq_029"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 1,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2022ב_95",
+      "year": "2022",
+      "semester": "2022ב",
+      "moedTitle": "מועד 95",
+      "displayTitle": "2022ב מועד 95",
+      "mcqIds": [
+        "20594_mcq_030",
+        "20594_mcq_031",
+        "20594_mcq_032",
+        "20594_mcq_033",
+        "20594_mcq_034",
+        "20594_mcq_035"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 2,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2022ב_89",
+      "year": "2022",
+      "semester": "2022ב",
+      "moedTitle": "מועד 89",
+      "displayTitle": "2022ב מועד 89",
+      "mcqIds": [
+        "20594_mcq_036",
+        "20594_mcq_037",
+        "20594_mcq_038",
+        "20594_mcq_039",
+        "20594_mcq_040",
+        "20594_mcq_041"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 1,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2022א_88",
+      "year": "2022",
+      "semester": "2022א",
+      "moedTitle": "מועד 88",
+      "displayTitle": "2022א מועד 88",
+      "mcqIds": [
+        "20594_mcq_042",
+        "20594_mcq_043",
+        "20594_mcq_044",
+        "20594_mcq_045",
+        "20594_mcq_046",
+        "20594_mcq_047"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 1,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2022א_86",
+      "year": "2022",
+      "semester": "2022א",
+      "moedTitle": "מועד 86",
+      "displayTitle": "2022א מועד 86",
+      "mcqIds": [
+        "20594_mcq_048",
+        "20594_mcq_049",
+        "20594_mcq_050",
+        "20594_mcq_051",
+        "20594_mcq_052",
+        "20594_mcq_053"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 1,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2021ב_87",
+      "year": "2021",
+      "semester": "2021ב",
+      "moedTitle": "מועד 87",
+      "displayTitle": "2021ב מועד 87",
+      "mcqIds": [
+        "20594_mcq_054",
+        "20594_mcq_055",
+        "20594_mcq_056",
+        "20594_mcq_057",
+        "20594_mcq_058",
+        "20594_mcq_059"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 2,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2021א_81",
+      "year": "2021",
+      "semester": "2021א",
+      "moedTitle": "מועד 81",
+      "displayTitle": "2021א מועד 81",
+      "mcqIds": [
+        "20594_mcq_060",
+        "20594_mcq_061",
+        "20594_mcq_062",
+        "20594_mcq_063",
+        "20594_mcq_064",
+        "20594_mcq_065"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 1,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2021א_78",
+      "year": "2021",
+      "semester": "2021א",
+      "moedTitle": "מועד 78",
+      "displayTitle": "2021א מועד 78",
+      "mcqIds": [
+        "20594_mcq_066",
+        "20594_mcq_067",
+        "20594_mcq_068",
+        "20594_mcq_069",
+        "20594_mcq_070",
+        "20594_mcq_071"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 1,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2020ב_98",
+      "year": "2020",
+      "semester": "2020ב",
+      "moedTitle": "מועד 98",
+      "displayTitle": "2020ב מועד 98",
+      "mcqIds": [
+        "20594_mcq_072",
+        "20594_mcq_073",
+        "20594_mcq_074",
+        "20594_mcq_075",
+        "20594_mcq_076",
+        "20594_mcq_077"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 1,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2020א_84",
+      "year": "2020",
+      "semester": "2020א",
+      "moedTitle": "מועד 84",
+      "displayTitle": "2020א מועד 84",
+      "mcqIds": [
+        "20594_mcq_078",
+        "20594_mcq_079",
+        "20594_mcq_080",
+        "20594_mcq_081",
+        "20594_mcq_082",
+        "20594_mcq_083"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 1,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2020ב_79",
+      "year": "2020",
+      "semester": "2020ב",
+      "moedTitle": "מועד 79",
+      "displayTitle": "2020ב מועד 79",
+      "mcqIds": [
+        "20594_mcq_084",
+        "20594_mcq_085",
+        "20594_mcq_086",
+        "20594_mcq_087",
+        "20594_mcq_088",
+        "20594_mcq_089"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 1,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2020ב_73",
+      "year": "2020",
+      "semester": "2020ב",
+      "moedTitle": "מועד 73",
+      "displayTitle": "2020ב מועד 73",
+      "mcqIds": [
+        "20594_mcq_090",
+        "20594_mcq_091",
+        "20594_mcq_092",
+        "20594_mcq_093",
+        "20594_mcq_094",
+        "20594_mcq_095"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 1,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2020א_b19",
+      "year": "2020",
+      "semester": "2020א",
+      "moedTitle": "מועד ב",
+      "displayTitle": "2020א מועד ב",
+      "mcqIds": [
+        "20594_mcq_096",
+        "20594_mcq_097",
+        "20594_mcq_098",
+        "20594_mcq_099",
+        "20594_mcq_100",
+        "20594_mcq_101"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 1,
+      "recommendedMinutes": 18
+    }
+  ],
+  "memorySchedulingRules": {
+    "weights": [
+      0.40255,
+      1.18385,
+      3.173,
+      15.69105,
+      7.1949,
+      0.5345,
+      1.4604,
+      0.0046,
+      1.54575,
+      0.1192,
+      1.01925,
+      1.9395,
+      0.11,
+      0.29605,
+      2.2698,
+      0.2315,
+      2.9898,
+      0.51655,
+      0.6621
+    ],
+    "targetRetention": 0.9,
+    "chapter1MinRetentionRatio": 0.2,
+    "heatmapThresholds": {
+      "masteredMin": 80,
+      "reviewMin": 55
+    },
+    "readinessFormulaWeights": {
+      "chapterMastery": 0.65,
+      "examSimAverage": 0.25,
+      "retentionStability": 0.1
+    }
+  },
+  "coachAchievements": [
+    {
+      "id": "coach_plan_set",
+      "titleHe": "מתכנן אסטרטגי",
+      "descHe": "בחירת תוכנית לימודים אישית וציון יעד",
+      "xpBonus": 40
+    },
+    {
+      "id": "coach_daily_done",
+      "titleHe": "משימה יומית הושלמה",
+      "descHe": "השלמת כל משימות היום בתוכנית הלימודים",
+      "xpBonus": 100
+    },
+    {
+      "id": "coach_exam_pass",
+      "titleHe": "עובר בחינת אמת",
+      "descHe": "סיום סימולציית מועד בחינה בציון 75+",
+      "xpBonus": 150
+    },
+    {
+      "id": "coach_exam_90",
+      "titleHe": "הצטיינות במועד בחינה",
+      "descHe": "סיום סימולציית בחינה בציון 90 ומעלה",
+      "xpBonus": 250
+    },
+    {
+      "id": "coach_mistake_zero",
+      "titleHe": "אפס טעויות פתוחות",
+      "descHe": "תיקון כל הטעויות באמצעות כפתור תיקון הטעויות",
+      "xpBonus": 120
+    },
+    {
+      "id": "coach_heatmap_green",
+      "titleHe": "מפת חום ירוקה",
+      "descHe": "הגעה לשליטה של 80%+ בכל 10 פרקי הקורס",
+      "xpBonus": 400
+    }
+  ]
+}

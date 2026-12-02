@@ -1,0 +1,930 @@
+{
+  "schemaVersion": "9.0.0",
+  "agentId": "w9_08",
+  "namespace": "window.OpenU.Wave9.PathWorldsAndSimPolish",
+  "courseId": "20594",
+  "chapterOrder": "bottom_to_top",
+  "totalChapters": 10,
+  "totalNodeCharacterSlots": 91,
+  "totalPolishedSimulationsTarget": 61,
+  "worlds": [
+    {
+      "chapter": 1,
+      "code": "CH01",
+      "titleHe": "פרק 1: מבוא, חומרת המחשב וקריאות מערכת",
+      "worldNameHe": "לוח האם ושער ה-TRAP",
+      "themeKey": "motherboard_pcb",
+      "accentColor": "#61E002",
+      "lipColor": "#3F9E00",
+      "bgDay": "linear-gradient(180deg, #e0f2fe 0%, #f0fdf4 100%)",
+      "bgNight": "linear-gradient(180deg, #0b132b 0%, #162447 100%)"
+    },
+    {
+      "chapter": 2,
+      "code": "CH02",
+      "titleHe": "פרק 2: תהליכים, תהליכונים, סנכרון ותזמון מעבד",
+      "worldNameHe": "צינורות התהליכונים ורמזורי הסנכרון",
+      "themeKey": "threads_scheduler",
+      "accentColor": "#2BD5FF",
+      "lipColor": "#1284BA",
+      "bgDay": "linear-gradient(180deg, #eff6ff 0%, #f3e8ff 100%)",
+      "bgNight": "linear-gradient(180deg, #111827 0%, #1e1b4b 100%)"
+    },
+    {
+      "chapter": 3,
+      "code": "CH03",
+      "titleHe": "פרק 3: ניהול זיכרון, דפדוף, MMU ו-TLB",
+      "worldNameHe": "שבב ה-MMU וגלגל ה-WSClock",
+      "themeKey": "mmu_wsclock",
+      "accentColor": "#DCA0FF",
+      "lipColor": "#9B51CC",
+      "bgDay": "linear-gradient(180deg, #ecfeff 0%, #fef9c3 100%)",
+      "bgNight": "linear-gradient(180deg, #082f49 0%, #1e293b 100%)"
+    },
+    {
+      "chapter": 4,
+      "code": "CH04",
+      "titleHe": "פרק 4: מערכות קבצים, ספריות ומצביעי Inode",
+      "worldNameHe": "עץ הספריות ומבנה ה-Inode",
+      "themeKey": "inode_filesystem",
+      "accentColor": "#34D399",
+      "lipColor": "#047857",
+      "bgDay": "linear-gradient(180deg, #dcfce7 0%, #ecfeff 100%)",
+      "bgNight": "linear-gradient(180deg, #052e16 0%, #0f172a 100%)"
+    },
+    {
+      "chapter": 5,
+      "code": "CH05",
+      "titleHe": "פרק 5: קלט/פלט, זרוע הדיסק, DMA ומערכי RAID",
+      "worldNameHe": "פלטות הדיסק ומערך ה-RAID",
+      "themeKey": "disk_raid_dma",
+      "accentColor": "#FFE033",
+      "lipColor": "#C99600",
+      "bgDay": "linear-gradient(180deg, #fef3c7 0%, #ffedd5 100%)",
+      "bgNight": "linear-gradient(180deg, #271705 0%, #1e293b 100%)"
+    },
+    {
+      "chapter": 6,
+      "code": "CH06",
+      "titleHe": "פרק 6: קיפאון (Deadlock), גרף RAG ואלגוריתם הבנקאי",
+      "worldNameHe": "גרף הקצאת המשאבים וכספת הבנקאי",
+      "themeKey": "deadlock_banker",
+      "accentColor": "#FF6B6B",
+      "lipColor": "#C92A2A",
+      "bgDay": "linear-gradient(180deg, #ffe4e6 0%, #fef3c7 100%)",
+      "bgNight": "linear-gradient(180deg, #31101d 0%, #111827 100%)"
+    },
+    {
+      "chapter": 7,
+      "code": "CH07",
+      "titleHe": "פרק 7: וירטואליזציה, היפרווייזור, EPT וענן",
+      "worldNameHe": "שכבת ה-Hypervisor ומכונות וירטואליות",
+      "themeKey": "hypervisor_cloud",
+      "accentColor": "#60A5FA",
+      "lipColor": "#1D4ED8",
+      "bgDay": "linear-gradient(180deg, #e0e7ff 0%, #e0f2fe 100%)",
+      "bgNight": "linear-gradient(180deg, #172554 0%, #0f172a 100%)"
+    },
+    {
+      "chapter": 8,
+      "code": "CH08",
+      "titleHe": "פרק 8: מערכות מרובות מעבדים, SMP, NUMA ו-MESI",
+      "worldNameHe": "רשת 4 הליבות ואפיק ה-MESI",
+      "themeKey": "multicore_mesi",
+      "accentColor": "#2DD4BF",
+      "lipColor": "#0F766E",
+      "bgDay": "linear-gradient(180deg, #d1fae5 0%, #e0f2fe 100%)",
+      "bgNight": "linear-gradient(180deg, #064e3b 0%, #0f172a 100%)"
+    },
+    {
+      "chapter": 9,
+      "code": "CH09",
+      "titleHe": "פרק 9: מנגנוני הגנה, טבעות הרשאה, ACL ו-Capabilities",
+      "worldNameHe": "טבעות ההגנה ושערי היכולות",
+      "themeKey": "protection_rings",
+      "accentColor": "#F472B6",
+      "lipColor": "#BE185D",
+      "bgDay": "linear-gradient(180deg, #fae8ff 0%, #ffe4e6 100%)",
+      "bgNight": "linear-gradient(180deg, #3b0764 0%, #1e1b4b 100%)"
+    },
+    {
+      "chapter": 10,
+      "code": "CH10",
+      "titleHe": "פרק 10: לינוקס, קרנל xv6 ומכולות Docker",
+      "worldNameHe": "פסגת הקרנל — Linux, xv6 ו-Docker",
+      "themeKey": "linux_xv6_docker",
+      "accentColor": "#FBBF24",
+      "lipColor": "#B45309",
+      "bgDay": "linear-gradient(180deg, #fef9c3 0%, #dcfce7 100%)",
+      "bgNight": "linear-gradient(180deg, #1e293b 0%, #090d16 100%)"
+    }
+  ],
+  "chapterBridges": [
+    {
+      "bridgeId": "bridge_ch01_to_ch02",
+      "fromChapter": 1,
+      "toChapter": 2,
+      "labelHe": "מעבר קומה 1 ➔ קומה 2: צינורות התהליכונים ורמזורי הסנכרון"
+    },
+    {
+      "bridgeId": "bridge_ch02_to_ch03",
+      "fromChapter": 2,
+      "toChapter": 3,
+      "labelHe": "מעבר קומה 2 ➔ קומה 3: שבב ה-MMU וגלגל ה-WSClock"
+    },
+    {
+      "bridgeId": "bridge_ch03_to_ch04",
+      "fromChapter": 3,
+      "toChapter": 4,
+      "labelHe": "מעבר קומה 3 ➔ קומה 4: עץ הספריות ומבנה ה-Inode"
+    },
+    {
+      "bridgeId": "bridge_ch04_to_ch05",
+      "fromChapter": 4,
+      "toChapter": 5,
+      "labelHe": "מעבר קומה 4 ➔ קומה 5: פלטות הדיסק ומערך ה-RAID"
+    },
+    {
+      "bridgeId": "bridge_ch05_to_ch06",
+      "fromChapter": 5,
+      "toChapter": 6,
+      "labelHe": "מעבר קומה 5 ➔ קומה 6: גרף הקצאת המשאבים וכספת הבנקאי"
+    },
+    {
+      "bridgeId": "bridge_ch06_to_ch07",
+      "fromChapter": 6,
+      "toChapter": 7,
+      "labelHe": "מעבר קומה 6 ➔ קומה 7: שכבת ה-Hypervisor ומכונות וירטואליות"
+    },
+    {
+      "bridgeId": "bridge_ch07_to_ch08",
+      "fromChapter": 7,
+      "toChapter": 8,
+      "labelHe": "מעבר קומה 7 ➔ קומה 8: רשת 4 הליבות ואפיק ה-MESI"
+    },
+    {
+      "bridgeId": "bridge_ch08_to_ch09",
+      "fromChapter": 8,
+      "toChapter": 9,
+      "labelHe": "מעבר קומה 8 ➔ קומה 9: טבעות ההגנה ושערי היכולות"
+    },
+    {
+      "bridgeId": "bridge_ch09_to_ch10",
+      "fromChapter": 9,
+      "toChapter": 10,
+      "labelHe": "מעבר קומה 9 ➔ קומה 10: פסגת הקרנל — Linux, xv6 ו-Docker"
+    }
+  ],
+  "unitCharacterSlots91": [
+    {
+      "nodeId": "1.1",
+      "chapter": 1,
+      "nodeType": "subchapter",
+      "globalOrder": 1,
+      "slotSelector": "[data-char-slot=\"1.1\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "1.2",
+      "chapter": 1,
+      "nodeType": "subchapter",
+      "globalOrder": 2,
+      "slotSelector": "[data-char-slot=\"1.2\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "1.3",
+      "chapter": 1,
+      "nodeType": "subchapter",
+      "globalOrder": 3,
+      "slotSelector": "[data-char-slot=\"1.3\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "1.M",
+      "chapter": 1,
+      "nodeType": "memory",
+      "globalOrder": 4,
+      "slotSelector": "[data-char-slot=\"1.M\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "1.4",
+      "chapter": 1,
+      "nodeType": "subchapter",
+      "globalOrder": 5,
+      "slotSelector": "[data-char-slot=\"1.4\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "1.5",
+      "chapter": 1,
+      "nodeType": "subchapter",
+      "globalOrder": 6,
+      "slotSelector": "[data-char-slot=\"1.5\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "1.6",
+      "chapter": 1,
+      "nodeType": "subchapter",
+      "globalOrder": 7,
+      "slotSelector": "[data-char-slot=\"1.6\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "1.7",
+      "chapter": 1,
+      "nodeType": "subchapter",
+      "globalOrder": 8,
+      "slotSelector": "[data-char-slot=\"1.7\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "1.E",
+      "chapter": 1,
+      "nodeType": "exam",
+      "globalOrder": 9,
+      "slotSelector": "[data-char-slot=\"1.E\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "1.F",
+      "chapter": 1,
+      "nodeType": "boss",
+      "globalOrder": 10,
+      "slotSelector": "[data-char-slot=\"1.F\"]",
+      "recommendedSizePx": 56
+    },
+    {
+      "nodeId": "2.1",
+      "chapter": 2,
+      "nodeType": "subchapter",
+      "globalOrder": 11,
+      "slotSelector": "[data-char-slot=\"2.1\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "2.2",
+      "chapter": 2,
+      "nodeType": "subchapter",
+      "globalOrder": 12,
+      "slotSelector": "[data-char-slot=\"2.2\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "2.M",
+      "chapter": 2,
+      "nodeType": "memory",
+      "globalOrder": 13,
+      "slotSelector": "[data-char-slot=\"2.M\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "2.3",
+      "chapter": 2,
+      "nodeType": "subchapter",
+      "globalOrder": 14,
+      "slotSelector": "[data-char-slot=\"2.3\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "2.4",
+      "chapter": 2,
+      "nodeType": "subchapter",
+      "globalOrder": 15,
+      "slotSelector": "[data-char-slot=\"2.4\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "2.5",
+      "chapter": 2,
+      "nodeType": "subchapter",
+      "globalOrder": 16,
+      "slotSelector": "[data-char-slot=\"2.5\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "2.E",
+      "chapter": 2,
+      "nodeType": "exam",
+      "globalOrder": 17,
+      "slotSelector": "[data-char-slot=\"2.E\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "2.F",
+      "chapter": 2,
+      "nodeType": "boss",
+      "globalOrder": 18,
+      "slotSelector": "[data-char-slot=\"2.F\"]",
+      "recommendedSizePx": 56
+    },
+    {
+      "nodeId": "3.1",
+      "chapter": 3,
+      "nodeType": "subchapter",
+      "globalOrder": 19,
+      "slotSelector": "[data-char-slot=\"3.1\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "3.2",
+      "chapter": 3,
+      "nodeType": "subchapter",
+      "globalOrder": 20,
+      "slotSelector": "[data-char-slot=\"3.2\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "3.3",
+      "chapter": 3,
+      "nodeType": "subchapter",
+      "globalOrder": 21,
+      "slotSelector": "[data-char-slot=\"3.3\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "3.M",
+      "chapter": 3,
+      "nodeType": "memory",
+      "globalOrder": 22,
+      "slotSelector": "[data-char-slot=\"3.M\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "3.4",
+      "chapter": 3,
+      "nodeType": "subchapter",
+      "globalOrder": 23,
+      "slotSelector": "[data-char-slot=\"3.4\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "3.5",
+      "chapter": 3,
+      "nodeType": "subchapter",
+      "globalOrder": 24,
+      "slotSelector": "[data-char-slot=\"3.5\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "3.6",
+      "chapter": 3,
+      "nodeType": "subchapter",
+      "globalOrder": 25,
+      "slotSelector": "[data-char-slot=\"3.6\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "3.E",
+      "chapter": 3,
+      "nodeType": "exam",
+      "globalOrder": 26,
+      "slotSelector": "[data-char-slot=\"3.E\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "3.F",
+      "chapter": 3,
+      "nodeType": "boss",
+      "globalOrder": 27,
+      "slotSelector": "[data-char-slot=\"3.F\"]",
+      "recommendedSizePx": 56
+    },
+    {
+      "nodeId": "4.1",
+      "chapter": 4,
+      "nodeType": "subchapter",
+      "globalOrder": 28,
+      "slotSelector": "[data-char-slot=\"4.1\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "4.2",
+      "chapter": 4,
+      "nodeType": "subchapter",
+      "globalOrder": 29,
+      "slotSelector": "[data-char-slot=\"4.2\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "4.M",
+      "chapter": 4,
+      "nodeType": "memory",
+      "globalOrder": 30,
+      "slotSelector": "[data-char-slot=\"4.M\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "4.3",
+      "chapter": 4,
+      "nodeType": "subchapter",
+      "globalOrder": 31,
+      "slotSelector": "[data-char-slot=\"4.3\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "4.4",
+      "chapter": 4,
+      "nodeType": "subchapter",
+      "globalOrder": 32,
+      "slotSelector": "[data-char-slot=\"4.4\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "4.5",
+      "chapter": 4,
+      "nodeType": "subchapter",
+      "globalOrder": 33,
+      "slotSelector": "[data-char-slot=\"4.5\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "4.E",
+      "chapter": 4,
+      "nodeType": "exam",
+      "globalOrder": 34,
+      "slotSelector": "[data-char-slot=\"4.E\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "4.F",
+      "chapter": 4,
+      "nodeType": "boss",
+      "globalOrder": 35,
+      "slotSelector": "[data-char-slot=\"4.F\"]",
+      "recommendedSizePx": 56
+    },
+    {
+      "nodeId": "5.1",
+      "chapter": 5,
+      "nodeType": "subchapter",
+      "globalOrder": 36,
+      "slotSelector": "[data-char-slot=\"5.1\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "5.2",
+      "chapter": 5,
+      "nodeType": "subchapter",
+      "globalOrder": 37,
+      "slotSelector": "[data-char-slot=\"5.2\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "5.M",
+      "chapter": 5,
+      "nodeType": "memory",
+      "globalOrder": 38,
+      "slotSelector": "[data-char-slot=\"5.M\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "5.3",
+      "chapter": 5,
+      "nodeType": "subchapter",
+      "globalOrder": 39,
+      "slotSelector": "[data-char-slot=\"5.3\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "5.4",
+      "chapter": 5,
+      "nodeType": "subchapter",
+      "globalOrder": 40,
+      "slotSelector": "[data-char-slot=\"5.4\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "5.5",
+      "chapter": 5,
+      "nodeType": "subchapter",
+      "globalOrder": 41,
+      "slotSelector": "[data-char-slot=\"5.5\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "5.E",
+      "chapter": 5,
+      "nodeType": "exam",
+      "globalOrder": 42,
+      "slotSelector": "[data-char-slot=\"5.E\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "5.F",
+      "chapter": 5,
+      "nodeType": "boss",
+      "globalOrder": 43,
+      "slotSelector": "[data-char-slot=\"5.F\"]",
+      "recommendedSizePx": 56
+    },
+    {
+      "nodeId": "6.1",
+      "chapter": 6,
+      "nodeType": "subchapter",
+      "globalOrder": 44,
+      "slotSelector": "[data-char-slot=\"6.1\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "6.2",
+      "chapter": 6,
+      "nodeType": "subchapter",
+      "globalOrder": 45,
+      "slotSelector": "[data-char-slot=\"6.2\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "6.3",
+      "chapter": 6,
+      "nodeType": "subchapter",
+      "globalOrder": 46,
+      "slotSelector": "[data-char-slot=\"6.3\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "6.M",
+      "chapter": 6,
+      "nodeType": "memory",
+      "globalOrder": 47,
+      "slotSelector": "[data-char-slot=\"6.M\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "6.4",
+      "chapter": 6,
+      "nodeType": "subchapter",
+      "globalOrder": 48,
+      "slotSelector": "[data-char-slot=\"6.4\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "6.5",
+      "chapter": 6,
+      "nodeType": "subchapter",
+      "globalOrder": 49,
+      "slotSelector": "[data-char-slot=\"6.5\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "6.6",
+      "chapter": 6,
+      "nodeType": "subchapter",
+      "globalOrder": 50,
+      "slotSelector": "[data-char-slot=\"6.6\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "6.7",
+      "chapter": 6,
+      "nodeType": "subchapter",
+      "globalOrder": 51,
+      "slotSelector": "[data-char-slot=\"6.7\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "6.E",
+      "chapter": 6,
+      "nodeType": "exam",
+      "globalOrder": 52,
+      "slotSelector": "[data-char-slot=\"6.E\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "6.F",
+      "chapter": 6,
+      "nodeType": "boss",
+      "globalOrder": 53,
+      "slotSelector": "[data-char-slot=\"6.F\"]",
+      "recommendedSizePx": 56
+    },
+    {
+      "nodeId": "7.1",
+      "chapter": 7,
+      "nodeType": "subchapter",
+      "globalOrder": 54,
+      "slotSelector": "[data-char-slot=\"7.1\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "7.2",
+      "chapter": 7,
+      "nodeType": "subchapter",
+      "globalOrder": 55,
+      "slotSelector": "[data-char-slot=\"7.2\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "7.3",
+      "chapter": 7,
+      "nodeType": "subchapter",
+      "globalOrder": 56,
+      "slotSelector": "[data-char-slot=\"7.3\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "7.4",
+      "chapter": 7,
+      "nodeType": "subchapter",
+      "globalOrder": 57,
+      "slotSelector": "[data-char-slot=\"7.4\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "7.5",
+      "chapter": 7,
+      "nodeType": "subchapter",
+      "globalOrder": 58,
+      "slotSelector": "[data-char-slot=\"7.5\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "7.M",
+      "chapter": 7,
+      "nodeType": "memory",
+      "globalOrder": 59,
+      "slotSelector": "[data-char-slot=\"7.M\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "7.6",
+      "chapter": 7,
+      "nodeType": "subchapter",
+      "globalOrder": 60,
+      "slotSelector": "[data-char-slot=\"7.6\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "7.7",
+      "chapter": 7,
+      "nodeType": "subchapter",
+      "globalOrder": 61,
+      "slotSelector": "[data-char-slot=\"7.7\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "7.8",
+      "chapter": 7,
+      "nodeType": "subchapter",
+      "globalOrder": 62,
+      "slotSelector": "[data-char-slot=\"7.8\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "7.9",
+      "chapter": 7,
+      "nodeType": "subchapter",
+      "globalOrder": 63,
+      "slotSelector": "[data-char-slot=\"7.9\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "7.10",
+      "chapter": 7,
+      "nodeType": "subchapter",
+      "globalOrder": 64,
+      "slotSelector": "[data-char-slot=\"7.10\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "7.E",
+      "chapter": 7,
+      "nodeType": "exam",
+      "globalOrder": 65,
+      "slotSelector": "[data-char-slot=\"7.E\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "7.F",
+      "chapter": 7,
+      "nodeType": "boss",
+      "globalOrder": 66,
+      "slotSelector": "[data-char-slot=\"7.F\"]",
+      "recommendedSizePx": 56
+    },
+    {
+      "nodeId": "8.1.1",
+      "chapter": 8,
+      "nodeType": "subchapter",
+      "globalOrder": 67,
+      "slotSelector": "[data-char-slot=\"8.1.1\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "8.1.2",
+      "chapter": 8,
+      "nodeType": "subchapter",
+      "globalOrder": 68,
+      "slotSelector": "[data-char-slot=\"8.1.2\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "8.M",
+      "chapter": 8,
+      "nodeType": "memory",
+      "globalOrder": 69,
+      "slotSelector": "[data-char-slot=\"8.M\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "8.1.3",
+      "chapter": 8,
+      "nodeType": "subchapter",
+      "globalOrder": 70,
+      "slotSelector": "[data-char-slot=\"8.1.3\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "8.1.4",
+      "chapter": 8,
+      "nodeType": "subchapter",
+      "globalOrder": 71,
+      "slotSelector": "[data-char-slot=\"8.1.4\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "8.1.5",
+      "chapter": 8,
+      "nodeType": "subchapter",
+      "globalOrder": 72,
+      "slotSelector": "[data-char-slot=\"8.1.5\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "8.E",
+      "chapter": 8,
+      "nodeType": "exam",
+      "globalOrder": 73,
+      "slotSelector": "[data-char-slot=\"8.E\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "8.F",
+      "chapter": 8,
+      "nodeType": "boss",
+      "globalOrder": 74,
+      "slotSelector": "[data-char-slot=\"8.F\"]",
+      "recommendedSizePx": 56
+    },
+    {
+      "nodeId": "9.2",
+      "chapter": 9,
+      "nodeType": "subchapter",
+      "globalOrder": 75,
+      "slotSelector": "[data-char-slot=\"9.2\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "9.2.1",
+      "chapter": 9,
+      "nodeType": "subchapter",
+      "globalOrder": 76,
+      "slotSelector": "[data-char-slot=\"9.2.1\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "9.M",
+      "chapter": 9,
+      "nodeType": "memory",
+      "globalOrder": 77,
+      "slotSelector": "[data-char-slot=\"9.M\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "9.2.2",
+      "chapter": 9,
+      "nodeType": "subchapter",
+      "globalOrder": 78,
+      "slotSelector": "[data-char-slot=\"9.2.2\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "9.2.3",
+      "chapter": 9,
+      "nodeType": "subchapter",
+      "globalOrder": 79,
+      "slotSelector": "[data-char-slot=\"9.2.3\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "9.E",
+      "chapter": 9,
+      "nodeType": "exam",
+      "globalOrder": 80,
+      "slotSelector": "[data-char-slot=\"9.E\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "9.F",
+      "chapter": 9,
+      "nodeType": "boss",
+      "globalOrder": 81,
+      "slotSelector": "[data-char-slot=\"9.F\"]",
+      "recommendedSizePx": 56
+    },
+    {
+      "nodeId": "10.1",
+      "chapter": 10,
+      "nodeType": "subchapter",
+      "globalOrder": 82,
+      "slotSelector": "[data-char-slot=\"10.1\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "10.2",
+      "chapter": 10,
+      "nodeType": "subchapter",
+      "globalOrder": 83,
+      "slotSelector": "[data-char-slot=\"10.2\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "10.3",
+      "chapter": 10,
+      "nodeType": "subchapter",
+      "globalOrder": 84,
+      "slotSelector": "[data-char-slot=\"10.3\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "10.M",
+      "chapter": 10,
+      "nodeType": "memory",
+      "globalOrder": 85,
+      "slotSelector": "[data-char-slot=\"10.M\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "10.4",
+      "chapter": 10,
+      "nodeType": "subchapter",
+      "globalOrder": 86,
+      "slotSelector": "[data-char-slot=\"10.4\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "10.5",
+      "chapter": 10,
+      "nodeType": "subchapter",
+      "globalOrder": 87,
+      "slotSelector": "[data-char-slot=\"10.5\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "10.6",
+      "chapter": 10,
+      "nodeType": "subchapter",
+      "globalOrder": 88,
+      "slotSelector": "[data-char-slot=\"10.6\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "10.7",
+      "chapter": 10,
+      "nodeType": "subchapter",
+      "globalOrder": 89,
+      "slotSelector": "[data-char-slot=\"10.7\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "10.E",
+      "chapter": 10,
+      "nodeType": "exam",
+      "globalOrder": 90,
+      "slotSelector": "[data-char-slot=\"10.E\"]",
+      "recommendedSizePx": 48
+    },
+    {
+      "nodeId": "10.F",
+      "chapter": 10,
+      "nodeType": "boss",
+      "globalOrder": 91,
+      "slotSelector": "[data-char-slot=\"10.F\"]",
+      "recommendedSizePx": 56
+    }
+  ],
+  "simulationPolishContract": {
+    "surfacePolicy": "CSS-only white background in day and night modes",
+    "unifiedControlDock": [
+      "demo",
+      "step",
+      "reset"
+    ],
+    "touchAction": "manipulation",
+    "zeroHorizontalOverflowViewports": [
+      "360x800",
+      "390x844",
+      "412x915",
+      "768x1024"
+    ]
+  },
+  "goBeyondFeatures": [
+    "Smart Chapter Elevator (10-floor bottom-to-top quick compass synced with IntersectionObserver)",
+    "91 Dedicated Character Button Slots ([data-char-slot]) for seamless Agent 04 integration",
+    "Mastery Crown Badges (gold / silver / active pulsing ring) synced with EventBus",
+    "GPU-Accelerated Shared-Element Zoom Portal from 3D path node into unit view",
+    "Reduced-Motion aware 3-layer Parallax PCB/World Backdrop Engine with 0-leak cleanup"
+  ]
+}

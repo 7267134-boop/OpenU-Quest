@@ -1,0 +1,2685 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <title>OpenU Quest — פלטפורמה רב-קורסית אוניברסלית ומנוע התאמת מסכים (#66–#68)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ou-primary: #0284c7;
+      --ou-secondary: #4f46e5;
+      --ou-accent: #0ea5e9;
+      --ou-surface: #f0f9ff;
+      --ou-border: #bae6fd;
+      --ou-gradient: linear-gradient(135deg, #0284c7 0%, #4f46e5 100%);
+      --ou-kb-offset: 0px;
+      --ou-safe-top: env(safe-area-inset-top, 0px);
+      --ou-safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Heebo', system-ui, sans-serif;
+      background: #e2e8f0;
+      color: #0f172a;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+    bdi, .ou-bidi-chip, .ou-math-ltr {
+      unicode-bidi: isolate !important;
+      direction: ltr !important;
+      display: inline-block;
+    }
+    .ou-bidi-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9em;
+      background: #f1f5f9;
+      color: #1e293b;
+      padding: 0 5px;
+      border-radius: 5px;
+      font-weight: 600;
+    }
+    .ou-viewport-frame {
+      background: #f8fafc;
+      min-height: calc(100vh - 37px);
+      padding-bottom: calc(76px + var(--ou-safe-bottom) + var(--ou-kb-offset));
+      box-shadow: 0 20px 60px rgba(15, 23, 42, 0.16);
+      border-left: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+    }
+    /* Responsive Grid Adaptation per Device Profile */
+    .ou-responsive-courses-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .ou-viewport-frame[data-profile="foldable_unfolded"] .ou-responsive-courses-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .ou-viewport-frame[data-profile="tablet_landscape"] .ou-responsive-courses-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .ou-spiral-split-layout {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .ou-viewport-frame[data-profile="foldable_unfolded"] .ou-spiral-split-layout,
+    .ou-viewport-frame[data-profile="tablet_landscape"] .ou-spiral-split-layout {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+    }
+    /* Ergonomic Thumb Target Guarantee (>= 48px height) */
+    .ou-thumb-btn {
+      min-height: 44px;
+      cursor: pointer;
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+    .ou-thumb-btn:active {
+      transform: scale(0.98);
+    }
+    /* Bottom Thumb Navigation with Safe-Area & Virtual Keyboard Avoidance */
+    .ou-bottom-thumb-nav {
+      position: fixed;
+      bottom: var(--ou-kb-offset);
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: var(--ou-viewport-w, 100%);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid #cbd5e1;
+      padding-bottom: var(--ou-safe-bottom);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 35;
+      box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.06);
+    }
+    body.ou-keyboard-open .ou-bottom-thumb-nav,
+    body.ou-input-focused .ou-bottom-thumb-nav {
+      transform: translate(-50%, 100%);
+    }
+    .ou-thumb-nav-item {
+      min-height: 54px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      color: #64748b;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+    .ou-thumb-nav-active {
+      font-weight: 900;
+    }
+    .formula-box {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px 12px;
+      direction: ltr !important;
+      unicode-bidi: isolate !important;
+      overflow-x: auto;
+    }
+    .code-block-ltr {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      line-height: 1.55;
+      direction: ltr !important;
+      unicode-bidi: isolate !important;
+      text-align: left;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <div id="multi-course-app-mount"></div>
+
+  <script>
+    window.OPENU_COURSES_CATALOG_V4 = {
+  "schemaVersion": "4.0.0",
+  "catalogId": "openu_quest_universal_multi_course_catalog_v4",
+  "title": "OpenU Quest — קטלוג הקורסים האוניברסלי (7 קורסים פעילים + יחידות פיילוט ספירליות)",
+  "generatedAt": "2026-11-17T10:18:00+02:00",
+  "primaryCourseId": "20594_os",
+  "totalCourses": 7,
+  "deviceAdaptationProfiles": [
+    {
+      "id": "compact_phone",
+      "label": "Compact Phone (iPhone SE / Mini)",
+      "minWidth": 320,
+      "maxWidth": 375,
+      "cols": 1,
+      "minTapTargetPx": 48,
+      "baseFontPx": 15.5
+    },
+    {
+      "id": "standard_phone",
+      "label": "Standard Smartphone (Galaxy S24 / iPhone 15 Pro Max)",
+      "minWidth": 390,
+      "maxWidth": 430,
+      "cols": 1,
+      "minTapTargetPx": 48,
+      "baseFontPx": 16.5
+    },
+    {
+      "id": "foldable_unfolded",
+      "label": "Foldable Unfolded (Galaxy Z Fold / Pixel Fold)",
+      "minWidth": 600,
+      "maxWidth": 840,
+      "cols": 2,
+      "minTapTargetPx": 48,
+      "baseFontPx": 16.5
+    },
+    {
+      "id": "tablet_landscape",
+      "label": "Tablet / iPad / Galaxy Tab",
+      "minWidth": 841,
+      "maxWidth": 1366,
+      "cols": 2,
+      "minTapTargetPx": 48,
+      "baseFontPx": 17.0
+    }
+  ],
+  "courses": [
+    {
+      "courseId": "20594_os",
+      "courseNumber": "20594",
+      "title": "מערכות הפעלה",
+      "englishTitle": "Operating Systems",
+      "status": "active_full",
+      "statusBadge": "⭐ קורס ראשי מלא (61 תתי-פרקים + 10 משחקי Canvas)",
+      "icon": "🖥️",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1RzpDxDLGSPqCP_9vHNSRktM98ArtPDlZ",
+      "summarySiteDriveUrl": "https://drive.google.com/file/d/1GBHme9F9tbIDanUpaGMrK_VSjgDYPM2H/view?usp=drivesdk",
+      "palette": {
+        "name": "Sky & Indigo",
+        "primary": "#0284c7",
+        "secondary": "#4f46e5",
+        "accent": "#0ea5e9",
+        "surface": "#f0f9ff",
+        "cardBg": "#ffffff",
+        "border": "#bae6fd",
+        "gradient": "linear-gradient(135deg, #0284c7 0%, #4f46e5 100%)"
+      },
+      "stats": {
+        "chaptersCount": 10,
+        "subchaptersCount": 61,
+        "canvasGamesCount": 10,
+        "flashcardsCount": 321,
+        "mcqBankCount": 116,
+        "examDatesCount": 36
+      },
+      "chapters": [
+        {
+          "chapterNumber": 1,
+          "title": "פרק 1: מבוא למערכות הפעלה, חומרה וקריאות מערכת",
+          "subchaptersCount": 7,
+          "canvasGame": "F01: Kernel Gatekeeper & Syscall Router",
+          "driveUrl": "https://drive.google.com/file/d/1RqIGdrAACVUlX5ZWtKe7rNN2ZBC9yLTL/view?usp=drivesdk"
+        },
+        {
+          "chapterNumber": 2,
+          "title": "פרק 2: מעבד, תהליכים, תהליכונים, סנכרון ותזמון CPU",
+          "subchaptersCount": 5,
+          "canvasGame": "F02: Dispatcher & Concurrency Commander",
+          "driveUrl": "https://drive.google.com/file/d/1FXKwh4ibIu3CttTJSF_x_5lf46yTJM2H/view?usp=drivesdk"
+        },
+        {
+          "chapterNumber": 3,
+          "title": "פרק 3: ניהול זיכרון, דפדוף (Paging), TLB ו-WSClock",
+          "subchaptersCount": 6,
+          "canvasGame": "F03: MMU Translator & WSClock Defender",
+          "driveUrl": "https://drive.google.com/file/d/1tE0qpMhcgJFh7T_0ncKKK6kfY1YlZ1ej/view?usp=drivesdk"
+        },
+        {
+          "chapterNumber": 4,
+          "title": "פרק 4: מערכות קבצים, צמתי i-nodes, קישורים ו-fsck",
+          "subchaptersCount": 5,
+          "canvasGame": "F04: Inode Pointer & File Table Detective",
+          "driveUrl": "https://drive.google.com/file/d/1V5cNrdyd4kQgQe6Ko0WqdfRAhwjbaa9D/view?usp=drivesdk"
+        },
+        {
+          "chapterNumber": 5,
+          "title": "פרק 5: קלט/פלט (I/O), בקר DMA, זרוע דיסק ו-RAID",
+          "subchaptersCount": 5,
+          "canvasGame": "F05: Disk Arm Navigator & RAID/DMA Lab",
+          "driveUrl": "https://drive.google.com/file/d/1nDmb9gfC7XF3aLSEW6mJdpmZri5NLtPq/view?usp=drivesdk"
+        },
+        {
+          "chapterNumber": 6,
+          "title": "פרק 6: קיפאון (Deadlock), תנאי קופמן ואלגוריתם הבנקאי",
+          "subchaptersCount": 7,
+          "canvasGame": "F06: Banker's Safe-State Vault & RAG Breaker",
+          "driveUrl": "https://drive.google.com/file/d/1PkSek7xxawWmn_nLWAbva0hZZfmSdOK-/view?usp=drivesdk"
+        },
+        {
+          "chapterNumber": 7,
+          "title": "פרק 7: וירטואליזציה, משפט פופק-גולדברג, EPT וענן",
+          "subchaptersCount": 10,
+          "canvasGame": "F07: Hypervisor Trap-and-Emulate & EPT Architect",
+          "driveUrl": "https://drive.google.com/file/d/1THLFCxV_NoVgs4xkCeoi3M6OQ7ngkwbt/view?usp=drivesdk"
+        },
+        {
+          "chapterNumber": 8,
+          "title": "פרק 8: מערכות מרובות מעבדים, קוהרנטיות MESI ו-Gang Scheduling",
+          "subchaptersCount": 5,
+          "canvasGame": "F08: Multicore MESI Cache & Gang Scheduler",
+          "driveUrl": "https://drive.google.com/file/d/1E-J8PhEv90IP0RV_4XI7rruM7iRGkQ9O/view?usp=drivesdk"
+        },
+        {
+          "chapterNumber": 9,
+          "title": "פרק 9: מנגנוני הגנה, תחומי הגנה, SETUID, ACL ו-C-Lists",
+          "subchaptersCount": 4,
+          "canvasGame": "F09: Protection Domain & ACL/C-List Guardian",
+          "driveUrl": "https://drive.google.com/file/d/10WUwMeHDSBlpgVopI0Osf9zbIPL5QRwm/view?usp=drivesdk"
+        },
+        {
+          "chapterNumber": 10,
+          "title": "פרק 10 והרחבות: לינוקס, xv6, ממ\"נים 11–13 ו-Docker",
+          "subchaptersCount": 7,
+          "canvasGame": "F10: xv6 Syscall Wire-Up & Container Builder",
+          "driveUrl": "https://drive.google.com/file/d/1x1CmX2SS7qjTbuptMH2yAEV2YLEBcjD8/view?usp=drivesdk"
+        }
+      ],
+      "subchaptersIndex": [
+        {
+          "id": "1.1",
+          "chapterNumber": 1,
+          "title": "מהי מערכת הפעלה?",
+          "xpReward": 50
+        },
+        {
+          "id": "1.2",
+          "chapterNumber": 1,
+          "title": "היסטוריה והתפתחות",
+          "xpReward": 50
+        },
+        {
+          "id": "1.3",
+          "chapterNumber": 1,
+          "title": "סקירת חומרה רלוונטית (מבנה המעבד)",
+          "xpReward": 50
+        },
+        {
+          "id": "1.4",
+          "chapterNumber": 1,
+          "title": "גן החיות של מערכות ההפעלה",
+          "xpReward": 50
+        },
+        {
+          "id": "1.5",
+          "chapterNumber": 1,
+          "title": "מושגי יסוד",
+          "xpReward": 50
+        },
+        {
+          "id": "1.6",
+          "chapterNumber": 1,
+          "title": "קריאות מערכת (System Calls)",
+          "xpReward": 50
+        },
+        {
+          "id": "1.7",
+          "chapterNumber": 1,
+          "title": "המבנה של מערכות הפעלה",
+          "xpReward": 50
+        },
+        {
+          "id": "2.1",
+          "chapterNumber": 2,
+          "title": "מודל התהליכים (Processes)",
+          "xpReward": 50
+        },
+        {
+          "id": "2.2",
+          "chapterNumber": 2,
+          "title": "תהליכונים (Threads)",
+          "xpReward": 50
+        },
+        {
+          "id": "2.3",
+          "chapterNumber": 2,
+          "title": "תקשורת בין תהליכים (IPC) וסנכרון",
+          "xpReward": 50
+        },
+        {
+          "id": "2.4",
+          "chapterNumber": 2,
+          "title": "בעיות סנכרון קלאסיות",
+          "xpReward": 50
+        },
+        {
+          "id": "2.5",
+          "chapterNumber": 2,
+          "title": "תזמון מעבד (CPU Scheduling)",
+          "xpReward": 50
+        },
+        {
+          "id": "3.1",
+          "chapterNumber": 3,
+          "title": "ניהול זיכרון בסיסי והחלפה (Swapping)",
+          "xpReward": 50
+        },
+        {
+          "id": "3.2",
+          "chapterNumber": 3,
+          "title": "זיכרון וירטואלי ודפדוף (Paging)",
+          "xpReward": 50
+        },
+        {
+          "id": "3.3",
+          "chapterNumber": 3,
+          "title": "מבני טבלאות דפים ומנגנוני האצה",
+          "xpReward": 50
+        },
+        {
+          "id": "3.4",
+          "chapterNumber": 3,
+          "title": "אלגוריתמים להחלפת דפים (Page Replacement Algorithms)",
+          "xpReward": 50
+        },
+        {
+          "id": "3.5",
+          "chapterNumber": 3,
+          "title": "סוגיות עיצוב במערכות דפדוף",
+          "xpReward": 50
+        },
+        {
+          "id": "3.6",
+          "chapterNumber": 3,
+          "title": "סגמנטציה (Segmentation)",
+          "xpReward": 50
+        },
+        {
+          "id": "4.1",
+          "chapterNumber": 4,
+          "title": "קבצים וספריות (Files and Directories)",
+          "xpReward": 50
+        },
+        {
+          "id": "4.2",
+          "chapterNumber": 4,
+          "title": "מימוש קבצים והקצאת בלוקים (File Implementation)",
+          "xpReward": 50
+        },
+        {
+          "id": "4.3",
+          "chapterNumber": 4,
+          "title": "מימוש ספריות וקבצים משותפים (Directory Implementation & Shared Files)",
+          "xpReward": 50
+        },
+        {
+          "id": "4.4",
+          "chapterNumber": 4,
+          "title": "ניהול שטח הדיסק (Disk Space Management)",
+          "xpReward": 50
+        },
+        {
+          "id": "4.5",
+          "chapterNumber": 4,
+          "title": "אמינות וביצועים של מערכות קבצים (Reliability and Performance)",
+          "xpReward": 50
+        },
+        {
+          "id": "5.1",
+          "chapterNumber": 5,
+          "title": "עקרונות חומרת קלט/פלט",
+          "xpReward": 50
+        },
+        {
+          "id": "5.2",
+          "chapterNumber": 5,
+          "title": "עקרונות תוכנת קלט/פלט",
+          "xpReward": 50
+        },
+        {
+          "id": "5.3",
+          "chapterNumber": 5,
+          "title": "מודל השכבות של תוכנת קלט/פלט",
+          "xpReward": 50
+        },
+        {
+          "id": "5.4",
+          "chapterNumber": 5,
+          "title": "דיסקים מגנטיים (Magnetic Disks)",
+          "xpReward": 50
+        },
+        {
+          "id": "5.5",
+          "chapterNumber": 5,
+          "title": "שעונים וקוצבי זמן (Clocks & Timers)",
+          "xpReward": 50
+        },
+        {
+          "id": "6.1",
+          "chapterNumber": 6,
+          "title": "משאבים (Resources)",
+          "xpReward": 50
+        },
+        {
+          "id": "6.2",
+          "chapterNumber": 6,
+          "title": "הגדרת קיפאון ומודלים",
+          "xpReward": 50
+        },
+        {
+          "id": "6.3",
+          "chapterNumber": 6,
+          "title": "אסטרטגיות התמודדות ואלגוריתם בת היענה",
+          "xpReward": 50
+        },
+        {
+          "id": "6.4",
+          "chapterNumber": 6,
+          "title": "גילוי והתאוששות (Detection and Recovery)",
+          "xpReward": 50
+        },
+        {
+          "id": "6.5",
+          "chapterNumber": 6,
+          "title": "התחמקות מקיפאון (Avoidance)",
+          "xpReward": 50
+        },
+        {
+          "id": "6.6",
+          "chapterNumber": 6,
+          "title": "מניעת קיפאון (Prevention)",
+          "xpReward": 50
+        },
+        {
+          "id": "6.7",
+          "chapterNumber": 6,
+          "title": "נושאים נוספים",
+          "xpReward": 50
+        },
+        {
+          "id": "7.1",
+          "chapterNumber": 7,
+          "title": "מוטיבציה ושימושים",
+          "xpReward": 50
+        },
+        {
+          "id": "7.2",
+          "chapterNumber": 7,
+          "title": "דרישות חומרה ומודל Popek-Goldberg",
+          "xpReward": 50
+        },
+        {
+          "id": "7.3",
+          "chapterNumber": 7,
+          "title": "טיפוסי Hypervisor",
+          "xpReward": 50
+        },
+        {
+          "id": "7.4",
+          "chapterNumber": 7,
+          "title": "וירטואליזציה יעילה ופתרון האתגרים",
+          "xpReward": 50
+        },
+        {
+          "id": "7.5",
+          "chapterNumber": 7,
+          "title": "פרא-וירטואליזציה (Paravirtualization)",
+          "xpReward": 50
+        },
+        {
+          "id": "7.6",
+          "chapterNumber": 7,
+          "title": "וירטואליזציה של זיכרון",
+          "xpReward": 50
+        },
+        {
+          "id": "7.7",
+          "chapterNumber": 7,
+          "title": "וירטואליזציה של קלט/פלט (I/O)",
+          "xpReward": 50
+        },
+        {
+          "id": "7.8",
+          "chapterNumber": 7,
+          "title": "מכונות וירטואליות מרובות מעבדים",
+          "xpReward": 50
+        },
+        {
+          "id": "7.9",
+          "chapterNumber": 7,
+          "title": "מחשוב ענן",
+          "xpReward": 50
+        },
+        {
+          "id": "7.10",
+          "chapterNumber": 7,
+          "title": "קונטיינרים (Containers)",
+          "xpReward": 50
+        },
+        {
+          "id": "8.1.1",
+          "chapterNumber": 8,
+          "title": "חומרת ריבוי ליבות ומעבדים",
+          "xpReward": 50
+        },
+        {
+          "id": "8.1.2",
+          "chapterNumber": 8,
+          "title": "סוגי מערכות הפעלה למערכות מרובות מעבדים",
+          "xpReward": 50
+        },
+        {
+          "id": "8.1.3",
+          "chapterNumber": 8,
+          "title": "אתגרי סנכרון ומנעולים",
+          "xpReward": 50
+        },
+        {
+          "id": "8.1.4",
+          "chapterNumber": 8,
+          "title": "תזמון מרובה מעבדים",
+          "xpReward": 50
+        },
+        {
+          "id": "8.1.5",
+          "chapterNumber": 8,
+          "title": "סוגיות קצה ברמת החומרה (משאלות החזרה והסיכום)",
+          "xpReward": 50
+        },
+        {
+          "id": "9.2",
+          "chapterNumber": 9,
+          "title": "מבוא ועקרונות יסוד",
+          "xpReward": 50
+        },
+        {
+          "id": "9.2.1",
+          "chapterNumber": 9,
+          "title": "הגנה על ידי קביעת תחומים (Protection Domains)",
+          "xpReward": 50
+        },
+        {
+          "id": "9.2.2",
+          "chapterNumber": 9,
+          "title": "רשימות בקרת גישה (Access Control Lists - ACL)",
+          "xpReward": 50
+        },
+        {
+          "id": "9.2.3",
+          "chapterNumber": 9,
+          "title": "רשימות יכולות (Capability Lists - C-Lists)",
+          "xpReward": 50
+        },
+        {
+          "id": "10.1",
+          "chapterNumber": 10,
+          "title": "לינוקס: עקרונות ומשפחות (Linux & Distributions)",
+          "xpReward": 50
+        },
+        {
+          "id": "10.2",
+          "chapterNumber": 10,
+          "title": "שורת הפקודה (The Terminal)",
+          "xpReward": 50
+        },
+        {
+          "id": "10.3",
+          "chapterNumber": 10,
+          "title": "מערכת ההפעלה xv6",
+          "xpReward": 50
+        },
+        {
+          "id": "10.4",
+          "chapterNumber": 10,
+          "title": "מבנה הגרעין וקריאות מערכת (ממ\"ן 01 - פקודת ps)",
+          "xpReward": 50
+        },
+        {
+          "id": "10.5",
+          "chapterNumber": 10,
+          "title": "קונטיינרים ווירטואליזציה (ממ\"ן 02 - עולם הבועות)",
+          "xpReward": 50
+        },
+        {
+          "id": "10.6",
+          "chapterNumber": 10,
+          "title": "אקולוגיה של משאבים (ממ\"ן 03 - Mount Namespace)",
+          "xpReward": 50
+        },
+        {
+          "id": "10.7",
+          "chapterNumber": 10,
+          "title": "מבוא ל-Docker (דוקר) במציאות",
+          "xpReward": 50
+        }
+      ],
+      "pilotSpiralUnit": {
+        "unitId": "1.6",
+        "courseId": "20594_os",
+        "title": "קריאות מערכת (System Calls) ומעבר מבוקר ב-TRAP",
+        "subtitle": "11 השלבים של read(fd, buf, nbytes), הבחנה בין פונקציית ספרייה לקריאת מערכת וביט ה-Mode ב-PSW",
+        "xpReward": 100,
+        "readingTime": {
+          "hebrewWords": 64,
+          "technicalEnglishTerms": 23,
+          "totalWords": 87,
+          "codeLinesOrFormulas": 8,
+          "interactiveSimSteps": 3,
+          "readSeconds": 135,
+          "estimatedReadMinutes": 2,
+          "readingTimeBadge": "⏱️ זמן קריאה משוער: 2 דק' (87 מילים + סימולציה אינטראקטיבית)"
+        },
+        "estimatedReadMinutes": 2,
+        "readingTimeBadge": "⏱️ זמן קריאה משוער: 2 דק' (87 מילים + סימולציה אינטראקטיבית)",
+        "spiralBiteCards": [
+          {
+            "cardIndex": 1,
+            "role": "hook",
+            "title": "🌱 למה תוכנית משתמש לא יכולה לגשת לדיסק לבד?",
+            "text": "תהליך ב-User Mode רץ תחת הגבלת חומרה קשיחה: כל ניסיון לבצע פקודת I/O ישירה או לשנות את טבלת הדפים נחסם מיד ב-Trap. כדי לבקש שירות חוקי מהקרנל, חייבים לעבור דרך שער מבוקר: קריאת מערכת (System Call)."
+          },
+          {
+            "cardIndex": 2,
+            "role": "mechanism",
+            "title": "⚙️ 11 השלבים של קריאת מערכת read()",
+            "text": "התוכנית דוחפת ל-Stack את (nbytes, &buffer, fd), קוראת לפונקציית המעטפת ב-libc, שמציבה את מספר הקריאה באוגר EAX ויורה פקודת TRAP. החומרה מעבירה את המעבד ל-Kernel Mode וקופצת לטבלת המצביעים של הקרנל."
+          },
+          {
+            "cardIndex": 3,
+            "role": "formal",
+            "title": "📐 חזרה ב-IRET וניקוי המחסנית",
+            "text": "לאחר שדרייבר הקרנל מסיים והתהליך חוזר מ-Blocked ל-Ready ואז ל-Running, הקרנל מציב את מספר הבתים שנקראו ב-EAX ומבצע פקודת IRET שמורידה חזרה את ביט ה-Mode ל-User Mode."
+          },
+          {
+            "cardIndex": 4,
+            "role": "exam_trap",
+            "title": "⚠️ מוקש נפוץ במבחן: פונקציית ספרייה מול קריאת מערכת",
+            "text": "פונקציות כמו strlen() או memcpy() רצות ב-100% במרחב המשתמש עם 0 קריאות מערכת! לעומתן, printf() או malloc() הן פונקציות ספרייה שמבצעות קריאות מערכת (write, sbrk/mmap) רק כשנדרש משאב מהקרנל."
+          }
+        ],
+        "eyeLevelHtml": "<div class=\"space-y-3\"><p>תוכנית במרחב המשתמש אינה רשאית לגשת ישירות לבקרי חומרה או למבני הנתונים של תהליכונים ותהליכים בקרנל. קריאת מערכת היא השער החוקי היחיד לבקש שירות מהליבה.</p><p>פונקציית הספרייה <bdi dir=\"ltr\">read(fd, buffer, nbytes)</bdi> טוענת את קוד השירות לאוגר <bdi dir=\"ltr\">EAX</bdi> ומבצעת פקודת <bdi dir=\"ltr\">TRAP</bdi> המעבירה את המעבד ל-<bdi dir=\"ltr\">Kernel Mode</bdi> באופן אטומי.</p></div>",
+        "formalHtml": "<div class=\"space-y-3\"><div class=\"formula-box\" dir=\"ltr\">$$\\text{User} \\xrightarrow{\\text{push args}} \\text{libc} \\xrightarrow{\\text{EAX}=\\text{SYS\\_read}} \\texttt{TRAP} \\xrightarrow{\\text{Mode}=1} \\text{sys\\_call\\_table}[\\text{EAX}]() \\xrightarrow{\\texttt{IRET}} \\text{User}$$</div><pre class=\"code-block-ltr\" dir=\"ltr\"><code>push nbytes\npush &buffer\npush fd\ncall read\n// Inside libc wrapper:\nmov eax, SYS_read\nsyscall // TRAP to Ring 0</code></pre></div>",
+        "summaryCheatSheetHtml": "<ul class=\"space-y-2\"><li>⚡ <strong>חוק ברזל 1:</strong> מעבר מ-User ל-Kernel מתבצע אך ורק דרך פסיקה או פקודת TRAP.</li><li>⚡ <strong>חוק ברזל 2:</strong> הפרמטר <bdi dir=\"ltr\">buffer</bdi> מועבר ככתובת (By Reference) והקרנל חייב לוודא שהמצביע שייך למרחב המשתמש.</li></ul>",
+        "microSim": {
+          "canvasBackground": "#ffffff",
+          "title": "סימולטור מסלול קריאת המערכת read() והיפוך ביט ה-Mode",
+          "steps": [
+            {
+              "stepNumber": 1,
+              "phaseLabel": "צעד 1: דחיפת פרמטרים ב-User Mode",
+              "stateBadge": "PSW.Mode = User (0)",
+              "explanation": "התוכנית דוחפת את nbytes, כתובת החוצץ &buffer ומתאר הקובץ fd למחסנית המשתמש וקוראת למעטפת ב-libc."
+            },
+            {
+              "stepNumber": 2,
+              "phaseLabel": "צעד 2: פקודת TRAP וניתוב ב-sys_call_table",
+              "stateBadge": "PSW.Mode = Kernel (1)",
+              "explanation": "המעטפת מציבה SYS_read באוגר EAX ויורה TRAP. החומרה שומרת PC ו-PSW במחסנית הקרנל וקופצת לשגרת sys_read."
+            },
+            {
+              "stepNumber": 3,
+              "phaseLabel": "צעד 3: סיום I/O, פקודת IRET וניקוי מחסנית",
+              "stateBadge": "IRET -> User Mode (0)",
+              "explanation": "ערך ההחזרה מוצב ב-EAX, פקודת IRET משחזרת את ה-PC ומורידה את ההרשאה ל-User Mode, והתוכנית מנקה את המחסנית."
+            }
+          ]
+        },
+        "gradedQuestions": [
+          {
+            "questionId": "q_20594_1_6_1",
+            "level": 1,
+            "levelLabel": "שלב 1 — הבנת מנגנון ה-TRAP",
+            "prompt": "מדוע תוכנית משתמש אינה יכולה פשוט לבצע פקודת קפיצה (CALL/JMP) ישירות לכתובת הפונקציה sys_read בקרנל?",
+            "options": [
+              {
+                "id": "a",
+                "text": "כי ב-User Mode ה-MMU חוסם גישה לדפי הקרנל, ורק פקודת TRAP הופכת את ביט ה-Mode ב-PSW ומנתבת לנקודת כניסה מורשית בלבד"
+              },
+              {
+                "id": "b",
+                "text": "כי הקומפיילר אינו תומך בכתובות בנות 64 סיביות"
+              },
+              {
+                "id": "c",
+                "text": "כי פקודת CALL מוחקת את תוכן כל האוגרים במעבד"
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "הפרדת המצבים בחומרה מוודאת שהכניסה לקוד הקרנל תתבצע אך ורק דרך שער ה-TRAP המוגדר בווקטור הפסיקות."
+          }
+        ]
+      }
+    },
+    {
+      "courseId": "20109",
+      "courseNumber": "20109",
+      "title": "אלגברה לינארית 1",
+      "englishTitle": "Linear Algebra I",
+      "status": "pilot_active",
+      "statusBadge": "🌹 יחידת פיילוט ספירלית פעילה + כל 13 היחידות",
+      "icon": "📐",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1_hyh-kPP-MavudNDidLCqfJ4lTv7orKq",
+      "summarySiteDriveUrl": "https://drive.google.com/file/d/1iXLI4wfQRc6Be6WcWgJVIa7OANgJ7MVP/view?usp=drivesdk",
+      "palette": {
+        "name": "Rose & Matrix",
+        "primary": "#e11d48",
+        "secondary": "#be123c",
+        "accent": "#f43f5e",
+        "surface": "#fff1f2",
+        "cardBg": "#ffffff",
+        "border": "#fecdd3",
+        "gradient": "linear-gradient(135deg, #e11d48 0%, #9f1239 100%)"
+      },
+      "stats": {
+        "chaptersCount": 13,
+        "subchaptersCount": 52,
+        "canvasGamesCount": 4,
+        "flashcardsCount": 140,
+        "mcqBankCount": 60,
+        "examDatesCount": 24
+      },
+      "chapters": [
+        {
+          "chapterNumber": 0,
+          "title": "יחידה 0: יסודות והכנה — תורת הקבוצות, פונקציות חח\"ע ועל, טריגונומטריה ואינדוקציה",
+          "sourceFile": "0.html"
+        },
+        {
+          "chapterNumber": 1,
+          "title": "יחידה 1: משוואות לינאריות ודירוג גאוס-ז'ורדן (צורה קנונית ומשפט רושה-קפלי)",
+          "sourceFile": "1.html"
+        },
+        {
+          "chapterNumber": 2,
+          "title": "יחידה 2: המרחב F^n, צירופים לינאריים, פרישה (Span) ותלות לינארית",
+          "sourceFile": "2.html"
+        },
+        {
+          "chapterNumber": 3,
+          "title": "יחידה 3: אלגברה של מטריצות, שחלוף, עקבה, מטריצה הופכית A^-1 ומטריצות אלמנטריות",
+          "sourceFile": "3.html"
+        },
+        {
+          "chapterNumber": 4,
+          "title": "יחידה 4: דטרמיננטות — פיתוח לפלס, מטריצה מצורפת adj(A) וכלל קרמר",
+          "sourceFile": "4.html"
+        },
+        {
+          "chapterNumber": 5,
+          "title": "יחידה 5: שדות סופיים ו-Z_p — אקסיומות שדה, חשבון מודולרי ואלגוריתם אוקלידס",
+          "sourceFile": "5.html"
+        },
+        {
+          "chapterNumber": 6,
+          "title": "יחידה 6: שדה המספרים המרוכבים C — הצגה קוטבית, נוסחת דה-מואבר ושורשי יחידה",
+          "sourceFile": "6.html"
+        },
+        {
+          "chapterNumber": 7,
+          "title": "יחידה 7: מרחבים לינאריים — תתי-מרחבים, חיתוך, סכום וסכום ישר U ⊕ W",
+          "sourceFile": "7.html"
+        },
+        {
+          "chapterNumber": 8,
+          "title": "יחידה 8: בסיס ותורת הממד — למת שטייניץ ומשפט הממדים של גרסמן",
+          "sourceFile": "8.html"
+        },
+        {
+          "chapterNumber": 9,
+          "title": "יחידה 9: העתקות לינאריות — גרעין Ker, תמונה Im, משפט הדרגה והאפסיות ואיזומורפיזם",
+          "sourceFile": "9.html"
+        },
+        {
+          "chapterNumber": 10,
+          "title": "יחידה 10: מטריצות מייצגות [T]_B, מטריצת מעבר בסיס ודמיון מטריצות",
+          "sourceFile": "10.html"
+        },
+        {
+          "chapterNumber": 11,
+          "title": "יחידה 11: ערכים ווקטורים עצמיים, פולינום אופייני, ריבוי אלגברי/גאומטרי ולכסון",
+          "sourceFile": "11.html"
+        },
+        {
+          "chapterNumber": 12,
+          "title": "יחידה 12: מכפלה פנימית, אי-שוויון קושי-שוורץ, אורתוגונליות ותהליך גרם-שמידט",
+          "sourceFile": "12.html"
+        }
+      ],
+      "pilotSpiralUnit": {
+        "unitId": "1.1",
+        "courseId": "20109",
+        "title": "דירוג גאוס-ז'ורדן, צורה מדורגת קנונית (RREF) ומשפט רושה-קפלי",
+        "subtitle": "3 פעולות השורה האלמנטריות, יחידות הצורה הקנונית ותנאי קיום ויחידות פתרון למערכת Ax = b",
+        "xpReward": 100,
+        "readingTime": {
+          "hebrewWords": 55,
+          "technicalEnglishTerms": 18,
+          "totalWords": 73,
+          "codeLinesOrFormulas": 6,
+          "interactiveSimSteps": 3,
+          "readSeconds": 113,
+          "estimatedReadMinutes": 2,
+          "readingTimeBadge": "⏱️ זמן קריאה משוער: 2 דק' (73 מילים + סימולציה אינטראקטיבית)"
+        },
+        "estimatedReadMinutes": 2,
+        "readingTimeBadge": "⏱️ זמן קריאה משוער: 2 דק' (73 מילים + סימולציה אינטראקטיבית)",
+        "spiralBiteCards": [
+          {
+            "cardIndex": 1,
+            "role": "hook",
+            "title": "🌱 הרעיון בגובה העיניים: לפשט בלי לשנות את הפתרונות",
+            "text": "במקום לנחש פתרונות למערכת משוואות סבוכה, אנחנו מפעילים 3 פעולות שורה הפיכות שמנקות את המטריצה שלב אחר שלב עד שהפתרון פשוט קופץ מול העיניים."
+          },
+          {
+            "cardIndex": 2,
+            "role": "mechanism",
+            "title": "⚙️ 3 פעולות השורה האלמנטריות והצורה הקנונית (RREF)",
+            "text": "(1) החלפת שתי שורות; (2) כפל שורה בסקלר שונה מאפס מן השדה F; (3) הוספת כפולה של שורה אחת לשורה אחרת. בצורה הקנונית כל איבר מוביל שווה ל-1 והוא האיבר היחיד השונה מ-0 בעמודתו."
+          },
+          {
+            "cardIndex": 3,
+            "role": "formal",
+            "title": "📐 משפט רושה-קפלי ומשפט הדרגה",
+            "text": "למערכת Ax = b מעל שדה F יש פתרון אם ורק אם rank(A) = rank([A|b]). אם קיים פתרון: מספר המשתנים החופשיים הוא n - rank(A)."
+          },
+          {
+            "cardIndex": 4,
+            "role": "exam_trap",
+            "title": "⚠️ מוקש נפוץ במבחן: חלוקה בפרמטר שעלול להתאפס!",
+            "text": "כאשר מדרגים מטריצה התלויה בפרמטר a, אסור לחלק שורה בביטוי כמו (a-2) לפני שמפצלים למקרה שבו a=2 בנפרד! חלוקה באפס מעלימה פתרונות שלמים."
+          }
+        ],
+        "eyeLevelHtml": "<div class=\"space-y-3\"><p>דירוג מטריצות הוא המנוע החישובי של כל אלגברה לינארית 1: מציאת פתרונות למערכת משוואות, בדיקת תלות לינארית, היפוך מטריצות וחישוב בסיס לתת-מרחב.</p><p>כל פעולת שורה אלמנטרית היא הפיכה, ולכן מרחב הפתרונות של המערכת לפני הדירוג ואחריו זהה לחלוטין!</p></div>",
+        "formalHtml": "<div class=\"space-y-3\"><div class=\"formula-box\" dir=\"ltr\">$$Ax = b \\text{ is consistent } \\iff \\text{rank}(A) = \\text{rank}([A\\mid b]), \\quad \\dim(\\text{Null}(A)) = n - \\text{rank}(A)$$</div><pre class=\"code-block-ltr\" dir=\"ltr\"><code>// Elementary Row Operations over Field F:\n1. R_i <-> R_j\n2. R_i <- c * R_i   (for 0 != c in F)\n3. R_i <- R_i + c * R_j (for i != j)</code></pre></div>",
+        "summaryCheatSheetHtml": "<ul class=\"space-y-2\"><li>⚡ <strong>שורת סתירה (0 ... 0 | d ≠ 0):</strong> אין פתרון למערכת ($\\text{rank}(A) < \\text{rank}([A|b])$).</li><li>⚡ <strong>פתרון יחיד:</strong> מתקבל אם ורק אם $\\text{rank}(A) = \\text{rank}([A|b]) = n$ (אין משתנים חופשיים).</li></ul>",
+        "microSim": {
+          "canvasBackground": "#ffffff",
+          "title": "סימולטור דירוג גאוס-ז'ורדן לצורה קנונית (RREF)",
+          "steps": [
+            {
+              "stepNumber": 1,
+              "phaseLabel": "צעד 1: מטריצה מורחבת התחלתית [A|b]",
+              "stateBadge": "Pivot at (1,1)",
+              "explanation": "מציבים את מקדמי המערכת במטריצה מורחבת ומזהים את האיבר המוביל הראשון בעמודה השמאלית ביותר."
+            },
+            {
+              "stepNumber": 2,
+              "phaseLabel": "צעד 2: איפוס מתחת לאיבר המוביל (דירוג גאוס)",
+              "stateBadge": "R2 <- R2 - 2*R1",
+              "explanation": "מבצעים פעולות שורה מסוג R_i <- R_i + c*R_j כדי ליצור מדרגות של אפסים מתחת לכל איבר ציר."
+            },
+            {
+              "stepNumber": 3,
+              "phaseLabel": "צעד 3: נרמול הצירים ואיפוס מעליהם (ז'ורדן -> RREF)",
+              "stateBadge": "Unique RREF Reached",
+              "explanation": "מנרמלים כל ציר ל-1 ומאפסים גם מעליו עד לקבלת המטריצה הקנונית היחידה וזיהוי המשתנים החופשיים."
+            }
+          ]
+        },
+        "gradedQuestions": [
+          {
+            "questionId": "q_20109_1_1_1",
+            "level": 1,
+            "levelLabel": "שלב 1 — משפט רושה-קפלי",
+            "prompt": "נתונה מערכת של 4 משוואות ב-5 נעלמים מעל שדה הממשיים R כך ש-rank(A) = rank([A|b]) = 3. מהי קבוצת הפתרונות?",
+            "options": [
+              {
+                "id": "a",
+                "text": "למערכת יש אינסוף פתרונות התלויים ב-5 - 3 = 2 משתנים חופשיים"
+              },
+              {
+                "id": "b",
+                "text": "למערכת יש פתרון יחיד"
+              },
+              {
+                "id": "c",
+                "text": "למערכת אין פתרון כלל"
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "מכיוון שדרגת המטריצה שווה לדרגת המטריצה המורחבת קיים פתרון, ומספר המשתנים החופשיים הוא n - r = 5 - 3 = 2, ומעל שדה אינסופי R יש אינסוף פתרונות."
+          }
+        ]
+      }
+    },
+    {
+      "courseId": "20474",
+      "courseNumber": "20474",
+      "title": "חשבון אינפיניטסימלי 1",
+      "englishTitle": "Infinitesimal Calculus I",
+      "status": "pilot_active",
+      "statusBadge": "🌿 יחידת פיילוט ספירלית פעילה + כל 8 היחידות",
+      "icon": "♾️",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1PbNPcZLCitxA-GrO9eP3XDE5qRR6EJAu",
+      "summarySiteDriveUrl": "https://drive.google.com/file/d/1KaooQwiG9wrF4yjCO-HqtcJ9IVAzeigD/view?usp=drivesdk",
+      "palette": {
+        "name": "Emerald & Teal",
+        "primary": "#059669",
+        "secondary": "#0d9488",
+        "accent": "#10b981",
+        "surface": "#ecfdf5",
+        "cardBg": "#ffffff",
+        "border": "#a7f3d0",
+        "gradient": "linear-gradient(135deg, #059669 0%, #0d9488 100%)"
+      },
+      "stats": {
+        "chaptersCount": 8,
+        "subchaptersCount": 42,
+        "canvasGamesCount": 4,
+        "flashcardsCount": 120,
+        "mcqBankCount": 85,
+        "examDatesCount": 24
+      },
+      "chapters": [
+        {
+          "chapterNumber": 1,
+          "title": "יחידה 1: המספרים הממשיים — אקסיומות השדה הסדור, ערך מוחלט ואי-שוויונות",
+          "sourceFile": "1.html"
+        },
+        {
+          "chapterNumber": 2,
+          "title": "יחידה 2: פונקציות, סדרות וגבול של סדרה (הגדרת ε-N ומשפט הסנדוויץ')",
+          "sourceFile": "2.html"
+        },
+        {
+          "chapterNumber": 3,
+          "title": "יחידה 3: קבוצות וסדרות חסומות — סופרמום, אקסיומת השלמות, בולצאנו-ויירשטראס וקושי",
+          "sourceFile": "3.html"
+        },
+        {
+          "chapterNumber": 4,
+          "title": "יחידה 4: גבול של פונקציה — הגדרות קושי והיינה, גבולות חד-צדדיים ואינסופיים",
+          "sourceFile": "4.html"
+        },
+        {
+          "chapterNumber": 5,
+          "title": "יחידה 5: רציפות — משפט ערך הביניים, משפט ויירשטראס, רציפות במ\"ש ומשפט קנטור",
+          "sourceFile": "5.html"
+        },
+        {
+          "chapterNumber": 6,
+          "title": "יחידה 6: אינפיניטסימלים, סדרי גודל והגבול הטריגונומטרי sin(x)/x",
+          "sourceFile": "6.html"
+        },
+        {
+          "chapterNumber": 7,
+          "title": "יחידה 7: הנגזרת — גזירות ורציפות, כלל השרשרת, הפונקציה ההפוכה ודיפרנציאל",
+          "sourceFile": "7.html"
+        },
+        {
+          "chapterNumber": 8,
+          "title": "יחידה 8: משפטי הערך הממוצע (רול, לגראנז', קושי), כלל לופיטל, טיילור וחקירת פונקציות",
+          "sourceFile": "8.html"
+        }
+      ],
+      "pilotSpiralUnit": {
+        "unitId": "3.1",
+        "courseId": "20474",
+        "title": "חסם עליון (Supremum), אקסיומת השלמות ואפיון האפסילון",
+        "subtitle": "הבחנה בין מקסימום לסופרמום, אקסיומת השלמות ב-R מול Q והוכחת טענות בעזרת S - ε",
+        "xpReward": 100,
+        "readingTime": {
+          "hebrewWords": 33,
+          "technicalEnglishTerms": 35,
+          "totalWords": 68,
+          "codeLinesOrFormulas": 4,
+          "interactiveSimSteps": 3,
+          "readSeconds": 99,
+          "estimatedReadMinutes": 2,
+          "readingTimeBadge": "⏱️ זמן קריאה משוער: 2 דק' (68 מילים + סימולציה אינטראקטיבית)"
+        },
+        "estimatedReadMinutes": 2,
+        "readingTimeBadge": "⏱️ זמן קריאה משוער: 2 דק' (68 מילים + סימולציה אינטראקטיבית)",
+        "spiralBiteCards": [
+          {
+            "cardIndex": 1,
+            "role": "hook",
+            "title": "🌱 מה ההבדל בין מקסימום לסופרמום?",
+            "text": "בקבוצה הפתוחה (0,1) אין איבר גדול ביותר (לכל מספר שקרוב ל-1 יש ממוצע קרוב עוד יותר ל-1). הסופרמום (1) הוא 'התקרה הנמוכה ביותר' שחוסמת את הקבוצה מלמעלה, גם אם היא לא שייכת לקבוצה עצמה!"
+          },
+          {
+            "cardIndex": 2,
+            "role": "mechanism",
+            "title": "⚙️ אפיון האפסילון של הסופרמום",
+            "text": "מספר ממשי S הוא החסם העליון הקטן ביותר של A אם ורק אם: (א) לכל a ב-A מתקיים a <= S; ו-(ב) לכל ε > 0 קיים איבר a_0 ב-A כך ש-a_0 > S - ε (אם ננמיך את התקרה אפילו בטיפה, נפגע באיבר מהקבוצה!)."
+          },
+          {
+            "cardIndex": 3,
+            "role": "formal",
+            "title": "📐 אקסיומת השלמות של המספרים הממשיים",
+            "text": "לכל קבוצה לא-ריקה A של מספרים ממשיים החסומה מלעיל קיים סופרמום בממשיים (sup A in R). תכונה זו מפרידה בין R לבין שדה הרציונליים Q."
+          },
+          {
+            "cardIndex": 4,
+            "role": "exam_trap",
+            "title": "⚠️ מוקש נפוץ במבחן: הכמת 'קיים' מול 'לכל'",
+            "text": "באפיון הסופרמום, עבור ε > 0 נתון *קיים* איבר אחד לפחות a ב-A כך ש-a > sup A - ε; אין להניח שזה מתקיים לכל איברי הקבוצה!"
+          }
+        ],
+        "eyeLevelHtml": "<div class=\"space-y-3\"><p>אקסיומת השלמות מבטיחה שבציר המספרים הממשיים $\\mathbb{R}$ אין 'חורים' (כמו $\\sqrt{2}$ שחסר ב-$\\mathbb{Q}$). כל קבוצה לא ריקה וחסומה מלעיל זוכה לחסם עליון מינימלי — הסופרמום.</p></div>",
+        "formalHtml": "<div class=\"space-y-3\"><div class=\"formula-box\" dir=\"ltr\">$$S = \\sup A \\iff \\Big( (\\forall a \\in A,\\; a \\le S) \\;\\wedge\\; (\\forall \\varepsilon > 0,\\; \\exists a_0 \\in A : S - \\varepsilon < a_0 \\le S) \\Big)$$</div></div>",
+        "summaryCheatSheetHtml": "<ul class=\"space-y-2\"><li>⚡ <strong>מקסימום מול סופרמום:</strong> אם $\\sup A \\in A$ אז הוא המקסימום של $A$; אם $\\max A$ קיים אז $\\sup A = \\max A$.</li></ul>",
+        "microSim": {
+          "canvasBackground": "#ffffff",
+          "title": "סימולטור חלון האפסילון של הסופרמום (S - ε, S]",
+          "steps": [
+            {
+              "stepNumber": 1,
+              "phaseLabel": "צעד 1: הקבוצה A = {1 - 1/n : n in N}",
+              "stateBadge": "Upper Bound S = 1",
+              "explanation": "איברי הקבוצה הם 0, 1/2, 2/3, 3/4, ... כולם קטנים ממש מ-1 ולכן 1 הוא חסם מלעיל."
+            },
+            {
+              "stepNumber": 2,
+              "phaseLabel": "צעד 2: בחירת ε > 0 ובדיקת S - ε",
+              "stateBadge": "Choose n > 1/ε",
+              "explanation": "לפי תכונת ארכימדס קיים n טבעי כך ש-1/n < ε, ולכן האיבר a_n = 1 - 1/n גדול מ-1 - ε."
+            },
+            {
+              "stepNumber": 3,
+              "phaseLabel": "צעד 3: מסקנה פורמלית",
+              "stateBadge": "sup(A) = 1, max(A) DNE",
+              "explanation": "הוכחנו ש-1 הוא החסם העליון הקטן ביותר (sup A = 1), וכיון ש-1 אינו בקבוצה, אין לה מקסימום."
+            }
+          ]
+        },
+        "gradedQuestions": [
+          {
+            "questionId": "q_20474_3_1_1",
+            "level": 1,
+            "levelLabel": "שלב 1 — אפיון הסופרמום",
+            "prompt": "תהי A קבוצה לא ריקה וחסומה מלעיל ב-R ויהי S = sup A. איזו מהטענות הבאות נכונה בהכרח לכל ε > 0?",
+            "options": [
+              {
+                "id": "a",
+                "text": "קיים איבר a ב-A המקיים S - ε < a <= S"
+              },
+              {
+                "id": "b",
+                "text": "לכל איבר a ב-A מתקיים S - ε < a"
+              },
+              {
+                "id": "c",
+                "text": "המספר S שייך בהכרח לקבוצה A"
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "אילו לא היה קיים איבר כזה ב-A, אזי S - ε היה חסם מלעיל של A הקטן מ-S, בסתירה למינימליות הסופרמום."
+          }
+        ]
+      }
+    },
+    {
+      "courseId": "20551",
+      "courseNumber": "20551",
+      "title": "מבוא לבינה מלאכותית",
+      "englishTitle": "Introduction to Artificial Intelligence",
+      "status": "pilot_active",
+      "statusBadge": "🤖 יחידת פיילוט ספירלית פעילה + כל 12 הפרקים",
+      "icon": "🧠",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/11pdHJk8xi4myiqVi3pI1dDhVh1ZyzjoH",
+      "summarySiteDriveUrl": "https://drive.google.com/file/d/16ZCHwiQH0TwVlhc5YhiS6NIiGgkyDd16/view?usp=drivesdk",
+      "palette": {
+        "name": "Violet & Amber",
+        "primary": "#7c3aed",
+        "secondary": "#d97706",
+        "accent": "#8b5cf6",
+        "surface": "#f5f3ff",
+        "cardBg": "#ffffff",
+        "border": "#ddd6fe",
+        "gradient": "linear-gradient(135deg, #7c3aed 0%, #d97706 100%)"
+      },
+      "stats": {
+        "chaptersCount": 12,
+        "subchaptersCount": 48,
+        "canvasGamesCount": 5,
+        "flashcardsCount": 150,
+        "mcqBankCount": 90,
+        "examDatesCount": 20
+      },
+      "chapters": [
+        {
+          "chapterNumber": 0,
+          "title": "פרק מבוא: שער הקורס, סוכנים רציונליים וסביבות משימה (PEAS)",
+          "sourceFile": "0.html"
+        },
+        {
+          "chapterNumber": 1,
+          "title": "פרק 1: יסודות וחיפוש עיוור (BFS, DFS, Uniform-Cost Search, IDS)",
+          "sourceFile": "1.html"
+        },
+        {
+          "chapterNumber": 2,
+          "title": "פרק 2: חיפוש מיודע — יוריסטיקות קבילות ועקביות, אלגוריתם A* וחיפוש מקומי",
+          "sourceFile": "2.html"
+        },
+        {
+          "chapterNumber": 3,
+          "title": "פרק 3: עצי משחק, אלגוריתם Minimax וגיזום אלפא-בטא (α-β Pruning)",
+          "sourceFile": "3.html"
+        },
+        {
+          "chapterNumber": 4,
+          "title": "פרק 4: משחקי מזל (Expectiminimax) וגישור לבעיות סיפוק אילוצים (CSP)",
+          "sourceFile": "4.html"
+        },
+        {
+          "chapterNumber": 5,
+          "title": "פרק 5: פתרון בעיות CSP — Backtracking, MRV, Degree, LCV ואלגוריתם AC-3",
+          "sourceFile": "5.html"
+        },
+        {
+          "chapterNumber": 6,
+          "title": "פרק 6: לוגיקה פסוקית וסוכנים מבוססי ידע (Model Checking, CNF ורזולוציה)",
+          "sourceFile": "6.html"
+        },
+        {
+          "chapterNumber": 7,
+          "title": "פרק 7: לוגיקה מסדר ראשון (FOL) — כמתים, הצרנה ואלגוריתם האיחוד (Unification)",
+          "sourceFile": "7.html"
+        },
+        {
+          "chapterNumber": 8,
+          "title": "פרק 8: אי-ודאות והסתברות — הסתברות מותנית, אי-תלות מותנית וחוק בייס",
+          "sourceFile": "8.html"
+        },
+        {
+          "chapterNumber": 9,
+          "title": "פרק 9: רשתות בייסיאניות — הסקה מדויקת/מקורבת והפרדת d-separation",
+          "sourceFile": "9.html"
+        },
+        {
+          "chapterNumber": 10,
+          "title": "פרק 10: תהליכי החלטה מרקוביים (MDP) — משוואת בלמן ואיטרציית ערכים/מדיניות",
+          "sourceFile": "10.html"
+        },
+        {
+          "chapterNumber": 11,
+          "title": "פרק 11: למידת מכונה ועצי החלטה (ID3) — אנטרופיה ורווח מידע (Information Gain)",
+          "sourceFile": "11.html"
+        }
+      ],
+      "pilotSpiralUnit": {
+        "unitId": "2.1",
+        "courseId": "20551",
+        "title": "חיפוש מיודע ואלגוריתם A* — קבילות (Admissibility) ועקביות (Consistency)",
+        "subtitle": "פונקציית ההערכה f(n) = g(n) + h(n), אופטימליות בחיפוש עץ מול חיפוש גרף ודומיננטיות יוריסטיקות",
+        "xpReward": 100,
+        "readingTime": {
+          "hebrewWords": 47,
+          "technicalEnglishTerms": 38,
+          "totalWords": 85,
+          "codeLinesOrFormulas": 5,
+          "interactiveSimSteps": 3,
+          "readSeconds": 113,
+          "estimatedReadMinutes": 2,
+          "readingTimeBadge": "⏱️ זמן קריאה משוער: 2 דק' (85 מילים + סימולציה אינטראקטיבית)"
+        },
+        "estimatedReadMinutes": 2,
+        "readingTimeBadge": "⏱️ זמן קריאה משוער: 2 דק' (85 מילים + סימולציה אינטראקטיבית)",
+        "spiralBiteCards": [
+          {
+            "cardIndex": 1,
+            "role": "hook",
+            "title": "🌱 השילוב המנצח בין Dijkstra לחיפוש חמדן",
+            "text": "אלגוריתם A* משלב את העלות האמיתית שכבר שילמנו מהשורש g(n) עם הערכה אופטימית של המרחק שנותר ליעד h(n): f(n) = g(n) + h(n)."
+          },
+          {
+            "cardIndex": 2,
+            "role": "mechanism",
+            "title": "⚙️ קבילות מול עקביות (מונוטוניות)",
+            "text": "יוריסטיקה h היא קבילה (Admissible) אם לכל צומת h(n) <= h*(n) (לעולם לא מפריזה). היא עקבית (Consistent) אם לכל קשת (n, n') מתקיים אי-שוויון המשולש: h(n) <= c(n, n') + h(n')."
+          },
+          {
+            "cardIndex": 3,
+            "role": "formal",
+            "title": "📐 משפטי האופטימליות של A*",
+            "text": "בחיפוש עץ (Tree Search) קבילות מספיקה לאופטימליות. בחיפוש גרף (Graph Search עם רשימת Closed) עקביות מבטיחה שבפעם הראשונה שצומת מורחב, מצאנו את המסלול הקצר ביותר אליו!"
+          },
+          {
+            "cardIndex": 4,
+            "role": "exam_trap",
+            "title": "⚠️ מוקש נפוץ במבחן: כל עקבית היא קבילה, אך לא להפך!",
+            "text": "יוריסטיקה עקבית (שבה h(G)=0) היא תמיד קבילה. אולם ייתכן שיוריסטיקה תהיה קבילה אך לא עקבית — ואז בחיפוש גרף עם Closed List אלגוריתם A* עלול לפספס את המסלול האופטימלי אם לא פותחים מחדש צמתים!"
+          }
+        ],
+        "eyeLevelHtml": "<div class=\"space-y-3\"><p>אלגוריתם $A^*$ מרחיב תמיד מתור הקדימויות (Frontier) את הצומת בעל ערך $f(n) = g(n) + h(n)$ המינימלי.</p><p>כאשר היוריסטיקה $h_2$ שולטת (Dominates) על $h_1$ (כלומר $h_1(n) \\le h_2(n) \\le h^*(n)$ לכל $n$), אלגוריתם $A^*$ עם $h_2$ ירחיב פחות או שווה צמתים לעומת $h_1$.</p></div>",
+        "formalHtml": "<div class=\"space-y-3\"><div class=\"formula-box\" dir=\"ltr\">$$f(n) = g(n) + h(n), \\quad \\text{Admissible: } 0 \\le h(n) \\le h^*(n), \\quad \\text{Consistent: } h(n) \\le c(n,n') + h(n')$$</div></div>",
+        "summaryCheatSheetHtml": "<ul class=\"space-y-2\"><li>⚡ <strong>חוק ברזל 1:</strong> אם $h(n)=0$ תמיד, $A^*$ מתנוון לחיפוש מחיר אחיד (UCS / Dijkstra).</li><li>⚡ <strong>חוק ברזל 2:</strong> $\\max(h_1(n), h_2(n))$ של שתי יוריסטיקות קבילות היא יוריסטיקה קבילה ושולטת על שתיהן!</li></ul>",
+        "microSim": {
+          "canvasBackground": "#ffffff",
+          "title": "סימולטור הרחבת צמתים ב-A* ובדיקת אי-שוויון המשולש",
+          "steps": [
+            {
+              "stepNumber": 1,
+              "phaseLabel": "צעד 1: הכנסת צומת ההתחלה S ל-Frontier",
+              "stateBadge": "f(S) = 0 + h(S) = 6",
+              "explanation": "מחשבים את f(S) = g(S) + h(S) ומכניסים לתור הקדימויות."
+            },
+            {
+              "stepNumber": 2,
+              "phaseLabel": "צעד 2: פיתוח צומת מינימלי ובדיקת שכנים",
+              "stateBadge": "Expand argmin f(n)",
+              "explanation": "שולפים את הצומת עם ה-f הקטן ביותר, מחשבים לילדיו את g ו-f ובודקים עקביות h(n) <= c(n,n') + h(n')."
+            },
+            {
+              "stepNumber": 3,
+              "phaseLabel": "צעד 3: שליפת צומת המטרה G מתור הקדימויות",
+              "stateBadge": "Optimal Goal Path Found!",
+              "explanation": "עוצרים אך ורק כשצומת המטרה G נשלף להרחבה מתור ה-Frontier (ולא ברגע שהוא רק נוצר כבן!)."
+            }
+          ]
+        },
+        "gradedQuestions": [
+          {
+            "questionId": "q_20551_2_1_1",
+            "level": 1,
+            "levelLabel": "שלב 1 — שילוב יוריסטיקות קבילות",
+            "prompt": "נתונות שתי יוריסטיקות קבילות h1 ו-h2 לבעיית חיפוש. איזו מהפונקציות הבאות היא בהכרח יוריסטיקה קבילה המבטיחה מספר הרחבות מינימלי מביניהן?",
+            "options": [
+              {
+                "id": "a",
+                "text": "h(n) = max(h1(n), h2(n))"
+              },
+              {
+                "id": "b",
+                "text": "h(n) = h1(n) + h2(n)"
+              },
+              {
+                "id": "c",
+                "text": "h(n) = min(h1(n), h2(n))"
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "מכיוון ש-h1(n) <= h*(n) וגם h2(n) <= h*(n), גם המקסימום שלהן קטן או שווה ל-h*(n) (ולכן קביל), והוא שולט (Dominates) על שתיהן."
+          }
+        ]
+      }
+    },
+    {
+      "courseId": "20906",
+      "courseNumber": "20906",
+      "title": "תכנות מונחה עצמים",
+      "englishTitle": "Object-Oriented Programming (Smalltalk/Squeak)",
+      "status": "pilot_active",
+      "statusBadge": "🐭 יחידת פיילוט ספירלית פעילה + כל 10 הפרקים",
+      "icon": "🟣",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1LiH4shzN6WyiCy1bOzM_TdQuSZMsqddY",
+      "summarySiteDriveUrl": "https://drive.google.com/file/d/1MTaEJG818oaqVapZwqn7eiQ7DNslNqfE/view?usp=drivesdk",
+      "palette": {
+        "name": "Squeak Purple & Fuchsia",
+        "primary": "#9333ea",
+        "secondary": "#c026d3",
+        "accent": "#d946ef",
+        "surface": "#fdf4ff",
+        "cardBg": "#ffffff",
+        "border": "#f5d0fe",
+        "gradient": "linear-gradient(135deg, #9333ea 0%, #c026d3 100%)"
+      },
+      "stats": {
+        "chaptersCount": 10,
+        "subchaptersCount": 40,
+        "canvasGamesCount": 4,
+        "flashcardsCount": 110,
+        "mcqBankCount": 65,
+        "examDatesCount": 18
+      },
+      "chapters": [
+        {
+          "chapterNumber": 0,
+          "title": "פרק 0: מבוא, הקדמה וארכיטקטורת הקורס ב-Smalltalk/Squeak",
+          "sourceFile": "20906_0.html"
+        },
+        {
+          "chapterNumber": 1,
+          "title": "פרק 1: יסודות החשיבה מונחית העצמים וההפשטה (הכל הוא אובייקט)",
+          "sourceFile": "20906_1.html"
+        },
+        {
+          "chapterNumber": 2,
+          "title": "פרק 2: סביבת העבודה Squeak ופרויקט המשחק Quinto",
+          "sourceFile": "20906_2.html"
+        },
+        {
+          "chapterNumber": 3,
+          "title": "פרק 3: תחביר שפת Smalltalk וסוגי הודעות (Unary, Binary, Keyword)",
+          "sourceFile": "20906_3.html"
+        },
+        {
+          "chapterNumber": 4,
+          "title": "פרק 4: מתודות, בלוקים (BlockClosure), מבני בקרה ו-SUnit",
+          "sourceFile": "20906_4.html"
+        },
+        {
+          "chapterNumber": 5,
+          "title": "פרק 5: מחלקות, הורשה, self מול super ומנגנון Method Lookup",
+          "sourceFile": "20906_5.html"
+        },
+        {
+          "chapterNumber": 6,
+          "title": "פרק 6: היררכיות הליבה ומערכת האוספים (Collection, Do/Collect/Select/Inject)",
+          "sourceFile": "20906_6.html"
+        },
+        {
+          "chapterNumber": 7,
+          "title": "פרק 7: תכנון מונחה עצמים — פתרון חידת 8 המלכות בארכיטקטורה מבוזרת",
+          "sourceFile": "20906_7.html"
+        },
+        {
+          "chapterNumber": 8,
+          "title": "פרק 8: ארכיטקטורת ממשק גרפי — עולם ה-Morphic וטיפול באירועים",
+          "sourceFile": "20906_8.html"
+        },
+        {
+          "chapterNumber": 9,
+          "title": "פרק 9: מודל מטה-המחלקות (Metaclass) ורפלקציה ב-Smalltalk",
+          "sourceFile": "20906_9.html"
+        }
+      ],
+      "pilotSpiralUnit": {
+        "unitId": "3.1",
+        "courseId": "20906",
+        "title": "תחביר Smalltalk, קדימות הודעות (Unary > Binary > Keyword) ו-self מול super",
+        "subtitle": "חוקי הקדימות ללא סדר פעולות חשבון רגיל, שרשור הודעות (;) ומנגנון ה-Method Lookup",
+        "xpReward": 100,
+        "readingTime": {
+          "hebrewWords": 42,
+          "technicalEnglishTerms": 16,
+          "totalWords": 58,
+          "codeLinesOrFormulas": 6,
+          "interactiveSimSteps": 3,
+          "readSeconds": 107,
+          "estimatedReadMinutes": 2,
+          "readingTimeBadge": "⏱️ זמן קריאה משוער: 2 דק' (58 מילים + סימולציה אינטראקטיבית)"
+        },
+        "estimatedReadMinutes": 2,
+        "readingTimeBadge": "⏱️ זמן קריאה משוער: 2 דק' (58 מילים + סימולציה אינטראקטיבית)",
+        "spiralBiteCards": [
+          {
+            "cardIndex": 1,
+            "role": "hook",
+            "title": "🌱 ב-Smalltalk אין אופרטורים — הכל הוא שליחת הודעה לאובייקט!",
+            "text": "אפילו חיבור 3 + 4 הוא שליחת ההודעה הבינארית '+' עם הארגומנט 4 אל האובייקט 3. לכן כל הביטויים מפוענחים לפי 3 סוגי הודעות בלבד."
+          },
+          {
+            "cardIndex": 2,
+            "role": "mechanism",
+            "title": "⚙️ סדר הקדימות הקשיח: אונריות ← בינאריות ← מילות מפתח",
+            "text": "(1) הודעות אונריות (ללא פרמטרים, כמו factorial או negated) מבוצעות ראשונות משמאל לימין; (2) אחריהן הודעות בינאריות (כמו + או * — באותה קדימות משמאל לימין!); (3) אחרונות הודעות מילות מפתח (כמו between:and:)."
+          },
+          {
+            "cardIndex": 3,
+            "role": "formal",
+            "title": "📐 חיפוש מתודה (Method Lookup): self לעומת super",
+            "text": "גם self וגם super מצביעים לאותו אובייקט מקבל (Receiver) בדיוק! ההבדל היחיד הוא מאיפה מתחיל החיפוש: ב-self החיפוש מתחיל במחלקה האמיתית של האובייקט; ב-super החיפוש מתחיל במחלקת-העל של המחלקה שבה כתובה המתודה הנוכחית."
+          },
+          {
+            "cardIndex": 4,
+            "role": "exam_trap",
+            "title": "⚠️ מוקש נפוץ במבחן: 2 + 3 * 4 ב-Smalltalk שווה ל-20 ולא ל-14!",
+            "text": "מכיוון ש-+ ו-* הן שתיהן הודעות בינאריות, אין כפל לפני חיבור! הביטוי 2 + 3 * 4 מחושב משמאל לימין: (2 + 3) * 4 = 20."
+          }
+        ],
+        "eyeLevelHtml": "<div class=\"space-y-3\"><p>ב-Smalltalk כל חישוב מתבצע על ידי שליחת הודעה למקבל (Receiver). אם לא מחזירים ערך במפורש עם החץ <bdi dir=\"ltr\">^</bdi>, מתודה תמיד מחזירה כברירת מחדל את <bdi dir=\"ltr\">self</bdi>!</p></div>",
+        "formalHtml": "<div class=\"space-y-3\"><div class=\"formula-box\" dir=\"ltr\">$$\\text{Precedence: } \\text{Parentheses } () \\succ \\text{Unary} \\succ \\text{Binary (Left-to-Right)} \\succ \\text{Keyword}$$</div><pre class=\"code-block-ltr\" dir=\"ltr\"><code>\"Example in Squeak Smalltalk:\"\nresult := 2 + 3 squared * 4 between: 10 and: 50.\n\"1. Unary: 3 squared -> 9\"\n\"2. Binary L-to-R: (2 + 9) * 4 -> 44\"\n\"3. Keyword: 44 between: 10 and: 50 -> true\"</code></pre></div>",
+        "summaryCheatSheetHtml": "<ul class=\"space-y-2\"><li>⚡ <strong>שרשור (Cascade <bdi dir=\"ltr\">;</bdi>):</strong> שולח סדרת הודעות לאותו Receiver של ההודעה הקודמת.</li><li>⚡ <strong><bdi dir=\"ltr\">self</bdi> בתוך מתודה שהופעלה דרך <bdi dir=\"ltr\">super</bdi>:</strong> עדיין מפעיל חיפוש דינמי החל מהמחלקה האמיתית של האובייקט!</li></ul>",
+        "microSim": {
+          "canvasBackground": "#ffffff",
+          "title": "סימולטור פענוח הודעות ב-Smalltalk ו-Method Lookup",
+          "steps": [
+            {
+              "stepNumber": 1,
+              "phaseLabel": "צעד 1: ביצוע הודעות אונריות (Unary)",
+              "stateBadge": "3 squared => 9",
+              "explanation": "הודעות אונריות צמודות לאובייקט ומתבצעות לפני כל פעולה בינארית: 3 squared הופך ל-9."
+            },
+            {
+              "stepNumber": 2,
+              "phaseLabel": "צעד 2: ביצוע הודעות בינאריות משמאל לימין",
+              "stateBadge": "(2 + 9) * 4 => 44",
+              "explanation": "2 + 9 מחושב קודם (11), ורק אז נשלחת ההודעה * 4 לתוצאה 11 ומחזירה 44."
+            },
+            {
+              "stepNumber": 3,
+              "phaseLabel": "צעד 3: ביצוע הודעת מילת המפתח (Keyword)",
+              "stateBadge": "44 between: 10 and: 50 => true",
+              "explanation": "לבסוף נשלחת ההודעה between:and: לאובייקט 44 ומחזירה את האובייקט הבוליאני true."
+            }
+          ]
+        },
+        "gradedQuestions": [
+          {
+            "questionId": "q_20906_3_1_1",
+            "level": 1,
+            "levelLabel": "שלב 1 — סדר הערכת ביטויים ב-Smalltalk",
+            "prompt": "מה תהיה תוצאת הערכת הביטוי הבא ב-Squeak Smalltalk:  3 + 2 squared * 10 ?",
+            "options": [
+              {
+                "id": "a",
+                "text": "70  (כי 2 squared הוא 4, ואז (3 + 4) * 10 = 70)"
+              },
+              {
+                "id": "b",
+                "text": "43  (כי 4 * 10 = 40 ואז + 3)"
+              },
+              {
+                "id": "c",
+                "text": "250 (כי (3+2) בריבוע כפול 10)"
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "ההודעה האונרית squared מתבצעת ראשונה על 2 ונותנת 4. לאחר מכן ההודעות הבינאריות + ו-* מתבצעות משמאל לימין: (3 + 4) * 10 = 70."
+          }
+        ]
+      }
+    },
+    {
+      "courseId": "20905",
+      "courseNumber": "20905",
+      "title": "שפות תכנות",
+      "englishTitle": "Programming Languages (EOPL / Scheme)",
+      "status": "pilot_active",
+      "statusBadge": "λ יחידת פיילוט ספירלית פעילה + כל 9 הפרקים",
+      "icon": "🧬",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/19xqSnI6XyOi06O2AF0I_W3WU7f6fkMj9",
+      "summarySiteDriveUrl": "https://drive.google.com/drive/folders/1vlIHVL3hwfcamePb8qETt7pgeDcSnVQ_",
+      "palette": {
+        "name": "Indigo & Cyan",
+        "primary": "#4338ca",
+        "secondary": "#0891b2",
+        "accent": "#06b6d4",
+        "surface": "#eef2ff",
+        "cardBg": "#ffffff",
+        "border": "#c7d2fe",
+        "gradient": "linear-gradient(135deg, #4338ca 0%, #0891b2 100%)"
+      },
+      "stats": {
+        "chaptersCount": 9,
+        "subchaptersCount": 36,
+        "canvasGamesCount": 4,
+        "flashcardsCount": 115,
+        "mcqBankCount": 70,
+        "examDatesCount": 22
+      },
+      "chapters": [
+        {
+          "chapterNumber": 0,
+          "title": "פרק 0: מבוא לשפות תכנות, תחביר מופשט (AST) ותכנות פונקציונלי ב-Scheme",
+          "sourceFile": "chapter_0.html"
+        },
+        {
+          "chapterNumber": 1,
+          "title": "פרק 1: קבוצות אינדוקטיביות, דקדוקי BNF ורקורסיה מבנית (Follow the Grammar)",
+          "sourceFile": "chapter_1.html"
+        },
+        {
+          "chapterNumber": 2,
+          "title": "פרק 2: הפשטת נתונים וממשק הסביבה (Environment: Ribs / AST / Procedural)",
+          "sourceFile": "chapter_2.html"
+        },
+        {
+          "chapterNumber": 3,
+          "title": "פרק 3: שפות LET ו-PROC — קשירה לקסיקלית מול דינמית וסגירות (Closures)",
+          "sourceFile": "chapter_3.html"
+        },
+        {
+          "chapterNumber": 4,
+          "title": "פרק 4: שפת LETREC — פרוצדורות רקורסיביות ו-extend-env-rec",
+          "sourceFile": "chapter_4.html"
+        },
+        {
+          "chapterNumber": 5,
+          "title": "פרק 5: מצב ומשתנים ברי-שינוי — EXPLICIT-REFS ו-IMPLICIT-REFS (Store vs Env)",
+          "sourceFile": "chapter_5.html"
+        },
+        {
+          "chapterNumber": 6,
+          "title": "פרק 6: העברת פרמטרים — Call-by-Value, Call-by-Reference, Call-by-Name/Need",
+          "sourceFile": "chapter_6.html"
+        },
+        {
+          "chapterNumber": 7,
+          "title": "פרק 7: מערכות טיפוסים — בדיקת טיפוסים ב-CHECKED והסקת טיפוסים ב-INFERRED",
+          "sourceFile": "chapter_7.html"
+        },
+        {
+          "chapterNumber": 8,
+          "title": "פרק 8: הרחבות מפרשים, אירועים, השוואת מודלים והכנה לבחינה",
+          "sourceFile": "chapter_8.html"
+        }
+      ],
+      "pilotSpiralUnit": {
+        "unitId": "3.1",
+        "courseId": "20905",
+        "title": "שפת PROC, סגירות (Closures) וקשירה לקסיקלית מול דינמית",
+        "subtitle": "ייצוג proc-val כסגירה (var, body, saved-env) ב-value-of והבחנה מול קשירה דינמית בזמן קריאה",
+        "xpReward": 100,
+        "readingTime": {
+          "hebrewWords": 48,
+          "technicalEnglishTerms": 10,
+          "totalWords": 58,
+          "codeLinesOrFormulas": 6,
+          "interactiveSimSteps": 3,
+          "readSeconds": 106,
+          "estimatedReadMinutes": 2,
+          "readingTimeBadge": "⏱️ זמן קריאה משוער: 2 דק' (58 מילים + סימולציה אינטראקטיבית)"
+        },
+        "estimatedReadMinutes": 2,
+        "readingTimeBadge": "⏱️ זמן קריאה משוער: 2 דק' (58 מילים + סימולציה אינטראקטיבית)",
+        "spiralBiteCards": [
+          {
+            "cardIndex": 1,
+            "role": "hook",
+            "title": "🌱 מאיפה פונקציה לוקחת משתנים חופשיים?",
+            "text": "כשפונקציה מוגדרת במקום אחד בתוכנית ומופעלת במקום אחר שבו הוגדר משתנה באותו שם, איזו סביבה קובעת? סביבת הלידה של הפונקציה (לקסיקלית) או סביבת הקריאה (דינמית)?"
+          },
+          {
+            "cardIndex": 2,
+            "role": "mechanism",
+            "title": "⚙️ מהי סגירה (Closure) בשפת PROC?",
+            "text": "בעת הערכת proc-exp(var, body) בסביבה env, המפרש יוצר אובייקט Closure השומר 3 דברים יחד: שם הפרמטר var, גוף הפרוצדורה body, והסביבה שבה היא נוצרה saved-env!"
+          },
+          {
+            "cardIndex": 3,
+            "role": "formal",
+            "title": "📐 הפעלת apply-procedure בקשירה לקסיקלית מול דינמית",
+            "text": "בקשירה לקסיקלית: מרחיבים את saved-env ששמורה בתוך ה-Closure. בקשירה דינמית: מרחיבים את הסביבה הנוכחית call-env של נקודת הקריאה call-exp!"
+          },
+          {
+            "cardIndex": 4,
+            "role": "exam_trap",
+            "title": "⚠️ מוקש נפוץ במבחן: הרחבת המפרש ב-value-of",
+            "text": "במבחני 20905 כשמבקשים להוסיף וריאנט חדש להפעלת פרוצדורה, תמיד בדקו איזו סביבה מועברת ל-extend-env בתוך apply-procedure: saved-env (לקסיקלי) או env של ה-call-exp (דינמי)."
+          }
+        ],
+        "eyeLevelHtml": "<div class=\"space-y-3\"><p>בשפת <bdi dir=\"ltr\">PROC</bdi>, פרוצדורות הן ערכים ממעמד ראשון (<bdi dir=\"ltr\">ExpVal</bdi>). כדי לשמור על היקף לקסיקלי (סטטי), הפרוצדורה אורזת איתה בתיק גב את הסביבה שבה היא נולדה — זוהי ה-<strong>Closure</strong>.</p></div>",
+        "formalHtml": "<div class=\"space-y-3\"><div class=\"formula-box\" dir=\"ltr\">$$\\text{Lexical: } \\text{value-of}(\\text{body}, [\\text{var}=v]\\,\\text{saved-env}) \\quad\\text{vs}\\quad \\text{Dynamic: } \\text{value-of}(\\text{body}, [\\text{var}=v]\\,\\text{call-env})$$</div><pre class=\"code-block-ltr\" dir=\"ltr\"><code>(define apply-procedure\n  (lambda (proc1 val)\n    (cases proc proc1\n      (procedure (var body saved-env)\n        (value-of body (extend-env var val saved-env))))))</code></pre></div>",
+        "summaryCheatSheetHtml": "<ul class=\"space-y-2\"><li>⚡ <strong>קשירה לקסיקלית:</strong> ערך משתנה חופשי בגוף הפרוצדורה נקבע לפי מקום <em>הגדרת</em> הפרוצדורה.</li><li>⚡ <strong>קשירה דינמית:</strong> ערך משתנה חופשי נקבע לפי הסביבה הפעילה ברגע <em>הקריאה</em> לפרוצדורה.</li></ul>",
+        "microSim": {
+          "canvasBackground": "#ffffff",
+          "title": "סימולטור הערכת ביטוי PROC: Lexical Closure מול Dynamic Binding",
+          "steps": [
+            {
+              "stepNumber": 1,
+              "phaseLabel": "צעד 1: הגדרת a=3 ויצירת הפרוצדורה p = proc(x) -(x,a)",
+              "stateBadge": "saved-env = [a=3]",
+              "explanation": "הפרוצדורה p נוצרת כאשר a=3, ולכן ה-Closure שומר את saved-env = [a=3]."
+            },
+            {
+              "stepNumber": 2,
+              "phaseLabel": "צעד 2: כניסה לבלוק פנימי שבו let a = 5 in (p 10)",
+              "stateBadge": "call-env = [a=5, p=...]",
+              "explanation": "בנקודת הקריאה (p 10), הסביבה הנוכחית call-env קושרת את a ל-5."
+            },
+            {
+              "stepNumber": 3,
+              "phaseLabel": "צעד 3: השוואת התוצאה ב-apply-procedure",
+              "stateBadge": "Lexical => 7 | Dynamic => 5",
+              "explanation": "בקשירה לקסיקלית מרחיבים את saved-env [x=10, a=3] ומקבלים 10-3=7; בקשירה דינמית מרחיבים את call-env [x=10, a=5] ומקבלים 10-5=5!"
+            }
+          ]
+        },
+        "gradedQuestions": [
+          {
+            "questionId": "q_20905_3_1_1",
+            "level": 1,
+            "levelLabel": "שלב 1 — היקף לקסיקלי מול דינמי",
+            "prompt": "מהו ערך הביטוי:  let a = 3 in let p = proc(x) +(x, a) in let a = 10 in (p 2)  תחת קשירה לקסיקלית ותחת קשירה דינמית?",
+            "options": [
+              {
+                "id": "a",
+                "text": "בקשירה לקסיקלית: 5, ובקשירה דינמית: 12"
+              },
+              {
+                "id": "b",
+                "text": "בקשירה לקסיקלית: 12, ובקשירה דינמית: 5"
+              },
+              {
+                "id": "c",
+                "text": "בשתי השיטות התוצאה היא 12"
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "בקשירה לקסיקלית הפרוצדורה p משתמשת ב-a=3 מסביבת הגדרתה (2+3=5); בקשירה דינמית היא משתמשת ב-a=10 מסביבת הקריאה (2+10=12)."
+          }
+        ]
+      }
+    },
+    {
+      "courseId": "20940",
+      "courseNumber": "20940",
+      "title": "מבוא לאבטחת המרחב המקוון",
+      "englishTitle": "Introduction to Cybersecurity",
+      "status": "pilot_active",
+      "statusBadge": "🛡️ יחידת פיילוט ספירלית פעילה + כל 9 הפרקים",
+      "icon": "🔐",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1rh96yhDgddtwEZF1xJMCtAvK4YJ6qFhH",
+      "summarySiteDriveUrl": "https://drive.google.com/file/d/1ts_PukD-wt22Sj1EpbxhAflxcSJlk8GC/view?usp=drivesdk",
+      "palette": {
+        "name": "Cyber Neon Cyan",
+        "primary": "#0891b2",
+        "secondary": "#059669",
+        "accent": "#00d4ff",
+        "surface": "#ecfeff",
+        "cardBg": "#ffffff",
+        "border": "#a5f3fc",
+        "gradient": "linear-gradient(135deg, #0891b2 0%, #059669 100%)"
+      },
+      "stats": {
+        "chaptersCount": 9,
+        "subchaptersCount": 45,
+        "canvasGamesCount": 4,
+        "flashcardsCount": 135,
+        "mcqBankCount": 213,
+        "examDatesCount": 22
+      },
+      "chapters": [
+        {
+          "chapterNumber": 0,
+          "title": "יחידה 0: מבוא לקורס, משולש ה-CIA וארכיטקטורת בחינת הגמר",
+          "sourceFile": "0.html",
+          "driveUrl": "https://drive.google.com/file/d/1ErXZRz-aZWtEFYmEo6drrRpbS25_VqD5/view?usp=drivesdk"
+        },
+        {
+          "chapterNumber": 1,
+          "title": "פרק 1: סכנות ושיטות להגנה על נתונים (CIA, Stuxnet, K-Anonymity, Differential Privacy)",
+          "sourceFile": "chapter_1.html",
+          "driveUrl": "https://drive.google.com/file/d/12cX1N0TSIzjRCxNqy2u11jsMviY8y36u/view?usp=drivesdk"
+        },
+        {
+          "chapterNumber": 2,
+          "title": "פרק 2: כלים קריפטוגרפיים (OTP, AES, ECB/CBC/CTR, RSA, Diffie-Hellman, SHA, HMAC, X.509)",
+          "sourceFile": "chapter_2.html",
+          "driveUrl": "https://drive.google.com/file/d/19_iYGjZlf0aUvraP1ckgsvKviWVtQ90A/view?usp=drivesdk"
+        },
+        {
+          "chapterNumber": 3,
+          "title": "פרק 3: בקרת כניסה ואימות הזיהוי (MFA, Salt/Pepper, Rainbow Tables, S/KEY, Kerberos)",
+          "sourceFile": "chapter_3.html",
+          "driveUrl": "https://drive.google.com/file/d/1KpmRvR0OoeHf37-TarYtxGAg38ag_wid/view?usp=drivesdk"
+        },
+        {
+          "chapterNumber": 4,
+          "title": "פרק 4: בקרת גישה ומודלים פורמליים (DAC, RBAC, MAC, Bell-LaPadula, Biba, Chinese Wall)",
+          "sourceFile": "chapter_4.html",
+          "driveUrl": "https://drive.google.com/file/d/1ywonCDzZs75-jiEaKbhQU4mmPA0r4oO3/view?usp=drivesdk"
+        },
+        {
+          "chapterNumber": 5,
+          "title": "פרק 5: הגנה במערכות הפעלה (Unix SetUID/Sticky Bit, Windows SRM/LSA/Access Token/DACL)",
+          "sourceFile": "chapter_5.html",
+          "driveUrl": "https://drive.google.com/file/d/1sQZw87wenJTYiF1KI_at1ZY7Mf_wXdVY/view?usp=drivesdk"
+        },
+        {
+          "chapterNumber": 6,
+          "title": "פרק 6: פגיעויות וכתיבת קוד בטוח (Buffer Overflow, Canary, DEP, ASLR, ROP, SQLi, XSS)",
+          "sourceFile": "chapter_6.html",
+          "driveUrl": "https://drive.google.com/file/d/15SxOkULMgaVavBlLmdwU_S6jPL9L0X-r/view?usp=drivesdk"
+        },
+        {
+          "chapterNumber": 7,
+          "title": "פרק 7: תוכנות זדוניות (וירוס חמקן/פולימורפי, תולעי רשת, אנטי-וירוס היוריסטי ו-Sandbox)",
+          "sourceFile": "chapter_7.html",
+          "driveUrl": "https://drive.google.com/file/d/1J-FL1x_lxhsqnasIZrsuqXiBkchW4Zwd/view?usp=drivesdk"
+        },
+        {
+          "chapterNumber": 8,
+          "title": "פרק 8: הגנה ברשתות ובאינטרנט (DDoS, SYN Cookies, IDS/IPS ובייס, Firewalls, TLS, CSRF)",
+          "sourceFile": "chapter_8.html",
+          "driveUrl": "https://drive.google.com/file/d/1jDG6aaLMfIQQn92h-HyBg98qnRV62NPo/view?usp=drivesdk"
+        }
+      ],
+      "pilotSpiralUnit": {
+        "unitId": "6.1",
+        "courseId": "20940",
+        "title": "גלישת חוצץ במחסנית (Stack Buffer Overflow), כנריות, DEP/ASLR ו-ROP",
+        "subtitle": "מבנה Stack Frame, דריסת Return Address, ושילוב שלושת קווי ההגנה מול שרשור ROP Gadgets",
+        "xpReward": 100,
+        "readingTime": {
+          "hebrewWords": 44,
+          "technicalEnglishTerms": 29,
+          "totalWords": 73,
+          "codeLinesOrFormulas": 6,
+          "interactiveSimSteps": 3,
+          "readSeconds": 115,
+          "estimatedReadMinutes": 2,
+          "readingTimeBadge": "⏱️ זמן קריאה משוער: 2 דק' (73 מילים + סימולציה אינטראקטיבית)"
+        },
+        "estimatedReadMinutes": 2,
+        "readingTimeBadge": "⏱️ זמן קריאה משוער: 2 דק' (73 מילים + סימולציה אינטראקטיבית)",
+        "spiralBiteCards": [
+          {
+            "cardIndex": 1,
+            "role": "hook",
+            "title": "🌱 איך קלט ארוך מדי חוטף את זרימת התוכנית?",
+            "text": "המחסנית (Stack) גדלה מכתובות גבוהות לנמוכות, בעוד כתיבה למערך char buf[16] עם gets() או strcpy() כותבת מכתובות נמוכות לגבוהות — ישר על מצביע הבסיס השמור (SFP) ועל כתובת החזרה (Return Address)!"
+          },
+          {
+            "cardIndex": 2,
+            "role": "mechanism",
+            "title": "⚙️ 3 מנגנוני ההגנה: Stack Canary, DEP/NX ו-ASLR",
+            "text": "(1) Canary: ערך אקראי המוצב לפני כתובת החזרה ונבדק לפני ה-RET; (2) DEP/NX: מסמן את דפי המחסנית והערימה בטבלת הדפים כ-Non-Executable; (3) ASLR: מגריל את כתובות הבסיס של ה-Stack, ה-Heap והספריות בכל הרצה."
+          },
+          {
+            "cardIndex": 3,
+            "role": "formal",
+            "title": "📐 עקיפת DEP באמצעות תכנות מונחה החזרות (ROP)",
+            "text": "כש-DEP פעיל אי אפשר להריץ Shellcode שהוזרק למחסנית. ב-ROP התוקף דורס את המחסנית בשרשרת כתובות של קטעי קוד חוקיים קיימים (Gadgets) המסיימים בפקודת RET!"
+          },
+          {
+            "cardIndex": 4,
+            "role": "exam_trap",
+            "title": "⚠️ מוקש נפוץ במבחן: למה ASLR לבדו או DEP לבדו אינם מספיקים?",
+            "text": "ללא DEP תוקף יכול להשתמש ב-NOP Sled גדול כדי להגדיל את סיכויי הפגיעה מול ASLR; וללא ASLR תוקף יודע מראש את הכתובות המדויקות של ה-ROP Gadgets ב-libc ועוקף את DEP בקלות!"
+          }
+        ],
+        "eyeLevelHtml": "<div class=\"space-y-3\"><p>פגיעות <strong>Stack Buffer Overflow</strong> נוצרת כאשר שפה כמו C אינה בודקת גבולות מערך בעת העתקת קלט מהמשתמש לתוך חוצץ מקומי על המחסנית.</p></div>",
+        "formalHtml": "<div class=\"space-y-3\"><div class=\"formula-box\" dir=\"ltr\">$$\\text{Low Addr: } [\\texttt{buf[0..15]}] \\rightarrow [\\texttt{Canary}] \\rightarrow [\\texttt{Saved EBP}] \\rightarrow [\\texttt{Return Address (EIP)}] \\text{ :High Addr}$$</div><pre class=\"code-block-ltr\" dir=\"ltr\"><code>void vulnerable(const char *input) {\n    char buf[16];\n    strcpy(buf, input); // No bounds check -> overwrites Return Address!\n}</code></pre></div>",
+        "summaryCheatSheetHtml": "<ul class=\"space-y-2\"><li>⚡ <strong>Stack Canary:</strong> מנטרל דריסה רציפה של כתובת החזרה (אלא אם יש פגיעות הדפסת זיכרון Format String החושפת את הכנרית).</li><li>⚡ <strong>DEP + ASLR יחד:</strong> DEP מונע הרצת קוד מהמחסנית, ו-ASLR מונע ידיעת כתובות ה-Gadgets לצורך בניית שרשרת ROP.</li></ul>",
+        "microSim": {
+          "canvasBackground": "#ffffff",
+          "title": "סימולטור מסגרת מחסנית (Stack Frame), כנרית ושרשור ROP",
+          "steps": [
+            {
+              "stepNumber": 1,
+              "phaseLabel": "צעד 1: הקצאת Stack Frame תקין עם Canary",
+              "stateBadge": "Canary = 0xde00ef42",
+              "explanation": "הפונקציה שומרת את Return Address ו-Saved EBP, מציבה לפניהם את ערך ה-Canary הסודי ומקצה את buf[16]."
+            },
+            {
+              "stepNumber": 2,
+              "phaseLabel": "צעד 2: גלישת חוצץ ב-strcpy(buf, payload)",
+              "stateBadge": "Canary Overwritten!",
+              "explanation": "כתיבת 28 בתים לתוך buf[16] דורסת את ה-Canary בדרך אל כתובת החזרה."
+            },
+            {
+              "stepNumber": 3,
+              "phaseLabel": "צעד 3: בדיקת הכנרית לפני פקודת RET",
+              "stateBadge": "__stack_chk_fail() -> Abort",
+              "explanation": "לפני ביצוע RET, הקוד משווה את הכנרית במחסנית לערך המקורי ומפיל את התהליך בבטחה לפני קפיצה לכתובת התוקף."
+            }
+          ]
+        },
+        "gradedQuestions": [
+          {
+            "questionId": "q_20940_6_1_1",
+            "level": 1,
+            "levelLabel": "שלב 1 — שילוב DEP, ASLR ו-ROP",
+            "prompt": "כיצד מתקפת Return-Oriented Programming (ROP) מצליחה לעקוף את מנגנון ההגנה DEP/NX?",
+            "options": [
+              {
+                "id": "a",
+                "text": "התוקף אינו מריץ קוד שהוזרק למחסנית, אלא משרשר על המחסנית כתובות חזרה של רצפי הוראות חוקיים קיימים (Gadgets) בדפי הקוד של התוכנית והספריות המסתיימים ב-RET"
+              },
+              {
+                "id": "b",
+                "text": "התוקף משנה מתוך מרחב המשתמש את ביט ה-NX בטבלת הדפים של הקרנל"
+              },
+              {
+                "id": "c",
+                "text": "התוקף מצפין את ה-Shellcode על המחסנית ב-XOR"
+              }
+            ],
+            "correctOptionId": "a",
+            "explanation": "מנגנון DEP מונע ביצוע הוראות מדפי נתונים/מחסנית, אך ב-ROP המעבד מריץ אך ורק הוראות מדפי קוד חוקיים שמסומנים מלכתחילה כ-Executable."
+          }
+        ]
+      }
+    }
+  ]
+};
+  </script>
+  <script>
+    /**
+ * OpenU Quest — Upgrades #66–#68: MultiCourseHub & Responsive Device-Adaptation Engine
+ * File: multi_course_hub_and_responsive_shell.module.js
+ * Registered under: window.OpenU.MultiCourseHub
+ *
+ * Capabilities:
+ * 1. Universal Multi-Course Hub supporting 7 Open University courses:
+ *    - 20594_os (Operating Systems — Sky & Indigo — 10 Chapters, 61 Sub-chapters, 10 Canvas Games)
+ *    - 20109 (Linear Algebra 1 — Rose & Matrix — 13 Units + Active Spiral Pilot)
+ *    - 20474 (Infinitesimal Calculus 1 — Emerald & Teal — 8 Units + Active Spiral Pilot)
+ *    - 20551 (Intro to AI — Violet & Amber — 12 Units + Active Spiral Pilot)
+ *    - 20906 (OOP Smalltalk/Squeak — Squeak Purple & Fuchsia — 10 Units + Active Spiral Pilot)
+ *    - 20905 (Programming Languages — Indigo & Cyan — 9 Units + Active Spiral Pilot)
+ *    - 20940 (Intro to Cybersecurity — Cyber Neon Cyan — 9 Units + Active Spiral Pilot)
+ * 2. Responsive Mobile Viewport & Device-Adaptation Engine:
+ *    - Automatic & simulated adaptation for Compact Phones (320-375px), Standard Phones (390-430px),
+ *      Foldables (600-840px), and Tablets (841px+ iPad / Galaxy Tab).
+ *    - Virtual Keyboard Anti-Overlap via window.visualViewport API (--ou-kb-offset).
+ *    - Safe-Area Insets (env(safe-area-inset-*)) and >=48px ergonomic thumb targets.
+ */
+
+(function (global) {
+  'use strict';
+
+  const OpenU = (global.OpenU = global.OpenU || {});
+
+  if (!OpenU.EventBus) {
+    const _listeners = {};
+    OpenU.EventBus = {
+      on(evt, fn) {
+        (_listeners[evt] = _listeners[evt] || []).push(fn);
+        return () => this.off(evt, fn);
+      },
+      off(evt, fn) {
+        if (!_listeners[evt]) return;
+        _listeners[evt] = _listeners[evt].filter(f => f !== fn);
+      },
+      emit(evt, payload) {
+        (_listeners[evt] || []).forEach(fn => {
+          try { fn(payload); } catch (_) {}
+        });
+      }
+    };
+  }
+
+  // =========================================================================
+  // 1. DEVICE-ADAPTATION & RESPONSIVE VIEWPORT ENGINE (Upgrade #68)
+  // =========================================================================
+  const DEVICE_PROFILES = {
+    auto: { id: 'auto', label: 'זיהוי אוטומטי (Auto)', widthPx: null, icon: '📐' },
+    compact_phone: { id: 'compact_phone', label: 'iPhone SE / Mini (360px)', widthPx: 360, icon: '📱' },
+    standard_phone: { id: 'standard_phone', label: 'Galaxy S24 / iPhone 15 Pro (412px)', widthPx: 412, icon: '📲' },
+    foldable_unfolded: { id: 'foldable_unfolded', label: 'Galaxy Z Fold / Pixel Fold (768px)', widthPx: 768, icon: '📖' },
+    tablet_landscape: { id: 'tablet_landscape', label: 'iPad / Galaxy Tab (1024px)', widthPx: 1024, icon: '🖥️' }
+  };
+
+  class DeviceAdaptationEngine {
+    constructor() {
+      this.simulatedProfileId = 'auto';
+      this.keyboardOpen = false;
+      this.keyboardOffsetPx = 0;
+      this.currentProfile = 'standard_phone';
+      this.listeners = [];
+    }
+
+    init() {
+      if (typeof global === 'undefined' || !global.document) return;
+      this.updateViewportMetrics();
+
+      global.addEventListener('resize', () => this.updateViewportMetrics(), { passive: true });
+
+      // Virtual Keyboard anti-overlap via visualViewport API
+      if (global.visualViewport) {
+        global.visualViewport.addEventListener('resize', () => {
+          const layoutH = global.innerHeight || document.documentElement.clientHeight;
+          const visualH = global.visualViewport.height;
+          const diff = Math.max(0, Math.round(layoutH - visualH));
+          this.keyboardOpen = diff > 110;
+          this.keyboardOffsetPx = this.keyboardOpen ? diff : 0;
+          document.documentElement.style.setProperty('--ou-kb-offset', `${this.keyboardOffsetPx}px`);
+          document.body.classList.toggle('ou-keyboard-open', this.keyboardOpen);
+          this.notify();
+        });
+      }
+
+      // Fallback focus detection for inputs/textareas on mobile
+      document.addEventListener('focusin', e => {
+        const tag = (e.target && e.target.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA') {
+          document.body.classList.add('ou-input-focused');
+          setTimeout(() => {
+            try { e.target.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (_) {}
+          }, 180);
+        }
+      });
+      document.addEventListener('focusout', () => {
+        document.body.classList.remove('ou-input-focused');
+      });
+    }
+
+    classifyWidth(w) {
+      if (w <= 375) return 'compact_phone';
+      if (w <= 480) return 'standard_phone';
+      if (w <= 840) return 'foldable_unfolded';
+      return 'tablet_landscape';
+    }
+
+    setSimulatedProfile(profileId) {
+      if (!DEVICE_PROFILES[profileId]) return;
+      this.simulatedProfileId = profileId;
+      this.updateViewportMetrics();
+    }
+
+    getEffectiveWidth() {
+      const sim = DEVICE_PROFILES[this.simulatedProfileId];
+      if (sim && sim.widthPx) return sim.widthPx;
+      return (typeof global !== 'undefined' && global.innerWidth) ? global.innerWidth : 412;
+    }
+
+    updateViewportMetrics() {
+      const w = this.getEffectiveWidth();
+      this.currentProfile = this.classifyWidth(w);
+      if (typeof document !== 'undefined') {
+        document.documentElement.setAttribute('data-ou-device', this.currentProfile);
+        document.documentElement.style.setProperty('--ou-viewport-w', `${w}px`);
+      }
+      this.notify();
+    }
+
+    onChange(fn) {
+      this.listeners.push(fn);
+    }
+
+    notify() {
+      const state = {
+        profile: this.currentProfile,
+        simulatedProfileId: this.simulatedProfileId,
+        effectiveWidth: this.getEffectiveWidth(),
+        keyboardOpen: this.keyboardOpen,
+        keyboardOffsetPx: this.keyboardOffsetPx,
+        isMultiColumn: this.currentProfile === 'foldable_unfolded' || this.currentProfile === 'tablet_landscape'
+      };
+      this.listeners.forEach(fn => {
+        try { fn(state); } catch (_) {}
+      });
+      OpenU.EventBus.emit('viewport:changed', state);
+    }
+  }
+
+  // =========================================================================
+  // 2. UNIVERSAL MULTI-COURSE HUB & SPIRAL PILOT PLAYER (Upgrades #66–#67)
+  // =========================================================================
+  function isolateBidiText(str) {
+    if (!str || typeof str !== 'string') return '';
+    const protectedBlocks = [];
+    const placeholder = str.replace(
+      /(<(?:pre|code|bdi|script|style|svg)[\s\S]*?<\/(?:pre|code|bdi|script|style|svg)>|\$\$[\s\S]+?\$\$|\$[^$\n]+\$|<[^>]+>)/gi,
+      m => {
+        const idx = protectedBlocks.length;
+        if (m.startsWith('$$') || m.startsWith('$')) {
+          protectedBlocks.push(`<span class="ou-math-ltr" dir="ltr">${m}</span>`);
+        } else {
+          protectedBlocks.push(m);
+        }
+        return `\u0000BIDI_${idx}\u0000`;
+      }
+    );
+    const wrapped = placeholder.replace(
+      /([A-Za-z_][A-Za-z0-9_.\-+/*:()&,\s]*[A-Za-z0-9_()+*])/g,
+      m => `<bdi class="ou-bidi-chip" dir="ltr">${m}</bdi>`
+    );
+    return wrapped.replace(/\u0000BIDI_(\d+)\u0000/g, (_, i) => protectedBlocks[Number(i)]);
+  }
+
+  class MultiCourseHub {
+    constructor(config = {}) {
+      this.container =
+        typeof config.container === 'string'
+          ? document.querySelector(config.container)
+          : config.container;
+      this.catalog = config.catalog || { courses: [] };
+      this.courses = Array.isArray(this.catalog.courses) ? this.catalog.courses : [];
+      this.deviceEngine = new DeviceAdaptationEngine();
+
+      this.state = {
+        activeCourseId: this.catalog.primaryCourseId || this.courses[0]?.courseId || '20594_os',
+        activeTab: 'hub', // 'hub' | 'chapters' | 'spiral_pilot' | 'etl_inspector'
+        activeMode: 'eyeLevelHtml', // 'eyeLevelHtml' | 'formalHtml' | 'summaryCheatSheetHtml'
+        activeBiteIndex: 0,
+        simStepIndex: 0,
+        selectedAnswers: {},
+        xp: 340,
+        completedUnits: new Set(['20594_os:1.6']),
+        searchQuery: ''
+      };
+    }
+
+    init() {
+      if (!this.container) {
+        throw new Error('MultiCourseHub: target container not found.');
+      }
+      this.loadSavedState();
+      this.deviceEngine.init();
+      this.deviceEngine.onChange(() => this.syncViewportFrame());
+      this.applyCoursePalette(this.getActiveCourse());
+      this.render();
+    }
+
+    loadSavedState() {
+      try {
+        const raw = localStorage.getItem('openu_multi_course_hub_v4');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.activeCourseId && this.courses.some(c => c.courseId === parsed.activeCourseId)) {
+            this.state.activeCourseId = parsed.activeCourseId;
+          }
+          if (typeof parsed.xp === 'number') this.state.xp = parsed.xp;
+          if (Array.isArray(parsed.completedUnits)) {
+            this.state.completedUnits = new Set(parsed.completedUnits);
+          }
+        }
+      } catch (_) {}
+    }
+
+    saveState() {
+      try {
+        localStorage.setItem(
+          'openu_multi_course_hub_v4',
+          JSON.stringify({
+            activeCourseId: this.state.activeCourseId,
+            xp: this.state.xp,
+            completedUnits: Array.from(this.state.completedUnits)
+          })
+        );
+      } catch (_) {}
+    }
+
+    getActiveCourse() {
+      return (
+        this.courses.find(c => c.courseId === this.state.activeCourseId) ||
+        this.courses[0]
+      );
+    }
+
+    applyCoursePalette(course) {
+      if (!course || !course.palette || typeof document === 'undefined') return;
+      const p = course.palette;
+      const root = document.documentElement;
+      root.style.setProperty('--ou-primary', p.primary);
+      root.style.setProperty('--ou-secondary', p.secondary);
+      root.style.setProperty('--ou-accent', p.accent);
+      root.style.setProperty('--ou-surface', p.surface);
+      root.style.setProperty('--ou-border', p.border);
+      root.style.setProperty('--ou-gradient', p.gradient);
+    }
+
+    selectCourse(courseId, openTab = 'spiral_pilot') {
+      const target = this.courses.find(c => c.courseId === courseId);
+      if (!target) return;
+      this.state.activeCourseId = courseId;
+      this.state.activeTab = openTab;
+      this.state.activeBiteIndex = 0;
+      this.state.simStepIndex = 0;
+      this.applyCoursePalette(target);
+      this.saveState();
+      this.render();
+      OpenU.EventBus.emit('course:changed', { courseId, course: target });
+    }
+
+    syncViewportFrame() {
+      const frame = this.container.querySelector('[data-ou-viewport-frame]');
+      const badge = this.container.querySelector('[data-ou-device-badge]');
+      if (!frame) return;
+      const simId = this.deviceEngine.simulatedProfileId;
+      const effW = this.deviceEngine.getEffectiveWidth();
+      const prof = this.deviceEngine.currentProfile;
+
+      if (simId === 'auto') {
+        frame.style.maxWidth = '100%';
+      } else {
+        frame.style.maxWidth = `${effW}px`;
+      }
+      frame.setAttribute('data-profile', prof);
+      if (badge) {
+        badge.textContent = `${DEVICE_PROFILES[prof]?.label || prof} • ${effW}px`;
+      }
+    }
+
+    renderMathIfAvailable() {
+      if (typeof global.renderMathInElement === 'function') {
+        try {
+          global.renderMathInElement(this.container, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        } catch (_) {}
+      }
+    }
+
+    renderCourseHubGrid(activeCourse) {
+      const q = this.state.searchQuery.trim().toLowerCase();
+      const filtered = this.courses.filter(c => {
+        if (!q) return true;
+        return (
+          c.title.toLowerCase().includes(q) ||
+          c.courseNumber.includes(q) ||
+          (c.englishTitle || '').toLowerCase().includes(q)
+        );
+      });
+
+      return `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs">
+            <div>
+              <h2 class="text-base font-black text-slate-900">🎓 בורר הקורסים האוניברסלי (7 קורסים פעילים)</h2>
+              <p class="text-xs text-slate-500">לחץ על כל קורס כדי לטעון את פלטת הצבעים הרשמית שלו, מפת הפרקים ויחידת הפיילוט הספירלית</p>
+            </div>
+            <input type="search" data-hub-search value="${this.state.searchQuery}" placeholder="חיפוש לפי שם קורס או מספר (20594, 20109, 20940)..." class="w-full sm:w-64 px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none" />
+          </div>
+
+          <div class="ou-responsive-courses-grid">
+            ${filtered
+              .map(c => {
+                const isSelected = c.courseId === activeCourse.courseId;
+                const p = c.palette;
+                return `
+                  <article class="bg-white rounded-2xl border-2 transition-all overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-md" style="border-color: ${
+                  isSelected ? p.primary : '#e2e8f0'
+                }">
+                    <div>
+                      <div class="p-3.5 text-white flex items-center justify-between" style="background: ${p.gradient}">
+                        <div class="flex items-center gap-2">
+                          <span class="text-2xl">${c.icon}</span>
+                          <div>
+                            <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-black/25"><bdi dir="ltr">#${c.courseNumber}</bdi></span>
+                            <h3 class="text-base font-black leading-tight mt-0.5">${c.title}</h3>
+                          </div>
+                        </div>
+                        <span class="text-[10px] font-extrabold px-2 py-1 rounded-full bg-white/20 backdrop-blur-xs">
+                          <bdi dir="ltr">${p.name}</bdi>
+                        </span>
+                      </div>
+
+                      <div class="p-3.5 space-y-2.5">
+                        <div class="text-xs font-extrabold" style="color: ${p.primary}">
+                          ${isolateBidiText(c.statusBadge)}
+                        </div>
+                        <div class="grid grid-cols-3 gap-1.5 text-center text-[11px]">
+                          <div class="bg-slate-50 p-1.5 rounded-xl border border-slate-200">
+                            <div class="font-black text-slate-900">${c.stats.chaptersCount}</div>
+                            <div class="text-slate-500">פרקים</div>
+                          </div>
+                          <div class="bg-slate-50 p-1.5 rounded-xl border border-slate-200">
+                            <div class="font-black text-slate-900">${c.stats.subchaptersCount}</div>
+                            <div class="text-slate-500">תתי-פרקים</div>
+                          </div>
+                          <div class="bg-slate-50 p-1.5 rounded-xl border border-slate-200">
+                            <div class="font-black text-slate-900">${c.stats.mcqBankCount}</div>
+                            <div class="text-slate-500">שאלות מבחן</div>
+                          </div>
+                        </div>
+
+                        <div class="text-xs bg-slate-50 rounded-xl p-2.5 border border-slate-200">
+                          <div class="font-extrabold text-slate-700 mb-0.5">🌀 יחידת פיילוט ספירלית פעילה:</div>
+                          <div class="text-slate-800 font-semibold">${isolateBidiText(`${c.pilotSpiralUnit.unitId}: ${c.pilotSpiralUnit.title}`)}</div>
+                          <div class="text-[11px] text-emerald-700 font-bold mt-1">${isolateBidiText(c.pilotSpiralUnit.readingTimeBadge)}</div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="p-3 bg-slate-50 border-t border-slate-200 flex items-center gap-2">
+                      <button type="button" data-select-course="${c.courseId}" data-target-tab="spiral_pilot" class="ou-thumb-btn flex-1 rounded-xl text-white text-xs font-black shadow-xs" style="background: ${p.gradient}">
+                        🚀 פתח יחידה ספירלית
+                      </button>
+                      <button type="button" data-select-course="${c.courseId}" data-target-tab="chapters" class="ou-thumb-btn px-3 rounded-xl bg-white border border-slate-300 text-slate-800 text-xs font-bold">
+                        📚 ${c.chapters.length} פרקים
+                      </button>
+                    </div>
+                  </article>
+                `;
+              })
+              .join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    renderChaptersView(course) {
+      const p = course.palette;
+      return `
+        <div class="space-y-4">
+          <div class="p-4 rounded-2xl text-white shadow-sm flex flex-wrap items-center justify-between gap-3" style="background: ${p.gradient}">
+            <div>
+              <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-black/25">קורס ${course.courseNumber} • פלטת <bdi dir="ltr">${p.name}</bdi></span>
+              <h2 class="text-lg font-black mt-1">${course.icon} ${course.title} — סילבוס הפרקים המלא</h2>
+              <p class="text-xs opacity-90">${course.chapters.length} פרקים מלאים • ${course.stats.subchaptersCount} תתי-פרקים • מקושר ל-Google Drive</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <a href="${course.driveFolderUrl}" target="_blank" rel="noopener noreferrer" class="ou-thumb-btn px-3 rounded-xl bg-white/20 hover:bg-white/30 text-white text-xs font-extrabold flex items-center">
+                📂 תיקיית הדרייב ↗
+              </a>
+              <button type="button" data-switch-tab="spiral_pilot" class="ou-thumb-btn px-3.5 rounded-xl bg-white text-slate-900 text-xs font-black shadow">
+                🌀 ליחידת הפיילוט הפעילה ←
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            ${course.chapters
+              .map(
+                (ch, idx) => `
+              <div class="bg-white rounded-2xl border border-slate-200 p-3.5 flex flex-wrap items-center justify-between gap-2 shadow-xs">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-9 h-9 rounded-xl font-black text-xs flex items-center justify-center text-white shrink-0" style="background: ${p.primary}">
+                    ${ch.chapterNumber}
+                  </span>
+                  <div class="min-w-0">
+                    <h3 class="text-sm font-extrabold text-slate-900">${isolateBidiText(ch.title)}</h3>
+                    <div class="text-[11px] text-slate-500 mt-0.5">
+                      ${ch.canvasGame ? `🎮 משחק סיום: <bdi dir="ltr">${ch.canvasGame}</bdi>` : `📄 קובץ מקור: <bdi dir="ltr">${ch.sourceFile || `chapter_${idx + 1}.html`}</bdi>`}
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  ${
+                    ch.driveUrl
+                      ? `<a href="${ch.driveUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">מקור בדרייב ↗</a>`
+                      : ''
+                  }
+                  <button type="button" data-switch-tab="spiral_pilot" class="px-3 py-1.5 rounded-xl text-white text-xs font-extrabold" style="background: ${p.primary}">
+                    תרגל ספירלית ←
+                  </button>
+                </div>
+              </div>
+            `
+              )
+              .join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    renderSpiralPilotView(course) {
+      const unit = course.pilotSpiralUnit;
+      const p = course.palette;
+      const biteCards = unit.spiralBiteCards || [];
+      const activeBite = biteCards[this.state.activeBiteIndex] || biteCards[0];
+      const simSteps = unit.microSim?.steps || [];
+      const activeSimStep = simSteps[this.state.simStepIndex] || simSteps[0];
+
+      return `
+        <div class="space-y-4">
+          <!-- Unit Header with ReadingTimeCalculator Badge -->
+          <div class="bg-white rounded-2xl border-2 p-4 shadow-xs" style="border-color: ${p.border}">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold text-white" style="background: ${p.primary}">
+                ${course.icon} קורס ${course.courseNumber} • יחידה ספירלית ${unit.unitId}
+              </span>
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+                ${isolateBidiText(unit.readingTimeBadge)}
+              </span>
+            </div>
+            <h2 class="text-lg font-black text-slate-900">${isolateBidiText(`${unit.unitId} ${unit.title}`)}</h2>
+            <p class="text-xs text-slate-600 mt-1">${isolateBidiText(unit.subtitle)}</p>
+          </div>
+
+          <!-- Responsive 2-Column Layout on Foldables/Tablets, Stacked on Phones -->
+          <div class="ou-spiral-split-layout">
+            <!-- Right Column: 4 Spiral Bite Cards + 3-Mode Study Switcher -->
+            <div class="space-y-4">
+              <section class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+                <div class="flex items-center justify-between mb-2.5">
+                  <span class="text-xs font-black text-slate-800">🌀 כרטיסי ביס ספירליים (Spiral Micro-Cards):</span>
+                  <span class="text-xs font-bold text-slate-500">כרטיס ${this.state.activeBiteIndex + 1} מתוך ${biteCards.length}</span>
+                </div>
+                <div class="grid grid-cols-4 gap-1.5 mb-3">
+                  ${biteCards
+                    .map(
+                      (bc, idx) => `
+                    <button type="button" data-bite-idx="${idx}" class="ou-thumb-btn rounded-xl text-xs font-extrabold border transition-all ${
+                        idx === this.state.activeBiteIndex
+                          ? 'text-white shadow-xs'
+                          : 'bg-slate-50 text-slate-600 border-slate-200'
+                      }" style="${idx === this.state.activeBiteIndex ? `background:${p.primary};border-color:${p.primary}` : ''}">
+                      ביס ${idx + 1}
+                    </button>
+                  `
+                    )
+                    .join('')}
+                </div>
+                ${
+                  activeBite
+                    ? `
+                  <div class="p-3.5 rounded-2xl border" style="background: ${p.surface}; border-color: ${p.border}">
+                    <h3 class="text-sm font-black text-slate-900 mb-1.5">${isolateBidiText(activeBite.title)}</h3>
+                    <p class="text-sm text-slate-800 leading-relaxed">${isolateBidiText(activeBite.text)}</p>
+                  </div>
+                `
+                    : ''
+                }
+              </section>
+
+              <!-- Single-Row 3-Mode Switcher -->
+              <section class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-3">
+                <div class="grid grid-cols-3 gap-1.5">
+                  ${[
+                    { key: 'eyeLevelHtml', icon: '🌱', lbl: 'בגובה העיניים' },
+                    { key: 'formalHtml', icon: '📐', lbl: 'פורמלי ומדויק' },
+                    { key: 'summaryCheatSheetHtml', icon: '⚡', lbl: 'תמצית למבחן' }
+                  ]
+                    .map(m => {
+                      const active = this.state.activeMode === m.key;
+                      return `
+                        <button type="button" data-mode-key="${m.key}" class="ou-thumb-btn rounded-xl text-xs font-extrabold border flex flex-col items-center justify-center py-2 ${
+                        active ? 'text-white shadow-xs' : 'bg-slate-50 text-slate-700 border-slate-200'
+                      }" style="${active ? `background:${p.primary};border-color:${p.primary}` : ''}">
+                          <span>${m.icon}</span>
+                          <span>${m.lbl}</span>
+                        </button>
+                      `;
+                    })
+                    .join('')}
+                </div>
+                <div class="text-sm text-slate-800 leading-relaxed pt-1">
+                  ${isolateBidiText(unit[this.state.activeMode] || unit.eyeLevelHtml)}
+                </div>
+              </section>
+            </div>
+
+            <!-- Left Column: White-Background (#ffffff) Micro-Simulation + Graded Questions -->
+            <div class="space-y-4">
+              <section class="bg-white rounded-2xl border-2 border-indigo-200 p-4 shadow-xs" style="background:#ffffff !important">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-indigo-50 text-indigo-800 border border-indigo-200">
+                    🔬 סימולציה על רקע לבן (#ffffff) • צעד ${this.state.simStepIndex + 1}/${simSteps.length}
+                  </span>
+                </div>
+                <h3 class="text-sm font-black text-slate-900 mb-3">${isolateBidiText(unit.microSim.title)}</h3>
+
+                <!-- Circular Step Buttons (Step 1 immediately active on load) -->
+                <div class="flex items-center justify-center gap-2.5 mb-3">
+                  ${simSteps
+                    .map(
+                      (st, i) => `
+                    <button type="button" data-sim-step="${i}" class="w-10 h-10 rounded-full font-black text-sm border-2 transition-all ${
+                        i === this.state.simStepIndex
+                          ? 'text-white shadow'
+                          : 'bg-white text-slate-700 border-slate-300'
+                      }" style="${i === this.state.simStepIndex ? `background:${p.primary};border-color:${p.primary}` : ''}">
+                      ${i + 1}
+                    </button>
+                  `
+                    )
+                    .join('')}
+                </div>
+
+                <div class="bg-white border-2 border-slate-200 rounded-xl p-3 mb-2">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-xs font-extrabold text-slate-900">${isolateBidiText(activeSimStep.phaseLabel)}</span>
+                    <span class="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-sky-50 text-sky-800 border border-sky-200">
+                      <bdi dir="ltr">${activeSimStep.stateBadge}</bdi>
+                    </span>
+                  </div>
+                  <p class="text-xs text-slate-700 leading-relaxed">${isolateBidiText(activeSimStep.explanation)}</p>
+                </div>
+              </section>
+
+              <!-- Graded Spiral Question -->
+              <section class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-3">
+                <div class="text-xs font-black text-slate-900">🎯 שאלה מדורגת לאימות הבנה (+50 XP):</div>
+                ${(unit.gradedQuestions || [])
+                  .map(q => {
+                    const picked = this.state.selectedAnswers[q.questionId];
+                    return `
+                      <div class="space-y-2">
+                        <p class="text-xs font-bold text-slate-800">${isolateBidiText(q.prompt)}</p>
+                        <div class="space-y-1.5">
+                          ${q.options
+                            .map(opt => {
+                              const isPicked = picked === opt.id;
+                              const isCorrect = opt.id === q.correctOptionId;
+                              let cls = 'bg-slate-50 border-slate-200 text-slate-800';
+                              if (picked && isCorrect) cls = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-bold';
+                              else if (picked && isPicked && !isCorrect) cls = 'bg-rose-50 border-rose-500 text-rose-950';
+                              return `
+                                <button type="button" data-q-id="${q.questionId}" data-opt-id="${opt.id}" class="ou-thumb-btn w-full text-right px-3 py-2 rounded-xl border-2 text-xs transition ${cls}">
+                                  <span class="font-black ml-1">${opt.id}.</span> ${isolateBidiText(opt.text)}
+                                </button>
+                              `;
+                            })
+                            .join('')}
+                        </div>
+                        ${
+                          picked
+                            ? `<div class="p-2.5 rounded-xl bg-sky-50 border border-sky-200 text-xs text-slate-800">💡 ${isolateBidiText(q.explanation)}</div>`
+                            : ''
+                        }
+                      </div>
+                    `;
+                  })
+                  .join('')}
+              </section>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    renderEtlInspectorView(course) {
+      return `
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-black text-slate-900">⚙️ מעבדת ההמרה האוניברסלית (<bdi dir="ltr">universal_course_to_spiral_etl.py</bdi>)</h2>
+              <p class="text-xs text-slate-500">המרת כל קובץ <bdi dir="ltr">chapter_X.html</bdi> מכל קורס באו"פ לכרטיסי ביס ספירליים, נוסחת זמן קריאה ושאלות מדורגות</p>
+            </div>
+          </div>
+          <pre class="code-block-ltr" dir="ltr"><code># הפעלה משורת הפקודה על כל קורס באוניברסיטה הפתוחה:
+python3 universal_course_to_spiral_etl.py \\
+  --input downloads/index_${course.courseNumber}.html \\
+  --course-id ${course.courseId} \\
+  --chapter 1 \\
+  --output ${course.courseId}_ch01_spiral.json</code></pre>
+          <div class="text-xs font-bold text-slate-700">תצוגה חיה של מבנה ה-JSON הספירלי של יחידת הפיילוט הפעילה (<bdi dir="ltr">${course.courseId}</bdi>):</div>
+          <pre class="code-block-ltr max-h-72 overflow-y-auto" dir="ltr"><code>${JSON.stringify(course.pilotSpiralUnit, null, 2)}</code></pre>
+        </div>
+      `;
+    }
+
+    render() {
+      const activeCourse = this.getActiveCourse();
+      const p = activeCourse.palette;
+      const effW = this.deviceEngine.getEffectiveWidth();
+      const prof = this.deviceEngine.currentProfile;
+
+      let mainViewHtml = '';
+      if (this.state.activeTab === 'hub') mainViewHtml = this.renderCourseHubGrid(activeCourse);
+      else if (this.state.activeTab === 'chapters') mainViewHtml = this.renderChaptersView(activeCourse);
+      else if (this.state.activeTab === 'spiral_pilot') mainViewHtml = this.renderSpiralPilotView(activeCourse);
+      else mainViewHtml = this.renderEtlInspectorView(activeCourse);
+
+      this.container.innerHTML = `
+        <div class="ou-shell-outer" dir="rtl">
+          <!-- Device Viewport Adaptation Toolbar (Upgrade #68) -->
+          <div class="bg-slate-900 text-white px-3 py-2 text-xs border-b border-slate-800 sticky top-0 z-40">
+            <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded font-black text-white" style="background:${p.primary}">OpenU Multi-Course Hub</span>
+                <span data-ou-device-badge class="font-mono text-[11px] text-sky-300">
+                  ${DEVICE_PROFILES[prof]?.label || prof} • ${effW}px
+                </span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1">
+                ${Object.values(DEVICE_PROFILES)
+                  .map(
+                    dp => `
+                  <button type="button" data-sim-device="${dp.id}" class="px-2 py-1 rounded text-[11px] font-bold transition ${
+                      this.deviceEngine.simulatedProfileId === dp.id
+                        ? 'bg-indigo-600 text-white'
+                        : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                    }">
+                    ${dp.icon} ${dp.id === 'auto' ? 'אוטומטי' : `${dp.widthPx}px`}
+                  </button>
+                `
+                  )
+                  .join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Adaptive Device Viewport Frame -->
+          <div data-ou-viewport-frame data-profile="${prof}" class="ou-viewport-frame mx-auto transition-all">
+            <!-- Top Course Switcher Ribbon -->
+            <header class="bg-white border-b border-slate-200 px-3.5 py-2.5 sticky top-[37px] z-30">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="text-xl">${activeCourse.icon}</span>
+                  <div class="min-w-0">
+                    <div class="text-[11px] font-extrabold" style="color:${p.primary}">קורס פעיל: #${activeCourse.courseNumber}</div>
+                    <div class="text-sm font-black text-slate-900 truncate">${activeCourse.title}</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span class="px-2.5 py-1 rounded-full text-xs font-black bg-amber-50 text-amber-800 border border-amber-200">
+                    ✨ ${this.state.xp} XP
+                  </span>
+                </div>
+              </div>
+
+              <!-- Quick Course Pills Bar -->
+              <div class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+                ${this.courses
+                  .map(c => {
+                    const active = c.courseId === activeCourse.courseId;
+                    return `
+                      <button type="button" data-quick-course="${c.courseId}" class="px-2.5 py-1 rounded-full text-xs font-extrabold shrink-0 border transition-all ${
+                      active ? 'text-white shadow-xs' : 'bg-slate-50 text-slate-700 border-slate-200'
+                    }" style="${active ? `background:${c.palette.primary};border-color:${c.palette.primary}` : ''}">
+                        ${c.icon} ${c.courseNumber} • ${c.title}
+                      </button>
+                    `;
+                  })
+                  .join('')}
+              </div>
+            </header>
+
+            <!-- Main Content Area -->
+            <main class="p-3.5 sm:p-5">
+              ${mainViewHtml}
+            </main>
+
+            <!-- Ergonomic Thumb-Zone Bottom Navigation Bar (Respects Safe-Area & Keyboard Offset) -->
+            <nav class="ou-bottom-thumb-nav" aria-label="ניווט ראשי">
+              ${[
+                { id: 'hub', icon: '🎓', lbl: '7 קורסים' },
+                { id: 'chapters', icon: '📚', lbl: 'פרקי הקורס' },
+                { id: 'spiral_pilot', icon: '🌀', lbl: 'יחידה ספירלית' },
+                { id: 'etl_inspector', icon: '⚙️', lbl: 'מנוע ETL' }
+              ]
+                .map(t => {
+                  const active = this.state.activeTab === t.id;
+                  return `
+                    <button type="button" data-switch-tab="${t.id}" class="ou-thumb-nav-item ${active ? 'ou-thumb-nav-active' : ''}" style="${
+                    active ? `color:${p.primary}` : ''
+                  }">
+                      <span class="text-base">${t.icon}</span>
+                      <span class="text-[11px] font-extrabold">${t.lbl}</span>
+                    </button>
+                  `;
+                })
+                .join('')}
+            </nav>
+          </div>
+        </div>
+      `;
+
+      this.syncViewportFrame();
+      this.renderMathIfAvailable();
+      this.bindEvents();
+    }
+
+    bindEvents() {
+      this.container.querySelectorAll('[data-sim-device]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const profId = btn.getAttribute('data-sim-device');
+          this.deviceEngine.setSimulatedProfile(profId);
+          this.render();
+        });
+      });
+
+      this.container.querySelectorAll('[data-quick-course]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cid = btn.getAttribute('data-quick-course');
+          const nextTab = this.state.activeTab === 'hub' ? 'spiral_pilot' : this.state.activeTab;
+          this.selectCourse(cid, nextTab);
+        });
+      });
+
+      this.container.querySelectorAll('[data-select-course]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cid = btn.getAttribute('data-select-course');
+          const tab = btn.getAttribute('data-target-tab') || 'spiral_pilot';
+          this.selectCourse(cid, tab);
+        });
+      });
+
+      this.container.querySelectorAll('[data-switch-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          this.state.activeTab = btn.getAttribute('data-switch-tab');
+          this.render();
+        });
+      });
+
+      const searchInput = this.container.querySelector('[data-hub-search]');
+      if (searchInput) {
+        searchInput.addEventListener('input', e => {
+          this.state.searchQuery = e.target.value;
+          this.render();
+          const el = this.container.querySelector('[data-hub-search]');
+          if (el) {
+            el.focus();
+            el.setSelectionRange(el.value.length, el.value.length);
+          }
+        });
+      }
+
+      this.container.querySelectorAll('[data-bite-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          this.state.activeBiteIndex = Number(btn.getAttribute('data-bite-idx'));
+          this.render();
+        });
+      });
+
+      this.container.querySelectorAll('[data-mode-key]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          this.state.activeMode = btn.getAttribute('data-mode-key');
+          this.render();
+        });
+      });
+
+      this.container.querySelectorAll('[data-sim-step]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          this.state.simStepIndex = Number(btn.getAttribute('data-sim-step'));
+          this.render();
+        });
+      });
+
+      this.container.querySelectorAll('[data-q-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qid = btn.getAttribute('data-q-id');
+          const oid = btn.getAttribute('data-opt-id');
+          if (!this.state.selectedAnswers[qid]) {
+            this.state.xp += 50;
+            this.saveState();
+          }
+          this.state.selectedAnswers[qid] = oid;
+          this.render();
+        });
+      });
+    }
+  }
+
+  OpenU.MultiCourseHub = MultiCourseHub;
+  OpenU.DeviceAdaptationEngine = DeviceAdaptationEngine;
+  OpenU.DEVICE_PROFILES = DEVICE_PROFILES;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+  </script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const hub = new window.OpenU.MultiCourseHub({
+        container: '#multi-course-app-mount',
+        catalog: window.OPENU_COURSES_CATALOG_V4
+      });
+      hub.init();
+      window.activeMultiCourseHub = hub;
+    });
+  </script>
+</body>
+</html>

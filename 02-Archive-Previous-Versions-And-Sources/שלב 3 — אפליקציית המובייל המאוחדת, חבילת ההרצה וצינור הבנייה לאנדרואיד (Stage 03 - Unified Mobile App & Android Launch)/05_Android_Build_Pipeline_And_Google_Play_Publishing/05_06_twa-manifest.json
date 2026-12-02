@@ -1,0 +1,59 @@
+{
+  "packageId": "il.ac.openu.yair.quest",
+  "host": "openu-quest.pages.dev",
+  "name": "OpenU Quest",
+  "launcherName": "OpenU Quest",
+  "display": "standalone",
+  "themeColor": "#0284c7",
+  "themeColorDark": "#0f172a",
+  "navigationColor": "#f8fafc",
+  "navigationColorDark": "#0f172a",
+  "navigationDividerColor": "#e2e8f0",
+  "navigationDividerColorDark": "#1e293b",
+  "backgroundColor": "#f8fafc",
+  "enableNotifications": true,
+  "startUrl": "/?source=twa",
+  "iconUrl": "https://openu-quest.pages.dev/icons/icon-512.png",
+  "maskableIconUrl": "https://openu-quest.pages.dev/icons/maskable-icon-512.png",
+  "splashScreenFadeOutDuration": 250,
+  "signingKey": {
+    "path": "./openu-quest-release.keystore",
+    "alias": "openu_key"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [
+    {
+      "name": "מסע 20594 מערכות הפעלה",
+      "shortName": "מסע 20594",
+      "url": "https://openu-quest.pages.dev/?course=20594_os&view=map",
+      "chosenIconUrl": "https://openu-quest.pages.dev/icons/icon-192.png"
+    },
+    {
+      "name": "חזרת FSRS יומית",
+      "shortName": "חזרת FSRS",
+      "url": "https://openu-quest.pages.dev/?course=20594_os&view=daily-review",
+      "chosenIconUrl": "https://openu-quest.pages.dev/icons/icon-192.png"
+    }
+  ],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://openu-quest.pages.dev/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {
+    "locationDelegation": {
+      "enabled": false
+    },
+    "playBilling": {
+      "enabled": false
+    }
+  },
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://openu-quest.pages.dev/",
+  "minSdkVersion": 24,
+  "orientation": "portrait"
+}

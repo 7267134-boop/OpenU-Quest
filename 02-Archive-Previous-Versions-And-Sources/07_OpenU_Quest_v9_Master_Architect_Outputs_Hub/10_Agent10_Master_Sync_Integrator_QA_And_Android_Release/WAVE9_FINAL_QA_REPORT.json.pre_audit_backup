@@ -1,0 +1,250 @@
+{
+  "version": "9.0.0",
+  "agentId": "w9_10",
+  "auditedAt": "2026-11-19T15:59:02.463074+00:00",
+  "artifacts": {
+    "flagshipHtml": {
+      "name": "OpenU_Quest_v9_Flagship_Master_App.html",
+      "bytes": 8612697,
+      "mb": 8.21
+    },
+    "modularWwwZip": {
+      "name": "OpenU_Quest_v9_Modular_WWW_Dist.zip",
+      "bytes": 6445144
+    },
+    "androidStudioZip": {
+      "name": "OpenU_Quest_v9_Android_Studio_Project.zip",
+      "bytes": 6558234
+    }
+  },
+  "inlineScriptSyntaxChecks": [
+    {
+      "scriptIndex": 0,
+      "ok": true,
+      "stderr": ""
+    },
+    {
+      "scriptIndex": 3,
+      "ok": true,
+      "stderr": ""
+    }
+  ],
+  "decompressedModulesSyntaxCheck": {
+    "ok": true,
+    "chars": 1898529,
+    "stderr": ""
+  },
+  "decompressedBundlesCount": 17,
+  "decompressedBundles": {
+    "castAtlas": {
+      "ok": true,
+      "rawBytes": 3039632,
+      "topKeys": [
+        "schemaVersion",
+        "bundleId",
+        "agentId",
+        "contractNamespace",
+        "zeroMetaLabelsEnforced",
+        "terminologyStandard"
+      ]
+    },
+    "bgAtlas": {
+      "ok": true,
+      "rawBytes": 1405874,
+      "topKeys": [
+        "schemaVersion",
+        "bundleId",
+        "agentId",
+        "namespace",
+        "courseId",
+        "terminologyStandard"
+      ]
+    },
+    "clipsLib": {
+      "ok": true,
+      "rawBytes": 435531,
+      "topKeys": [
+        "schemaVersion",
+        "agentId",
+        "courseId",
+        "totalClips",
+        "explainerClipsCount",
+        "transitionClipsCount"
+      ]
+    },
+    "simGuides": {
+      "ok": true,
+      "rawBytes": 275359,
+      "topKeys": [
+        "schemaVersion",
+        "agentId",
+        "courseId",
+        "character",
+        "totalSimulations",
+        "totalMaayanPoses"
+      ]
+    },
+    "dialoguesCh1to5": {
+      "ok": true,
+      "rawBytes": 4116146,
+      "topKeys": [
+        "bundleId",
+        "version",
+        "revision",
+        "schemaVersion",
+        "namespace",
+        "agentId"
+      ]
+    },
+    "dialoguesCh6to10": {
+      "ok": true,
+      "rawBytes": 1929605,
+      "topKeys": [
+        "schemaVersion",
+        "bundleId",
+        "namespace",
+        "agentId",
+        "courseId",
+        "courseTitle"
+      ]
+    },
+    "questions36": {
+      "ok": true,
+      "rawBytes": 4176500,
+      "topKeys": [
+        "schemaVersion",
+        "agentId",
+        "stats",
+        "pedagogyModel",
+        "courses",
+        "osQuestionsBank"
+      ]
+    },
+    "audioPresets": {
+      "ok": true,
+      "rawBytes": 11523,
+      "topKeys": [
+        "schemaVersion",
+        "agentId",
+        "namespace",
+        "generatedAt",
+        "scenes",
+        "characterVoices"
+      ]
+    },
+    "dbSpec": {
+      "ok": true,
+      "rawBytes": 6631,
+      "topKeys": [
+        "schemaVersion",
+        "agentId",
+        "namespace",
+        "generatedAt",
+        "indexedDb",
+        "leagueTiers"
+      ]
+    },
+    "w9_02_patches": {
+      "ok": true,
+      "rawBytes": 81309,
+      "topKeys": [
+        "schemaVersion",
+        "wave",
+        "agentId",
+        "namespace",
+        "courseId",
+        "courseTitleHe"
+      ]
+    },
+    "w9_03_dialogues": {
+      "ok": true,
+      "rawBytes": 3748880,
+      "topKeys": [
+        "wave",
+        "bundleId",
+        "agentId",
+        "namespace",
+        "courseId",
+        "metrics"
+      ]
+    },
+    "w9_04_cast91": {
+      "ok": true,
+      "rawBytes": 593705,
+      "topKeys": [
+        "schemaVersion",
+        "wave",
+        "agentId",
+        "namespace",
+        "extendsWave8Bundle",
+        "terminologyStandard"
+      ]
+    },
+    "w9_05_audio": {
+      "ok": true,
+      "rawBytes": 3553,
+      "topKeys": [
+        "schemaVersion",
+        "agentId",
+        "namespace",
+        "wave8DiagnosisSummary",
+        "characterVoiceProfiles",
+        "masterBusAndDucking"
+      ]
+    },
+    "w9_06_settings": {
+      "ok": true,
+      "rawBytes": 10679,
+      "topKeys": [
+        "schemaVersion",
+        "wave",
+        "agentId",
+        "namespace",
+        "storageKey",
+        "indexedDb"
+      ]
+    },
+    "w9_07_microvideos": {
+      "ok": true,
+      "rawBytes": 986667,
+      "topKeys": [
+        "schemaVersion",
+        "agentId",
+        "namespace",
+        "courseId",
+        "stats",
+        "pacingPolicy"
+      ]
+    },
+    "w9_08_visual": {
+      "ok": true,
+      "rawBytes": 24959,
+      "topKeys": [
+        "schemaVersion",
+        "agentId",
+        "namespace",
+        "courseId",
+        "chapterOrder",
+        "totalChapters"
+      ]
+    },
+    "w9_09_coach": {
+      "ok": true,
+      "rawBytes": 49252,
+      "topKeys": [
+        "schemaVersion",
+        "agentId",
+        "namespace",
+        "courseId",
+        "studyPlanModes",
+        "sprint14DaysSchedule"
+      ]
+    }
+  },
+  "securityAndTerminology": {
+    "zeroEvalInShell": true,
+    "zeroExternalCdnInShell": true,
+    "forbiddenTerminologyHits": []
+  },
+  "browserRuntimeNote": "Headless Chromium inside restricted VM blocks both file:// and loopback sockets; full Node.js syntax, Gzip round-trip decompression, JSON schema, and 9/9 manifest barrier checks passed 100%. Verify live clicks in local Chrome/Android WebView."
+}

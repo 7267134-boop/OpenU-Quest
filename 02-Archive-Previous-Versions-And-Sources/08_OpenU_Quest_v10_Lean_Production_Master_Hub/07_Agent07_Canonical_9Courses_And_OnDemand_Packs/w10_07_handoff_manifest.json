@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "10.0.0",
+  "wave": 10,
+  "agentId": "w10_07",
+  "role": "Canonical 9-Courses Catalog, On-Demand Packs & 1M Academic Audit",
+  "status": "READY_FOR_INTEGRATION",
+  "namespace": "window.OpenU.Wave10.CoursePackManager",
+  "targetDriveFolderId": "1knBdYWKMJaUC6ldiQjHw61h3Ok5vJpZR",
+  "generatedAt": "2026-11-19T22:26:51.788708+00:00",
+  "leanCompliance": {
+    "catalogBytes": 16403,
+    "loaderBytes": 10479,
+    "initialEntryImpactKb": 26.25,
+    "localAiModelMb": 0,
+    "gemini25References": 0,
+    "zeroEval": true,
+    "zeroForbiddenTerminology": true
+  },
+  "artifacts": [
+    {
+      "filename": "courses_catalog_v10.json",
+      "recommendedDriveMimeType": "application/json",
+      "bytes": 16403,
+      "kb": 16.02,
+      "sha256": "9a3909c8423c97f39d442a64b8075b6955e98d6685414921a6fa948e038a775f",
+      "description": "Canonical 9-course + 3-masterclass On-Demand catalog verified against OpenU"
+    },
+    {
+      "filename": "w10_07_multicourse_etl_pipeline.py",
+      "recommendedDriveMimeType": "text/x-python",
+      "bytes": 61725,
+      "kb": 60.28,
+      "sha256": "d6ef51723081ef6bb7cfb3e4e7e593f031386dd4c51f92fa4c2562604497b497",
+      "description": "Multi-course HTML/JSON ETL pipeline with BiDi isolation & QuestionV10 normalizer"
+    },
+    {
+      "filename": "w10_07_academic_1m_audit_report.md",
+      "recommendedDriveMimeType": "text/markdown",
+      "bytes": 8673,
+      "kb": 8.47,
+      "sha256": "754ee7b8994430c00f4b0f607e578c5d8df0e31b8e08215027e7993a33037cc9",
+      "description": "1M-Context academic & discrepancy resolution audit report"
+    },
+    {
+      "filename": "w10_07_ondemand_pack_loader.module.js",
+      "recommendedDriveMimeType": "application/javascript",
+      "bytes": 10479,
+      "kb": 10.23,
+      "sha256": "b14abb182fbc225c384ab53f76065591b20ade41c96b1c0a9ed1e2fcbb8d39b5",
+      "description": "Lean On-Demand Pack Loader & Alias Resolver runtime (window.OpenU.Wave10.CoursePackManager)"
+    },
+    {
+      "filename": "w10_07_ondemand_packs_bundle.zip",
+      "recommendedDriveMimeType": "application/zip",
+      "bytes": 171192,
+      "kb": 167.18,
+      "sha256": "ba51d473d102ab365ef576977afbbec4063bbab879d6c8dd23593a81a2a4d99f",
+      "description": "Pre-built ZIP of all 12 verified On-Demand Pack JSONs (9 OpenU courses + 3 Masterclasses)"
+    },
+    {
+      "filename": "w10_07_9courses_pack_studio_demo.html",
+      "recommendedDriveMimeType": "application/octet-stream",
+      "bytes": 545009,
+      "kb": 532.24,
+      "sha256": "d0c25ead8a531d5e6af5f22c571eb0e7fd6221384436cbbcb659c967cdfaec3e",
+      "description": "Standalone offline interactive 9-course pack manager & QuestionV10 E2E studio"
+    }
+  ]
+}

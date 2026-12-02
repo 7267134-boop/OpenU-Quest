@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>OpenU Quest — מנוע הניקוד, כלכלת Kernel Bits, רצף ותגי הישג (Agent 12)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&family=Fira+Code:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body { font-family: 'Heebo', sans-serif; background: #f8fafc; color: #0f172a; margin: 0; }
+    code, pre, .font-mono { font-family: 'Fira Code', monospace !important; direction: ltr !important; }
+    @keyframes popIn {
+      0% { transform: translateY(-20px) scale(0.92); opacity: 0; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    .toast-anim { animation: popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 pb-10">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-3 left-1/2 -translate-x-1/2 z-50 w-[92vw] max-w-md space-y-2 pointer-events-none"></div>
+
+  <!-- Freeze Rescue Modal -->
+  <div id="freeze-rescue-modal" class="fixed inset-0 z-50 bg-slate-900/60 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border-2 border-sky-400 shadow-2xl max-w-sm w-full p-5 text-center space-y-3 toast-anim">
+      <div class="text-5xl">🧊🛡️</div>
+      <h3 class="text-lg font-black text-sky-900">הרצף שלך ניצל אוטומטית!</h3>
+      <p id="freeze-rescue-text" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+      <button id="btn-close-freeze-modal" type="button" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-black text-sm">
+        מעולה! ממשיכים ללמוד
+      </button>
+    </div>
+  </div>
+
+  <!-- Top Sticky HUD -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-4xl mx-auto px-3 py-3 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="px-2 py-0.5 rounded-full bg-blue-600 text-white text-[11px] font-black">Agent 12</span>
+            <span class="text-xs font-bold text-slate-500">OpenU Quest 20594 • Economy v2</span>
+          </div>
+          <h1 class="text-base sm:text-lg font-black text-slate-900">מנוע ניקוד אנטי-צ'יט, כלכלת Kernel Bits, רצף ותגי הישג</h1>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="btn-mute-sfx" type="button" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold">🔊</button>
+          <button id="btn-reset-economy" type="button" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-800 text-xs font-black">🔄 איפוס מצב</button>
+        </div>
+      </div>
+
+      <!-- 4 Core KPI Pills -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+        <div class="p-2.5 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-between">
+          <div>
+            <div class="text-[11px] font-bold text-indigo-700">רמה וניקוד XP</div>
+            <div id="hud-xp" class="text-sm font-black text-indigo-950">0 XP</div>
+          </div>
+          <div id="hud-level" class="px-2 py-1 rounded-lg bg-indigo-600 text-white font-black text-xs">Lv.1</div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between">
+          <div>
+            <div class="text-[11px] font-bold text-amber-700">ארנק Kernel Bits</div>
+            <div id="hud-bits" class="text-sm font-black text-amber-950">100 Bits</div>
+          </div>
+          <span class="text-xl">🪙</span>
+        </div>
+        <div class="p-2.5 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-between">
+          <div>
+            <div class="text-[11px] font-bold text-orange-700">רצף (Asia/Jerusalem)</div>
+            <div id="hud-streak" class="text-sm font-black text-orange-950">0 ימים • 🧊 1/2</div>
+          </div>
+          <span class="text-xl">🔥</span>
+        </div>
+        <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between">
+          <div>
+            <div class="text-[11px] font-bold text-emerald-700">מכפיל Combo</div>
+            <div id="hud-combo" class="text-sm font-black text-emerald-950">x1.0 (0 רצוף)</div>
+          </div>
+          <span class="text-xl">⚡</span>
+        </div>
+      </div>
+
+      <!-- Rank & Progress Bar -->
+      <div class="bg-slate-100 rounded-xl p-2 flex items-center justify-between gap-3 text-xs">
+        <span id="hud-rank" class="font-black text-slate-800 shrink-0">🌱 תהליך חדש (EMBRYO)</span>
+        <div class="flex-1 bg-slate-200 h-2.5 rounded-full overflow-hidden">
+          <div id="hud-level-bar" class="bg-indigo-600 h-full transition-all duration-300" style="width:0%"></div>
+        </div>
+        <span id="hud-ach-count" class="font-mono font-bold text-slate-600 shrink-0">0/30 🏆</span>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="grid grid-cols-4 gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs">
+        <button id="tab-btn-sim" type="button" class="py-2 rounded-lg font-black bg-white text-blue-700 shadow-sm">🎮 סימולטור ניקוד</button>
+        <button id="tab-btn-quests" type="button" class="py-2 rounded-lg font-bold text-slate-600 hover:text-slate-900">📋 משימות יומיות</button>
+        <button id="tab-btn-shop" type="button" class="py-2 rounded-lg font-bold text-slate-600 hover:text-slate-900">🛒 חנות Bits</button>
+        <button id="tab-btn-ach" type="button" class="py-2 rounded-lg font-bold text-slate-600 hover:text-slate-900">🏆 30 תגי הישג</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-3 py-4 space-y-4">
+
+    <!-- TAB 1: SCORING, ANTI-CHEAT & STREAK FREEZE SIMULATOR -->
+    <section id="tab-sim" class="space-y-4">
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
+        <h2 class="text-base font-black text-slate-900">1. מנוע ניקוד אנטי-צ'יט (Idempotent Ledger + Combo + כוכבי F01–F10)</h2>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          לחצו על הפעולות כדי לצבור XP ו-Kernel Bits. לחיצה חוזרת על אותו תת-פרק, סימולציה או דו-קרב תיחסם ע"י מנגנון ה-Idempotency (0 XP כפול!). במשחקי <code>F01–F10</code>, שדרוג מ-1★ ל-3★ מזכה בהפרש הנקודות בלבד!
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <!-- Subchapter & Simulation Actions -->
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+            <div class="font-black text-slate-800">📖 קריאת תתי-פרקים וסימולציות</div>
+            <div class="flex gap-1.5">
+              <select id="sim-sub-id" class="flex-1 p-2 rounded-lg border border-slate-300 bg-white font-bold">
+                <option value="10.1">תת-פרק 10.1 (לינוקס)</option>
+                <option value="10.2">תת-פרק 10.2 (טרמינל)</option>
+                <option value="10.4">תת-פרק 10.4 (xv6 Syscalls)</option>
+                <option value="10.5">תת-פרק 10.5 (PID Namespace)</option>
+                <option value="10.6">תת-פרק 10.6 (Mount NS)</option>
+                <option value="10.7">תת-פרק 10.7 (Docker)</option>
+              </select>
+              <select id="sim-sub-mode" class="p-2 rounded-lg border border-slate-300 bg-white font-bold">
+                <option value="eyeLevel">בגובה העיניים</option>
+                <option value="formal">פורמלי</option>
+                <option value="cheatSheet">סיכום בזק</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button id="btn-act-read" type="button" class="py-2 px-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-black">✅ סיים קריאה (+40 XP)</button>
+              <button id="btn-act-sim" type="button" class="py-2 px-2.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-black">🧪 השלם סימולציה (+50 XP)</button>
+            </div>
+          </div>
+
+          <!-- Combo & FSRS Actions -->
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+            <div class="font-black text-slate-800">⚡ מכפיל Combo (x1.2 עד x2.5) וחזרות FSRS</div>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button id="btn-act-combo-ok" type="button" class="py-2 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-black">✔️ תשובה נכונה</button>
+              <button id="btn-act-combo-fail" type="button" class="py-2 px-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-black">❌ טעות (איפוס)</button>
+              <button id="btn-act-fsrs" type="button" class="py-2 px-2 rounded-lg bg-purple-600 hover:bg-purple-700 text-white font-black">🃏 חזרת FSRS</button>
+            </div>
+            <div class="text-[11px] text-slate-600">2=x1.2 • 3=x1.4 • 4=x1.6 • 5=x1.8 • 6=x2.0 • 7=x2.2 • 8+=x2.5</div>
+          </div>
+
+          <!-- Finale Games F01-F10 -->
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+            <div class="font-black text-slate-800">🏆 משחקי סיום פרק (F01–F10)</div>
+            <div class="flex gap-1.5 items-center">
+              <select id="sim-finale-id" class="p-2 rounded-lg border border-slate-300 bg-white font-mono font-bold">
+                <option value="F01">F01 (פרק 1)</option>
+                <option value="F02">F02 (פרק 2)</option>
+                <option value="F06">F06 (פרק 6 - Deadlock)</option>
+                <option value="F10" selected>F10 (פרק 10 - xv6/Docker)</option>
+              </select>
+              <button type="button" data-fstars="1" class="flex-1 py-2 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-black">1★ (100)</button>
+              <button type="button" data-fstars="2" class="flex-1 py-2 rounded-lg bg-amber-300 hover:bg-amber-400 text-amber-950 font-black">2★ (175)</button>
+              <button type="button" data-fstars="3" class="flex-1 py-2 rounded-lg bg-amber-500 hover:bg-amber-600 text-white font-black">3★ (250)</button>
+            </div>
+          </div>
+
+          <!-- PvP Duel & Streak Freeze Rescue Test -->
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+            <div class="font-black text-slate-800">🥊 דו-קרב 1v1 והדמיית הצלת Streak Freeze</div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button id="btn-act-duel-win" type="button" class="py-2 px-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-black">🥊 נצח דו-קרב (+100 XP)</button>
+              <button id="btn-act-test-freeze" type="button" class="py-2 px-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-black">🧊 הדמה פספוס יום + הצלה</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Anti-Cheat & Transaction Log -->
+      <div class="bg-slate-900 text-slate-100 rounded-2xl p-4 space-y-2">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-black text-emerald-400">📜 יומן תנועות בזמן אמת (Scoring &amp; Anti-Cheat Audit Log)</span>
+          <span id="hud-anticheat-blocks" class="font-mono text-amber-300">Anti-Cheat Blocks: 0</span>
+        </div>
+        <div id="audit-log-box" class="font-mono text-[11px] space-y-1 max-h-44 overflow-y-auto" style="direction:ltr"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: DAILY QUESTS & TREASURE CHEST -->
+    <section id="tab-quests" class="hidden space-y-4">
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-black text-slate-900">📋 3 המשימות היומיות (מתחלפות בחצות לפי <code>Asia/Jerusalem</code>)</h2>
+            <div id="daily-date-label" class="text-xs text-slate-500 font-mono"></div>
+          </div>
+          <button id="btn-claim-chest" type="button" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-black text-xs shadow">
+            🧰 פתח תיבת אוצר יומית
+          </button>
+        </div>
+        <div id="daily-quests-list" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: KERNEL BITS SHOP -->
+    <section id="tab-shop" class="hidden space-y-4">
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-black text-slate-900">🛒 חנות Kernel Bits (מגנים, בוסטרים ועיצובים)</h2>
+          <span id="shop-balance-badge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-black text-xs">100 Bits</span>
+        </div>
+        <div id="shop-items-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 30 OS ACHIEVEMENTS -->
+    <section id="tab-ach" class="hidden space-y-4">
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-black text-slate-900">🏆 30 תגי ההישג של OpenU Quest</h2>
+          <div class="flex gap-1.5 text-xs">
+            <button type="button" data-achfilter="all" class="px-2.5 py-1 rounded-lg bg-blue-600 text-white font-bold">הכל (30)</button>
+            <button type="button" data-achfilter="unlocked" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-bold">הושגו</button>
+            <button type="button" data-achfilter="locked" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-bold">נעולים</button>
+          </div>
+        </div>
+        <div id="achievements-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+/**
+ * scoring_economy_achievements.module.js
+ * Agent 12 — Gamification Economy, Anti-Cheat Scoring, Streak Freeze,
+ * Daily Quests & 30 OS Achievements Engine for OpenU Quest (20594)
+ * Pure ES6 Module (Zero external dependencies, Browser & Node.js compatible)
+ */
+
+const TIMEZONE_IL = 'Asia/Jerusalem';
+
+function getJerusalemDateKey(date = new Date()) {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: TIMEZONE_IL,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).formatToParts(date);
+  const map = {};
+  for (const p of parts) map[p.type] = p.value;
+  return `${map.year}-${map.month}-${map.day}`;
+}
+
+function diffCalendarDays(dateKeyA, dateKeyB) {
+  if (!dateKeyA || !dateKeyB) return null;
+  const [ya, ma, da] = dateKeyA.split('-').map(Number);
+  const [yb, mb, db] = dateKeyB.split('-').map(Number);
+  const utcA = Date.UTC(ya, ma - 1, da);
+  const utcB = Date.UTC(yb, mb - 1, db);
+  return Math.round((utcB - utcA) / 86400000);
+}
+
+const RANK_TITLES = [
+  { minLevel: 1, title: 'תהליך חדש (EMBRYO)', badge: '🌱' },
+  { minLevel: 3, title: 'תהליכון מוכן (RUNNABLE)', badge: '⚡' },
+  { minLevel: 5, title: 'מתזמן CFS הוגן', badge: '⚖️' },
+  { minLevel: 8, title: 'לוחש ל-MMU ול-TLB', badge: '🧠' },
+  { minLevel: 12, title: 'שליט הקטע הקריטי', badge: '🔒' },
+  { minLevel: 16, title: 'אדריכל הקרנל (Ring 0)', badge: '👑' }
+];
+
+const SHOP_CATALOG = [
+  {
+    id: 'streak_freeze',
+    name: 'מגן הקפאת רצף (Streak Freeze)',
+    icon: '🧊',
+    cost: 80,
+    maxOwned: 2,
+    category: 'protection',
+    description: 'מקפיא אוטומטית את הרצף היומי אם פספסת יום לימוד אחד (עד 2 מגנים במלאי).'
+  },
+  {
+    id: 'shield_recovery',
+    name: 'טעינת לבבות מיידית (Shields)',
+    icon: '❤️',
+    cost: 45,
+    maxOwned: 5,
+    category: 'boost',
+    description: 'ממלא מחדש את כל הלבבות לקרבות הבוס F01–F10 ללא המתנה.'
+  },
+  {
+    id: 'xp_overclock',
+    name: 'אוברקלוק XP x2 (15 דקות)',
+    icon: '🚀',
+    cost: 120,
+    maxOwned: 3,
+    category: 'boost',
+    description: 'מכפיל את צבירת ה-XP ב-2 למשך 15 דקות של תרגול אינטנסיבי.'
+  },
+  {
+    id: 'theme_ring0_dark',
+    name: 'ערכת נושא Ring-0 Terminal',
+    icon: '🖥️',
+    cost: 160,
+    maxOwned: 1,
+    category: 'cosmetic',
+    description: 'פותח מסגרת פרופיל ועיצוב טרמינל קלאסי של xv6.'
+  },
+  {
+    id: 'frame_kernel_crown',
+    name: 'מסגרת אווטאר Kernel Master',
+    icon: '👑',
+    cost: 280,
+    maxOwned: 1,
+    category: 'cosmetic',
+    description: 'מסגרת זהב יוקרתית ללוח המובילים השבועי של קורס 20594.'
+  }
+];
+
+const ACHIEVEMENTS_CATALOG = [
+  // Category 1: Processes & Threads (תהליכים ותהליכונים)
+  { id: 'ach_01', category: 'תהליכים ותהליכונים', tier: 'Bronze', icon: '🐣', title: 'תהליך INIT (PID 1)', desc: 'השלם קריאה של תת-פרק ראשון במערכת.', bitsReward: 15, check: (s) => s.stats.subchaptersRead >= 1 },
+  { id: 'ach_02', category: 'תהליכים ותהליכונים', tier: 'Bronze', icon: '🧵', title: 'מנהל תהליכונים מוסמך', desc: 'השלם 5 תתי-פרקים במצבי קריאה שונים.', bitsReward: 25, check: (s) => s.stats.subchaptersRead >= 5 },
+  { id: 'ach_03', category: 'תהליכים ותהליכונים', tier: 'Silver', icon: '🔄', title: 'אשף החלפת ההקשר (swtch)', desc: 'השלם 12 קריאות תתי-פרקים.', bitsReward: 40, check: (s) => s.stats.subchaptersRead >= 12 },
+  { id: 'ach_04', category: 'תהליכים ותהליכונים', tier: 'Gold', icon: '⚖️', title: 'שליט תזמון ה-CFS', desc: 'השלם 25 קריאות תתי-פרקים בקורס.', bitsReward: 70, check: (s) => s.stats.subchaptersRead >= 25 },
+  { id: 'ach_05', category: 'תהליכים ותהליכונים', tier: 'Platinum', icon: '👑', title: 'אדון כל 42 תתי-הפרקים', desc: 'השלם 35+ קריאות תתי-פרקים בהצטיינות.', bitsReward: 120, check: (s) => s.stats.subchaptersRead >= 35 },
+
+  // Category 2: Simulations & Active Discovery (סימולציות ומעבדות)
+  { id: 'ach_06', category: 'סימולציות ומעבדות', tier: 'Bronze', icon: '🔬', title: 'חוקר Ring 3', desc: 'הפעל והשלם סימולציה אינטראקטיבית ראשונה.', bitsReward: 15, check: (s) => s.stats.simulationsCompleted >= 1 },
+  { id: 'ach_07', category: 'סימולציות ומעבדות', tier: 'Silver', icon: '🧪', title: 'מהנדס מעבדת הקרנל', desc: 'השלם 5 סימולציות אינטראקטיביות שונות.', bitsReward: 35, check: (s) => s.stats.simulationsCompleted >= 5 },
+  { id: 'ach_08', category: 'סימולציות ומעבדות', tier: 'Gold', icon: '⚙️', title: 'מכונת מצבים חיה', desc: 'השלם 12 סימולציות אינטראקטיביות.', bitsReward: 60, check: (s) => s.stats.simulationsCompleted >= 12 },
+  { id: 'ach_09', category: 'סימולציות ומעבדות', tier: 'Silver', icon: '🧠', title: 'לוחש ל-TLB ול-MMU', desc: 'צבור 500 XP מצטברים במנוע הניקוד.', bitsReward: 35, check: (s) => s.xp >= 500 },
+  { id: 'ach_10', category: 'סימולציות ומעבדות', tier: 'Platinum', icon: '⚡', title: 'טורבו-אוברקלוק 2500 XP', desc: 'צבור 2,500 XP מצטברים.', bitsReward: 100, check: (s) => s.xp >= 2500 },
+
+  // Category 3: Combo & Speed Precision (דיוק ורצף Combo)
+  { id: 'ach_11', category: 'דיוק ו-Combo', tier: 'Bronze', icon: '🔥', title: 'ניצוץ של פסיקה (Combo x1.4)', desc: 'הגע למכפיל Combo של x1.4 (3 תשובות רצופות).', bitsReward: 20, check: (s) => s.stats.maxComboReached >= 3 },
+  { id: 'ach_12', category: 'דיוק ו-Combo', tier: 'Silver', icon: '☄️', title: 'Pipeline ללא עצירות (Combo x1.8)', desc: 'הגע למכפיל Combo של x1.8 (5 תשובות רצופות).', bitsReward: 40, check: (s) => s.stats.maxComboReached >= 5 },
+  { id: 'ach_13', category: 'דיוק ו-Combo', tier: 'Gold', icon: '💥', title: 'מקביליות מושלמת (Combo x2.5)', desc: 'הגע למכפיל המקסימלי x2.5 (8+ פעולות רצופות).', bitsReward: 80, check: (s) => s.stats.maxComboReached >= 8 },
+  { id: 'ach_14', category: 'דיוק ו-Combo', tier: 'Silver', icon: '🛡️', title: 'שומר הסף של argptr()', desc: 'חסום ניסיון ניפוח XP כפול (Idempotent Shield).', bitsReward: 25, check: (s) => s.stats.antiCheatBlocks >= 1 },
+  { id: 'ach_15', category: 'דיוק ו-Combo', tier: 'Gold', icon: '🃏', title: 'מאסטר FSRS v4.5', desc: 'השלם 20 חזרות כרטיסיות FSRS.', bitsReward: 55, check: (s) => s.stats.fsrsReviews >= 20 },
+
+  // Category 4: Boss Raids F01-F10 (קרבות סיום פרק)
+  { id: 'ach_16', category: 'קרבות סיום F01–F10', tier: 'Bronze', icon: '⚔️', title: 'כובש השער הראשון', desc: 'השלם משחק סיום פרק (F01–F10) בציון 1+ כוכבים.', bitsReward: 25, check: (s) => s.stats.finaleCleared >= 1 },
+  { id: 'ach_17', category: 'קרבות סיום F01–F10', tier: 'Silver', icon: '🌟', title: 'שובר הקיפאון של קופמן', desc: 'השג 3 כוכבים במשחק סיום פרק כלשהו.', bitsReward: 50, check: (s) => s.stats.finaleThreeStars >= 1 },
+  { id: 'ach_18', category: 'קרבות סיום F01–F10', tier: 'Gold', icon: '🐳', title: 'אדריכל xv6 ו-Docker (F10)', desc: 'השלם את משחק הסיום F10 עם 3 כוכבים.', bitsReward: 75, check: (s) => (s.finaleStars['F10'] || 0) >= 3 },
+  { id: 'ach_19', category: 'קרבות סיום F01–F10', tier: 'Gold', icon: '🏰', title: 'מנצח 5 עולמות', desc: 'השלם 5 משחקי סיום פרקים שונים.', bitsReward: 85, check: (s) => s.stats.finaleCleared >= 5 },
+  { id: 'ach_20', category: 'קרבות סיום F01–F10', tier: 'Platinum', icon: '🏆', title: 'הקיסר העליון של 20594', desc: 'השלם את כל 10 משחקי הסיום (F01–F10) עם 3 כוכבים.', bitsReward: 200, check: (s) => s.stats.finaleThreeStars >= 10 },
+
+  // Category 5: PvP Duels & Daily Quests (דו-קרב ומשימות יומיות)
+  { id: 'ach_21', category: 'דו-קרב ומשימות יומיות', tier: 'Bronze', icon: '🥊', title: 'ניצחון ראשון בדו-קרב 1v1', desc: 'נצח בדו-קרב ראשון מול יריב בקורס.', bitsReward: 25, check: (s) => s.stats.duelsWon >= 1 },
+  { id: 'ach_22', category: 'דו-קרב ומשימות יומיות', tier: 'Silver', icon: '🎯', title: 'גלדיאטור ה-Kernel (5 ניצחונות)', desc: 'נצח ב-5 קרבות 1v1.', bitsReward: 55, check: (s) => s.stats.duelsWon >= 5 },
+  { id: 'ach_23', category: 'דו-קרב ומשימות יומיות', tier: 'Bronze', icon: '📋', title: 'מבצע משימה יומית', desc: 'השלם משימה יומית אחת.', bitsReward: 15, check: (s) => s.stats.dailyQuestsCompleted >= 1 },
+  { id: 'ach_24', category: 'דו-קרב ומשימות יומיות', tier: 'Silver', icon: '🧰', title: 'פותח תיבת האוצר', desc: 'פתח את תיבת האוצר היומית הראשונה שלך.', bitsReward: 40, check: (s) => s.stats.chestsOpened >= 1 },
+  { id: 'ach_25', category: 'דו-קרב ומשימות יומיות', tier: 'Gold', icon: '💎', title: 'צייד אוצרות שבועי', desc: 'פתח 5 תיבות אוצר יומיות.', bitsReward: 90, check: (s) => s.stats.chestsOpened >= 5 },
+
+  // Category 6: Streak & Kernel Bits Economy (רצף וכלכלה)
+  { id: 'ach_26', category: 'רצף וכלכלת Bits', tier: 'Bronze', icon: '🕯️', title: 'יומיים ברצף (Asia/Jerusalem)', desc: 'שמור על רצף למידה של 2 ימים.', bitsReward: 20, check: (s) => s.streak.longestStreak >= 2 },
+  { id: 'ach_27', category: 'רצף וכלכלת Bits', tier: 'Silver', icon: '🔥', title: 'שבוע שלם בקרנל (7 ימים)', desc: 'הגע לרצף למידה של 7 ימים רצופים.', bitsReward: 60, check: (s) => s.streak.longestStreak >= 7 },
+  { id: 'ach_28', category: 'רצף וכלכלת Bits', tier: 'Platinum', icon: '☀️', title: 'מרתון 30 ימי מערכות הפעלה', desc: 'הגע לרצף של 30 ימים רצופים.', bitsReward: 150, check: (s) => s.streak.longestStreak >= 30 },
+  { id: 'ach_29', category: 'רצף וכלכלת Bits', tier: 'Silver', icon: '🧊', title: 'ניצלתי בזכות ה-Streak Freeze!', desc: 'הרצף שלך ניצל אוטומטית ע"י מגן הקפאת רצף.', bitsReward: 35, check: (s) => s.stats.freezesUsed >= 1 },
+  { id: 'ach_30', category: 'רצף וכלכלת Bits', tier: 'Gold', icon: '🛒', title: 'אספן Kernel Bits', desc: 'רכוש 3 פריטים בחנות ה-Kernel Bits.', bitsReward: 50, check: (s) => s.stats.shopPurchases >= 3 }
+];
+
+const DAILY_QUEST_TEMPLATES = [
+  { id: 'dq_read_2', title: 'קריאה ממוקדת: 2 תתי-פרקים', metric: 'dailyReads', target: 2, xpReward: 45, bitsReward: 15, icon: '📖' },
+  { id: 'dq_sim_1', title: 'מעבדה חיה: השלם סימולציה אחת', metric: 'dailySims', target: 1, xpReward: 55, bitsReward: 20, icon: '🧪' },
+  { id: 'dq_combo_4', title: 'דיוק של Ring 0: הגע ל-Combo x1.6', metric: 'dailyMaxCombo', target: 4, xpReward: 50, bitsReward: 20, icon: '⚡' },
+  { id: 'dq_duel_1', title: 'זירת הקרב: נצח בדו-קרב 1v1', metric: 'dailyDuelsWon', target: 1, xpReward: 65, bitsReward: 25, icon: '🥊' },
+  { id: 'dq_fsrs_5', title: 'זיכרון לטווח ארוך: 5 כרטיסיות FSRS', metric: 'dailyFsrs', target: 5, xpReward: 40, bitsReward: 15, icon: '🃏' },
+  { id: 'dq_finale_1', title: 'מבחן בוס: השלם משחק F01–F10', metric: 'dailyFinale', target: 1, xpReward: 75, bitsReward: 30, icon: '🏆' }
+];
+
+class ScoringEngine {
+  static getComboMultiplier(comboCount) {
+    if (comboCount >= 8) return 2.5;
+    if (comboCount === 7) return 2.2;
+    if (comboCount === 6) return 2.0;
+    if (comboCount === 5) return 1.8;
+    if (comboCount === 4) return 1.6;
+    if (comboCount === 3) return 1.4;
+    if (comboCount === 2) return 1.2;
+    return 1.0;
+  }
+
+  static computeLevelAndRank(xp) {
+    const level = Math.floor(Math.sqrt(Math.max(0, xp) / 100)) + 1;
+    let rank = RANK_TITLES[0];
+    for (const r of RANK_TITLES) {
+      if (level >= r.minLevel) rank = r;
+    }
+    const nextLevelXp = Math.pow(level, 2) * 100;
+    const prevLevelXp = Math.pow(level - 1, 2) * 100;
+    const progressPct = Math.min(100, Math.round(((xp - prevLevelXp) / Math.max(1, nextLevelXp - prevLevelXp)) * 100));
+    return { level, rankTitle: rank.title, rankBadge: rank.badge, nextLevelXp, progressPct };
+  }
+
+  static getFinaleRewardsForStars(stars) {
+    if (stars >= 3) return { xp: 250, bits: 60 };
+    if (stars === 2) return { xp: 175, bits: 35 };
+    if (stars === 1) return { xp: 100, bits: 20 };
+    return { xp: 0, bits: 0 };
+  }
+}
+
+class StreakEngine {
+  static evaluateDailyActivity(streakState, now = new Date()) {
+    const todayIL = getJerusalemDateKey(now);
+    const prevDate = streakState.lastActiveDateIL;
+
+    if (!prevDate) {
+      streakState.currentStreak = 1;
+      streakState.longestStreak = Math.max(streakState.longestStreak, 1);
+      streakState.lastActiveDateIL = todayIL;
+      return { status: 'STARTED', todayIL, streakSavedByFreeze: false, freezesUsed: 0 };
+    }
+
+    const delta = diffCalendarDays(prevDate, todayIL);
+    if (delta <= 0) {
+      return { status: 'SAME_DAY', todayIL, streakSavedByFreeze: false, freezesUsed: 0 };
+    }
+    if (delta === 1) {
+      streakState.currentStreak += 1;
+      streakState.longestStreak = Math.max(streakState.longestStreak, streakState.currentStreak);
+      streakState.lastActiveDateIL = todayIL;
+      return { status: 'EXTENDED', todayIL, streakSavedByFreeze: false, freezesUsed: 0 };
+    }
+    if (delta === 2 && streakState.freezesOwned >= 1) {
+      streakState.freezesOwned -= 1;
+      streakState.currentStreak += 1;
+      streakState.longestStreak = Math.max(streakState.longestStreak, streakState.currentStreak);
+      streakState.lastActiveDateIL = todayIL;
+      streakState.freezeHistory.push({ savedOn: todayIL, missedDayDelta: 1 });
+      return {
+        status: 'SAVED_BY_FREEZE',
+        todayIL,
+        streakSavedByFreeze: true,
+        freezesUsed: 1,
+        freezesRemaining: streakState.freezesOwned
+      };
+    }
+
+    // Missed > 1 day (or missed 1 day with 0 freezes)
+    const lostStreak = streakState.currentStreak;
+    streakState.currentStreak = 1;
+    streakState.lastActiveDateIL = todayIL;
+    return { status: 'RESET', todayIL, lostStreak, streakSavedByFreeze: false, freezesUsed: 0 };
+  }
+}
+
+class DailyQuestsEngine {
+  static generateQuestsForDate(dateKey) {
+    // Deterministic hash from YYYY-MM-DD so quests rotate every day at 00:00 Asia/Jerusalem
+    let hash = 0;
+    for (let i = 0; i < dateKey.length; i++) {
+      hash = (hash * 31 + dateKey.charCodeAt(i)) >>> 0;
+    }
+    const pool = [...DAILY_QUEST_TEMPLATES];
+    const selected = [];
+    for (let i = 0; i < 3; i++) {
+      const idx = (hash + i * 7) % pool.length;
+      const q = pool.splice(idx, 1)[0];
+      selected.push({ ...q, progress: 0, claimed: false });
+    }
+    return selected;
+  }
+}
+
+class OpenUQuestEconomy {
+  constructor(storageKey = 'openu_quest_economy_v2') {
+    this.storageKey = storageKey;
+    this.listeners = [];
+    this.state = this.loadState();
+    this.ensureTodayQuests();
+  }
+
+  createInitialState() {
+    const todayIL = getJerusalemDateKey(new Date());
+    return {
+      version: '2.0.0',
+      xp: 0,
+      kernelBits: 100, // Starter grant so new students can test the shop
+      comboCount: 0,
+      overclockUntilMs: 0,
+      ledger: {},          // Idempotent action keys -> metadata
+      finaleStars: {},     // e.g., { F10: 3 }
+      inventory: {
+        shield_recovery: 0,
+        xp_overclock: 0,
+        theme_ring0_dark: 0,
+        frame_kernel_crown: 0
+      },
+      streak: {
+        currentStreak: 0,
+        longestStreak: 0,
+        lastActiveDateIL: null,
+        freezesOwned: 1, // 1 starter Streak Freeze
+        freezeHistory: []
+      },
+      daily: {
+        dateKey: todayIL,
+        quests: DailyQuestsEngine.generateQuestsForDate(todayIL),
+        chestClaimed: false,
+        counters: {
+          dailyReads: 0,
+          dailySims: 0,
+          dailyMaxCombo: 0,
+          dailyDuelsWon: 0,
+          dailyFsrs: 0,
+          dailyFinale: 0
+        }
+      },
+      unlockedAchievements: [],
+      stats: {
+        subchaptersRead: 0,
+        simulationsCompleted: 0,
+        maxComboReached: 0,
+        antiCheatBlocks: 0,
+        fsrsReviews: 0,
+        finaleCleared: 0,
+        finaleThreeStars: 0,
+        duelsWon: 0,
+        dailyQuestsCompleted: 0,
+        chestsOpened: 0,
+        freezesUsed: 0,
+        shopPurchases: 0
+      }
+    };
+  }
+
+  loadState() {
+    try {
+      if (typeof localStorage !== 'undefined') {
+        const raw = localStorage.getItem(this.storageKey);
+        if (raw) return JSON.parse(raw);
+      }
+    } catch (e) {}
+    return this.createInitialState();
+  }
+
+  saveState() {
+    try {
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem(this.storageKey, JSON.stringify(this.state));
+      }
+    } catch (e) {}
+  }
+
+  resetAll() {
+    this.state = this.createInitialState();
+    this.saveState();
+    this.emit('STATE_RESET', this.getSummary());
+    return this.getSummary();
+  }
+
+  subscribe(fn) {
+    this.listeners.push(fn);
+    return () => {
+      this.listeners = this.listeners.filter(l => l !== fn);
+    };
+  }
+
+  emit(eventType, payload) {
+    for (const fn of this.listeners) {
+      try { fn(eventType, payload); } catch (e) {}
+    }
+  }
+
+  ensureTodayQuests(now = new Date()) {
+    const todayIL = getJerusalemDateKey(now);
+    if (this.state.daily.dateKey !== todayIL) {
+      this.state.daily = {
+        dateKey: todayIL,
+        quests: DailyQuestsEngine.generateQuestsForDate(todayIL),
+        chestClaimed: false,
+        counters: {
+          dailyReads: 0,
+          dailySims: 0,
+          dailyMaxCombo: 0,
+          dailyDuelsWon: 0,
+          dailyFsrs: 0,
+          dailyFinale: 0
+        }
+      };
+      this.saveState();
+    }
+  }
+
+  getActiveOverclockMultiplier(nowMs = Date.now()) {
+    return nowMs < (this.state.overclockUntilMs || 0) ? 2 : 1;
+  }
+
+  _touchStreak(now = new Date()) {
+    const res = StreakEngine.evaluateDailyActivity(this.state.streak, now);
+    if (res.streakSavedByFreeze) {
+      this.state.stats.freezesUsed += 1;
+      this.emit('STREAK_SAVED_BY_FREEZE', res);
+    }
+    return res;
+  }
+
+  _updateDailyProgress(metric, increment = 1, isMax = false) {
+    this.ensureTodayQuests();
+    const counters = this.state.daily.counters;
+    counters[metric] = isMax ? Math.max(counters[metric] || 0, increment) : (counters[metric] || 0) + increment;
+    for (const q of this.state.daily.quests) {
+      if (q.metric === metric) {
+        q.progress = Math.min(q.target, counters[metric]);
+        if (q.progress >= q.target && !q.claimed) {
+          q.claimed = true;
+          this.state.xp += q.xpReward;
+          this.state.kernelBits += q.bitsReward;
+          this.state.stats.dailyQuestsCompleted += 1;
+          this.emit('DAILY_QUEST_COMPLETED', q);
+        }
+      }
+    }
+  }
+
+  _evaluateAchievements() {
+    const newlyUnlocked = [];
+    for (const ach of ACHIEVEMENTS_CATALOG) {
+      if (!this.state.unlockedAchievements.includes(ach.id) && ach.check(this.state)) {
+        this.state.unlockedAchievements.push(ach.id);
+        this.state.kernelBits += ach.bitsReward;
+        newlyUnlocked.push(ach);
+        this.emit('ACHIEVEMENT_UNLOCKED', ach);
+      }
+    }
+    return newlyUnlocked;
+  }
+
+  recordActionAnswer(isCorrect) {
+    if (isCorrect) {
+      this.state.comboCount += 1;
+      this.state.stats.maxComboReached = Math.max(this.state.stats.maxComboReached, this.state.comboCount);
+      this._updateDailyProgress('dailyMaxCombo', this.state.comboCount, true);
+    } else {
+      this.state.comboCount = 0;
+    }
+    this._evaluateAchievements();
+    this.saveState();
+    return {
+      comboCount: this.state.comboCount,
+      multiplier: ScoringEngine.getComboMultiplier(this.state.comboCount)
+    };
+  }
+
+  completeSubchapterRead(subchapterId, mode = 'eyeLevel', now = new Date()) {
+    this.ensureTodayQuests(now);
+    const key = `read:${subchapterId}:${mode}`;
+    if (this.state.ledger[key]) {
+      this.state.stats.antiCheatBlocks += 1;
+      const unlocked = this._evaluateAchievements();
+      this.saveState();
+      return { idempotentBlocked: true, awardedXp: 0, awardedBits: 0, newlyUnlocked: unlocked };
+    }
+
+    const streakRes = this._touchStreak(now);
+    const isFirstModeForSub = !Object.keys(this.state.ledger).some(k => k.startsWith(`read:${subchapterId}:`));
+    const baseXp = isFirstModeForSub ? 40 : 15;
+    const baseBits = isFirstModeForSub ? 8 : 3;
+    const mult = ScoringEngine.getComboMultiplier(this.state.comboCount) * this.getActiveOverclockMultiplier();
+    const awardedXp = Math.round(baseXp * mult);
+
+    this.state.ledger[key] = { ts: now.getTime(), awardedXp, awardedBits: baseBits };
+    this.state.xp += awardedXp;
+    this.state.kernelBits += baseBits;
+    this.state.stats.subchaptersRead += 1;
+    this._updateDailyProgress('dailyReads', 1);
+    const newlyUnlocked = this._evaluateAchievements();
+    this.saveState();
+    return { idempotentBlocked: false, awardedXp, awardedBits: baseBits, multiplier: mult, streakRes, newlyUnlocked };
+  }
+
+  completeSimulation(simId, now = new Date()) {
+    this.ensureTodayQuests(now);
+    const key = `sim:${simId}`;
+    if (this.state.ledger[key]) {
+      this.state.stats.antiCheatBlocks += 1;
+      const unlocked = this._evaluateAchievements();
+      this.saveState();
+      return { idempotentBlocked: true, awardedXp: 0, awardedBits: 0, newlyUnlocked: unlocked };
+    }
+
+    const streakRes = this._touchStreak(now);
+    const mult = ScoringEngine.getComboMultiplier(this.state.comboCount) * this.getActiveOverclockMultiplier();
+    const awardedXp = Math.round(50 * mult);
+    const awardedBits = 12;
+
+    this.state.ledger[key] = { ts: now.getTime(), awardedXp, awardedBits };
+    this.state.xp += awardedXp;
+    this.state.kernelBits += awardedBits;
+    this.state.stats.simulationsCompleted += 1;
+    this._updateDailyProgress('dailySims', 1);
+    const newlyUnlocked = this._evaluateAchievements();
+    this.saveState();
+    return { idempotentBlocked: false, awardedXp, awardedBits, multiplier: mult, streakRes, newlyUnlocked };
+  }
+
+  completeFinaleGame(gameId, stars, now = new Date()) {
+    this.ensureTodayQuests(now);
+    const clampedStars = Math.max(1, Math.min(3, Math.round(stars)));
+    const prevStars = this.state.finaleStars[gameId] || 0;
+
+    if (clampedStars <= prevStars) {
+      this.state.stats.antiCheatBlocks += 1;
+      const unlocked = this._evaluateAchievements();
+      this.saveState();
+      return { idempotentBlocked: true, awardedXp: 0, awardedBits: 0, prevStars, stars: clampedStars, newlyUnlocked: unlocked };
+    }
+
+    const streakRes = this._touchStreak(now);
+    const prevReward = ScoringEngine.getFinaleRewardsForStars(prevStars);
+    const newReward = ScoringEngine.getFinaleRewardsForStars(clampedStars);
+    const deltaXpBase = newReward.xp - prevReward.xp;
+    const deltaBits = newReward.bits - prevReward.bits;
+    const mult = ScoringEngine.getComboMultiplier(this.state.comboCount) * this.getActiveOverclockMultiplier();
+    const awardedXp = Math.round(deltaXpBase * mult);
+
+    this.state.finaleStars[gameId] = clampedStars;
+    this.state.ledger[`finale:${gameId}:${clampedStars}`] = { ts: now.getTime(), awardedXp, deltaBits };
+    this.state.xp += awardedXp;
+    this.state.kernelBits += deltaBits;
+    if (prevStars === 0) this.state.stats.finaleCleared += 1;
+    if (clampedStars === 3 && prevStars < 3) this.state.stats.finaleThreeStars += 1;
+
+    this._updateDailyProgress('dailyFinale', 1);
+    const newlyUnlocked = this._evaluateAchievements();
+    this.saveState();
+    return { idempotentBlocked: false, awardedXp, awardedBits: deltaBits, stars: clampedStars, prevStars, multiplier: mult, streakRes, newlyUnlocked };
+  }
+
+  completeDuel(duelId, outcome = 'win', avgResponseMs = 3500, now = new Date()) {
+    this.ensureTodayQuests(now);
+    const key = `duel:${duelId}`;
+    if (this.state.ledger[key]) {
+      this.state.stats.antiCheatBlocks += 1;
+      const unlocked = this._evaluateAchievements();
+      this.saveState();
+      return { idempotentBlocked: true, awardedXp: 0, awardedBits: 0, newlyUnlocked: unlocked };
+    }
+
+    const streakRes = this._touchStreak(now);
+    let baseXp = 15;
+    let baseBits = 3;
+    if (outcome === 'win') {
+      baseXp = 80 + (avgResponseMs < 4000 ? 20 : 0);
+      baseBits = 25;
+      this.state.stats.duelsWon += 1;
+      this._updateDailyProgress('dailyDuelsWon', 1);
+    } else if (outcome === 'draw') {
+      baseXp = 35;
+      baseBits = 10;
+    }
+
+    const mult = ScoringEngine.getComboMultiplier(this.state.comboCount) * this.getActiveOverclockMultiplier();
+    const awardedXp = Math.round(baseXp * mult);
+    this.state.ledger[key] = { ts: now.getTime(), outcome, awardedXp, baseBits };
+    this.state.xp += awardedXp;
+    this.state.kernelBits += baseBits;
+    const newlyUnlocked = this._evaluateAchievements();
+    this.saveState();
+    return { idempotentBlocked: false, outcome, awardedXp, awardedBits: baseBits, multiplier: mult, streakRes, newlyUnlocked };
+  }
+
+  recordFsrsReview(now = new Date()) {
+    this.ensureTodayQuests(now);
+    this._touchStreak(now);
+    this.state.stats.fsrsReviews += 1;
+    this.state.xp += 10 * this.getActiveOverclockMultiplier();
+    this.state.kernelBits += 2;
+    this._updateDailyProgress('dailyFsrs', 1);
+    const newlyUnlocked = this._evaluateAchievements();
+    this.saveState();
+    return { awardedXp: 10 * this.getActiveOverclockMultiplier(), awardedBits: 2, newlyUnlocked };
+  }
+
+  claimDailyTreasureChest(now = new Date()) {
+    this.ensureTodayQuests(now);
+    const allDone = this.state.daily.quests.every(q => q.claimed);
+    if (!allDone) return { ok: false, reason: 'יש להשלים את כל 3 המשימות היומיות לפני פתיחת התיבה.' };
+    if (this.state.daily.chestClaimed) return { ok: false, reason: 'תיבת האוצר היומית כבר נפתחה היום!' };
+
+    const bonusBits = 50 + (this.state.streak.currentStreak * 5);
+    const bonusXp = 100;
+    this.state.daily.chestClaimed = true;
+    this.state.kernelBits += bonusBits;
+    this.state.xp += bonusXp;
+    this.state.stats.chestsOpened += 1;
+    const newlyUnlocked = this._evaluateAchievements();
+    this.saveState();
+    return { ok: true, bonusBits, bonusXp, newlyUnlocked };
+  }
+
+  buyShopItem(itemId) {
+    const item = SHOP_CATALOG.find(i => i.id === itemId);
+    if (!item) return { ok: false, reason: 'פריט לא נמצא בחנות.' };
+    if (this.state.kernelBits < item.cost) return { ok: false, reason: `חסרים Kernel Bits (נדרש ${item.cost}, ברשותך ${this.state.kernelBits}).` };
+
+    if (itemId === 'streak_freeze') {
+      if (this.state.streak.freezesOwned >= item.maxOwned) {
+        return { ok: false, reason: `ניתן להחזיק עד ${item.maxOwned} מגני הקפאת רצף בו-זמנית.` };
+      }
+      this.state.kernelBits -= item.cost;
+      this.state.streak.freezesOwned += 1;
+    } else {
+      const owned = this.state.inventory[itemId] || 0;
+      if (owned >= item.maxOwned) {
+        return { ok: false, reason: `הגעת למקסימום הכמות לפריט זה (${item.maxOwned}).` };
+      }
+      this.state.kernelBits -= item.cost;
+      this.state.inventory[itemId] = owned + 1;
+      if (itemId === 'xp_overclock') {
+        this.state.overclockUntilMs = Date.now() + 15 * 60 * 1000;
+      }
+    }
+
+    this.state.stats.shopPurchases += 1;
+    const newlyUnlocked = this._evaluateAchievements();
+    this.saveState();
+    return { ok: true, item, remainingBits: this.state.kernelBits, newlyUnlocked };
+  }
+
+  simulateMissedDayForTest() {
+    // Shifts lastActiveDateIL back by 2 days so the next activity tests Streak Freeze auto-rescue!
+    const now = new Date();
+    const twoDaysAgo = new Date(now.getTime() - 2 * 86400000);
+    this.state.streak.lastActiveDateIL = getJerusalemDateKey(twoDaysAgo);
+    this.saveState();
+    return this.state.streak.lastActiveDateIL;
+  }
+
+  getSummary() {
+    this.ensureTodayQuests();
+    return {
+      xp: this.state.xp,
+      kernelBits: this.state.kernelBits,
+      comboCount: this.state.comboCount,
+      comboMultiplier: ScoringEngine.getComboMultiplier(this.state.comboCount),
+      overclockActive: this.getActiveOverclockMultiplier() > 1,
+      progression: ScoringEngine.computeLevelAndRank(this.state.xp),
+      streak: this.state.streak,
+      daily: this.state.daily,
+      inventory: this.state.inventory,
+      unlockedAchievementsCount: this.state.unlockedAchievements.length,
+      totalAchievementsCount: ACHIEVEMENTS_CATALOG.length,
+      stats: this.state.stats
+    };
+  }
+}
+
+
+    // Demo UI Controller
+    const economy = new OpenUQuestEconomy('openu_quest_economy_v2_demo');
+    let sfxMuted = false;
+    let audioCtx = null;
+    let achFilter = 'all';
+    let duelSeq = 1;
+    let simSeq = 1;
+
+    function playTone(freq = 560, dur = 0.12, type = 'sine') {
+      if (sfxMuted) return;
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (!audioCtx) return;
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = type;
+        o.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        g.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        o.connect(g);
+        g.connect(audioCtx.destination);
+        o.start();
+        o.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    function showToast(title, subtitle, tone = 'emerald') {
+      const box = document.getElementById('toast-container');
+      if (!box) return;
+      const el = document.createElement('div');
+      const colors = tone === 'rose'
+        ? 'bg-rose-950 border-rose-500 text-rose-100'
+        : tone === 'amber'
+        ? 'bg-amber-950 border-amber-400 text-amber-100'
+        : 'bg-slate-900 border-emerald-400 text-white';
+      el.className = `pointer-events-auto p-3 rounded-xl border-2 shadow-xl toast-anim flex items-center justify-between gap-2 text-xs ${colors}`;
+      el.innerHTML = `<div><div class="font-black">${title}</div><div class="opacity-90">${subtitle}</div></div>`;
+      box.appendChild(el);
+      setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 3600);
+    }
+
+    function logAudit(msg, color = '#34d399') {
+      const box = document.getElementById('audit-log-box');
+      if (!box) return;
+      const div = document.createElement('div');
+      div.style.color = color;
+      div.textContent = `[${new Date().toLocaleTimeString('en-GB')}] ${msg}`;
+      box.prepend(div);
+    }
+
+    economy.subscribe((evt, payload) => {
+      if (evt === 'ACHIEVEMENT_UNLOCKED') {
+        playTone(780, 0.2);
+        showToast(`🏆 תג הישג חדש נפתח: ${payload.icon} ${payload.title}`, `${payload.desc} (+${payload.bitsReward} Kernel Bits)`, 'amber');
+        logAudit(`ACHIEVEMENT UNLOCKED: ${payload.id} (${payload.title}) +${payload.bitsReward} Bits`, '#fbbf24');
+      } else if (evt === 'DAILY_QUEST_COMPLETED') {
+        playTone(700, 0.15);
+        showToast(`✅ משימה יומית הושלמה: ${payload.title}`, `+${payload.xpReward} XP | +${payload.bitsReward} Kernel Bits`);
+        logAudit(`DAILY QUEST COMPLETED: ${payload.id} +${payload.xpReward} XP +${payload.bitsReward} Bits`, '#38bdf8');
+      } else if (evt === 'STREAK_SAVED_BY_FREEZE') {
+        playTone(620, 0.25);
+        document.getElementById('freeze-rescue-text').textContent =
+          `פספסת יום אחד (${payload.todayIL}), אך מגן הקפאת הרצף הופעל אוטומטית והציל רצף של ${economy.state.streak.currentStreak} ימים! נותרו ${payload.freezesRemaining} מגנים.`;
+        document.getElementById('freeze-rescue-modal').classList.remove('hidden');
+        logAudit(`STREAK RESCUED BY FREEZE on ${payload.todayIL}! Remaining freezes: ${payload.freezesRemaining}`, '#38bdf8');
+      }
+    });
+
+    function renderAll() {
+      const sum = economy.getSummary();
+      document.getElementById('hud-xp').textContent = `${sum.xp} XP${sum.overclockActive ? ' (x2 🚀)' : ''}`;
+      document.getElementById('hud-level').textContent = `Lv.${sum.progression.level}`;
+      document.getElementById('hud-bits').textContent = `${sum.kernelBits} Bits`;
+      document.getElementById('hud-streak').textContent = `${sum.streak.currentStreak} ימים • 🧊 ${sum.streak.freezesOwned}/2`;
+      document.getElementById('hud-combo').textContent = `x${sum.comboMultiplier.toFixed(1)} (${sum.comboCount} רצוף)`;
+      document.getElementById('hud-rank').textContent = `${sum.progression.rankBadge} ${sum.progression.rankTitle}`;
+      document.getElementById('hud-level-bar').style.width = `${sum.progression.progressPct}%`;
+      document.getElementById('hud-ach-count').textContent = `${sum.unlockedAchievementsCount}/${sum.totalAchievementsCount} 🏆`;
+      document.getElementById('hud-anticheat-blocks').textContent = `Anti-Cheat Blocks: ${sum.stats.antiCheatBlocks}`;
+      document.getElementById('shop-balance-badge').textContent = `${sum.kernelBits} Bits`;
+      document.getElementById('daily-date-label').textContent = `תאריך נוכחי (Asia/Jerusalem): ${sum.daily.dateKey}`;
+
+      renderDailyQuests(sum);
+      renderShop(sum);
+      renderAchievements();
+    }
+
+    function renderDailyQuests(sum) {
+      const list = document.getElementById('daily-quests-list');
+      list.innerHTML = '';
+      sum.daily.quests.forEach(q => {
+        const pct = Math.min(100, Math.round((q.progress / q.target) * 100));
+        const div = document.createElement('div');
+        div.className = `p-3 rounded-xl border text-xs space-y-1.5 ${q.claimed ? 'bg-emerald-50 border-emerald-300' : 'bg-slate-50 border-slate-200'}`;
+        div.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-black text-slate-900">${q.icon} ${q.title}</span>
+            <span class="font-mono font-bold ${q.claimed ? 'text-emerald-700' : 'text-blue-700'}">${q.claimed ? '✅ הושלם' : `${q.progress}/${q.target}`}</span>
+          </div>
+          <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+            <div class="h-full ${q.claimed ? 'bg-emerald-500' : 'bg-blue-600'} transition-all" style="width:${pct}%"></div>
+          </div>
+          <div class="text-[11px] text-slate-600">פרס: +${q.xpReward} XP • +${q.bitsReward} Kernel Bits</div>
+        `;
+        list.appendChild(div);
+      });
+      const chestBtn = document.getElementById('btn-claim-chest');
+      const allDone = sum.daily.quests.every(q => q.claimed);
+      if (sum.daily.chestClaimed) {
+        chestBtn.textContent = '✅ התיבה נפתחה היום';
+        chestBtn.className = 'px-4 py-2 rounded-xl bg-slate-200 text-slate-600 font-black text-xs cursor-not-allowed';
+      } else if (allDone) {
+        chestBtn.textContent = '🧰 פתח תיבת אוצר יומית (מוכן!)';
+        chestBtn.className = 'px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-black text-xs shadow animate-pulse';
+      } else {
+        chestBtn.textContent = '🔒 השלם 3 משימות לפתיחת התיבה';
+        chestBtn.className = 'px-4 py-2 rounded-xl bg-slate-100 text-slate-500 font-bold text-xs';
+      }
+    }
+
+    function renderShop(sum) {
+      const grid = document.getElementById('shop-items-grid');
+      grid.innerHTML = '';
+      SHOP_CATALOG.forEach(item => {
+        const owned = item.id === 'streak_freeze' ? sum.streak.freezesOwned : (sum.inventory[item.id] || 0);
+        const maxed = owned >= item.maxOwned;
+        const canAfford = sum.kernelBits >= item.cost;
+        const card = document.createElement('div');
+        card.className = 'p-3.5 rounded-xl border border-slate-200 bg-slate-50 flex flex-col justify-between gap-2 text-xs';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="font-black text-sm text-slate-900">${item.icon} ${item.name}</span>
+              <span class="px-2 py-0.5 rounded bg-white border border-slate-200 font-mono font-bold">${owned}/${item.maxOwned}</span>
+            </div>
+            <p class="text-slate-600 mt-1 leading-relaxed">${item.description}</p>
+          </div>
+          <button type="button" data-buy="${item.id}" class="w-full py-2 rounded-lg font-black transition ${maxed ? 'bg-slate-200 text-slate-500' : canAfford ? 'bg-amber-500 hover:bg-amber-600 text-white' : 'bg-rose-100 text-rose-800'}">
+            ${maxed ? 'מלאי מקסימלי' : `רכוש ב-${item.cost} Kernel Bits 🪙`}
+          </button>
+        `;
+        card.querySelector('[data-buy]').addEventListener('click', () => {
+          const res = economy.buyShopItem(item.id);
+          if (res.ok) {
+            playTone(720, 0.14);
+            showToast(`🛒 נרכש: ${item.name}`, `יתרה: ${res.remainingBits} Kernel Bits`);
+            logAudit(`SHOP PURCHASE: ${item.id} (-${item.cost} Bits)`);
+          } else {
+            playTone(240, 0.14, 'sawtooth');
+            showToast('⚠️ לא ניתן לרכוש', res.reason, 'rose');
+          }
+          renderAll();
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    function renderAchievements() {
+      const grid = document.getElementById('achievements-grid');
+      grid.innerHTML = '';
+      const unlockedSet = new Set(economy.state.unlockedAchievements);
+      const tierColors = {
+        Bronze: 'bg-orange-100 text-orange-900 border-orange-300',
+        Silver: 'bg-slate-200 text-slate-900 border-slate-400',
+        Gold: 'bg-amber-100 text-amber-900 border-amber-400',
+        Platinum: 'bg-indigo-100 text-indigo-900 border-indigo-400'
+      };
+      ACHIEVEMENTS_CATALOG.forEach(ach => {
+        const isUnlocked = unlockedSet.has(ach.id);
+        if (achFilter === 'unlocked' && !isUnlocked) return;
+        if (achFilter === 'locked' && isUnlocked) return;
+        const card = document.createElement('div');
+        card.className = `p-3 rounded-xl border text-xs flex items-start gap-2.5 ${isUnlocked ? 'bg-white border-emerald-400 shadow-sm' : 'bg-slate-100/70 border-slate-200 opacity-70'}`;
+        card.innerHTML = `
+          <div class="text-2xl shrink-0">${isUnlocked ? ach.icon : '🔒'}</div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-black text-slate-900 truncate">${ach.title}</span>
+              <span class="px-1.5 py-0.5 rounded text-[10px] font-black border ${tierColors[ach.tier]}">${ach.tier}</span>
+            </div>
+            <div class="text-[11px] text-slate-600 mt-0.5">${ach.desc}</div>
+            <div class="text-[10px] font-bold text-amber-700 mt-1">${ach.category} • +${ach.bitsReward} Bits</div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function switchTab(tabName) {
+      ['sim', 'quests', 'shop', 'ach'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        btn.className = t === tabName
+          ? 'py-2 rounded-lg font-black bg-white text-blue-700 shadow-sm'
+          : 'py-2 rounded-lg font-bold text-slate-600 hover:text-slate-900';
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      ['sim', 'quests', 'shop', 'ach'].forEach(t => {
+        document.getElementById(`tab-btn-${t}`).addEventListener('click', () => switchTab(t));
+      });
+
+      document.getElementById('btn-act-read').addEventListener('click', () => {
+        const sub = document.getElementById('sim-sub-id').value;
+        const mode = document.getElementById('sim-sub-mode').value;
+        const res = economy.completeSubchapterRead(sub, mode);
+        if (res.idempotentBlocked) {
+          playTone(230, 0.14, 'sawtooth');
+          showToast('🛡️ נחסם ע"י Anti-Cheat!', `כבר קיבלת XP עבור ${sub} (${mode}) — 0 XP כפול!`, 'rose');
+          logAudit(`ANTI-CHEAT BLOCK: duplicate read:${sub}:${mode}`, '#f87171');
+        } else {
+          playTone(620, 0.12);
+          logAudit(`READ ${sub}:${mode} -> +${res.awardedXp} XP (x${res.multiplier}), +${res.awardedBits} Bits`);
+        }
+        renderAll();
+      });
+
+      document.getElementById('btn-act-sim').addEventListener('click', () => {
+        const sub = document.getElementById('sim-sub-id').value;
+        const res = economy.completeSimulation(`sim_${sub}`);
+        if (res.idempotentBlocked) {
+          playTone(230, 0.14, 'sawtooth');
+          showToast('🛡️ נחסם ע"י Anti-Cheat!', `סימולציה sim_${sub} כבר הושלמה — 0 XP כפול!`, 'rose');
+          logAudit(`ANTI-CHEAT BLOCK: duplicate sim_${sub}`, '#f87171');
+        } else {
+          playTone(660, 0.12);
+          logAudit(`SIMULATION sim_${sub} -> +${res.awardedXp} XP, +${res.awardedBits} Bits`);
+        }
+        renderAll();
+      });
+
+      document.getElementById('btn-act-combo-ok').addEventListener('click', () => {
+        const res = economy.recordActionAnswer(true);
+        playTone(540 + res.comboCount * 30, 0.09);
+        logAudit(`COMBO UP: count=${res.comboCount}, multiplier=x${res.multiplier}`);
+        renderAll();
+      });
+
+      document.getElementById('btn-act-combo-fail').addEventListener('click', () => {
+        economy.recordActionAnswer(false);
+        playTone(250, 0.12, 'sawtooth');
+        logAudit('COMBO RESET: wrong answer -> x1.0', '#fb923c');
+        renderAll();
+      });
+
+      document.getElementById('btn-act-fsrs').addEventListener('click', () => {
+        const res = economy.recordFsrsReview();
+        playTone(600, 0.09);
+        logAudit(`FSRS REVIEW #${economy.state.stats.fsrsReviews} -> +${res.awardedXp} XP, +${res.awardedBits} Bits`);
+        renderAll();
+      });
+
+      document.querySelectorAll('[data-fstars]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const stars = parseInt(btn.getAttribute('data-fstars'), 10);
+          const gameId = document.getElementById('sim-finale-id').value;
+          const res = economy.completeFinaleGame(gameId, stars);
+          if (res.idempotentBlocked) {
+            playTone(230, 0.14, 'sawtooth');
+            showToast('🛡️ שדרוג בלבד (Idempotent)', `${gameId} כבר הושלם עם ${res.prevStars}★ — אין כפל ניקוד!`, 'rose');
+            logAudit(`ANTI-CHEAT BLOCK: ${gameId} at ${stars}★ (prev ${res.prevStars}★)`, '#f87171');
+          } else {
+            playTone(740, 0.16);
+            logAudit(`FINALE ${gameId} (${stars}★, prev ${res.prevStars}★) -> +${res.awardedXp} XP, +${res.awardedBits} Bits`);
+          }
+          renderAll();
+        });
+      });
+
+      document.getElementById('btn-act-duel-win').addEventListener('click', () => {
+        const res = economy.completeDuel(`duel_${duelSeq++}`, 'win', 2800);
+        playTone(720, 0.14);
+        logAudit(`PVP DUEL WIN -> +${res.awardedXp} XP, +${res.awardedBits} Bits`);
+        renderAll();
+      });
+
+      document.getElementById('btn-act-test-freeze').addEventListener('click', () => {
+        economy.simulateMissedDayForTest();
+        const res = economy.completeSimulation(`rescue_sim_${simSeq++}`);
+        if (!res.streakRes || !res.streakRes.streakSavedByFreeze) {
+          showToast('🔥 הרצף אותחל (אין מגן פנוי)', 'רכוש מגן Streak Freeze בחנות כדי להגן על הרצף!', 'rose');
+        }
+        renderAll();
+      });
+
+      document.getElementById('btn-claim-chest').addEventListener('click', () => {
+        const res = economy.claimDailyTreasureChest();
+        if (res.ok) {
+          playTone(820, 0.22);
+          showToast('🧰 תיבת האוצר נפתחה!', `+${res.bonusXp} XP | +${res.bonusBits} Kernel Bits`);
+          logAudit(`DAILY CHEST CLAIMED: +${res.bonusXp} XP, +${res.bonusBits} Bits`, '#fbbf24');
+        } else {
+          playTone(240, 0.14, 'sawtooth');
+          showToast('🔒 התיבה נעולה', res.reason, 'rose');
+        }
+        renderAll();
+      });
+
+      document.querySelectorAll('[data-achfilter]').forEach(b => {
+        b.addEventListener('click', () => {
+          achFilter = b.getAttribute('data-achfilter');
+          document.querySelectorAll('[data-achfilter]').forEach(x => {
+            x.className = x === b ? 'px-2.5 py-1 rounded-lg bg-blue-600 text-white font-bold' : 'px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-bold';
+          });
+          renderAchievements();
+        });
+      });
+
+      document.getElementById('btn-close-freeze-modal').addEventListener('click', () => {
+        document.getElementById('freeze-rescue-modal').classList.add('hidden');
+      });
+
+      document.getElementById('btn-mute-sfx').addEventListener('click', () => {
+        sfxMuted = !sfxMuted;
+        document.getElementById('btn-mute-sfx').textContent = sfxMuted ? '🔇' : '🔊';
+      });
+
+      document.getElementById('btn-reset-economy').addEventListener('click', () => {
+        economy.resetAll();
+        logAudit('SYSTEM RESET: fresh student economy initialized.', '#94a3b8');
+        renderAll();
+      });
+
+      logAudit('OpenU Quest Economy v2 initialized (Timezone: Asia/Jerusalem).');
+      renderAll();
+    });
+  </script>
+</body>
+</html>

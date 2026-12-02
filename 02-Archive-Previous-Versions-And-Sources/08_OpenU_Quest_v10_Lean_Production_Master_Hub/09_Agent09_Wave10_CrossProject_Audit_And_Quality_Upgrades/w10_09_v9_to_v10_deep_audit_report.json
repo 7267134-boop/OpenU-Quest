@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "10.0.0",
+  "verifier": "w10_09_wave10_ci_verifier.py",
+  "auditedAt": "2026-11-19T22:25:10.190334+00:00",
+  "targetDir": "artifacts/file_generation/ttl=63d/intermediate/v9_audit",
+  "summary": {
+    "totalFiles": 30,
+    "totalUncompressedBytes": 22938796,
+    "totalUncompressedMB": 21.88,
+    "largestFile": "data/questions36.json",
+    "largestFileBytes": 4176500,
+    "indexHtmlBytes": 784,
+    "swPrecacheBytes": 1722918,
+    "swPrecacheKB": 1682.5,
+    "coursesFound": [
+      "20109",
+      "20474",
+      "20551",
+      "20594",
+      "20905",
+      "20906",
+      "20940"
+    ],
+    "missingCourses": [
+      "20440",
+      "20582"
+    ],
+    "namespacesCount": 26,
+    "criticalFindings": 1,
+    "highFindings": 1,
+    "gateStatus": "FAIL"
+  },
+  "swPrecacheFiles": [
+    {
+      "file": "index.html",
+      "bytes": 784
+    },
+    {
+      "file": "manifest.json",
+      "bytes": 246
+    },
+    {
+      "file": "modules/w8_core_bundle.js",
+      "bytes": 1721888
+    }
+  ],
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "gate": "SHELL_ENTRY",
+      "message": "index.html is only 784 bytes — detected as a static placeholder stub rather than a mounted app shell."
+    },
+    {
+      "severity": "HIGH",
+      "gate": "LEAN_INITIAL_BUDGET",
+      "message": "Initial SW/Shell precache is 1682.5 KB, exceeding the 500 KB Wave 10 Lean budget."
+    },
+    {
+      "severity": "MEDIUM",
+      "gate": "CANONICAL_9_COURSES",
+      "message": "Missing canonical courses from catalog/assets: 20440, 20582"
+    }
+  ],
+  "jsSyntaxErrors": [],
+  "securityIssues": [],
+  "gemini25Hits": [],
+  "localModelHits": [],
+  "contentTermHits": {},
+  "namespaces": [
+    "AcademicAccuracyAuditor",
+    "AnimatedVideoClipsStudio",
+    "AudioVoiceAndMusic",
+    "CastBubblesAndUnitButtons",
+    "CoreShellAndMap",
+    "Databases",
+    "DialogueFeedPlayer",
+    "DialogueFlowAndPronunciation",
+    "DialoguesCh1to5",
+    "DialoguesCh6to10",
+    "DynamicWorldBackdrop",
+    "FlagshipGamesCh1to5",
+    "FlagshipGamesCh6to10",
+    "InteractiveSimsMaster",
+    "MasterQuestionsBundle",
+    "MicroVideosFactoryV9",
+    "NanoBananaCastStudio",
+    "PathWorldsAndSimPolish",
+    "PedagogyAndQuestions",
+    "PolishedDialoguesBundle",
+    "RuntimeBugfixAndMCQPatch",
+    "SettingsAndModesHub",
+    "SettingsHub",
+    "SmartCurriculumAndExamCoach",
+    "SpeechFlowFormatter",
+    "StudioAudioAndVoices10x"
+  ]
+}

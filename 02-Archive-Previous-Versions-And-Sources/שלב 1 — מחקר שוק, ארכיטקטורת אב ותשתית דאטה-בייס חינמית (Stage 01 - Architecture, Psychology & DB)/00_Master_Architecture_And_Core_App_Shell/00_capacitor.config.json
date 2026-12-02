@@ -1,0 +1,20 @@
+{
+  "appId": "il.ac.openu.yair.quest",
+  "appName": "OpenU Quest",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_openu_quest",
+      "iconColor": "#0284C7",
+      "sound": "streak_chime.wav"
+    },
+    "StatusBar": {
+      "style": "LIGHT",
+      "backgroundColor": "#FFFFFF"
+    }
+  }
+}

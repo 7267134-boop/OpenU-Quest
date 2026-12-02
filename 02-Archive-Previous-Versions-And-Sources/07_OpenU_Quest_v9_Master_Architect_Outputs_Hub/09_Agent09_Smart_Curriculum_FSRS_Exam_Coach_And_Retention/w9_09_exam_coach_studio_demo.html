@@ -1,0 +1,2500 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-theme="day">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>OpenU Quest v9 — תוכנית לימודים חכמה ומאמן 36 הבחינות (20594)</title>
+  <style>
+    :root { --bg: #f0f9ff; --bar: rgba(255,255,255,0.95); --fg: #0f172a; --bd: #cbd5e1; }
+    html[data-theme="night"] { --bg: #0b1220; --bar: rgba(15,23,42,0.95); --fg: #f8fafc; --bd: #26354d; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; max-width: 100vw; overflow-x: hidden;
+      background: var(--bg); color: var(--fg);
+      font-family: 'Rubik', 'Assistant', 'Heebo', system-ui, -apple-system, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    .top {
+      position: sticky; top: 0; z-index: 30; background: var(--bar); backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--bd); padding: 10px 14px;
+    }
+    .top-in {
+      max-width: 760px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .pill {
+      border: 2px solid var(--bd); background: #ffffff; color: #0f172a; border-radius: 999px;
+      padding: 5px 11px; font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    }
+    main { max-width: 760px; margin: 0 auto; padding: 14px 12px 60px; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="top-in">
+      <div style="font-weight:900;font-size:15.5px;">🎓 OpenU Quest v9 — מאמן הבחינות ותוכנית הלימודים</div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <span class="pill" id="w9-xp-pill">⚡ XP: 420</span>
+        <button type="button" class="pill" id="w9-theme-btn">🌙 לילה</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div id="coach-mount-root"></div>
+  </main>
+
+  <script>
+/**
+ * OpenU Quest v9.0 — Smart Curriculum, Transparent Memory Retention & 36-Exam Mastery Coach
+ * Agent 09 | Namespace: window.OpenU.Wave9.SmartCurriculumAndExamCoach
+ * Contract: version "9.0.0", agentId "w9_09", init(), mount(), cleanup(), getHealthStatus()
+ * Zero external dependencies | Zero dynamic code execution | Zero visible meta-jargon
+ */
+(function (global) {
+  'use strict';
+
+  const OpenU = (global.OpenU = global.OpenU || {});
+  OpenU.Wave9 = OpenU.Wave9 || {};
+  OpenU.Wave8 = OpenU.Wave8 || {};
+
+  // Canonical EventBus
+  if (!OpenU.EventBus) {
+    const listeners = Object.create(null);
+    OpenU.EventBus = {
+      on(ev, fn) { if (!listeners[ev]) listeners[ev] = new Set(); listeners[ev].add(fn); return () => listeners[ev] && listeners[ev].delete(fn); },
+      off(ev, fn) { if (listeners[ev]) listeners[ev].delete(fn); },
+      emit(ev, payload) { if (!listeners[ev]) return; listeners[ev].forEach((fn) => { try { fn(payload); } catch (_) {} }); }
+    };
+  }
+
+  // ---------------------------------------------------------------------------
+  // 1. Safe Helpers, Zero-Meta Sanitizer & BiDi Isolation
+  // ---------------------------------------------------------------------------
+  const FORBIDDEN_UI = [
+    /בגובה העיניים/g, /#ffffff/gi, /-36px/gi, /היסט אגודל/g,
+    /\bFSRS\b/g, /Hot-Retry/gi, /\b60FPS\b/gi, /תכלס/g, /זורם זורם/g
+  ];
+
+  function cleanText(str) {
+    let s = String(str == null ? '' : str);
+    s = s.replace(/חוטי ליבה/g, 'תהליכונים').replace(/חוט ליבה/g, 'תהליכון');
+    for (let i = 0; i < FORBIDDEN_UI.length; i++) s = s.replace(FORBIDDEN_UI[i], '');
+    return s.replace(/\s{2,}/g, ' ').trim();
+  }
+
+  function escHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function ltr(text) {
+    return '<span dir="ltr" style="unicode-bidi: isolate; font-weight: 700;">' + escHtml(text) + '</span>';
+  }
+
+  // ---------------------------------------------------------------------------
+  // 2. Deterministic Zero-Leak Lifecycle Registry
+  // ---------------------------------------------------------------------------
+  function createRegistry() {
+    const rafs = new Set(), intervals = new Set(), timeouts = new Set(), cleanups = [];
+    let destroyed = false;
+    return {
+      isDestroyed() { return destroyed; },
+      raf(fn) { if (destroyed) return 0; const id = global.requestAnimationFrame((t) => { rafs.delete(id); if (!destroyed) fn(t); }); rafs.add(id); return id; },
+      setInterval(fn, ms) { if (destroyed) return 0; const id = global.setInterval(() => { if (!destroyed) fn(); }, ms); intervals.add(id); return id; },
+      setTimeout(fn, ms) { if (destroyed) return 0; const id = global.setTimeout(() => { timeouts.delete(id); if (!destroyed) fn(); }, ms); timeouts.add(id); return id; },
+      on(el, ev, fn, opts) { if (!el || destroyed) return; el.addEventListener(ev, fn, opts); cleanups.push(() => el.removeEventListener(ev, fn, opts)); },
+      addCleanup(fn) { if (typeof fn === 'function') cleanups.push(fn); },
+      destroy() {
+        destroyed = true;
+        rafs.forEach((id) => global.cancelAnimationFrame(id));
+        intervals.forEach((id) => global.clearInterval(id));
+        timeouts.forEach((id) => global.clearTimeout(id));
+        rafs.clear(); intervals.clear(); timeouts.clear();
+        while (cleanups.length) { try { cleanups.pop()(); } catch (_) {} }
+      }
+    };
+  }
+
+  // ---------------------------------------------------------------------------
+  // 3. Internal Transparent Memory Curve Scheduler (19-Weight Spaced Repetition)
+  //    (Algorithmic logic runs silently under the hood; zero technical jargon in UI)
+  // ---------------------------------------------------------------------------
+  const DEFAULT_WEIGHTS = [
+    0.40255, 1.18385, 3.173, 15.69105, 7.1949, 0.5345, 1.4604, 0.0046,
+    1.54575, 0.1192, 1.01925, 1.9395, 0.11, 0.29605, 2.2698, 0.2315,
+    2.9898, 0.51655, 0.6621
+  ];
+
+  function computeRetrievability(elapsedDays, stability) {
+    const s = Math.max(0.1, Number(stability) || 1);
+    const t = Math.max(0, Number(elapsedDays) || 0);
+    return Math.pow(1 + t / (9 * s), -1);
+  }
+
+  function scheduleMemoryCard(card, rating, weights) {
+    // rating: 1=Again (wrong), 2=Hard, 3=Good (correct), 4=Easy
+    const w = Array.isArray(weights) && weights.length >= 19 ? weights : DEFAULT_WEIGHTS;
+    const now = Date.now();
+    const prev = card || { difficulty: 5.0, stability: 0.8, reps: 0, lapses: 0, lastReviewMs: now };
+    const elapsedDays = Math.max(0, (now - (prev.lastReviewMs || now)) / 86400000);
+    const r = computeRetrievability(elapsedDays, prev.stability);
+
+    let d = prev.difficulty;
+    let s = prev.stability;
+    let reps = prev.reps || 0;
+    let lapses = prev.lapses || 0;
+
+    if (reps === 0) {
+      s = w[Math.min(3, Math.max(0, rating - 1))];
+      d = Math.min(10, Math.max(1, w[4] - Math.exp(w[5] * (rating - 1)) + 1));
+    } else if (rating === 1) {
+      lapses += 1;
+      d = Math.min(10, Math.max(1, d + w[6] * 2));
+      s = Math.max(0.25, w[11] * Math.pow(d, -w[12]) * (Math.pow(s + 1, w[13]) - 1) * Math.exp(w[14] * (1 - r)));
+    } else {
+      d = Math.min(10, Math.max(1, d - w[6] * (rating - 3)));
+      const mult = 1 + Math.exp(w[8]) * (11 - d) * Math.pow(s, -w[9]) * (Math.exp(w[10] * (1 - r)) - 1);
+      s = Math.min(180, Math.max(0.5, s * mult * (rating === 2 ? 0.82 : rating === 4 ? 1.25 : 1.0)));
+    }
+    reps += 1;
+    const intervalDays = rating === 1 ? 0.01 : Math.max(1, Math.round(s * 0.9));
+    return {
+      difficulty: Number(d.toFixed(2)),
+      stability: Number(s.toFixed(2)),
+      retrievability: Number(computeRetrievability(0, s).toFixed(3)),
+      reps,
+      lapses,
+      lastReviewMs: now,
+      dueMs: now + intervalDays * 86400000
+    };
+  }
+
+  // ---------------------------------------------------------------------------
+  // 4. Default State & Safe Persistence (Synced with w8_13 Databases when present)
+  // ---------------------------------------------------------------------------
+  const STORAGE_KEY = 'openu_quest_w9_09_coach_state_v1';
+
+  const DEFAULT_CHAPTER_TITLES = {
+    1: 'מבוא, חומרה וקריאות מערכת',
+    2: 'תהליכים, תהליכונים וסנכרון',
+    3: 'ניהול זיכרון, MMU ו-TLB',
+    4: 'מערכות קבצים ו-Inodes',
+    5: 'קלט/פלט, דיסקים ו-RAID',
+    6: 'קיפאון ואלגוריתם הבנקאי',
+    7: 'וירטואליזציה וענן',
+    8: 'מערכות מרובות מעבדים',
+    9: 'מנגנוני הגנה',
+    10: 'לינוקס, xv6 ו-Docker'
+  };
+
+  function createDefaultState() {
+    const chMastery = {};
+    for (let i = 1; i <= 10; i++) {
+      chMastery[i] = {
+        chapter: i,
+        correct: i <= 2 ? 8 : (i <= 5 ? 5 : 2),
+        attempts: i <= 2 ? 9 : (i <= 5 ? 8 : 6),
+        scorePct: i <= 2 ? 88 : (i <= 5 ? 64 : 38),
+        lastStudiedMs: Date.now() - i * 86400000
+      };
+    }
+    return {
+      activeCourse: '20594',
+      planId: 'semester_steady',
+      targetGrade: 90,
+      examDateIso: '2026-12-15',
+      sprintDay: 1,
+      weeklyXp: 420,
+      streakDays: 4,
+      dailyCompleted: { subchapter: false, videos: false, retention: false },
+      chapterMastery: chMastery,
+      memoryCards: {},
+      examHistory: [],
+      openMistakes: [],
+      unlockedAchievements: {}
+    };
+  }
+
+  function loadCoachState() {
+    try {
+      const raw = global.localStorage && global.localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        return Object.assign(createDefaultState(), parsed);
+      }
+    } catch (_) {}
+    return createDefaultState();
+  }
+
+  function saveCoachState(st) {
+    try {
+      if (global.localStorage) global.localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+    } catch (_) {}
+    OpenU.EventBus.emit('db:sync', { source: 'w9_09', weeklyXp: st.weeklyXp, planId: st.planId });
+  }
+
+  function computeReadinessScore(st, bundle) {
+    const weights = (bundle && bundle.chapterWeights20594) || [];
+    let wSum = 0, valSum = 0;
+    for (let ch = 1; ch <= 10; ch++) {
+      const m = st.chapterMastery[ch] || { scorePct: 40 };
+      const wObj = weights.find((x) => x.chapterNumber === ch);
+      const w = wObj ? wObj.examWeightRatio : 0.1;
+      wSum += w;
+      valSum += m.scorePct * w;
+    }
+    const chapterAvg = wSum ? valSum / wSum : 50;
+    const examAvg = st.examHistory.length
+      ? st.examHistory.slice(-5).reduce((a, b) => a + b.scorePct, 0) / Math.min(5, st.examHistory.length)
+      : chapterAvg;
+    const ch1Bonus = ((st.chapterMastery[1] && st.chapterMastery[1].scorePct) || 50) * 0.1;
+    const predicted = Math.round(Math.min(100, Math.max(0, chapterAvg * 0.65 + examAvg * 0.25 + ch1Bonus)));
+    return {
+      predictedScore: predicted,
+      chapterAvg: Math.round(chapterAvg),
+      examAvg: Math.round(examAvg),
+      gapToTarget: Math.max(0, (st.targetGrade || 90) - predicted)
+    };
+  }
+
+  function getLeagueForXp(xp) {
+    const tiers = [
+      { id: 'bronze', nameHe: 'ליגת ברונזה', min: 0, badge: '🥉', color: '#b45309' },
+      { id: 'silver', nameHe: 'ליגת כסף', min: 300, badge: '🥈', color: '#64748b' },
+      { id: 'gold', nameHe: 'ליגת זהב', min: 800, badge: '🥇', color: '#ca8a04' },
+      { id: 'diamond', nameHe: 'ליגת יהלום', min: 1600, badge: '💎', color: '#0284c7' },
+      { id: 'kernel_master', nameHe: 'קרנל מאסטר', min: 2800, badge: '⚙️', color: '#7c3aed' },
+      { id: 'linus_torvalds', nameHe: 'ליגת לינוס טורבאלדס', min: 4500, badge: '👑', color: '#059669' }
+    ];
+    let cur = tiers[0], next = tiers[1];
+    for (let i = 0; i < tiers.length; i++) {
+      if (xp >= tiers[i].min) { cur = tiers[i]; next = tiers[i + 1] || null; }
+    }
+    return { current: cur, next };
+  }
+  // ---------------------------------------------------------------------------
+  // 5. Scoped CSS (Clean Mobile-First Coach Hub, White Canvas Surfaces, Zero Overflow)
+  // ---------------------------------------------------------------------------
+  let stylesAdded = false;
+  function injectCoachStyles() {
+    if (stylesAdded || !global.document) return;
+    stylesAdded = true;
+    const st = global.document.createElement('style');
+    st.id = 'openu-w9-09-coach-styles';
+    st.textContent = `
+      .c9-root {
+        direction: rtl;
+        font-family: 'Rubik', 'Assistant', 'Heebo', system-ui, -apple-system, sans-serif;
+        width: 100%; max-width: 760px; margin: 0 auto; color: #0f172a; box-sizing: border-box;
+      }
+      .c9-root *, .c9-root *::before, .c9-root *::after { box-sizing: border-box; }
+      .c9-tabs {
+        display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px;
+      }
+      .c9-tab-btn {
+        flex: 0 0 auto; border: 2px solid #cbd5e1; background: #ffffff; color: #0f172a;
+        border-radius: 14px; padding: 8px 13px; font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer;
+        white-space: nowrap;
+      }
+      .c9-tab-btn.active { background: #0284c7; border-color: #0369a1; color: #ffffff; box-shadow: 0 3px 0 #0369a1; }
+      .c9-card {
+        background: #ffffff; border: 2px solid #cbd5e1; border-radius: 20px; padding: 15px;
+        margin-bottom: 12px; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      }
+      .c9-title { margin: 0 0 8px; font-size: 17.5px; font-weight: 900; color: #0f172a; }
+      .c9-sub { margin: 0 0 12px; font-size: 13.5px; color: #475569; line-height: 1.5; }
+      .c9-grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+      @media (min-width: 540px) { .c9-grid-2 { grid-template-columns: 1fr 1fr; } }
+      .c9-heatmap-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      @media (min-width: 560px) { .c9-heatmap-grid { grid-template-columns: repeat(5, 1fr); } }
+      .c9-heat-cell {
+        border-radius: 14px; padding: 10px 8px; text-align: center; cursor: pointer; border: 2px solid transparent;
+        transition: transform 0.12s ease;
+      }
+      .c9-heat-cell:active { transform: scale(0.97); }
+      .c9-heat-cell.green { background: #dcfce7; border-color: #22c55e; color: #14532d; }
+      .c9-heat-cell.amber { background: #fef3c7; border-color: #f59e0b; color: #78350f; }
+      .c9-heat-cell.red { background: #fee2e2; border-color: #ef4444; color: #7f1d1d; }
+      .c9-heat-num { font-size: 12px; font-weight: 900; opacity: 0.85; }
+      .c9-heat-pct { font-size: 20px; font-weight: 900; margin: 2px 0; }
+      .c9-heat-name { font-size: 11.5px; font-weight: 700; line-height: 1.3; }
+      .c9-plan-card {
+        border: 2px solid #cbd5e1; border-radius: 16px; padding: 12px; cursor: pointer; background: #f8fafc;
+        text-align: right; font-family: inherit; width: 100%;
+      }
+      .c9-plan-card.active { background: #e0f2fe; border-color: #0284c7; box-shadow: 0 4px 0 #0284c7; }
+      .c9-mission-row {
+        display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        padding: 10px 12px; border-radius: 14px; background: #f8fafc; border: 1.5px solid #e2e8f0; margin-bottom: 8px;
+      }
+      .c9-mission-row.done { background: #dcfce7; border-color: #22c55e; }
+      .c9-btn-3d {
+        appearance: none; border: none; border-radius: 14px; padding: 11px 16px;
+        font-family: inherit; font-size: 14.5px; font-weight: 900; color: #ffffff;
+        background: var(--b-bg, #0284c7); box-shadow: 0 4px 0 var(--b-lip, #0369a1); cursor: pointer;
+        transition: transform 0.1s ease, box-shadow 0.1s ease;
+      }
+      .c9-btn-3d:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--b-lip, #0369a1); }
+      .c9-btn-3d.green { --b-bg: #58cc02; --b-lip: #46a302; }
+      .c9-btn-3d.amber { --b-bg: #f59e0b; --b-lip: #b45309; }
+      .c9-btn-3d.red { --b-bg: #e11d48; --b-lip: #be123c; }
+      .c9-btn-3d.opt {
+        width: 100%; text-align: right; background: #ffffff; color: #0f172a;
+        border: 2px solid #cbd5e1; box-shadow: 0 4px 0 #cbd5e1; margin-bottom: 8px; font-size: 14px;
+      }
+      .c9-btn-3d.opt.selected { background: #e0f2fe; border-color: #0284c7; box-shadow: 0 4px 0 #0284c7; }
+      .c9-btn-3d.opt.correct { background: #dcfce7; color: #14532d; border-color: #22c55e; box-shadow: 0 4px 0 #16a34a; }
+      .c9-btn-3d.opt.wrong { background: #fee2e2; color: #7f1d1d; border-color: #ef4444; box-shadow: 0 4px 0 #dc2626; }
+      .c9-canvas-box {
+        background-color: #ffffff !important; color: #0f172a !important;
+        border: 2px solid #cbd5e1; border-radius: 16px; overflow: hidden; margin-bottom: 12px;
+      }
+      .c9-canvas { display: block; width: 100%; background-color: #ffffff !important; }
+      .c9-select {
+        width: 100%; padding: 9px 12px; border-radius: 12px; border: 2px solid #cbd5e1;
+        font-family: inherit; font-size: 14px; font-weight: 700; background: #ffffff; color: #0f172a;
+      }
+      .c9-pill {
+        display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px;
+        font-size: 12px; font-weight: 800; background: #f1f5f9; border: 1.5px solid #cbd5e1; color: #0f172a;
+      }
+      .c9-feedback { padding: 11px 13px; border-radius: 13px; font-size: 13.5px; font-weight: 700; margin: 10px 0; line-height: 1.5; }
+      .c9-feedback.ok { background: #dcfce7; border: 2px solid #22c55e; color: #14532d; }
+      .c9-feedback.err { background: #fee2e2; border: 2px solid #ef4444; color: #7f1d1d; }
+    `;
+    global.document.head.appendChild(st);
+  }
+
+  // ---------------------------------------------------------------------------
+  // 6. Smart Curriculum & 36-Exam Coach Controller
+  // ---------------------------------------------------------------------------
+  const activeRegistries = new Set();
+  let appCtx = { bundle: null, questionsBank: [], examSessions36: [] };
+  let coachState = loadCoachState();
+  let healthMetrics = { initialized: false, mountedInstances: 0, lastPlanUpdateMs: 0, examsCompleted: 0 };
+
+  function recordAnswerToMastery(question, isCorrect) {
+    const ch = Number(question.chapterId || question.chapter || 1);
+    const m = coachState.chapterMastery[ch] || { chapter: ch, correct: 0, attempts: 0, scorePct: 50, lastStudiedMs: Date.now() };
+    m.attempts += 1;
+    if (isCorrect) m.correct += 1;
+    m.scorePct = Math.round((m.correct / Math.max(1, m.attempts)) * 100);
+    m.lastStudiedMs = Date.now();
+    coachState.chapterMastery[ch] = m;
+
+    const qid = question.questionId || question.qId || ('q_' + ch);
+    const w = appCtx.bundle && appCtx.bundle.memorySchedulingRules ? appCtx.bundle.memorySchedulingRules.weights : DEFAULT_WEIGHTS;
+    coachState.memoryCards[qid] = scheduleMemoryCard(coachState.memoryCards[qid], isCorrect ? 3 : 1, w);
+
+    if (!isCorrect) {
+      if (!coachState.openMistakes.includes(qid)) coachState.openMistakes.push(qid);
+    } else {
+      coachState.openMistakes = coachState.openMistakes.filter((id) => id !== qid);
+      coachState.weeklyXp += 20;
+    }
+    saveCoachState(coachState);
+  }
+
+  function getQuestionsPool() {
+    if (Array.isArray(appCtx.questionsBank) && appCtx.questionsBank.length) return appCtx.questionsBank;
+    // Clean built-in fallback questions across Chapters 1-10 if mounted standalone without full 4MB bank
+    return [
+      { questionId: 'fb_1', chapterId: 1, moedTitle: '2026א', prompt: 'מהו תפקידה העיקרי של פקודת החומרה ' + ltr('TRAP') + ' במערכת ההפעלה?', options: ['מעבר מבוקר ממצב משתמש למצב גרעין לשם ביצוע קריאת מערכת', 'כיבוי המעבד בעת עומס יתר', 'מחיקת מטמון ה-TLB בכל מחזור שעון', 'הקצאת דיסק קשיח ישירות מתוכנית משתמש'], correctIndex: 0, generalExplanation: 'פקודת TRAP הופכת את סיבית המצב ב-PSW ומעבירה שליטה מבוקרת לקרנל.' },
+      { questionId: 'fb_2', chapterId: 2, moedTitle: '2025ב', prompt: 'מהו החיסרון המרכזי של תהליכונים ברמת המשתמש (' + ltr('ULT') + ') לעומת תהליכונים ברמת הגרעין (' + ltr('KLT') + ')?', options: ['קריאת מערכת חוסמת של תהליכון אחד עוצרת את כל התהליכונים באותו תהליך', 'לא ניתן להחליף בין תהליכונים ללא פסיקת שעון', 'תהליכוני ULT צורכים יותר זיכרון גרעין', 'תהליכוני ULT אינם חולקים את אותו Heap'], correctIndex: 0, generalExplanation: 'מכיוון שהקרנל אינו מכיר תהליכוני ULT, חסימה של אחד מהם חוסמת את התהליך כולו.' },
+      { questionId: 'fb_3', chapterId: 3, moedTitle: '2025א', prompt: 'אם זמן גישה ל-' + ltr('TLB') + ' הוא ' + ltr('10ns') + ', זמן גישה ל-' + ltr('RAM') + ' הוא ' + ltr('100ns') + ', ושיעור הפגיעה הוא ' + ltr('90%') + ', מהו ה-' + ltr('EAT') + '?', options: ['120ns', '110ns', '210ns', '100ns'], correctIndex: 0, generalExplanation: 'EAT = 0.9*(10+100) + 0.1*(10+200) = 99 + 21 = 120ns.' },
+      { questionId: 'fb_4', chapterId: 4, moedTitle: '2024ב', prompt: 'מה ההבדל המרכזי בין קישור קשיח (' + ltr('Hard Link') + ') לבין קישור סמלי (' + ltr('Symbolic Link') + ')?', options: ['קישור קשיח מצביע ישירות לאותו Inode ומעלה את מונה הקישורים, בעוד קישור סמלי שומר נתיב טקסטואלי', 'קישור סמלי אינו יכול להצביע על ספרייה', 'קישור קשיח נשבר מיד כשמוחקים את שם הקובץ המקורי', 'אין שום הבדל ב-Inode'], correctIndex: 0, generalExplanation: 'קישור קשיח חולק את אותו מספר Inode; הקובץ נמחק רק כשמונה הקישורים מתאפס.' },
+      { questionId: 'fb_5', chapterId: 6, moedTitle: '2024א', prompt: 'באלגוריתם הבנקאי, איזה תנאי חייב להתקיים כדי שתהליך ' + ltr('Pi') + ' יוכל להצטרף לסדרה הבטוחה?', options: [ltr('Need[i] <= Work'), ltr('Allocation[i] > Available'), ltr('Max[i] == 0'), ltr('Request[i] > Need[i]')], correctIndex: 0, generalExplanation: 'תהליך יכול לסיים ולשחרר את משאביו רק אם הדרישה הנותרת שלו אינה עולה על המשאבים הזמינים Work.' },
+      { questionId: 'fb_6', chapterId: 7, moedTitle: '2026א', prompt: 'מדוע פקודת ' + ltr('POPF') + ' בארכיטקטורת ' + ltr('x86') + ' מפרה את משפט ' + ltr('Popek & Goldberg') + '?', options: ['היא פקודה רגישה שאינה חסויה ולכן נכשלת בשקט בלי לייצר Trap', 'היא פקודה חסויה שאינה רגישה', 'היא עובדת רק במצב 64-bit', 'היא מונעת הפעלת Balloon Driver'], correctIndex: 0, generalExplanation: 'משפט Popek & Goldberg דורש שכל פקודה רגישה תהיה גם חסויה.' },
+      { questionId: 'fb_7', chapterId: 8, moedTitle: '2025ב', prompt: 'כיצד פותרים תופעת ' + ltr('False Sharing') + ' בין שני תהליכונים המעדכנים מונים סמוכים על ליבות שונות?', options: ['הוספת Padding להפרדת המונים לשורות מטמון נפרדות של 64B', 'ביטול פסיקות השעון בליבה 0', 'מעבר משימוש ב-KLT ל-ULT', 'הגדלת גודל הדף ל-4MB'], correctIndex: 0, generalExplanation: 'הפרדת המשתנים לשורות מטמון שונות מונעת ביטולי שורה הדדיים (MESI Invalidations).' },
+      { questionId: 'fb_8', chapterId: 10, moedTitle: '2026ב', prompt: 'במתזמן ' + ltr('CFS') + ' של לינוקס, איזה תהליכון נבחר תמיד לריצה הבאה מהעץ האדום-שחור?', options: ['התהליכון השמאלי ביותר — בעל ה-vruntime הקטן ביותר', 'התהליכון הימני ביותר — בעל ה-vruntime הגדול ביותר', 'התהליכון האחרון שנוצר ב-fork()', 'תהליכון אקראי מתוך השורש'], correctIndex: 0, generalExplanation: 'CFS מעניק הוגנות על ידי הרצת המשימה שצברה הכי מעט זמן ריצה וירטואלי (vruntime).' }
+    ];
+  }
+
+  function mount(containerEl, params) {
+    injectCoachStyles();
+    const reg = createRegistry();
+    activeRegistries.add(reg);
+    healthMetrics.mountedInstances += 1;
+
+    const opts = params || {};
+    if (opts.bundle) appCtx.bundle = opts.bundle;
+    if (opts.questionsBank) appCtx.questionsBank = opts.questionsBank;
+    if (opts.examSessions36) appCtx.examSessions36 = opts.examSessions36;
+
+    const uiState = {
+      tab: opts.initialTab || 'planner', // 'planner' | 'exams' | 'heatmap' | 'league'
+      examMode: 'practice', // 'practice' | 'timed_exam'
+      selectedExamId: 'SMART_MIX',
+      activeExam: null // { title, mode, questions, idx, answers, remainingSec, finished, isRepair }
+    };
+
+    const root = global.document.createElement('div');
+    root.className = 'c9-root';
+    containerEl.innerHTML = '';
+    containerEl.appendChild(root);
+
+    function renderTabsBar() {
+      const tabs = [
+        { id: 'planner', label: '📅 תוכנית לימודים' },
+        { id: 'exams', label: '📝 מאמן 36 בחינות' },
+        { id: 'heatmap', label: '🔥 מפת חום ורדאר' },
+        { id: 'league', label: '🏆 הישגים וליגה' }
+      ];
+      return '<nav class="c9-tabs" aria-label="ניווט מאמן הבחינות">' +
+        tabs.map((t) => '<button type="button" class="c9-tab-btn' + (uiState.tab === t.id ? ' active' : '') + '" data-c9-tab="' + t.id + '">' + t.label + '</button>').join('') +
+      '</nav>';
+    }
+
+    function wireTabsBar() {
+      root.querySelectorAll('[data-c9-tab]').forEach((b) => {
+        reg.on(b, 'click', () => {
+          uiState.tab = b.getAttribute('data-c9-tab');
+          render();
+        });
+      });
+    }
+
+    function drawReadinessGauge(canvas, readiness) {
+      const dpr = Math.min(2, global.devicePixelRatio || 1);
+      const w = Math.max(260, (canvas.parentElement && canvas.parentElement.clientWidth) || 340);
+      const h = 155;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      canvas.style.width = '100%';
+      canvas.style.height = h + 'px';
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, w, h);
+
+      const cx = w / 2, cy = 112, rad = Math.min(82, w * 0.28);
+      // Background arc
+      ctx.lineWidth = 16;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.beginPath(); ctx.arc(cx, cy, rad, Math.PI, Math.PI * 2); ctx.stroke();
+
+      // Readiness arc
+      const frac = Math.min(1, Math.max(0, readiness.predictedScore / 100));
+      ctx.strokeStyle = readiness.predictedScore >= 80 ? '#22c55e' : (readiness.predictedScore >= 60 ? '#f59e0b' : '#ef4444');
+      ctx.beginPath(); ctx.arc(cx, cy, rad, Math.PI, Math.PI + Math.PI * frac); ctx.stroke();
+
+      // Target grade marker dot
+      const tAng = Math.PI + Math.PI * Math.min(1, (coachState.targetGrade || 90) / 100);
+      ctx.fillStyle = '#0284c7';
+      ctx.beginPath(); ctx.arc(cx + Math.cos(tAng) * rad, cy + Math.sin(tAng) * rad, 6, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '900 28px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(String(readiness.predictedScore), cx, cy - 12);
+      ctx.fillStyle = '#475569';
+      ctx.font = '700 12px system-ui, sans-serif';
+      ctx.fillText('חיזוי ציון מוכנות (יעד: ' + coachState.targetGrade + ')', cx, cy + 12, w - 24);
+    }
+
+    function renderPlannerTab() {
+      const b = appCtx.bundle || {};
+      const modes = b.studyPlanModes || [
+        { planId: 'semester_steady', titleHe: 'למידה שוטפת בסמסטר (20 דק׳ ביום)', subtitleHe: 'תת-פרק חדש + 2 סרטוני חזרה + 5 שאלות שימור' },
+        { planId: 'exam_sprint_14d', titleHe: 'ספרינט 14 יום למבחן 20594', subtitleHe: 'כיסוי 10 הפרקים לפי משקל במבחן + סימולציות' },
+        { planId: 'weakness_rescue', titleHe: 'חיזוק פרקים חלשים בלבד', subtitleHe: 'התמקדות אוטומטית בפרקים האדומים והצהובים' }
+      ];
+      const courses = b.coursesCatalog7 || [{ courseNumber: '20594', titleHe: 'מערכות הפעלה', chaptersCount: 10 }];
+      const weakestCh = Object.values(coachState.chapterMastery).sort((a, c) => a.scorePct - c.scorePct)[0] || { chapter: 6, scorePct: 40 };
+      const sprintDayObj = (b.sprint14DaysSchedule || [])[Math.min(13, Math.max(0, (coachState.sprintDay || 1) - 1))];
+
+      root.innerHTML =
+        renderTabsBar() +
+        '<div class="c9-card">' +
+          '<h2 class="c9-title">בחירת קורס ויעד לימודים</h2>' +
+          '<div class="c9-grid-2" style="margin-bottom:12px;">' +
+            '<div><label style="font-size:12.5px;font-weight:800;display:block;margin-bottom:4px;">קורס פעיל (7 קורסים):</label>' +
+              '<select id="c9-course-sel" class="c9-select">' +
+                courses.map((c) => '<option value="' + escHtml(c.courseNumber) + '"' + (c.courseNumber === coachState.activeCourse ? ' selected' : '') + '>' + escHtml(c.courseNumber + ' — ' + c.titleHe) + '</option>').join('') +
+              '</select></div>' +
+            '<div><label style="font-size:12.5px;font-weight:800;display:block;margin-bottom:4px;">ציון יעד אישי: <span id="c9-target-val">' + coachState.targetGrade + '</span></label>' +
+              '<input type="range" id="c9-target-range" min="70" max="100" step="1" value="' + coachState.targetGrade + '" style="width:100%;margin-top:8px;" /></div>' +
+          '</div>' +
+          '<div class="c9-grid-2">' +
+            modes.map((m) =>
+              '<button type="button" class="c9-plan-card' + (coachState.planId === m.planId ? ' active' : '') + '" data-plan-id="' + escHtml(m.planId) + '">' +
+                '<div style="font-weight:900;font-size:14px;color:#0f172a;margin-bottom:4px;">' + escHtml(cleanText(m.titleHe)) + '</div>' +
+                '<div style="font-size:12.5px;color:#475569;line-height:1.4;">' + escHtml(cleanText(m.subtitleHe)) + '</div>' +
+              '</button>'
+            ).join('') +
+          '</div>' +
+        '</div>' +
+        '<div class="c9-card">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:8px;">' +
+            '<h2 class="c9-title" style="margin:0;">המשימה היומית המומלצת שלך</h2>' +
+            '<span class="c9-pill">🔥 רצף: ' + coachState.streakDays + ' ימים</span>' +
+          '</div>' +
+          (coachState.planId === 'exam_sprint_14d' && sprintDayObj
+            ? '<p class="c9-sub"><strong>יום ' + sprintDayObj.day + ' מתוך 14:</strong> ' + escHtml(sprintDayObj.titleHe) + '</p>'
+            : '<p class="c9-sub">התוכנית משלבת חומר חדש, סרטוני חזרה קצרים ושאלות שימור מפרקים קודמים (כולל פרק 1).</p>') +
+          '<div class="c9-mission-row' + (coachState.dailyCompleted.subchapter ? ' done' : '') + '">' +
+            '<div><strong>1. תת-פרק מומלץ היום:</strong> פרק ' + weakestCh.chapter + ' (' + escHtml(DEFAULT_CHAPTER_TITLES[weakestCh.chapter] || '') + ')</div>' +
+            '<button type="button" class="c9-btn-3d" data-daily-act="subchapter">' + (coachState.dailyCompleted.subchapter ? '✓ הושלם' : 'התחל') + '</button>' +
+          '</div>' +
+          '<div class="c9-mission-row' + (coachState.dailyCompleted.videos ? ' done' : '') + '">' +
+            '<div><strong>2. 2 סרטוני חזרה קצרים:</strong> ריענון מנגנוני הליבה לפני תרגול</div>' +
+            '<button type="button" class="c9-btn-3d amber" data-daily-act="videos">' + (coachState.dailyCompleted.videos ? '✓ הושלם' : 'צפה') + '</button>' +
+          '</div>' +
+          '<div class="c9-mission-row' + (coachState.dailyCompleted.retention ? ' done' : '') + '">' +
+            '<div><strong>3. 5 שאלות חיזוק ושימור:</strong> שליפה מפרק 1 ומהפרקים החלשים שלך</div>' +
+            '<button type="button" class="c9-btn-3d green" data-daily-act="retention">' + (coachState.dailyCompleted.retention ? '✓ הושלם' : 'תרגל עכשיו') + '</button>' +
+          '</div>' +
+        '</div>';
+
+      wireTabsBar();
+      reg.on(root.querySelector('#c9-course-sel'), 'change', (e) => {
+        coachState.activeCourse = e.target.value;
+        saveCoachState(coachState);
+        OpenU.EventBus.emit('coach:planUpdated', { course: coachState.activeCourse, planId: coachState.planId });
+        renderPlannerTab();
+      });
+      reg.on(root.querySelector('#c9-target-range'), 'input', (e) => {
+        coachState.targetGrade = Number(e.target.value);
+        root.querySelector('#c9-target-val').textContent = String(coachState.targetGrade);
+        coachState.unlockedAchievements.coach_plan_set = true;
+        saveCoachState(coachState);
+      });
+      root.querySelectorAll('[data-plan-id]').forEach((b) => {
+        reg.on(b, 'click', () => {
+          coachState.planId = b.getAttribute('data-plan-id');
+          coachState.unlockedAchievements.coach_plan_set = true;
+          healthMetrics.lastPlanUpdateMs = Date.now();
+          saveCoachState(coachState);
+          OpenU.EventBus.emit('coach:planUpdated', { planId: coachState.planId, targetGrade: coachState.targetGrade });
+          renderPlannerTab();
+        });
+      });
+      root.querySelectorAll('[data-daily-act]').forEach((b) => {
+        reg.on(b, 'click', () => {
+          const act = b.getAttribute('data-daily-act');
+          if (act === 'retention') {
+            startExamSession('WEAK_RESCUE', 'practice', weakestCh.chapter);
+            return;
+          }
+          coachState.dailyCompleted[act] = true;
+          coachState.weeklyXp += 35;
+          if (act === 'subchapter') OpenU.EventBus.emit('node:open', { chapter: weakestCh.chapter, source: 'w9_09_coach' });
+          if (act === 'videos') OpenU.EventBus.emit('video:play', { chapter: weakestCh.chapter, source: 'w9_09_coach' });
+          OpenU.EventBus.emit('xp:gained', { amount: 35, source: 'w9_09_daily_mission' });
+          saveCoachState(coachState);
+          renderPlannerTab();
+        });
+      });
+    }
+
+    function startExamSession(examId, mode, filterChapter, customQuestions, isRepair) {
+      const pool = getQuestionsPool();
+      let picked = [];
+      let title = 'סימולציית בחינה מעורבת (10 פרקים)';
+
+      if (Array.isArray(customQuestions) && customQuestions.length) {
+        picked = customQuestions;
+        title = isRepair ? 'סבב תיקון הטעויות שלי (' + picked.length + ' שאלות)' : 'תרגול ממוקד פרק ' + filterChapter;
+      } else if (filterChapter) {
+        picked = pool.filter((q) => Number(q.chapterId) === Number(filterChapter)).slice(0, 6);
+        if (!picked.length) picked = pool.slice(0, 5);
+        title = 'חיזוק ממוקד — פרק ' + filterChapter + ' (' + (DEFAULT_CHAPTER_TITLES[filterChapter] || '') + ')';
+      } else if (examId && examId !== 'SMART_MIX') {
+        const examsIdx = (appCtx.bundle && appCtx.bundle.examSessions36Index) || [];
+        const ex = examsIdx.find((x) => x.examId === examId);
+        if (ex && ex.mcqIds && ex.mcqIds.length) {
+          const idSet = new Set(ex.mcqIds);
+          picked = pool.filter((q) => idSet.has(q.questionId));
+          title = 'מועד בחינה: ' + (ex.displayTitle || ex.moedTitle || ex.examId);
+        }
+        if (!picked.length) picked = pool.slice(0, 8);
+      } else {
+        // Smart mix: prioritizes weakest chapters + guaranteed Chapter 1 retention!
+        const ch1 = pool.filter((q) => Number(q.chapterId) === 1).slice(0, 2);
+        const rest = pool.filter((q) => Number(q.chapterId) !== 1).slice(0, 6);
+        picked = ch1.concat(rest);
+      }
+
+      uiState.tab = 'exams';
+      uiState.activeExam = {
+        examId: examId || 'SMART_MIX',
+        title,
+        mode: mode || 'practice',
+        questions: picked,
+        idx: 0,
+        answers: [],
+        remainingSec: picked.length * 90,
+        finished: false,
+        isRepair: !!isRepair
+      };
+      renderExamsTab();
+    }
+
+    function renderExamsTab() {
+      const ex = uiState.activeExam;
+      const examsIdx = (appCtx.bundle && appCtx.bundle.examSessions36Index) || [];
+
+      if (!ex) {
+        root.innerHTML =
+          renderTabsBar() +
+          '<div class="c9-card">' +
+            '<h2 class="c9-title">סימולטור 36 מועדי הבחינות של האוניברסיטה הפתוחה</h2>' +
+            '<p class="c9-sub">בחרו מועד בחינה אמיתי או מבחן מעורב חכם, והחליטו בין מצב תרגול (משוב מיידי) למצב בחינת אמת עם טיימר ודוח חולשות בסיום.</p>' +
+            '<label style="font-size:12.5px;font-weight:800;display:block;margin-bottom:5px;">בחירת מועד בחינה (' + (examsIdx.length || 36) + ' מועדים):</label>' +
+            '<select id="c9-exam-sel" class="c9-select" style="margin-bottom:12px;">' +
+              '<option value="SMART_MIX">מבחן מעורב חכם מכל 10 הפרקים (כולל שימור פרק 1)</option>' +
+              examsIdx.map((item) => '<option value="' + escHtml(item.examId) + '">' + escHtml(item.displayTitle + ' (' + item.mcqCount + ' שאלות)') + '</option>').join('') +
+            '</select>' +
+            '<div class="c9-grid-2" style="margin-bottom:12px;">' +
+              '<button type="button" class="c9-plan-card' + (uiState.examMode === 'practice' ? ' active' : '') + '" data-emode="practice"><strong>מצב תרגול</strong><div style="font-size:12px;color:#475569;margin-top:3px;">משוב והסבר מלא מיד אחרי כל שאלה</div></button>' +
+              '<button type="button" class="c9-plan-card' + (uiState.examMode === 'timed_exam' ? ' active' : '') + '" data-emode="timed_exam"><strong>מצב בחינת אמת</strong><div style="font-size:12px;color:#475569;margin-top:3px;">טיימר רץ, ציון מדויק ודוח חולשות לפי פרק</div></button>' +
+            '</div>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
+              '<button type="button" class="c9-btn-3d green" id="c9-start-exam" style="flex:1;">התחל סימולציית בחינה ←</button>' +
+              (coachState.openMistakes.length
+                ? '<button type="button" class="c9-btn-3d red" id="c9-repair-open">🔧 תקן את הטעויות שלי (' + coachState.openMistakes.length + ')</button>'
+                : '') +
+            '</div>' +
+          '</div>';
+
+        wireTabsBar();
+        reg.on(root.querySelector('#c9-exam-sel'), 'change', (e) => { uiState.selectedExamId = e.target.value; });
+        root.querySelectorAll('[data-emode]').forEach((b) => reg.on(b, 'click', () => { uiState.examMode = b.getAttribute('data-emode'); renderExamsTab(); }));
+        reg.on(root.querySelector('#c9-start-exam'), 'click', () => startExamSession(uiState.selectedExamId, uiState.examMode, null));
+        const repBtn = root.querySelector('#c9-repair-open');
+        if (repBtn) {
+          reg.on(repBtn, 'click', () => {
+            const pool = getQuestionsPool();
+            const qs = pool.filter((q) => coachState.openMistakes.includes(q.questionId));
+            startExamSession('REPAIR', 'practice', null, qs.length ? qs : pool.slice(0, 3), true);
+          });
+        }
+        return;
+      }
+
+      if (ex.finished) {
+        const rightCount = ex.answers.filter((a) => a.correct).length;
+        const pct = Math.round((rightCount / Math.max(1, ex.questions.length)) * 100);
+        const missedQs = ex.answers.filter((a) => !a.correct).map((a) => a.question);
+        // Chapter breakdown
+        const byCh = {};
+        ex.answers.forEach((a) => {
+          const ch = Number(a.question.chapterId || 1);
+          if (!byCh[ch]) byCh[ch] = { ok: 0, tot: 0 };
+          byCh[ch].tot += 1;
+          if (a.correct) byCh[ch].ok += 1;
+        });
+
+        root.innerHTML =
+          renderTabsBar() +
+          '<div class="c9-card" style="text-align:center;">' +
+            '<div style="font-size:40px;">' + (pct >= 85 ? '🏆' : pct >= 65 ? '🎯' : '💪') + '</div>' +
+            '<h2 class="c9-title">דוח סיום — ' + escHtml(ex.title) + '</h2>' +
+            '<div style="font-size:34px;font-weight:900;color:' + (pct >= 75 ? '#16a34a' : '#d97706') + ';margin:6px 0;">ציון: ' + pct + ' / 100</div>' +
+            '<p class="c9-sub">עניתם נכון על ' + rightCount + ' מתוך ' + ex.questions.length + ' שאלות.</p>' +
+            '<div style="text-align:right;margin:12px 0;">' +
+              Object.keys(byCh).map((ch) => {
+                const s = byCh[ch];
+                const cp = Math.round((s.ok / s.tot) * 100);
+                return '<div class="c9-mission-row"><span><strong>פרק ' + ch + ':</strong> ' + escHtml(DEFAULT_CHAPTER_TITLES[ch] || '') + '</span><span class="c9-pill">' + s.ok + '/' + s.tot + ' (' + cp + '%)</span></div>';
+              }).join('') +
+            '</div>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">' +
+              (missedQs.length ? '<button type="button" class="c9-btn-3d red" id="c9-fix-now">🔧 תקן את הטעויות שלי עכשיו (' + missedQs.length + ')</button>' : '') +
+              '<button type="button" class="c9-btn-3d green" id="c9-back-exams">חזרה לבחירת מועדים</button>' +
+            '</div>' +
+          '</div>';
+
+        wireTabsBar();
+        const fixBtn = root.querySelector('#c9-fix-now');
+        if (fixBtn) reg.on(fixBtn, 'click', () => startExamSession('REPAIR', 'practice', null, missedQs, true));
+        reg.on(root.querySelector('#c9-back-exams'), 'click', () => { uiState.activeExam = null; renderExamsTab(); });
+        return;
+      }
+
+      // Active Question Screen inside Exam Simulator
+      const q = ex.questions[ex.idx];
+      const letters = ['א', 'ב', 'ג', 'ד'];
+      let locked = false;
+      const mins = Math.floor(ex.remainingSec / 60), secs = ex.remainingSec % 60;
+
+      root.innerHTML =
+        renderTabsBar() +
+        '<div class="c9-card">' +
+          '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-bottom:10px;">' +
+            '<span class="c9-pill">' + escHtml(ex.title) + '</span>' +
+            '<span class="c9-pill">שאלה ' + (ex.idx + 1) + ' מתוך ' + ex.questions.length + '</span>' +
+            (ex.mode === 'timed_exam' ? '<span class="c9-pill" id="c9-timer">⏱️ ' + mins + ':' + String(secs).padStart(2, '0') + '</span>' : '<span class="c9-pill">מצב תרגול</span>') +
+          '</div>' +
+          '<div style="font-size:15.5px;font-weight:800;line-height:1.58;margin-bottom:14px;">' + cleanText(q.prompt || q.promptHtml || '') + '</div>' +
+          '<div id="c9-exam-opts">' +
+            (q.options || []).map((o, i) => {
+              const txt = typeof o === 'string' ? o : (o.text || o.label || '');
+              return '<button type="button" class="c9-btn-3d opt" data-opt="' + i + '"><strong>' + (letters[i] || (i + 1)) + '.</strong> ' + cleanText(txt) + '</button>';
+            }).join('') +
+          '</div>' +
+          '<div id="c9-exam-fb"></div>' +
+        '</div>';
+
+      wireTabsBar();
+      if (ex.mode === 'timed_exam') {
+        const timerId = reg.setInterval(() => {
+          if (!uiState.activeExam || uiState.activeExam.finished) return;
+          ex.remainingSec = Math.max(0, ex.remainingSec - 1);
+          const tEl = root.querySelector('#c9-timer');
+          if (tEl) tEl.textContent = '⏱️ ' + Math.floor(ex.remainingSec / 60) + ':' + String(ex.remainingSec % 60).padStart(2, '0');
+        }, 1000);
+        reg.addCleanup(() => global.clearInterval(timerId));
+      }
+
+      const optBtns = root.querySelectorAll('#c9-exam-opts button');
+      optBtns.forEach((btn) => {
+        reg.on(btn, 'click', () => {
+          if (locked) return;
+          locked = true;
+          const picked = Number(btn.getAttribute('data-opt'));
+          const corrIdx = typeof q.correctIndex === 'number' ? q.correctIndex : 0;
+          const isOk = picked === corrIdx;
+          ex.answers.push({ question: q, picked, correct: isOk });
+          recordAnswerToMastery(q, isOk);
+          OpenU.EventBus.emit('question:answered', { qId: q.questionId, correct: isOk, source: 'w9_09_exam_coach' });
+
+          if (ex.mode === 'timed_exam') {
+            btn.classList.add('selected');
+            advanceExam();
+            return;
+          }
+          optBtns.forEach((b, i) => {
+            if (i === corrIdx) b.classList.add('correct');
+            else if (i === picked && !isOk) b.classList.add('wrong');
+          });
+          const fb = root.querySelector('#c9-exam-fb');
+          fb.innerHTML =
+            '<div class="c9-feedback ' + (isOk ? 'ok' : 'err') + '">' +
+              (isOk ? 'תשובה מדויקת! ' : 'לא מדויק — שימו לב להסבר: ') + cleanText(q.generalExplanation || '') +
+            '</div>' +
+            '<button type="button" class="c9-btn-3d green" id="c9-next-q">' + (ex.idx + 1 < ex.questions.length ? 'לשאלה הבאה ←' : 'הצג ציון ודוח חולשות ←') + '</button>';
+          reg.on(root.querySelector('#c9-next-q'), 'click', advanceExam);
+        });
+      });
+
+      function advanceExam() {
+        if (ex.idx + 1 < ex.questions.length) {
+          ex.idx += 1;
+          renderExamsTab();
+        } else {
+          ex.finished = true;
+          const rightCount = ex.answers.filter((a) => a.correct).length;
+          const pct = Math.round((rightCount / Math.max(1, ex.questions.length)) * 100);
+          coachState.examHistory.push({ examId: ex.examId, title: ex.title, scorePct: pct, ts: Date.now() });
+          coachState.weeklyXp += Math.max(30, pct);
+          if (pct >= 75) coachState.unlockedAchievements.coach_exam_pass = true;
+          if (pct >= 90) coachState.unlockedAchievements.coach_exam_90 = true;
+          if (ex.isRepair && coachState.openMistakes.length === 0) coachState.unlockedAchievements.coach_mistake_zero = true;
+          healthMetrics.examsCompleted += 1;
+          saveCoachState(coachState);
+          OpenU.EventBus.emit('xp:gained', { amount: Math.max(30, pct), source: 'w9_09_exam_complete' });
+          renderExamsTab();
+        }
+      }
+    }
+
+    function renderHeatmapTab() {
+      const readiness = computeReadinessScore(coachState, appCtx.bundle);
+      const dueChapters = [];
+      for (let ch = 1; ch <= 10; ch++) {
+        const m = coachState.chapterMastery[ch] || { scorePct: 40 };
+        if (m.scorePct < 80) dueChapters.push({ ch, scorePct: m.scorePct });
+      }
+
+      root.innerHTML =
+        renderTabsBar() +
+        '<div class="c9-card">' +
+          '<h2 class="c9-title">רדאר מוכנות למבחן וחיזוי ציון</h2>' +
+          '<div class="c9-canvas-box"><canvas class="c9-canvas" id="c9-gauge-canvas"></canvas></div>' +
+          '<p class="c9-sub" style="text-align:center;">' +
+            (readiness.gapToTarget === 0
+              ? 'מעולה! עמדתם בציון היעד האישי שלכם (' + coachState.targetGrade + ').'
+              : 'חסרות לכם עוד ' + readiness.gapToTarget + ' נקודות לציון היעד (' + coachState.targetGrade + ') — לחצו על פרק אדום או צהוב במפת החום לחיזוק מיידי!') +
+          '</p>' +
+        '</div>' +
+        '<div class="c9-card">' +
+          '<h2 class="c9-title">מפת חום אקדמית של 10 הפרקים (לחצו לתרגול ממוקד)</h2>' +
+          '<div class="c9-heatmap-grid">' +
+            Array.from({ length: 10 }, (_, idx) => {
+              const ch = idx + 1;
+              const m = coachState.chapterMastery[ch] || { scorePct: 40 };
+              const cls = m.scorePct >= 80 ? 'green' : (m.scorePct >= 55 ? 'amber' : 'red');
+              const statusTxt = cls === 'green' ? 'שליטה מלאה' : (cls === 'amber' ? 'דורש חזרה' : 'סיכון במבחן');
+              return '<button type="button" class="c9-heat-cell ' + cls + '" data-heat-ch="' + ch + '">' +
+                '<div class="c9-heat-num">פרק ' + ch + '</div>' +
+                '<div class="c9-heat-pct">' + m.scorePct + '%</div>' +
+                '<div class="c9-heat-name">' + statusTxt + '</div>' +
+              '</button>';
+            }).join('') +
+          '</div>' +
+        '</div>' +
+        '<div class="c9-card">' +
+          '<h2 class="c9-title">תור חיזוק זיכרון חכם להיום</h2>' +
+          (dueChapters.length
+            ? dueChapters.slice(0, 3).map((d) =>
+                '<div class="c9-mission-row"><span><strong>פרק ' + d.ch + ':</strong> ' + escHtml(DEFAULT_CHAPTER_TITLES[d.ch] || '') + ' (' + d.scorePct + '%)</span>' +
+                '<button type="button" class="c9-btn-3d amber" data-rescue-ch="' + d.ch + '">חזק עכשיו</button></div>'
+              ).join('')
+            : '<p class="c9-sub">כל 10 הפרקים בירוק! מומלץ לבצע סימולציית מועד מלאה לשמירה על חדות.</p>') +
+        '</div>';
+
+      wireTabsBar();
+      const cvs = root.querySelector('#c9-gauge-canvas');
+      if (cvs) {
+        drawReadinessGauge(cvs, readiness);
+        reg.raf(() => { if (cvs.isConnected) drawReadinessGauge(cvs, readiness); });
+      }
+      root.querySelectorAll('[data-heat-ch], [data-rescue-ch]').forEach((b) => {
+        reg.on(b, 'click', () => {
+          const ch = Number(b.getAttribute('data-heat-ch') || b.getAttribute('data-rescue-ch'));
+          startExamSession('CHAPTER_' + ch, 'practice', ch);
+        });
+      });
+    }
+
+    function renderLeagueTab() {
+      const league = getLeagueForXp(coachState.weeklyXp);
+      const achs = (appCtx.bundle && appCtx.bundle.coachAchievements) || [
+        { id: 'coach_plan_set', titleHe: 'מתכנן אסטרטגי', descHe: 'בחירת תוכנית לימודים וציון יעד', xpBonus: 40 },
+        { id: 'coach_exam_pass', titleHe: 'עובר בחינת אמת', descHe: 'סיום סימולציית בחינה בציון 75+', xpBonus: 150 },
+        { id: 'coach_exam_90', titleHe: 'הצטיינות במועד בחינה', descHe: 'ציון 90 ומעלה בסימולציית מועד', xpBonus: 250 }
+      ];
+      root.innerHTML =
+        renderTabsBar() +
+        '<div class="c9-card" style="text-align:center;">' +
+          '<div style="font-size:42px;">' + league.current.badge + '</div>' +
+          '<h2 class="c9-title">' + escHtml(league.current.nameHe) + '</h2>' +
+          '<p class="c9-sub">ניקוד שבועי: <strong>' + coachState.weeklyXp + ' XP</strong>' +
+            (league.next ? ' • עוד ' + Math.max(0, league.next.min - coachState.weeklyXp) + ' XP ל' + escHtml(league.next.nameHe) : ' • הגעתם לפסגת הליגה!') +
+          '</p>' +
+        '</div>' +
+        '<div class="c9-card">' +
+          '<h2 class="c9-title">הישגי מאמן הבחינות</h2>' +
+          achs.map((a) => {
+            const ok = !!coachState.unlockedAchievements[a.id];
+            return '<div class="c9-mission-row' + (ok ? ' done' : '') + '">' +
+              '<div><strong>' + (ok ? '🏆 ' : '🔒 ') + escHtml(a.titleHe) + '</strong><div style="font-size:12.5px;color:#475569;">' + escHtml(a.descHe) + '</div></div>' +
+              '<span class="c9-pill">+' + a.xpBonus + ' XP</span>' +
+            '</div>';
+          }).join('') +
+        '</div>';
+      wireTabsBar();
+    }
+
+    function render() {
+      if (uiState.tab === 'exams') renderExamsTab();
+      else if (uiState.tab === 'heatmap') renderHeatmapTab();
+      else if (uiState.tab === 'league') renderLeagueTab();
+      else renderPlannerTab();
+    }
+
+    render();
+
+    return {
+      getState() { return Object.assign({}, coachState); },
+      openTab(tabId) { uiState.tab = tabId; render(); },
+      startChapterRescue(ch) { startExamSession('CHAPTER_' + ch, 'practice', ch); },
+      cleanup() {
+        reg.destroy();
+        activeRegistries.delete(reg);
+        healthMetrics.mountedInstances = Math.max(0, healthMetrics.mountedInstances - 1);
+      }
+    };
+  }
+
+  function init(appContext) {
+    appCtx = Object.assign({}, appCtx, appContext || {});
+    injectCoachStyles();
+    healthMetrics.initialized = true;
+    // Sync external question answers into mastery automatically
+    OpenU.EventBus.on('question:answered', (ev) => {
+      if (ev && ev.source !== 'w9_09_exam_coach' && ev.chapterId) {
+        recordAnswerToMastery({ questionId: ev.qId, chapterId: ev.chapterId }, !!ev.correct);
+      }
+    });
+    return OpenU.Wave9.SmartCurriculumAndExamCoach;
+  }
+
+  function cleanup() {
+    activeRegistries.forEach((r) => r.destroy());
+    activeRegistries.clear();
+    healthMetrics.mountedInstances = 0;
+  }
+
+  function getHealthStatus() {
+    return Object.assign({
+      version: '9.0.0',
+      agentId: 'w9_09',
+      status: 'HEALTHY',
+      activeCourse: coachState.activeCourse,
+      planId: coachState.planId,
+      openMistakesCount: coachState.openMistakes.length,
+      readiness: computeReadinessScore(coachState, appCtx.bundle)
+    }, healthMetrics);
+  }
+
+  OpenU.Wave9.SmartCurriculumAndExamCoach = {
+    version: '9.0.0',
+    agentId: 'w9_09',
+    init,
+    mount,
+    cleanup,
+    getHealthStatus,
+    scheduleMemoryCard,
+    computeRetrievability,
+    computeReadinessScore: () => computeReadinessScore(coachState, appCtx.bundle)
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+  </script>
+  <script>
+  (function () {
+    'use strict';
+    const Coach = window.OpenU && window.OpenU.Wave9 && window.OpenU.Wave9.SmartCurriculumAndExamCoach;
+    if (!Coach) return;
+    const BUNDLE = {
+  "schemaVersion": "9.0.0-wave9-agent09",
+  "agentId": "w9_09",
+  "namespace": "window.OpenU.Wave9.SmartCurriculumAndExamCoach",
+  "courseId": "20594",
+  "studyPlanModes": [
+    {
+      "planId": "semester_steady",
+      "titleHe": "למידה שוטפת בסמסטר (20 דק׳ ביום)",
+      "subtitleHe": "תת-פרק חדש + 2 סרטוני חזרה קצרים + 5 שאלות שימור מפרקים קודמים",
+      "dailyMinutes": 20,
+      "dailyNewSubchapters": 1,
+      "dailyMicroVideos": 2,
+      "dailyRetentionQuestions": 5,
+      "dailyExamQuestions": 3,
+      "xpDailyGoal": 120
+    },
+    {
+      "planId": "exam_sprint_14d",
+      "titleHe": "ספרינט 14 יום למבחן 20594",
+      "subtitleHe": "כיסוי ממוקד של כל 10 הפרקים לפי משקל במבחן + תרגול מועדי עבר מדוד בזמן",
+      "dailyMinutes": 45,
+      "dailyNewSubchapters": 2,
+      "dailyMicroVideos": 2,
+      "dailyRetentionQuestions": 6,
+      "dailyExamQuestions": 12,
+      "xpDailyGoal": 260
+    },
+    {
+      "planId": "weakness_rescue",
+      "titleHe": "חיזוק פרקים חלשים בלבד",
+      "subtitleHe": "זיהוי אוטומטי של פרקים בסיכון ותרגול ממוקד עד הפיכתם לירוקים במפת החום",
+      "dailyMinutes": 25,
+      "dailyNewSubchapters": 0,
+      "dailyMicroVideos": 3,
+      "dailyRetentionQuestions": 8,
+      "dailyExamQuestions": 10,
+      "xpDailyGoal": 180
+    }
+  ],
+  "sprint14DaysSchedule": [
+    {
+      "day": 1,
+      "focusChapters": [
+        1
+      ],
+      "titleHe": "יסודות הקרנל, אוגרי PSW ופקודת TRAP",
+      "newSubchapters": [
+        "1.1",
+        "1.3",
+        "1.6"
+      ],
+      "microVideos": 2,
+      "retentionQuestions": 5,
+      "timedDrillCount": 8
+    },
+    {
+      "day": 2,
+      "focusChapters": [
+        2
+      ],
+      "titleHe": "תהליכים, תהליכונים (ULT/KLT) והחלפת הקשר",
+      "newSubchapters": [
+        "2.1",
+        "2.2"
+      ],
+      "microVideos": 2,
+      "retentionQuestions": 5,
+      "timedDrillCount": 10
+    },
+    {
+      "day": 3,
+      "focusChapters": [
+        2
+      ],
+      "titleHe": "סנכרון, מנעולים, סמפורים ותזמון מעבד",
+      "newSubchapters": [
+        "2.3",
+        "2.4",
+        "2.5"
+      ],
+      "microVideos": 2,
+      "retentionQuestions": 6,
+      "timedDrillCount": 12
+    },
+    {
+      "day": 4,
+      "focusChapters": [
+        3
+      ],
+      "titleHe": "זיכרון וירטואלי, MMU, TLB וחישובי EAT",
+      "newSubchapters": [
+        "3.1",
+        "3.2",
+        "3.3"
+      ],
+      "microVideos": 2,
+      "retentionQuestions": 6,
+      "timedDrillCount": 12
+    },
+    {
+      "day": 5,
+      "focusChapters": [
+        3
+      ],
+      "titleHe": "החלפת דפים (WSClock), COW ו-Thrashing",
+      "newSubchapters": [
+        "3.4",
+        "3.5",
+        "3.6"
+      ],
+      "microVideos": 2,
+      "retentionQuestions": 6,
+      "timedDrillCount": 12
+    },
+    {
+      "day": 6,
+      "focusChapters": [
+        4
+      ],
+      "titleHe": "מערכות קבצים, Inodes ו-3 הטבלאות",
+      "newSubchapters": [
+        "4.1",
+        "4.3",
+        "4.4"
+      ],
+      "microVideos": 2,
+      "retentionQuestions": 6,
+      "timedDrillCount": 12
+    },
+    {
+      "day": 7,
+      "focusChapters": [
+        5
+      ],
+      "titleHe": "קלט/פלט, DMA, תזמון דיסק ו-RAID 5",
+      "newSubchapters": [
+        "5.1",
+        "5.4",
+        "5.5"
+      ],
+      "microVideos": 2,
+      "retentionQuestions": 6,
+      "timedDrillCount": 10
+    },
+    {
+      "day": 8,
+      "focusChapters": [
+        6
+      ],
+      "titleHe": "קיפאון, גרף RAG ואלגוריתם הבנקאי",
+      "newSubchapters": [
+        "6.2",
+        "6.3",
+        "6.5"
+      ],
+      "microVideos": 2,
+      "retentionQuestions": 6,
+      "timedDrillCount": 12
+    },
+    {
+      "day": 9,
+      "focusChapters": [
+        7
+      ],
+      "titleHe": "וירטואליזציה: Popek-Goldberg, VT-x ו-EPT",
+      "newSubchapters": [
+        "7.2",
+        "7.7",
+        "7.8"
+      ],
+      "microVideos": 2,
+      "retentionQuestions": 6,
+      "timedDrillCount": 12
+    },
+    {
+      "day": 10,
+      "focusChapters": [
+        8
+      ],
+      "titleHe": "ריבוי מעבדים: UMA/NUMA, MESI ו-False Sharing",
+      "newSubchapters": [
+        "8.1.1",
+        "8.1.2",
+        "8.1.4"
+      ],
+      "microVideos": 2,
+      "retentionQuestions": 6,
+      "timedDrillCount": 10
+    },
+    {
+      "day": 11,
+      "focusChapters": [
+        9
+      ],
+      "titleHe": "מנגנוני הגנה: POLA, SETUID, ACL ו-Capabilities",
+      "newSubchapters": [
+        "9.2",
+        "9.2.1",
+        "9.2.3"
+      ],
+      "microVideos": 2,
+      "retentionQuestions": 6,
+      "timedDrillCount": 10
+    },
+    {
+      "day": 12,
+      "focusChapters": [
+        10
+      ],
+      "titleHe": "לינוקס, xv6 (ptable.lock) ומכולות Docker",
+      "newSubchapters": [
+        "10.2",
+        "10.4",
+        "10.6"
+      ],
+      "microVideos": 2,
+      "retentionQuestions": 6,
+      "timedDrillCount": 10
+    },
+    {
+      "day": 13,
+      "focusChapters": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "titleHe": "סימולציית בחינה מלאה #1 (פרקים 1–5) + תיקון טעויות",
+      "newSubchapters": [],
+      "microVideos": 3,
+      "retentionQuestions": 8,
+      "timedDrillCount": 20
+    },
+    {
+      "day": 14,
+      "focusChapters": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "titleHe": "סימולציית בחינה מלאה #2 (כל 10 הפרקים) + סגירת חולשות",
+      "newSubchapters": [],
+      "microVideos": 3,
+      "retentionQuestions": 10,
+      "timedDrillCount": 25
+    }
+  ],
+  "chapterWeights20594": [
+    {
+      "chapterNumber": 1,
+      "titleHe": "מבוא, חומרה וקריאות מערכת",
+      "bankQuestionCount": 13,
+      "examWeightRatio": 0.06,
+      "recommendedSubchaptersPerDay": 1
+    },
+    {
+      "chapterNumber": 2,
+      "titleHe": "תהליכים, תהליכונים וסנכרון",
+      "bankQuestionCount": 50,
+      "examWeightRatio": 0.194,
+      "recommendedSubchaptersPerDay": 2
+    },
+    {
+      "chapterNumber": 3,
+      "titleHe": "ניהול זיכרון, MMU ו-TLB",
+      "bankQuestionCount": 44,
+      "examWeightRatio": 0.171,
+      "recommendedSubchaptersPerDay": 2
+    },
+    {
+      "chapterNumber": 4,
+      "titleHe": "מערכות קבצים ו-Inodes",
+      "bankQuestionCount": 47,
+      "examWeightRatio": 0.182,
+      "recommendedSubchaptersPerDay": 2
+    },
+    {
+      "chapterNumber": 5,
+      "titleHe": "קלט/פלט, דיסקים ו-RAID",
+      "bankQuestionCount": 24,
+      "examWeightRatio": 0.093,
+      "recommendedSubchaptersPerDay": 1
+    },
+    {
+      "chapterNumber": 6,
+      "titleHe": "קיפאון ואלגוריתם הבנקאי",
+      "bankQuestionCount": 26,
+      "examWeightRatio": 0.101,
+      "recommendedSubchaptersPerDay": 1
+    },
+    {
+      "chapterNumber": 7,
+      "titleHe": "וירטואליזציה וענן (VT-x / EPT)",
+      "bankQuestionCount": 32,
+      "examWeightRatio": 0.124,
+      "recommendedSubchaptersPerDay": 2
+    },
+    {
+      "chapterNumber": 8,
+      "titleHe": "מערכות מרובות מעבדים (MESI)",
+      "bankQuestionCount": 6,
+      "examWeightRatio": 0.06,
+      "recommendedSubchaptersPerDay": 1
+    },
+    {
+      "chapterNumber": 9,
+      "titleHe": "מנגנוני הגנה (ACL / Capabilities)",
+      "bankQuestionCount": 7,
+      "examWeightRatio": 0.06,
+      "recommendedSubchaptersPerDay": 1
+    },
+    {
+      "chapterNumber": 10,
+      "titleHe": "לינוקס, xv6 ומכולות Docker",
+      "bankQuestionCount": 9,
+      "examWeightRatio": 0.06,
+      "recommendedSubchaptersPerDay": 1
+    }
+  ],
+  "coursesCatalog7": [
+    {
+      "courseNumber": "20594",
+      "titleHe": "מערכות הפעלה",
+      "englishTitle": "Operating Systems",
+      "palette": {
+        "primary": "#0284c7",
+        "lip": "#0369a1",
+        "accent": "#6366f1",
+        "surface": "#f0f9ff"
+      },
+      "chaptersCount": 10,
+      "chapters": [
+        {
+          "chapterNumber": 1,
+          "titleHe": "פרק 1: מבוא למערכות הפעלה, חומרה וקריאות מערכת",
+          "nodesCount": 8
+        },
+        {
+          "chapterNumber": 2,
+          "titleHe": "פרק 2: מעבד, תהליכים, תהליכונים, סנכרון ותזמון CPU",
+          "nodesCount": 6
+        },
+        {
+          "chapterNumber": 3,
+          "titleHe": "פרק 3: ניהול זיכרון, דפדוף (Paging), TLB ו-WSClock",
+          "nodesCount": 7
+        },
+        {
+          "chapterNumber": 4,
+          "titleHe": "פרק 4: מערכות קבצים, צמתי i-nodes, קישורים ו-fsck",
+          "nodesCount": 6
+        },
+        {
+          "chapterNumber": 5,
+          "titleHe": "פרק 5: קלט/פלט (I/O), בקר DMA, זרוע דיסק ו-RAID",
+          "nodesCount": 6
+        },
+        {
+          "chapterNumber": 6,
+          "titleHe": "פרק 6: קיפאון (Deadlock), תנאי קופמן ואלגוריתם הבנקאי",
+          "nodesCount": 8
+        },
+        {
+          "chapterNumber": 7,
+          "titleHe": "פרק 7: וירטואליזציה, משפט פופק-גולדברג, EPT וענן",
+          "nodesCount": 11
+        },
+        {
+          "chapterNumber": 8,
+          "titleHe": "פרק 8: מערכות מרובות מעבדים, קוהרנטיות MESI ו-Gang Scheduling",
+          "nodesCount": 6
+        },
+        {
+          "chapterNumber": 9,
+          "titleHe": "פרק 9: מנגנוני הגנה, תחומי הגנה, SETUID, ACL ו-C-Lists",
+          "nodesCount": 5
+        },
+        {
+          "chapterNumber": 10,
+          "titleHe": "פרק 10 והרחבות: לינוקס, xv6, ממ\"נים 11–13 ו-Docker",
+          "nodesCount": 8
+        }
+      ],
+      "defaultDailyMinutes": 20,
+      "recommendedTargetGrade": 90
+    },
+    {
+      "courseNumber": "20109",
+      "titleHe": "אלגברה לינארית 1",
+      "englishTitle": "Linear Algebra I",
+      "palette": {
+        "primary": "#e11d48",
+        "lip": "#be123c",
+        "accent": "#f43f5e",
+        "surface": "#f8fafc"
+      },
+      "chaptersCount": 13,
+      "chapters": [
+        {
+          "chapterNumber": 1,
+          "titleHe": "פרק 1: שדות ומספרים מרוכבים (F, C, הצגה קוטבית ומשפט דה-מואבר)",
+          "nodesCount": 2
+        },
+        {
+          "chapterNumber": 2,
+          "titleHe": "פרק 2: מערכות משוואות לינאריות ודירוג גאוס-ז'ורדן (פעולות שורה אלמנטריות, צורה קנונית, ניתוח תלות בפרמטרים a,b,k)",
+          "nodesCount": 2
+        },
+        {
+          "chapterNumber": 3,
+          "titleHe": "פרק 3: מטריצות ואלגברת מטריצות (כפל מטריצות, שחלוף, מטריצות הפיכות, מטריצות אלמנטריות ומציאת A^-1)",
+          "nodesCount": 2
+        },
+        {
+          "chapterNumber": 4,
+          "titleHe": "פרק 4: מרחבים וקטוריים ותתי-מרחבים (קריטריון לתת-מרחב, סכום וסכום ישר U ⊕ W)",
+          "nodesCount": 2
+        },
+        {
+          "chapterNumber": 5,
+          "titleHe": "פרק 5: תלות לינארית, פורש, בסיס וממד (הלמה של שטייניץ ומשפט הממדים dim(U+W)=dim U+dim W-dim(U∩W))",
+          "nodesCount": 2
+        },
+        {
+          "chapterNumber": 6,
+          "titleHe": "פרק 6: מרחב השורות, מרחב העמודות, מרחב האפס ודרגה (rank(A)+nullity(A)=n)",
+          "nodesCount": 1
+        },
+        {
+          "chapterNumber": 7,
+          "titleHe": "פרק 7: קואורדינטות ומטריצת מעבר בין בסיסים ([v]_C = M_B^C [v]_B)",
+          "nodesCount": 1
+        },
+        {
+          "chapterNumber": 8,
+          "titleHe": "פרק 8: דטרמיננטות (תמורות, פיתוח לפי שורה/עמודה, תכונות הדטרמיננטה, מטריצה מצורפת adj(A) וכלל קרמר)",
+          "nodesCount": 2
+        },
+        {
+          "chapterNumber": 9,
+          "titleHe": "פרק 9: העתקות לינאריות (גרעין ker T, תמונה Im T, משפט הממד להעתקות לינאריות ואיזומורפיזם)",
+          "nodesCount": 1
+        },
+        {
+          "chapterNumber": 10,
+          "titleHe": "פרק 10: המטריצה המייצגת של העתקה לינארית ([T]_B^C ודמיון מטריצות B=P^-1AP)",
+          "nodesCount": 1
+        },
+        {
+          "chapterNumber": 11,
+          "titleHe": "פרק 11: ערכים עצמיים, וקטורים עצמיים ולכסון (פולינום אופייני, ריבוי אלגברי מול ריבוי גיאומטרי)",
+          "nodesCount": 2
+        },
+        {
+          "chapterNumber": 12,
+          "titleHe": "פרק 12: מרחבי מכפלה פנימית (נורמה, אי-שוויון קושי-שוורץ, אורתוגונליות, תהליך גרם-שמידט והיטל אורתוגונלי)",
+          "nodesCount": 2
+        },
+        {
+          "chapterNumber": 13,
+          "titleHe": "פרק 13: לכסון אורתוגונלי של מטריצות סימטריות והרמיטיות",
+          "nodesCount": 1
+        }
+      ],
+      "defaultDailyMinutes": 20,
+      "recommendedTargetGrade": 90
+    },
+    {
+      "courseNumber": "20474",
+      "titleHe": "חשבון אינפיניטסימלי 1",
+      "englishTitle": "Calculus I",
+      "palette": {
+        "primary": "#059669",
+        "lip": "#047857",
+        "accent": "#10b981",
+        "surface": "#f8fafc"
+      },
+      "chaptersCount": 8,
+      "chapters": [
+        {
+          "chapterNumber": 1,
+          "titleHe": "פרק 1: המספרים הממשיים, חסמים (sup, inf) ואקסיומת השלמות",
+          "nodesCount": 2
+        },
+        {
+          "chapterNumber": 2,
+          "titleHe": "פרק 2: סדרות וגבול של סדרה (הגדרת ε-N_0, משפט הסנדוויץ', סדרות מונוטוניות, המספר e, הלמה של קנטור, משפט בולצאנו-ויירשטראס וקריטריון קושי)",
+          "nodesCount": 2
+        },
+        {
+          "chapterNumber": 3,
+          "titleHe": "פרק 3: גבולות של פונקציות (הגדרת היינה והגדרת קושי ε-δ, גבולות חד-צדדיים וגבולות באינסוף)",
+          "nodesCount": 2
+        },
+        {
+          "chapterNumber": 4,
+          "titleHe": "פרק 4: רציפות של פונקציות (משפט ערך הביניים, משפטי ויירשטראס הראשון והשני, רציפות במידה שווה ומשפט קנטור)",
+          "nodesCount": 2
+        },
+        {
+          "chapterNumber": 5,
+          "titleHe": "פרק 5: הנגזרת (הגדרת הנגזרת, גזירות ורציפות, כלל השרשרת ונגזרת של פונקציה הפוכה)",
+          "nodesCount": 1
+        },
+        {
+          "chapterNumber": 6,
+          "titleHe": "פרק 6: משפטי הערך הממוצע ושימושי החדו\"א (משפטי פרמה, רול, לגראנז' וקושי, כלל לופיטל, פולינום טיילור ושארית לגראנז')",
+          "nodesCount": 2
+        },
+        {
+          "chapterNumber": 7,
+          "titleHe": "פרק 7: האינטגרל המסוים והלא-מסוים (סכומי דארבו ורימן, אינטגרביליות והמשפט היסודי של החדו\"א)",
+          "nodesCount": 1
+        },
+        {
+          "chapterNumber": 8,
+          "titleHe": "פרק 8: טורים אינסופיים (מבחני השוואה, המנה, השורש, האינטגרל, טורים מתחלפים ומשפט לייבניץ)",
+          "nodesCount": 2
+        }
+      ],
+      "defaultDailyMinutes": 20,
+      "recommendedTargetGrade": 90
+    },
+    {
+      "courseNumber": "20551",
+      "titleHe": "מבוא לבינה מלאכותית",
+      "englishTitle": "Artificial Intelligence",
+      "palette": {
+        "primary": "#7c3aed",
+        "lip": "#5b21b6",
+        "accent": "#8b5cf6",
+        "surface": "#f8fafc"
+      },
+      "chaptersCount": 12,
+      "chapters": [
+        {
+          "chapterNumber": 1,
+          "titleHe": "פרק 1: סוכנים רציונליים ומודל <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">PEAS</span>",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 2,
+          "titleHe": "פרק 2: חיפוש לא-מיודע (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">BFS, UCS, DFS, IDS</span>)",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 3,
+          "titleHe": "פרק 3: חיפוש מיודע ויוריסטיקות (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">A*</span>, קבילות ועקביות)",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 4,
+          "titleHe": "פרק 4: חיפוש מקומי (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Hill Climbing, Simulated Annealing, Beam</span>, אלגוריתמים גנטיים)",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 5,
+          "titleHe": "פרק 5: חיפוש בעצי משחק (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Minimax</span>, גיזום אלפא-בטא ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Expectiminimax</span>)",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 6,
+          "titleHe": "פרק 6: בעיות סיפוק אילוצים <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">CSP (MRV, LCV, Forward Checking, AC-3)</span>",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 7,
+          "titleHe": "פרק 7: סוכנים לוגיים, <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Resolution</span> ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">DPLL</span> (לוגיקה פסוקית ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">FOL</span>)",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 8,
+          "titleHe": "פרק 8: תכנון קלאסי <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">STRIPS/PDDL</span> ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Graphplan</span>",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 9,
+          "titleHe": "פרק 9: רשתות בייסיאניות, <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">D-Separation</span> ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Variable Elimination</span>",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 10,
+          "titleHe": "פרק 10: תהליכי החלטה מרקוביים <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">MDP</span> ומשוואת בלמן",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 11,
+          "titleHe": "פרק 11: למידת חיזוק (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">TD, Q-Learning</span> מול <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">SARSA</span>)",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 12,
+          "titleHe": "פרק 12: עצי החלטה <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">ID3</span> ואנטרופיית שאנון",
+          "nodesCount": 4
+        }
+      ],
+      "defaultDailyMinutes": 20,
+      "recommendedTargetGrade": 90
+    },
+    {
+      "courseNumber": "20940",
+      "titleHe": "אבטחת המרחב המקוון",
+      "englishTitle": "Cybersecurity",
+      "palette": {
+        "primary": "#0891b2",
+        "lip": "#155e75",
+        "accent": "#06b6d4",
+        "surface": "#f8fafc"
+      },
+      "chaptersCount": 9,
+      "chapters": [
+        {
+          "chapterNumber": 1,
+          "titleHe": "פרק 1: עקרונות <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">CIA, Least Privilege</span> ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">TCB</span>",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 2,
+          "titleHe": "פרק 2: גלישת חוצץ <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Buffer Overflow</span> על המחסנית (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">EBP/ESP/RIP, NOP Sled, Shellcode</span>)",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 3,
+          "titleHe": "פרק 3: מנגנוני הגנה בזיכרון ועקיפתם (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Stack Canaries, NX/DEP, ASLR, Return-to-libc</span> ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">ROP</span>)",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 4,
+          "titleHe": "פרק 4: קריפטוגרפיה סימטרית (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">AES, ECB/CBC/CTR/GCM, SHA-256, HMAC</span>)",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 5,
+          "titleHe": "פרק 5: קריפטוגרפיה א-סימטרית (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Diffie-Hellman, RSA</span>, תעודות <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">X.509</span> ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">PKI</span>)",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 6,
+          "titleHe": "פרק 6: אבטחת רשתות (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">ARP Spoofing, SYN Flood & SYN Cookies, DNSSEC, TLS 1.3, Firewalls</span>)",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 7,
+          "titleHe": "פרק 7: אבטחת ווב (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Same-Origin Policy</span>, עוגיות <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">HttpOnly/SameSite, SQLi, XSS, CSRF</span>)",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 8,
+          "titleHe": "פרק 8: הזדהות וסיסמאות (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Salt + Argon2/bcrypt, MFA/FIDO2, OAuth 2.0/JWT, DAC/MAC/RBAC</span>)",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 9,
+          "titleHe": "פרק 9: נוזקות, <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Rootkits</span> וערוצים צדדיים (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Spectre/Meltdown</span>)",
+          "nodesCount": 4
+        }
+      ],
+      "defaultDailyMinutes": 20,
+      "recommendedTargetGrade": 90
+    },
+    {
+      "courseNumber": "20905",
+      "titleHe": "שפות תכנות",
+      "englishTitle": "Programming Languages",
+      "palette": {
+        "primary": "#4338ca",
+        "lip": "#312e81",
+        "accent": "#6366f1",
+        "surface": "#f8fafc"
+      },
+      "chaptersCount": 9,
+      "chapters": [
+        {
+          "chapterNumber": 1,
+          "titleHe": "פרק 1: תחביר מופשט <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">(AST)</span>, דקדוקי <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">BNF/EBNF</span> ורקורסיה מבנית <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">(Follow the Grammar)</span>",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 2,
+          "titleHe": "פרק 2: תכנות פונקציונלי ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">Scheme</span> — <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">cons/car/cdr</span>, רקורסיית זנב ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">map/filter/fold</span>",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 3,
+          "titleHe": "פרק 3: תחשיב הלמבדא <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">(λ-Calculus)</span>, הצרת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">α/β</span> וסדר נורמלי מול אפליקטיבי",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 4,
+          "titleHe": "פרק 4: שפות <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">LET, PROC</span> ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">LETREC</span> — טווחי הכרה <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">(Lexical vs Dynamic)</span> וסגירות <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">(Closures)</span>",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 5,
+          "titleHe": "פרק 5: מודל הסביבות <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">(Environment Model)</span> ומצב בר-שינוי <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">(EXPLICIT-REFS</span> ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">IMPLICIT-REFS)</span>",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 6,
+          "titleHe": "פרק 6: הסקת טיפוסים <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">(Hindley-Milner)</span>, בדיקת טיפוסים סטטית <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">(CHECKED)</span> ואיחוד <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">(Unification)</span>",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 7,
+          "titleHe": "פרק 7: שיטות העברת פרמטרים <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">(By-Value, By-Reference, By-Value-Result, By-Name/Need)</span>",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 8,
+          "titleHe": "פרק 8: ניהול זיכרון אוטומטי ואיסוף זבל <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">(Reference Counting, Mark-and-Sweep, Stop-and-Copy)</span>",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 9,
+          "titleHe": "פרק 9: המשכים <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">(Continuations)</span>, סגנון <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">CPS</span>, בקרת זרימה עם <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">call/cc</span> וטרמפולינה",
+          "nodesCount": 4
+        }
+      ],
+      "defaultDailyMinutes": 20,
+      "recommendedTargetGrade": 90
+    },
+    {
+      "courseNumber": "20906",
+      "titleHe": "תכנות מונחה עצמים",
+      "englishTitle": "Object-Oriented Programming",
+      "palette": {
+        "primary": "#9333ea",
+        "lip": "#7e22ce",
+        "accent": "#c026d3",
+        "surface": "#f8fafc"
+      },
+      "chaptersCount": 10,
+      "chapters": [
+        {
+          "chapterNumber": 1,
+          "titleHe": "פרק 1: פרדיגמת העצמים ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">Smalltalk/Squeak</span> — הכל הוא אובייקט, כימוס ומצב פנימי",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 2,
+          "titleHe": "פרק 2: תחביר <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">Smalltalk</span> והעברת הודעות <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">(Unary, Binary, Keyword</span>, קדימות ושרשור ;)",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 3,
+          "titleHe": "פרק 3: בלוקים וסגירות ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">Smalltalk (BlockClosure)</span>, מבני בקרה כמתודות, חזרה לא-מקומית (^) ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">SUnit</span>",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 4,
+          "titleHe": "פרק 4: היררכיית האוספים ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">Smalltalk (Collection, do:, select:, reject:, collect:, inject:into:)</span>",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 5,
+          "titleHe": "פרק 5: מחלקות, הורשה וקשירה דינמית — משתנים מדומים <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">self</span> מול <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">super</span> ומנגנון <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">Method Lookup</span>",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 6,
+          "titleHe": "פרק 6: היררכיית המטה-מחלקות ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">Smalltalk (Object -> Behavior -> ClassDescription -> Class -> Metaclass)</span>",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 7,
+          "titleHe": "פרק 7: רב-צורתיות <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">(Polymorphism)</span>, תת-טיפוס <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">(Subtyping vs Inheritance)</span> וטבלאות <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">vtable</span> ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">C++/Java/C#</span>",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 8,
+          "titleHe": "פרק 8: תבניות עיצוב <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">(Composite, Visitor & Double Dispatch, Observer, Strategy, Decorator)</span> ו-8 המלכות",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 9,
+          "titleHe": "פרק 9: שיקוף <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">(Reflection)</span>, אינטרוספקציה, <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">doesNotUnderstand</span>:, אובייקטי <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">Proxy</span> ועולם ה-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">Morphic</span>",
+          "nodesCount": 4
+        },
+        {
+          "chapterNumber": 10,
+          "titleHe": "פרק 10: עקרונות <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">SOLID</span>, חוק דמטר <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">(Law of Demeter)</span> והשוואה רב-שפתית <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">(Smalltalk</span> מול <span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">C#</span> ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\" class=\"ou-ltr\">Java)</span>",
+          "nodesCount": 4
+        }
+      ],
+      "defaultDailyMinutes": 20,
+      "recommendedTargetGrade": 90
+    }
+  ],
+  "examSessions36Index": [
+    {
+      "examId": "exam_2026א_97",
+      "year": "2026",
+      "semester": "2026א",
+      "moedTitle": "מועד 97",
+      "displayTitle": "2026א מועד 97",
+      "mcqIds": [
+        "mcq_2026א_97_q1",
+        "mcq_2026א_97_q2",
+        "mcq_2026א_97_q3",
+        "mcq_2026א_97_q4",
+        "mcq_2026א_97_q5",
+        "mcq_2026א_97_q6"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 6,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2026א_91",
+      "year": "2026",
+      "semester": "2026א",
+      "moedTitle": "מועד 91",
+      "displayTitle": "2026א מועד 91",
+      "mcqIds": [
+        "mcq_2026א_91_q1",
+        "mcq_2026א_91_q2",
+        "mcq_2026א_91_q3",
+        "mcq_2026א_91_q4",
+        "mcq_2026א_91_q5",
+        "mcq_2026א_91_q6"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 6,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2026א_85",
+      "year": "2026",
+      "semester": "2026א",
+      "moedTitle": "מועד 85",
+      "displayTitle": "2026א מועד 85",
+      "mcqIds": [
+        "mcq_2026א_85_q1",
+        "mcq_2026א_85_q2",
+        "mcq_2026א_85_q3",
+        "mcq_2026א_85_q4",
+        "mcq_2026א_85_q5",
+        "mcq_2026א_85_q6"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 6,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2026ב_81",
+      "year": "2026",
+      "semester": "2026ב",
+      "moedTitle": "מועד 81",
+      "displayTitle": "2026ב מועד 81",
+      "mcqIds": [
+        "mcq_2026ב_81_q1",
+        "mcq_2026ב_81_q2",
+        "mcq_2026ב_81_q3",
+        "mcq_2026ב_81_q4",
+        "mcq_2026ב_81_q5",
+        "mcq_2026ב_81_q6"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 6,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2026ב_86",
+      "year": "2026",
+      "semester": "2026ב",
+      "moedTitle": "מועד 86",
+      "displayTitle": "2026ב מועד 86",
+      "mcqIds": [
+        "mcq_2026ב_86_q1",
+        "mcq_2026ב_86_q2",
+        "mcq_2026ב_86_q3",
+        "mcq_2026ב_86_q4",
+        "mcq_2026ב_86_q5",
+        "mcq_2026ב_86_q6"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 6,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2026ב_98",
+      "year": "2026",
+      "semester": "2026ב",
+      "moedTitle": "מועד 98",
+      "displayTitle": "2026ב מועד 98",
+      "mcqIds": [
+        "mcq_2026ב_98_q1",
+        "mcq_2026ב_98_q2",
+        "mcq_2026ב_98_q3",
+        "mcq_2026ב_98_q4",
+        "mcq_2026ב_98_q5",
+        "mcq_2026ב_98_q6"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 6,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2025ב_95",
+      "year": "2025",
+      "semester": "2025ב",
+      "moedTitle": "מועד 95",
+      "displayTitle": "2025ב מועד 95",
+      "mcqIds": [
+        "mcq_2025ב_95_q1",
+        "mcq_2025ב_95_q2",
+        "mcq_2025ב_95_q3",
+        "mcq_2025ב_95_q4",
+        "mcq_2025ב_95_q5",
+        "mcq_2025ב_95_q6"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 6,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2025ב_86",
+      "year": "2025",
+      "semester": "2025ב",
+      "moedTitle": "מועד 86",
+      "displayTitle": "2025ב מועד 86",
+      "mcqIds": [
+        "mcq_2025ב_86_q1",
+        "mcq_2025ב_86_q2",
+        "mcq_2025ב_86_q3",
+        "mcq_2025ב_86_q4",
+        "mcq_2025ב_86_q5",
+        "mcq_2025ב_86_q6"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 6,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2025ב_83",
+      "year": "2025",
+      "semester": "2025ב",
+      "moedTitle": "מועד 83",
+      "displayTitle": "2025ב מועד 83",
+      "mcqIds": [
+        "mcq_2025ב_83_q1",
+        "mcq_2025ב_83_q2",
+        "mcq_2025ב_83_q3",
+        "mcq_2025ב_83_q4",
+        "mcq_2025ב_83_q5",
+        "mcq_2025ב_83_q6"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 6,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2025א_78",
+      "year": "2025",
+      "semester": "2025א",
+      "moedTitle": "מועד 78",
+      "displayTitle": "2025א מועד 78",
+      "mcqIds": [
+        "mcq_2025א_78_q1",
+        "mcq_2025א_78_q2",
+        "mcq_2025א_78_q3",
+        "mcq_2025א_78_q4",
+        "mcq_2025א_78_q5",
+        "mcq_2025א_78_q6"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 6,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2025א_92",
+      "year": "2025",
+      "semester": "2025א",
+      "moedTitle": "מועד 92",
+      "displayTitle": "2025א מועד 92",
+      "mcqIds": [
+        "mcq_2025א_92_q1",
+        "mcq_2025א_92_q2",
+        "mcq_2025א_92_q3",
+        "mcq_2025א_92_q4",
+        "mcq_2025א_92_q5",
+        "mcq_2025א_92_q6"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 6,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2025א_81",
+      "year": "2025",
+      "semester": "2025א",
+      "moedTitle": "מועד 81",
+      "displayTitle": "2025א מועד 81",
+      "mcqIds": [
+        "mcq_2025א_81_q1",
+        "mcq_2025א_81_q2",
+        "mcq_2025א_81_q3",
+        "mcq_2025א_81_q4",
+        "mcq_2025א_81_q5",
+        "mcq_2025א_81_q6"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 6,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2024ב_94",
+      "year": "2024",
+      "semester": "2024ב",
+      "moedTitle": "מועד 94",
+      "displayTitle": "2024ב מועד 94",
+      "mcqIds": [
+        "mcq_2024ב_94_q1",
+        "mcq_2024ב_94_q2",
+        "mcq_2024ב_94_q3",
+        "mcq_2024ב_94_q4",
+        "mcq_2024ב_94_q5",
+        "mcq_2024ב_94_q6"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 6,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2024ב_69",
+      "year": "2024",
+      "semester": "2024ב",
+      "moedTitle": "מועד 69",
+      "displayTitle": "2024ב מועד 69",
+      "mcqIds": [
+        "mcq_2024ב_69_q1",
+        "mcq_2024ב_69_q2",
+        "mcq_2024ב_69_q3",
+        "mcq_2024ב_69_q4",
+        "mcq_2024ב_69_q5",
+        "mcq_2024ב_69_q6"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 6,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2024ג_67",
+      "year": "2024",
+      "semester": "2024ג",
+      "moedTitle": "מועד 67",
+      "displayTitle": "2024ג מועד 67",
+      "mcqIds": [
+        "mcq_2024ג_67_q1",
+        "mcq_2024ג_67_q2",
+        "mcq_2024ג_67_q3",
+        "mcq_2024ג_67_q4",
+        "mcq_2024ג_67_q5",
+        "mcq_2024ג_67_q6"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 6,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2024א_92",
+      "year": "2024",
+      "semester": "2024א",
+      "moedTitle": "מועד 92",
+      "displayTitle": "2024א מועד 92",
+      "mcqIds": [
+        "mcq_2024א_92_q1",
+        "mcq_2024א_92_q2",
+        "mcq_2024א_92_q3",
+        "mcq_2024א_92_q4",
+        "mcq_2024א_92_q5",
+        "mcq_2024א_92_q6"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 6,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2024א_68",
+      "year": "2024",
+      "semester": "2024א",
+      "moedTitle": "מועד 68",
+      "displayTitle": "2024א מועד 68",
+      "mcqIds": [
+        "mcq_2024א_68_q1",
+        "mcq_2024א_68_q2",
+        "mcq_2024א_68_q3",
+        "mcq_2024א_68_q4",
+        "mcq_2024א_68_q5",
+        "mcq_2024א_68_q6"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 6,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2023ב_95",
+      "year": "2023",
+      "semester": "2023ב",
+      "moedTitle": "מועד 95",
+      "displayTitle": "2023ב מועד 95",
+      "mcqIds": [
+        "20594_mcq_104",
+        "20594_mcq_105",
+        "20594_mcq_106",
+        "20594_mcq_107",
+        "20594_mcq_108",
+        "20594_mcq_109"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 3,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2023א_92",
+      "year": "2023",
+      "semester": "2023א",
+      "moedTitle": "מועד 92",
+      "displayTitle": "2023א מועד 92",
+      "mcqIds": [
+        "20594_mcq_110",
+        "20594_mcq_111",
+        "20594_mcq_112",
+        "20594_mcq_113",
+        "20594_mcq_114",
+        "20594_mcq_115"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 2,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2023א_91",
+      "year": "2023",
+      "semester": "2023א",
+      "moedTitle": "מועד 91",
+      "displayTitle": "2023א מועד 91",
+      "mcqIds": [
+        "20594_mcq_116",
+        "20594_mcq_117",
+        "20594_mcq_002",
+        "20594_mcq_003",
+        "20594_mcq_004",
+        "20594_mcq_005"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 2,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2023ב_82",
+      "year": "2023",
+      "semester": "2023ב",
+      "moedTitle": "מועד 82",
+      "displayTitle": "2023ב מועד 82",
+      "mcqIds": [
+        "20594_mcq_006",
+        "20594_mcq_007",
+        "20594_mcq_008",
+        "20594_mcq_009",
+        "20594_mcq_010",
+        "20594_mcq_011"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 1,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2023ב_81",
+      "year": "2023",
+      "semester": "2023ב",
+      "moedTitle": "מועד 81",
+      "displayTitle": "2023ב מועד 81",
+      "mcqIds": [
+        "20594_mcq_012",
+        "20594_mcq_013",
+        "20594_mcq_014",
+        "20594_mcq_015",
+        "20594_mcq_016",
+        "20594_mcq_017"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 1,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2023א_72",
+      "year": "2023",
+      "semester": "2023א",
+      "moedTitle": "מועד 72",
+      "displayTitle": "2023א מועד 72",
+      "mcqIds": [
+        "20594_mcq_018",
+        "20594_mcq_019",
+        "20594_mcq_020",
+        "20594_mcq_021",
+        "20594_mcq_022",
+        "20594_mcq_023"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 1,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2023ב_61",
+      "year": "2023",
+      "semester": "2023ב",
+      "moedTitle": "מועד 61",
+      "displayTitle": "2023ב מועד 61",
+      "mcqIds": [
+        "20594_mcq_024",
+        "20594_mcq_025",
+        "20594_mcq_026",
+        "20594_mcq_027",
+        "20594_mcq_028",
+        "20594_mcq_029"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 1,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2022ב_95",
+      "year": "2022",
+      "semester": "2022ב",
+      "moedTitle": "מועד 95",
+      "displayTitle": "2022ב מועד 95",
+      "mcqIds": [
+        "20594_mcq_030",
+        "20594_mcq_031",
+        "20594_mcq_032",
+        "20594_mcq_033",
+        "20594_mcq_034",
+        "20594_mcq_035"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 2,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2022ב_89",
+      "year": "2022",
+      "semester": "2022ב",
+      "moedTitle": "מועד 89",
+      "displayTitle": "2022ב מועד 89",
+      "mcqIds": [
+        "20594_mcq_036",
+        "20594_mcq_037",
+        "20594_mcq_038",
+        "20594_mcq_039",
+        "20594_mcq_040",
+        "20594_mcq_041"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 1,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2022א_88",
+      "year": "2022",
+      "semester": "2022א",
+      "moedTitle": "מועד 88",
+      "displayTitle": "2022א מועד 88",
+      "mcqIds": [
+        "20594_mcq_042",
+        "20594_mcq_043",
+        "20594_mcq_044",
+        "20594_mcq_045",
+        "20594_mcq_046",
+        "20594_mcq_047"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 1,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2022א_86",
+      "year": "2022",
+      "semester": "2022א",
+      "moedTitle": "מועד 86",
+      "displayTitle": "2022א מועד 86",
+      "mcqIds": [
+        "20594_mcq_048",
+        "20594_mcq_049",
+        "20594_mcq_050",
+        "20594_mcq_051",
+        "20594_mcq_052",
+        "20594_mcq_053"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 1,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2021ב_87",
+      "year": "2021",
+      "semester": "2021ב",
+      "moedTitle": "מועד 87",
+      "displayTitle": "2021ב מועד 87",
+      "mcqIds": [
+        "20594_mcq_054",
+        "20594_mcq_055",
+        "20594_mcq_056",
+        "20594_mcq_057",
+        "20594_mcq_058",
+        "20594_mcq_059"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 2,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2021א_81",
+      "year": "2021",
+      "semester": "2021א",
+      "moedTitle": "מועד 81",
+      "displayTitle": "2021א מועד 81",
+      "mcqIds": [
+        "20594_mcq_060",
+        "20594_mcq_061",
+        "20594_mcq_062",
+        "20594_mcq_063",
+        "20594_mcq_064",
+        "20594_mcq_065"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 1,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2021א_78",
+      "year": "2021",
+      "semester": "2021א",
+      "moedTitle": "מועד 78",
+      "displayTitle": "2021א מועד 78",
+      "mcqIds": [
+        "20594_mcq_066",
+        "20594_mcq_067",
+        "20594_mcq_068",
+        "20594_mcq_069",
+        "20594_mcq_070",
+        "20594_mcq_071"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 1,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2020ב_98",
+      "year": "2020",
+      "semester": "2020ב",
+      "moedTitle": "מועד 98",
+      "displayTitle": "2020ב מועד 98",
+      "mcqIds": [
+        "20594_mcq_072",
+        "20594_mcq_073",
+        "20594_mcq_074",
+        "20594_mcq_075",
+        "20594_mcq_076",
+        "20594_mcq_077"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 1,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2020א_84",
+      "year": "2020",
+      "semester": "2020א",
+      "moedTitle": "מועד 84",
+      "displayTitle": "2020א מועד 84",
+      "mcqIds": [
+        "20594_mcq_078",
+        "20594_mcq_079",
+        "20594_mcq_080",
+        "20594_mcq_081",
+        "20594_mcq_082",
+        "20594_mcq_083"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 1,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2020ב_79",
+      "year": "2020",
+      "semester": "2020ב",
+      "moedTitle": "מועד 79",
+      "displayTitle": "2020ב מועד 79",
+      "mcqIds": [
+        "20594_mcq_084",
+        "20594_mcq_085",
+        "20594_mcq_086",
+        "20594_mcq_087",
+        "20594_mcq_088",
+        "20594_mcq_089"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 1,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2020ב_73",
+      "year": "2020",
+      "semester": "2020ב",
+      "moedTitle": "מועד 73",
+      "displayTitle": "2020ב מועד 73",
+      "mcqIds": [
+        "20594_mcq_090",
+        "20594_mcq_091",
+        "20594_mcq_092",
+        "20594_mcq_093",
+        "20594_mcq_094",
+        "20594_mcq_095"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 1,
+      "recommendedMinutes": 18
+    },
+    {
+      "examId": "exam_2020א_b19",
+      "year": "2020",
+      "semester": "2020א",
+      "moedTitle": "מועד ב",
+      "displayTitle": "2020א מועד ב",
+      "mcqIds": [
+        "20594_mcq_096",
+        "20594_mcq_097",
+        "20594_mcq_098",
+        "20594_mcq_099",
+        "20594_mcq_100",
+        "20594_mcq_101"
+      ],
+      "mcqCount": 6,
+      "workoutsCount": 1,
+      "recommendedMinutes": 18
+    }
+  ],
+  "memorySchedulingRules": {
+    "weights": [
+      0.40255,
+      1.18385,
+      3.173,
+      15.69105,
+      7.1949,
+      0.5345,
+      1.4604,
+      0.0046,
+      1.54575,
+      0.1192,
+      1.01925,
+      1.9395,
+      0.11,
+      0.29605,
+      2.2698,
+      0.2315,
+      2.9898,
+      0.51655,
+      0.6621
+    ],
+    "targetRetention": 0.9,
+    "chapter1MinRetentionRatio": 0.2,
+    "heatmapThresholds": {
+      "masteredMin": 80,
+      "reviewMin": 55
+    },
+    "readinessFormulaWeights": {
+      "chapterMastery": 0.65,
+      "examSimAverage": 0.25,
+      "retentionStability": 0.1
+    }
+  },
+  "coachAchievements": [
+    {
+      "id": "coach_plan_set",
+      "titleHe": "מתכנן אסטרטגי",
+      "descHe": "בחירת תוכנית לימודים אישית וציון יעד",
+      "xpBonus": 40
+    },
+    {
+      "id": "coach_daily_done",
+      "titleHe": "משימה יומית הושלמה",
+      "descHe": "השלמת כל משימות היום בתוכנית הלימודים",
+      "xpBonus": 100
+    },
+    {
+      "id": "coach_exam_pass",
+      "titleHe": "עובר בחינת אמת",
+      "descHe": "סיום סימולציית מועד בחינה בציון 75+",
+      "xpBonus": 150
+    },
+    {
+      "id": "coach_exam_90",
+      "titleHe": "הצטיינות במועד בחינה",
+      "descHe": "סיום סימולציית בחינה בציון 90 ומעלה",
+      "xpBonus": 250
+    },
+    {
+      "id": "coach_mistake_zero",
+      "titleHe": "אפס טעויות פתוחות",
+      "descHe": "תיקון כל הטעויות באמצעות כפתור תיקון הטעויות",
+      "xpBonus": 120
+    },
+    {
+      "id": "coach_heatmap_green",
+      "titleHe": "מפת חום ירוקה",
+      "descHe": "הגעה לשליטה של 80%+ בכל 10 פרקי הקורס",
+      "xpBonus": 400
+    }
+  ]
+};
+    const SAMPLE_QS = [{"questionId": "20594_mcq_002", "chapterId": 3, "moedTitle": null, "prompt": "במערכת ניהול זיכרון מדפדף נהוגה מדיניות של prepaging - הבאת מספר כלשהו של דפים השייכים לתהליך בכל פעם שהתהליך עובר מהדיסק לזיכרון. בחרו טענה נכונה:", "options": ["א. הבאת קבוצת דפים שנבחרה בקפידה היא פעולה שיכולה להוריד את כמות פסיקות הדפים במערכת.", "ב. אין טעם להביא דפים מראש שכן הדבר כרוך בפעולת פינוי בשלב מאוחר יותר.", "ג. מדיניות זו עומדת בסתירה לעקרון קבוצת העבודה.", "ד. מדיניות זו ניתנת למימוש רק בשילוב עם האלגוריתם האופטימאלי להחלפת הדפים."], "correctIndex": 0, "generalExplanation": "התשובה הנכונה היא א'. הסבר לעומק: בניהול זיכרון, שיטת ברירת המחדל היא \"דפדוף לפי דרישה\" (Demand Paging) – דף מובא לזיכרון הפיזי מתוך הדיסק רק כשהתהליך מנסה לגשת אליו (מה שגורם ל\"פסיקת דף\" / Page Fault). הבעיה מתחילה כאשר תהליך שהושהה (הועבר לדיסק ב-Swap Out) חוזר לרוץ; הוא יחווה באופן מיידי גל של פסיקות דפים כדי לטעון מחדש את סביבת העבודה שלו. כל פסיקת דף גוררת פעולת קלט/פלט (I/O) לדיסק, שהיא פעולה איטית מאוד. כאן נכנסת לתמונה מדיניות ה-Prepaging (דפדוף מראש). מערכת ההפעלה מנסה \"לנחש\" אילו דפים התהליך יצטרך (בהסתמך על עקרון המקומיות - Locality of Reference) ומביאה אותם לזיכרון מראש ובבת אחת. אם קבוצת הדפים אכן נבחרה בקפידה (למשל, שוחזרו הדפים שהיו פעילים לפני שהתהליך הושהה), התהליך לא יצטרך לחכות לפסיקות דפים רבות כשיחזור לרוץ. התוצאה הישירה היא ירידה דרסטית בכמות פסיקות הדפים במערכת ושיפור משמעותי בזמן הריצה של התהליך. הבנת המנגנון הזה וכיצד הוא חוסך תקורת I/O היא קריטית כשבותהליכון סיכומים אקדמיים למערכות הפעלה."}, {"questionId": "20594_mcq_003", "chapterId": 6, "moedTitle": null, "prompt": "מה מבין הפרוטוקולים (גישות) הבאים מבטיח את מניעת קיפאון (deadlock) במערכת עם 4 סוגי משאבים (resources) שותהליכון?", "options": ["א. כל process יוכל לבקש לא יותר מ 2 משאבים.", "ב. כל process ישחרר את כל המשאבים שהוא החזיק בהם (כולל אמצעי סנכרון) לפני שיסתיים.", "ג. כל process ישחרר את כל המשאבים שהוא ביקש אחרי שקיבל את כולם, תוך 10 שניות לכל היותר מרגע קבלת המשאב האחרון שביקש.", "ד. אף פרוטוקול מבין הנתותהליכון אינו מבטיח את מניעת קיפאון."], "correctIndex": 3, "generalExplanation": "התשובה הנכונה היא ד' - אף פרוטוקול מבין הנתותהליכון אינו מבטיח את מניעת קיפאון. הסבר לעומק: כדי להבטיח מניעת קיפאון (Deadlock Prevention) במערכת הפעלה, עלינו להבטיח שלפחות אחד מ\"ארבעת תנאי קופמן\" (Coffman conditions) לעולם לא יתקיים. התנאים הם: מניעת גישה הדדית (Mutual Exclusion), החזק והמתן (Hold and Wait), חוסר הפקעה (No Preemption) והמתנה מעגלית (Circular Wait). אף אחת מהגישות המוצעות בסעיפים א', ב' או ג' לא מצליחה לשבור בוודאות אף אחד מהתנאים הללו. מכיוון שכל התנאים עדיין יכולים להתקיים בו-זמנית תחת הפרוטוקולים שהוצעו, המערכת עדיין חשופה לקיפאון, ולכן אף אחד מהם לא \"מבטיח\" מניעה."}, {"questionId": "20594_mcq_004", "chapterId": 7, "moedTitle": null, "prompt": "איזו פעולה מן הפעולות הבאות אפשר לבצע אך ורק במצב ראשוני (kernel mode) במערכת ההפעלה Linux?", "options": ["א. חסימת פסיקות החומרה (disabling hardware interrupts).", "ב. החלפת תהליכותהליכון (thread switch) כאשר מדובר בספריית תהליכותהליכון ברמת המשתמש.", "ג. השמת ערך במשתנה גלובאלי.", "ד. את כל שלוש הפעולות הנ\"ל יש לאפשר אך ורק במצב ראשוני."], "correctIndex": 0, "generalExplanation": "התשובה הנכונה היא א' - חסימת פסיקות החומרה (disabling hardware interrupts). הסבר לעומק: מערכות הפעלה מודרניות עובדות במבנה של שתי רמות הרשאה (Dual-Mode): מצב משתמש (User Mode) ומצב מיוחס/ראשוני (Kernel Mode). המטרה היא להגן על משאבי המערכת מפני תוכניות זדוניות או תקולות. פסיקות חומרה (Interrupts) הן הדרך של רכיבי החומרה לתקשר עם המעבד, ואחד מסוגי הפסיקות החשובים ביותר הוא \"פסיקת השעון\" (Timer Interrupt). פסיקת השעון היא זו שמאפשרת למערכת ההפעלה לקחת את השליטה מהתהליך הרץ (Preemption) ולהעביר אותה לתהליך אחר. אם תהליך שרץ ב-User Mode היה יכול לחסום פסיקות חומרה (למשל על ידי פקודת אסמבלי כמו cli), הוא היה יכול למנוע מפסיקת השעון להגיע למעבד. במצב כזה, התהליך היה \"חוטף\" את המעבד לנצח, מערכת ההפעלה לעולם לא הייתה מקבלת חזרה את השליטה, והמחשב היה \"קופא\". לכן, פעולת חסימת הפסיקות מוגדרת כ\"פקודה מיוחסת\" (Privileged Instruction) שהמעבד יסכים לבצע אך ורק אם הוא נמצא ב-Kernel Mode."}, {"questionId": "20594_mcq_005", "chapterId": 4, "moedTitle": null, "prompt": "מהו ההבדל בין hard link ל symbolic link?", "options": ["א. לקובץ יכולים להיות כמה קישורים סימבוליים באותה ספרייה, אבל רק קישור קשיח אחד.", "ב. לכל קישור סימבולי יש שם אחר, אך לכל הקישורים הקשיחים חייב להיות אותו שם.", "ג. ניתן ליצור קישורים סימבוליים אך ורק לקבצים הנמצאים על אותה מערכת קבצים. מגבלה זו איננה תקפה לקישורים קשיחים.", "ד. יצירת קישור סימבולי לקובץ מחייבת שהקובץ המוצבע יהיה קיים במערכת קבצים. מגבלה זו איננה תקפה לקישורים קשיחים."], "correctIndex": 4, "generalExplanation": "שימו לב: כל ארבע האפשרויות המוצעות בשאלה זו שגויות עובדתית.\nלפי עקרונות מערכות הפעלה (Linux/Unix), אין כאן אף תשובה נכונה. נראה שמחבר השאלה התכוון לאחת התשובות (כנראה ג' או ד'), אך הפך לחלוטין בין המונח \"קישור סימבולי\" ל\"קישור קשיח\" כשניסח אותן. למרות שבתמונה מסומנת תשובה א', גם היא שגויה לחלוטין. כדי להבין למה כל התשובות שגויות, נזכיר בקצרה את ההבדל האמיתי: • קישור קשיח (Hard Link): הוא פשוט עוד \"שם\" לאותו קובץ בדיוק. הוא מצביע ישירות ל-Inode (בלוק המידע של הקובץ בדיסק). לכן, חובה שהקובץ כבר יהיה קיים, וחובה שהקישור יהיה באותה מערכת קבצים (כי מספרי Inode ייחודיים רק למחיצה שלהם).\n• קישור סימבולי (Soft/Symbolic Link): הוא קובץ נפרד לחלוטין (עם Inode משלו) שכל מה שיש בו זה טקסט עם \"הנתיב\" לקובץ המטרה (כמו קיצור דרך ב-Windows). הוא יכול להצביע למחיצה אחרת ברשת, ואפילו לקובץ שבכלל לא קיים."}, {"questionId": "20594_mcq_006", "chapterId": 6, "moedTitle": null, "prompt": "קיום מעגל בגרף הקצאות ובקשות של משאבים הוא", "options": ["א. תנאי הכרחי ומספיק לקיום מצב קיפאון (deadlock)", "ב. תנאי הכרחי אך לא מספיק לקיום מצב קיפאון", "ג. תנאי מספיק אך לא הכרחי לקיום מצב קיפאון", "ד. תנאי מספיק לקיום מצב קיפאון ובלבד ויש מספר מופעים של משאבים מאותו סוג במערכת"], "correctIndex": 1, "generalExplanation": "התשובה הנכונה היא ב' - תנאי הכרחי אך לא מספיק לקיום מצב קיפאון. הסבר לעומק: כדי לנתח מצבי קיפאון במערכות הפעלה, משתמשים בכלי שמייצג את מצב המערכת הנקרא \"גרף הקצאת משאבים\" (Resource Allocation Graph - RAG). הכלל המנחה בניתוח הגרף הזה קובע: אם אין בגרף שום מעגל, מובטח לנו במאת האחוזים שאין קיפאון במערכת. בגלל שאי אפשר להגיע לקיפאון בלי מעגל, קיום המעגל הוא בגדר תנאי הכרחי. אז למה הוא לא תנאי מספיק? התשובה נעוצה בכמות ה\"מופעים\" (Instances) שיש לכל סוג של משאב.\nאם נניח שלכל סוג משאב (למשל סורק, מדפסת, מעבד) יש רק מופע אחד בלבד, אז מעגל הוא אכן גם הכרחי וגם מספיק. אולם, במערכת כללית יכולים להיות מספר מופעים לאותו סוג משאב (למשל, 3 כונתהליכון רשת זמיתהליכון מאותו סוג). במצב כזה של משאבים מרובי-מופעים, ייתכן שייווצר מעגל בגרף בין קבוצת תהליכים, אך תהליך אחר לגמרי (שאינו חלק מהמעגל) מחזיק במופע פנוי נוסף של אותו המשאב. כשהתהליך החיצוני יסיים את עבודתו וישחרר את המשאב, המעגל \"יישבר\" ואחד התהליכים התקועים יוכל להמשיך לרוץ.\nמסקנה: במקרה הכללי, העובדה שראינו מעגל מחייבת אותנו לחשוד בקיפאון (הכרחי), אבל היא לא מוכיחה בוודאות שיש קיפאון (לא מספיק)."}, {"questionId": "20594_mcq_007", "chapterId": 5, "moedTitle": null, "prompt": "איזו מהטענות הבאות לגבי סיגנלים (signals) במערכת הפעלה UNIX נכונה:", "options": ["א. סיגנלים הנשלחים לתהליכים, נשלחים על-ידי גרעין של מערכת ההפעלה בלבד.", "ב. סיגנלים נשלחים כתוצאה מקריאות מערכת (system calls) בלבד.", "ג. סיגנלים נשלחים ע\"י מתאמי התקתהליכון (device drivers) בלבד.", "ד. סיגנלים נשלחים ע\"י מתזמן תהליכים (process scheduler) בלבד."], "correctIndex": 0, "generalExplanation": "התשובה הנכונה היא א' - סיגנלים הנשלחים לתהליכים, נשלחים על-ידי גרעין של מערכת ההפעלה (Kernel) בלבד. הסבר לעומק: סיגנל במערכות UNIX/Linux הוא סוג של \"פסיקת תוכנה\" (Software Interrupt). המטרה שלו היא לאותת לתהליך שאירוע מסוים קרה. חשוב מאוד להבדיל בין הטריגר (מי שביקש לשלוח את הסיגנל) לבין השליח (מי שמעביר אותו בפועל). הטריגר יכול להיות מגוון: תהליך אחר, המשתמש במקלדת, או החומרה. אבל התהליך שמקבל את הסיגנל עובד במרחב זיכרון וירטואלי מבודד לחלוטין. לאף תהליך אחר (או דרייבר, או חומרה) אין גישה ישירה לזיכרון הזה כדי \"להזריק\" לו פקודה לעצור. הגוף היחיד שיש לו את ההרשאות והיכולת לשנות את מצב התהליך, לעדכן את רשימת הסיגנלים הממתיתהליכון (Pending Signals) שלו ב-PCB, ולאלץ אותו להפסיק את ריצתו הרגילה כדי להריץ שגרת טיפול בסיגנל (Signal Handler) – הוא אך ורק הגרעין (ה-Kernel). כל בקשה לשליחת סיגנל חייבת לעבור דרכו כמתווך בלעדי."}, {"questionId": "20594_mcq_008", "chapterId": 2, "moedTitle": null, "prompt": "תהליך במצב zombie במערכת הפעלה UNIX הינו:", "options": ["א. כל תהליך שאיננו מתקדם עקב מחסור במשאב מסוים.", "ב. כל תהליך אשר תהליך האב שלו \"מת\" (סיים את עבודתו).", "ג. כל תהליך שקיבל סיגנל SIGKILL.", "ד. כל תהליך שסיים את עבודתו אבל תהליך האב שלו עדיין רץ ולא \"אסף\" אותו (ביצע wait)."], "correctIndex": 3, "generalExplanation": "התשובה הנכונה היא ד' - כל תהליך שסיים את עבודתו אבל תהליך האב שלו עדיין רץ ולא \"אסף\" אותו (ביצע wait). הסבר לעומק: כאשר תהליך מסיים את ריצתו (באופן טבעי באמצעות הפקודה exit או בעקבות קריסה/סיגנל), מערכת ההפעלה מפנה כמעט את כל המשאבים שלו – היא משחררת את הזיכרון שלו, סוגרת את הקבצים הפתוחים ומפנה זמן מעבד. עם זאת, התהליך \"מת\" אך לא נעלם לחלוטין. מערכת ההפעלה חייבת להשאיר עבורו רשומה קטנה בטבלת התהליכים (Process Table) של ה-Kernel. רשומה זו מכילה מידע מינימלי: ה-PID שלו, סיבת הסיום (Exit Status), וכמה זמן מעבד הוא צרך. למה היא שומרת את זה? כדי שתהליך ה\"אב\" (Parent Process) שיצר אותו יוכל לקרוא את קוד הסיום שלו ולדעת אם הבן הצליח במשימתו או נכשל. תהליך האב קורא את הנתותהליכון האלו באמצעות קריאת המערכת wait (או waitpid).\nפרק הזמן שבין סיום הריצה של הבן לבין הרגע שהאב קורא ל-wait הוא בדיוק \"מצב זומבי\" (Zombie State). התהליך הבן כבר מת, הוא לא עושה כלום ולא צורך זיכרון, אבל ה\"שלד\" שלו עדיין תופס מקום בטבלת התהליכים עד שהאב יואיל בטובו \"לאסוף\" אותו."}, {"questionId": "20594_mcq_009", "chapterId": 3, "moedTitle": null, "prompt": "מצאו כמה רמות היררכיה דרושות (הכמות המינימאלית) לטבלת הדפים של תהליך אם:\n• גודל דף הוא 4K Bytes\n• מרחב הכתובות הוא בן 64 ביטים\n• גודל של יחידת התייחסות הקטנה ביותר הוא בית אחד (1 byte)\n• אין כל אפשרות להבטיח הקצאה רצופה של יותר מדף אחד עבור חלק כלשהו של הטבלה\n• כל כניסה בטבלה היא בת 4 בתים (Bytes)", "options": ["א. 1", "ב. 2", "ג. 3", "ד. 4"], "correctIndex": 5, "generalExplanation": "התשובה הנכונה היא ו' - נדרשות 6 רמות היררכיה. הסבר החישוב לעומק:\nכדי לפתור שאלות מהסוג הזה, עלינו לפרק את הכתובת הלוגית (הווירטואלית) לחלקים שלה: מספר הדף הלוגי (Page Number) וההיסט בתוך הדף (Offset). שלב 1: חישוב מספר הביטים עבור ההיסט (Offset)\nנתון שגודל דף הוא 4KB. נמיר את זה לחזקות של 2:\n4KB = 4 × 1024 Bytes = 2² × 2¹⁰ = 2¹² Bytes\nמכיוון שהזיכרון ממוען ברמת הבית (byte-addressable), אנחנו צריכים 12 ביטים כדי לייצג כל כתובת (היסט) בתוך דף בודד. שלב 2: חישוב מספר הביטים עבור מספר הדף הלוגי\nנתון שמרחב הכתובות הווירטואלי כולו הוא 64 ביטים.\nנחסיר מהכתובת הכוללת את הביטים של ההיסט שמצאנו:\n64 - 12 = 52 bits\nכלומר, נשארו לנו 52 ביטים שמייצגים את מספר הדף. את 52 הביטים האלו אנחנו צריכים למפות באמצעות טבלת הדפים הרב-רמתית. שלב 3: כמה כניסות (PTE) נכנסות בדף אחד?\nהאילוץ הקריטי בשאלה הוא המשפט: \"אין כל אפשרות להבטיח הקצאה רצופה של יותר מדף אחד.\". משמעות המשפט היא שכל חלק (Node) בטבלת הדפים בכל רמה חייב להיכנס בדיוק לתוך דף פיזי אחד (4KB).\nנתון שכל כניסה (PTE) בטבלה תופסת 4 בתים (2² בתים).\nנחשב כמה כניסות אפשר לדחוס לתוך דף אחד:\n(Page Size) / (PTE Size) = 2¹² / 2² = 2¹⁰ Entries\nמכיוון שבכל דף-טבלה נכנסות בדיוק 2¹⁰ כניסות, כל רמה בהיררכיה יכולה \"לפענח\" בדיוק 10 ביטים מתוך הכתובת הלוגית. שלב 4: חלוקת הביטים לרמות\nיש לנו 52 ביטים למפות, וכל רמה בטבלה מסוגלת למפות 10 ביטים. נחלק את מספר הביטים הכולל בקיבולת של כל רמה, ונעגל כלפי מעלה (כי גם שארית של ביטים דורשת רמה נוספת):\n⌈ 52 / 10 ⌉ = ⌈ 5.2 ⌉ = 6 Levels מבנה 52 הביטים יחולק כך:\n• רמה 1 (הפנימית ביותר): 10 ביטים\n• רמה 2: 10 ביטים\n• רמה 3: 10 ביטים\n• רמה 4: 10 ביטים\n• רמה 5: 10 ביטים\n• רמה 6 (החיצונית ביותר, Root): 2 הביטים הנותרים (טבלה זו לא תהיה מלאה, היא תתפוס רק דף אחד, ותכיל 2²=4 כניסות).\nסה\"כ: 6 רמות."}, {"questionId": "20594_mcq_010", "chapterId": 3, "moedTitle": null, "prompt": "תהליך כלשהו מבצע מתחילת ביצועו ועד סיומו סדרת גישות בזו אחר זו ל-P דפים בזיכרון. הסדרה מכילה התייחסויות ל-N דפים שותהליכון (בסדר כלשהו). מספר ה-frames לרשות התהליך הוא M. מהם החסמים על מספר ה-page faults האפשריים בכל מדיניות החלפת דפים שהיא?\nהערה: M <= N", "options": ["א. לכל היותר M ולכל הפחות P-N", "ב. לכל היותר N ולכל הפחות P", "ג. לכל היותר P ולכל הפחות N-M", "ד. לכל היותר P ולכל הפחות N"], "correctIndex": 3, "generalExplanation": "התשובה הנכונה היא ד' - לכל היותר P ולכל הפחות N. הסבר לעומק:\nכדי למצוא את החסמים (מינימום ומקסימום), עלינו לחשוב על התרחיש הטוב ביותר (האופטימלי) והתרחיש הגרוע ביותר, בהתאמה. נפרק את המשתתהליכון:\n• P = סך כל הגישות לזיכרון שהתהליך מבצע (הפעולות בפועל).\n• N = מספר הדפים השותהליכון (הייחודיים) שהתהליך צריך במהלך הריצה שלו. החסם התחתון (המינימום האפשרי - \"ולכל הפחות N\"):\nכאשר התהליך מתחיל לרוץ, הזיכרון המוקצה לו (המסגרות / Frames) ריק לחלוטין. בכל פעם שהוא ניגש לדף חדש שהוא טרם ניגש אליו, בהכרח תתרחש פסיקת דף (זה נקרא Compulsory Miss או Cold-start Fault). מכיוון שידוע שהתהליך ניגש ל-N דפים שותהליכון במהלך חייו, מערכת ההפעלה חייבת להביא כל אחד מ-N הדפים האלו מהדיסק אל הזיכרון לפחות פעם אחת. לכן, גם אם נשתמש באלגוריתם החלפה מושלם שיודע את העתיד, לא נוכל בשום אופן לרדת מתחת ל-N פסיקות דף. החסם העליון (המקסימום האפשרי - \"לכל היותר P\"):\nבסך הכל, התהליך מבצע P ניסיונות גישה לזיכרון. כל ניסיון גישה יכול להסתיים, במקרה הגרוע, בפסיקת דף. תדמיין אלגוריתם החלפה נוראי (או דפוס ריצה בעייתי) שבו רגע לפני שהתהליך צריך דף מסוים, המערכת בדיוק מפנה אותו לדיסק. במצב תיאורטי וקיצוני זה (שמוביל לתופעת Thrashing), כל אחת ואחת מ-P הגישות תגרור פסיקת דף. מעבר ל-P פסיקות דף אי אפשר להגיע, כי פשוט אין יותר מ-P פעולות גישה. לכן המקסימום הוא P."}, {"questionId": "20594_mcq_011", "chapterId": 4, "moedTitle": null, "prompt": "מערכת הקבצים של מערכת הפעלה מסוימת משתמשת בשיטת ה-I-node\n• גודל הבלוק במערכת הקבצים הוא 2 Kbytes\n• כתובת הבלוק היא 8 בתים (bytes)\n• 10 שדות של ה I-node יכולים להחזיק ישירות כתובת הבלוק בדיסק\n• שדה נוסף אחד נועד להחזיק כתובת של ה single indirect block\n• עוד שדה נוסף אחד נועד להחזיק כתובת של ה double indirect block\n• ועוד שדה נוסף אחד נועד להחזיק כתובת של ה triple indirect block חשבו מהו הגודל המקסימאלי של קובץ במערכת הקבצים הזו?", "options": ["א. 30 Gbytes", "ב. 31 Gbytes", "ג. 32 Gbytes", "ד. 33 Gbytes"], "correctIndex": 2, "generalExplanation": "התשובה הנכונה היא ג' - 32 Gbytes. הסבר שלבי החישוב לעומק:\nלפני שנחשב את הנפח של כל רמה, אנחנו חייבים לדעת נתון עזר קריטי שלא כתוב במפורש: כמה מצביעים (כתובות) נכנסים בתוך בלוק אחד? נמיר את הנתותהליכון לחזקות של 2:\n• גודל בלוק: 2KB, כלומר 2¹¹ בתים (2 × 1024).\n• גודל כתובת (מצביע): 8 בתים, כלומר 2³ בתים. נחלק את גודל הבלוק בגודל הכתובת כדי לקבל את מספר המצביעים בבלוק:\n2¹¹ / 2³ = 2⁸ = 256 Pointers\nכלומר, כל בלוק \"אינדקס\" יכול להצביע ל-256 בלוקים אחרים. עכשיו נחשב את הקיבולת שכל שדה ב-I-node מוסיף לגודל הקובץ: 1. מצביעים ישירים (Direct): 10 שדות שמצביעים ישירות לבלוקי נתותהליכון.\n10 × 2KB = 20KB 2. עקיף יחיד (Single Indirect): שדה אחד המצביע לבלוק אינדקס. בלוק האינדקס מכיל 2⁸ מצביעים לבלוקי נתותהליכון.\n2⁸ × 2¹¹ Bytes = 2¹⁹ Bytes = 512KB 3. עקיף כפול (Double Indirect): שדה אחד המצביע לבלוק אינדקס ראשון → שמצביע ל-2⁸ בלוקי אינדקס שניים → שכל אחד מהם מצביע ל-2⁸ בלוקי נתותהליכון. סך הכל (2⁸)² = 2¹⁶ בלוקי נתותהליכון.\n2¹⁶ × 2¹¹ Bytes = 2²⁷ Bytes = 128MB 4. עקיף משולש (Triple Indirect): שדה אחד המצביע לשרשרת של 3 רמות אינדקס. סך הכל (2⁸)³ = 2²⁴ בלוקי נתותהליכון.\nנחשב את הנפח שהוא מאפשר, וזהו חישוב המפתח של השאלה:\n2²⁴ × 2¹¹ Bytes = 2³⁵ Bytes נמיר את 2³⁵ לגיגה-בתים (GB). מכיוון ש-1GB שווה ל-2³⁰ בתים:\n2³⁵ / 2³⁰ = 2⁵ GB = 32GB סיכום וחיבור: הגודל התיאורטי המדויק של הקובץ הוא החיבור של כל הרמות יחד:\n32GB + 128MB + 512KB + 20KB במונחי חומרה, התרומה של הרמה העקיפה המשולשת (32GB) היא כל כך גדולה, שהיא מגדירה את סדר הגודל של התשובה. התוספת של שאר הרמות היא מזערית (כ-0.128GB בלבד). לכן, התשובה המעשית והקרובה ביותר היא 32GB."}, {"questionId": "20594_mcq_012", "chapterId": 4, "moedTitle": null, "prompt": "בחרו את הפעולה היקרה ביותר במונחים של מעברי בלוקים של הדיסק (disk block transfers) בהנחה שלא קיימים נתותהליכון רלוונטיים בזיכרון המטמון (buffer cache):", "options": ["א. פתיחת קובץ באמצעות open.", "ב. קריאת בלוק אחד באמצעות read.", "ג. קריאת תו אחד באמצעות getc.", "ד. תשובות א ו-ב הן הנכונות."], "correctIndex": 0, "generalExplanation": "התשובה הנכונה היא א' - פתיחת קובץ באמצעות open. הסבר לעומק: כאשר מבצעים קריאת מערכת open כדי לפתוח קובץ, מעבירים לה את הנתיב שלו (Path), למשל /home/user/docs/file.txt. מכיוון שזיכרון המטמון ריק לחלוטין (Cold Cache), למערכת ההפעלה אין מושג היכן הקובץ נמצא בדיסק. עליה לבצע תהליך שנקרא \"פענוח נתיב\" (Path Resolution). התהליך הזה ארוך ומייגע עבור הדיסק. המערכת צריכה:\n1. לגשת לדיסק ולקרוא את ה-I-node של ספריית השורש (/).\n2. לגשת לדיסק שוב ולקרוא את בלוק הנתותהליכון של השורש כדי לחפש בו את התיקייה home.\n3. לגשת לדיסק ולקרוא את ה-I-node של home.\n4. לגשת לדיסק ולקרוא את בלוק הנתותהליכון של home כדי לחפש את user.\nוחוזר חלילה. עבור כל רכיב בנתיב. בסופו של דבר, פתיחת קובץ דורשת קריאה של לפחות שני בלוקים (I-node ובלוק נתותהליכון) עבור כל ספרייה בנתיב. זוהי שרשרת ארוכה של פסיקות דיסק (disk transfers), ולכן באופן מובהק זוהי הפעולה היקרה ביותר מבין האפשרויות."}, {"questionId": "20594_mcq_013", "chapterId": 5, "moedTitle": null, "prompt": "מהי הסיבה העיקרית לשימוש ב-DMA?", "options": ["א. מאפשר למעבד לרוץ בקצב מהיר יותר.", "ב. שיפור ביצועי המערכת ע\"י הגדלת המקביליות.", "ג. הקטנת העומס על הזיכרון הראשי.", "ד. מקסום הניצול של שטח הדיסק."], "correctIndex": 1, "generalExplanation": "התשובה הנכונה היא ב' - שיפור ביצועי המערכת ע\"י הגדלת המקביליות. הסבר לעומק: ראשי התיבות DMA עומדים על Direct Memory Access (גישה ישירה לזיכרון). במערכות ללא DMA, כאשר תהליך רוצה לקרוא או לכתוב כמות גדולה של נתותהליכון להתקן חיצוני (כמו דיסק קשיח או כרטיס רשת), המעבד המרכזי (CPU) חייב לנהל את ההעברה בעצמו. הוא קורא בית אחר בית מההתקן וכותב אותו לזיכרון (או להפך). בזמן הזה, המעבד \"מרותק\" למשימת הקלט/פלט ולא יכול לבצע שום חישוב אחר. בקר ה-DMA פותר את הבעיה הזו. הוא למעשה \"מעבד קטן\" ייעודי שכל תפקידו הוא להעביר נתותהליכון. המעבד הראשי נותן לבקר ה-DMA פקודה (למשל: \"קרא בלוק נתותהליכון מהדיסק והעתק אותו לכתובת X בזיכרון הראשי\"), ומאותו רגע המעבד הראשי משתחרר לחלוטין. בזמן שבקר ה-DMA מבצע את העברת הנתותהליכון ה\"שחורה\" מאחורי הקלעים, המעבד הראשי פנוי להריץ תהליכים אחרים (Context Switch). ברגע שה-DMA מסיים את ההעברה, הוא שולח פסיקה (Interrupt) למעבד כדי לעדכן אותו. היכולת הזו של המעבד להריץ קוד במקביל להעברת הנתותהליכון היא המקביליות (Concurrency) שעליה מדובר בסעיף, והיא משפרת דרמטית את התפוקה הכוללת של המערכת."}, {"questionId": "20594_mcq_014", "chapterId": 5, "moedTitle": null, "prompt": "כאשר מדובר על מבנה מערכת הפעלה לפי מודל שרת-לקוח (client-server model) מהי התכונה אשר מהווה חסרון מובהק של המודל?", "options": ["א. העדר מבנה כלשהו. המערכת היא אוסף שגרות אשר כל אחת מהן יכולה לקרוא לשגרה אחרת מן האוסף", "ב. חוסר אפשרות התאמה למערכות מבוזרות (distributed systems)", "ג. תקורת (overhead) התקשורת בין רכיבי המערכת.", "ד. כל התשובות הקודמות הן נכונות."], "correctIndex": 2, "generalExplanation": "התשובה הנכונה היא ג' - תקורת (overhead) התקשורת בין רכיבי המערכת. הסבר לעומק: כדי להבין את החיסרון, צריך להבין איך המודל עובד. במערכת הפעלה מסורתית (מונוליתית), כל שירותי המערכת (מערכת קבצים, ניהול זיכרון, דרייברים) יושבים יחד בתוך ה-Kernel. כשתהליך רוצה לקרוא קובץ, הוא מבצע קריאת מערכת, ויש קריאה ישירה לפונקציה בתוך ה-Kernel. זה מהיר מאוד. במודל \"שרת-לקוח\" (מיקרו-ליבה), המערכת מפורקת. ה-Kernel הופך למזערי ומינימליסטי (אחראי כמעט רק על העברת הודעות בין תהליכים). רוב שירותי מערכת ההפעלה מוצאים החוצה ורצים כתהליכי משתמש (User Processes) רגילים – למשל, יש \"שרת מערכת קבצים\", \"שרת זיכרון\" וכו'.\nכאשר תוכנית (ה\"לקוח\") רוצה לפתוח קובץ, היא לא יכולה פשוט לקרוא לפונקציה. היא צריכה: 1. לייצר בקשה (הודעה).\n2. לשלוח אותה למיקרו-ליבה. (דורש מעבר ממצב משתמש למצב מערכת).\n3. המיקרו-ליבה מעבירה את ההודעה ל\"שרת מערכת הקבצים\". (מעבר חזרה למצב משתמש, והחלפת הקשר - Context Switch).\n4. השרת מעבד את הבקשה, ושולח תשובה חזרה דרך המיקרו-ליבה אל הלקוח (שוב החלפות הקשר והעתקות נתותהליכון). מנגנון העברת ההודעות הזה (Message Passing / IPC) מייצר תקורה (Overhead) עצומה במונחי זמן מעבד. בגלל ריבוי החלפות הקשר והעתקות המידע בזיכרון, מערכות מבוססות שרת-לקוח נוטות להיות איטיות יותר ממערכות מונוליתיות (וזה בדיוק החיסרון שמנע ממערכות כמו Mach או Hurd להשתלט על השוק, לעומת Linux המונוליתית)."}, {"questionId": "20594_mcq_015", "chapterId": 2, "moedTitle": null, "prompt": "מהו החיסרון המובהק של שיטת ה- rendezvous לעומת ה- mailbox ב- message passing?", "options": ["א. שיטת ה-rendezvous קשה יותר למימוש במערכת הפעלה.", "ב. שיטת ה-rendezvous פחות גמישה מכיוון שהתהליכים (השולח והנמען) הופכים להיות מסונכרתהליכון (תלויים זה בזה).", "ג. בשיטת ה-rendezvous לא ניתן לממש מניעה הדדית בגישה לקטעים קריטיים (critical sections).", "ד. שיטת ה-rendezvous גורמת לסחרור (thrashing)."], "correctIndex": 1, "generalExplanation": "התשובה הנכונה היא ב' - שיטת ה-rendezvous פחות גמישה מכיוון שהתהליכים (השולח והנמען) הופכים להיות מסונכרתהליכון (תלויים זה בזה). הסבר לעומק: כדי להבין את החיסרון, נשווה בין שתי השיטות להעברת הודעות: 1. Mailbox (תיבת דואר / אסינכרוני): במודל זה, למערכת ההפעלה יש חוצץ (Buffer/תור) בזיכרון שמשמש כתיבת דואר. התהליך השולח יכול \"לזרוק\" את ההודעה לתיבה ולהמשיך מיד בעבודתו (Non-blocking). התהליך המקבל יכול לגשת לתיבה מתי שנוח לו ולקרוא את ההודעה. יש כאן הפרדה (Decoupling) בזמן בין השולח למקבל – הם יכולים לעבוד בקצבים שותהליכון לחלוטין.\n2. Rendezvous (נקודת מפגש / סינכרוני): בשיטה זו אין חוצץ (או לחלופין, גודל התור הוא 0). המשמעות היא שהעברת ההודעה יכולה להתבצע אך ורק כאשר גם השולח וגם המקבל מוכתהליכון בדיוק באותו הרגע (מעין \"לחיצת יד\" או מפגש).\n* אם השולח רוצה לשלוח הודעה, אבל המקבל עדיין לא קרא לפקודת ה-receive, השולח נחסם (Blocked) ונאלץ להמתין.\n* באותו אופן, אם המקבל מחכה להודעה אבל השולח טרם שלח, המקבל נחסם. החיסרון: החובה הזו להיפגש באותה נקודת זמן פוגעת אנושות במקביליות ובגמישות. תהליך מהיר שמייצר נתותהליכון ייאלץ \"לבלות\" את רוב זמנו בהמתנה חסומה לתהליך איטי שקורא אותם, במקום להמשיך לבצע חישובים אחרים. הם הופכים להיות תלויים זה בזה באופן הדוק (Tightly coupled)."}, {"questionId": "20594_mcq_016", "chapterId": 3, "moedTitle": null, "prompt": "נתון כי במערכת מסוימת המשתמשת בשיטת הדפדוף (paging) לצורך ניהול הזיכרון:\n* גודל הדף הוא 4 K.\n* הכתובת הוירטואלית הנה בת 20 סיביות (bits).\n* גודל הזיכרון הפיזי הוא 640 K.\n* גודל שורה בטבלת הדפים (page table entry) הוא 16 בתים (bytes). אם טבלת הדפים הנה טבלת הדפים המהופכת (inverted page table), מהו גודל הטבלה?", "options": ["א. 2560 בתים.", "ב. 640 בתים.", "ג. 2048 בתים.", "ד. 1024 בתים."], "correctIndex": 0, "generalExplanation": "התשובה הנכונה היא א' - 2560 בתים. הסבר לעומק:\nכדי לפתור את השאלה, עלינו להבין את ההבדל המהותי בין טבלת דפים רגילה לטבלת דפים הפוכה: * טבלת דפים רגילה: מכילה שורה (כניסה) עבור כל דף וירטואלי במרחב הכתובות הלוגי. לכן, גודל הטבלה תלוי בגודל הכתובת הווירטואלית.\n* טבלת דפים הפוכה (Inverted Page Table): נוצרה כדי לחסוך בזיכרון. בשיטה זו, יש במערכת כולה טבלה אחת בלבד, והיא מכילה שורה אחת עבור כל מסגרת פיזית (Frame) ב-RAM. לכן, גודל הטבלה תלוי אך ורק בגודל הזיכרון הפיזי, ולא אכפת לנו בכלל מהו גודל הכתובת הווירטואלית. שלבי החישוב:\n1. מציאת כמות המסגרות (Frames) בזיכרון הפיזי:\nנחלק את גודל הזיכרון הפיזי הכולל בגודל של מסגרת אחת (שזהה תמיד לגודל של דף).\n(640 K) / (4 K) = 160 frames\nמכיוון שיש 160 מסגרות בזיכרון, טבלת הדפים ההפוכה תכיל בדיוק 160 שורות.\n*(הערה: ה-K מצטמצם בחישוב, 640 חלקי 4 הם 160).*\n2. חישוב גודל הטבלה בבתים:\nכל שורה (entry) בטבלה שוקלת 16 בתים. נכפיל את כמות השורות במשקל של כל שורה:\n160 lines × 16 bytes/line = 2560 bytes הנתון המסיח (20 סיביות) נועד להכשיל מי שיחשב לפי טבלה רגילה (שהיה נותן 4096 בתים)."}, {"questionId": "20594_mcq_017", "chapterId": 2, "moedTitle": null, "prompt": "שלב ראשון של אלגוריתם לעיבוד תמונה מחלק את התמונה לחלקים ומבצע עיבוד על חלקיה באמצעות מספר תהליכים מקביליים. על האלגוריתם לבצע N שלבים כאשר נתון כי התהליכים שנוצרו לא יכולים להמשיך לשלב הבא עד שכל התהליכים סיימו את העיבוד בשלב הקודם. מהו מנגנון הסנכרון הפשוט ביותר שתציעו עבור התהליכים של האלגוריתם המקבילי?", "options": ["א. סמפורים (semaphores) בינאריים", "ב. מוניטורים (monitors)", "ג. העברת הודעות (message passing)", "ד. מחסומים (barriers)"], "correctIndex": 3, "generalExplanation": "התשובה הנכונה היא ד' - מחסומים (barriers). הסבר לעומק: התרחיש שמתואר בשאלה הוא תבנית קלאסית של חישוב מקבילי בשלבים (נקרא לעיתים Bulk Synchronous Parallel). בתבנית כזו, קבוצה של תהליכים עובדת במקביל על חתיכות מידע שונות, אך הם חייבים \"ליישר קו\" בסוף כל שלב לפני שמתחילים את השלב הבא. מנגנון המחסום (Barrier) תוכנן בדיוק, אך ורק, למטרה הזו. הוא מהווה נקודת מפגש בקוד. כשמגדירים מחסום, אומרים לו מראש כמה תהליכים משתתפים בחגיגה. כאשר תהליך מסיים את החלק שלו בשלב הנוכחי, הוא מגיע למחסום ו\"נתקע\" (נחסם). הוא ימתין שם. ברגע שהתהליך *האחרון* מגיע למחסום, המחסום \"נפתח\", וכל התהליכים משוחררים בו-זמנית כדי להמשיך לשלב הבא. מכיוון שזוהי בדיוק התנהגות הקופסה השחורה של המנגנון הזה, זהו הפתרון הטבעי, האלגנטי והפשוט ביותר לבעיה המוצגת."}, {"questionId": "20594_mcq_018", "chapterId": 4, "moedTitle": null, "prompt": "בחרו מידע אשר איננו מצוי ב PCB (process control block) של תהליך:", "options": ["א. מצב של תהליך (ריצה, המתנה וכו').", "ב. מצביעה לטבלת קבצים פתוחים אשר נפתחו ע\"י התהליך.", "ג. מצביע למפת הזיכרון של התהליך.", "ד. מצביע למפת הבלוקים הפנויים בדיסק."], "correctIndex": 3, "generalExplanation": "התשובה הנכונה היא ד' - מצביע למפת הבלוקים הפנויים בדיסק איננו מצוי ב-PCB. הסבר לעומק: ה-PCB, או בלוק בקרת התהליך, הוא למעשה \"תעודת הזהות\" של התהליך. מערכת ההפעלה מקצה PCB לכל תהליך חדש שנוצר, ושומרת בו אך ורק מידע שהוא פרטי וייחודי לאותו תהליך ספציפי (כמו ה-ID שלו, העדיפות שלו, ואלו משאבים הוקצו לו). \"מפת הבלוקים הפנויים בדיסק\" (Free Space Management) מתעדת אילו חלקים בדיסק הקשיח פנויים לכתיבה ואילו תפוסים. זהו מידע חומרתי גלובלי שרלוונטי למערכת הקבצים בשלמותה (File System). אם תהליך A מוחק קובץ, הוא משנה את מפת הבלוקים הפנויים, ותהליך B עשוי להשתמש בבלוקים האלו מיד לאחר מכן. לכן, אין שום היגיון לשמור עותק או מצביע למפה הזו בתוך \"תעודת הזהות\" הפרטית של כל תהליך. המפה הזו מנוהלת באופן מרכזי על ידי ה-Kernel של מערכת ההפעלה במבני נתותהליכון גלובליים משלה (לרוב בזיכרון המערכת או בבלוק-על - Superblock בדיסק), ולא ב-PCB."}, {"questionId": "20594_mcq_020", "chapterId": 2, "moedTitle": null, "prompt": "לפניכם פסאודו-קוד של משחק רובוטים שבו 3 רובוטים בצבעים (אדום, כחול, ירוק) מבצעים תזוזות בסדר כלשהו:<br><pre class=\"text-left bg-gray-100 p-2 rounded my-2 font-mono text-sm\" dir=\"ltr\"><code>int sem[3];\nsem[0] = 1; sem[1] = 1; sem[2] = 1; R_Robot { while(true) { down(sem[0]); &lt;Make Move&gt; up(sem[1]); }\n} G_Robot { while(true) { down(sem[1]); &lt;Make Move&gt; up(sem[2]); }\n} B_Robot { while(true) { down(sem[2]); &lt;Make Move&gt; up(sem[0]); }\n} int main { run_new_thread(R_Robot); run_new_thread(G_Robot); run_new_thread(B_Robot);\n}</code></pre>האם סדר התזוזות של הרובוטים נקבע על ידי השימוש בסמפורים כדלהלן?<br>אם כן, מהו הסדר?", "options": ["א. כן. אדום, ירוק, כחול וחוזר חלילה", "ב. כן. אדום, כחול, ירוק וחוזר חלילה", "ג. כן. אדום, כחול, אדום, כחול, ירוק וחוזר חלילה", "ד. לא. הסדר ייקבע על ידי מתזמן (scheduler)"], "correctIndex": 3, "generalExplanation": "התשובה הנכונה היא ד' - לא. הסדר ייקבע על ידי מתזמן (scheduler). הסבר לעומק:\nהסוד של השאלה הזו מסתתר בשורת האתחול הראשונה: sem[0] = 1; sem[1] = 1; sem[2] = 1;.\nכאשר פונקציית ה-main יוצרת את שלושת התהליכותהליכון (Threads), כל אחד מהם רץ ומיד מגיע לפקודת ה-down על הסמפור שלו.\nמכיוון שכל שלושת הסמפורים מאותחלים ל-1, פקודת ה-down תצליח באופן מיידי עבור כל אחד מהרובוטים! אף אחד מהם לא ייחסם בהתחלה. מי יזוז ראשון? זה תלוי אך ורק במתזמן התהליכים (Scheduler) של מערכת ההפעלה. המתזמן יכול להחליט להריץ קודם את האדום, או את הירוק, או את הכחול. אם מדובר במעבד מרובה-ליבות, ייתכן אפילו ששלושתם יתחילו לבצע את ה-&lt;Make Move&gt; באותה אלפית שנייה בדיוק (במקביל). יתרה מכך, האתחול השגוי הזה גורם להתנהגות כאוטית. נניח שהאדום ירוץ מהר מאוד. הוא יוריד את sem[0] ל-0, ואז יעלה את sem[1] ל-2! ואז יעלה אותו ל-3, וכן הלאה. הסמפורים כאן מאבדים את משמעותם כסדרתהליכון, והמערכת לא אוכפת שום סדר מחזורי מוגדר. לכן הסדר לא נקבע על ידי הסמפורים, אלא נתון לחסדי התזמון."}, {"questionId": "20594_mcq_021", "chapterId": 7, "moedTitle": null, "prompt": "איזו תכונה נדרשת למעבד CPU בשביל שיהיה ניתן לממש עליו וירטואליזציה יעילה בשיטת Trap-and simulate?", "options": ["א. מעבר המעבד ל kernel mode נעשה רק בעקבות פסיקה.", "ב. כל הפקודות המיוחסות (privileged instructions, הגורמות ל TRAP) מהוות תת-קבוצה של הפקודות הרגישות (sensitive instructions) במערכת.", "ג. פסיקות חומרה מגיעות למעבד רק מתי שהוא כבר נמצא ב kernel mode.", "ד. אף תשובה איננה נכונה."], "correctIndex": 3, "generalExplanation": "התשובה הנכונה היא ד' - אף תשובה איננה נכונה. הסבר לעומק: כדי להבין למה אף תשובה אינה נכונה (ובעיקר למה סעיף ב' הוא מלכודת), נזכיר איך עובדת שיטת ה-Trap-and-Emulate (או Simulate) ומה התנאי להצלחתה:\nבשיטה זו, מערכת ההפעלה האורחת (Guest OS) רצה למעשה במצב משתמש (User Mode), בעוד שמנהל המכונות הווירטואליות (Hypervisor/VMM) רץ ב-Kernel Mode.\nישנם שני סוגי פקודות שחשוב להבדיל ביניהם: 1. פקודות רגישות (Sensitive Instructions): פקודות שמנסות לשנות את משאבי החומרה (כמו לשנות את טבלת הדפים או לכבות פסיקות), או פקודות שההתנהגות שלהן משתנה תלוי באיזה מוד אנחנו נמצאים.\n2. פקודות מיוחסות (Privileged Instructions): פקודות שהחומרה *אוכפת* את ההגנה עליהן – ניסיון להריץ אותן במצב משתמש יגרום מיידית לכישלון ולזריקת פסיקה (Trap) ל-Kernel. השיטה עובדת כך: ה-Guest מנסה להריץ פקודה רגישה. מכיוון שהוא ב-User Mode, הפקודה נכשלת וזורקת Trap ל-Hypervisor. ה-Hypervisor מזהה מה ה-Guest ניסה לעשות, מסמלץ (Simulates) את הפעולה הזו עבורו, ומחזיר לו את השליטה.\nהתנאי ההכרחי של פופק וגולדברג כדי שזה יעבוד הוא שכל הפקודות הרגישות חייבות להיות פקודות מיוחסות (מתמטית: קבוצת הפקודות הרגישות היא תת-קבוצה של המיוחסות).\nאם קיימת במעבד פקודה רגישה שהיא *אינה* מיוחסת, ה-Guest יריץ אותה, היא תתבצע בשקט בלי לזרוק Trap, ה-Hypervisor בכלל לא יידע שזה קרה, והמכונה הווירטואלית תשתבש לחלוטין (זו בדיוק הייתה הבעיה במעבדי x86 הישתהליכון שדרשה פתרונות מורכבים בעבר). מכיוון שהתנאי הזה לא מופיע באף אחת מהתשובות (וסעיף ב' אומר בדיוק את ההפך), התשובה היא ד'."}, {"questionId": "20594_mcq_025", "chapterId": 10, "moedTitle": null, "prompt": "מה לא נכון לגבי מודל קבוצת העבודה (WORKING SET, WS)?", "options": ["א. לכל תהליך מוקצה אותו מספר של מסגרות לשימוש לצרכי החלפה שלו לאורך כל זמן ריצתו.", "ב. במשך זמן מסוים אחרי שינוי לוקליות של תהליך תהיה עליה במספר חריגות דף.", "ג. האלגוריתם בד\"כ יותר יעיל מבחינת מספר חריגות דף מדפדוף לפי דרישה.", "ד. האלגוריתם בד\"כ יותר יעיל מבחינת זמני ביצוע מדפדוף לפי דרישה."], "correctIndex": 0, "generalExplanation": "התשובה הנכונה היא א' - לכל תהליך מוקצה אותו מספר של מסגרות לשימוש לצרכי החלפה שלו לאורך כל זמן ריצתו. הסבר לעומק:\nהמשפט בסעיף א' מתאר מדיניות של \"הקצאה קבועה\" (Fixed Allocation), שבה תהליך מקבל למשל בדיוק 50 מסגרות מהרגע שהוא עולה ועד שהוא מסיים.\nאבל מודל ה-Working Set מבוסס ביסודו על הקצאה דינמית (Dynamic Allocation)! הרעיון המרכזי של המודל הוא שתוכניות עוברות בין \"שכונות\" שונות של זיכרון (Localities) במהלך הריצה שלהן. גודל ה-Working Set (כמות הדפים שהתהליך באמת צריך באותו רגע) משתנה כל הזמן – הוא מתרחב כשנכנסים למערך או לפונקציה חדשה, ומתכווץ כשמסיימים. לכן, מערכת ההפעלה משנה את כמות המסגרות הפיזיות המוקצות לתהליך לאורך הזמן בהתאם לגודל קבוצת העבודה שלו באותו רגע. מכיוון שכמות המסגרות אינה נשארת \"אותו מספר\", משפט א' שגוי לחלוטין, ולכן הוא התשובה לשאלה."}, {"questionId": "20594_mcq_026", "chapterId": 6, "moedTitle": null, "prompt": "במערכת עם סוג יחיד של משאב מסוים קיימים r עותקים של המשאב. במערכת הזאת יכולים לרוץ בו-זמנית p תהליכים לכל היותר, כל אחד מהם זקוק ל-m עותקים של אותו המשאב לכל היותר. מהו התנאי המספיק המינימאלי לכך שהמערכת לא תגיע לקיפאון בשום סדרת הקצאות העותקים של המשאב לתהליכים?", "options": ["א. r > p * (m+1)", "ב. r > 2p + m", "ג. r > p * (m-1)", "ד. r > p * m"], "correctIndex": 2, "generalExplanation": "התשובה הנכונה היא ג' - r > p * (m-1). הסבר לעומק:\nכדי למצוא את התנאי שיבטיח מניעת קיפאון תמיד, עלינו לדמיין את התרחיש הגרוע ביותר האפשרי. מהו המצב שבו המערכת הכי קרובה לקיפאון מוחלט?\nזה קורה כאשר כל אחד מ-p התהליכים במערכת מבקש וגם מקבל משאבים, אבל בדיוק משאב אחד פחות מהמקסימום שהוא צריך כדי לסיים את עבודתו. במצב זה:\n* כל תהליך מחזיק בדיוק m-1 משאבים.\n* אף תהליך לא יכול לסיים (כי כולם צריכים עוד משאב 1 כדי להגיע ל-m).\n* סך כל המשאבים שהוקצו ותפוסים כרגע במערכת הוא: p * (m-1). אם כמות המשאבים הכוללת במערכת (r) שווה בדיוק למספר הזה, הגענו לקיפאון (Deadlock) – כולם מחכים למשאב נוסף שפשוט לא קיים.\nכדי לשבור את הקיפאון הפוטנציאלי הזה, אנחנו חייבים שיישאר במערכת לפחות משאב אחד פנוי נוסף. אם יהיה לפחות משאב אחד נוסף, אחד התהליכים יקבל אותו, יגיע ל-m משאבים, יסיים את הריצה שלו, וישחרר את כל m המשאבים שלו לטובת שאר התהליכים שממתיתהליכון. מכאן ואילך, הקיפאון נשבר וכולם יוכלו לסיים בזה אחר זה. לכן, כמות המשאבים הכוללת צריכה להיות גדולה מ- המצב הגרוע ביותר. מבחינה מתמטית, התנאי הוא:\nr > p * (m-1)"}, {"questionId": "20594_mcq_028", "chapterId": 5, "moedTitle": null, "prompt": "כאשר מדובר על מבנה מערכת הפעלה לפי מודל שרת-לקוח (client-server model) מהי התכונה אשר מהווה חסרון מובהק של המודל?", "options": ["א. המבנה מתאים רק למערכות המפעילות שרתי תקשורת.", "ב. המבנה מתאים רק למערכות מבוזרות (distributed systems).", "ג. תקורה (overhead) גבוהה בין רכיבי המערכת.", "ד. תקורה (overhead) גבוהה בתקשורת בין תהליכי המשתמש."], "correctIndex": 2, "generalExplanation": "התשובה הנכונה היא ג' - תקורה (overhead) גבוהה בין רכיבי המערכת. הסבר לעומק:\nבמודל שרת-לקוח (מיקרו-ליבה), מערכת ההפעלה מפורקת לרכיבים קטתהליכון ועצמאיים. ה-Kernel עצמו נשאר מינימליסטי, ושירותי המערכת (כמו מנהל התקן של הדיסק, מנהל זיכרון, או שרת מערכת קבצים) מוצאים החוצה ורצים כ\"שרתים\" נפרדים במצב משתמש (User Space).\nהחיסרון העצום של הפירוק הזה הוא התקשורת. במערכת מונוליתית רגילה (כמו לינוקס או ווינדוס בבסיסה), אם מנהל מערכת הקבצים צריך לדבר עם מנהל הדיסק, הוא פשוט מבצע קריאת פונקציה מהירה בזיכרון. במודל שרת-לקוח, הם חייבים להעביר הודעות (Message Passing) דרך המיקרו-ליבה.\nהעברת ההודעות דורשת סדרה של החלפות הקשר (Context Switches) מרובות בין מצב משתמש למצב מערכת ובחזרה, העתקות של נתותהליכון בזיכרון, וניהול תורים. כל זה מייצר תקורה (Overhead) עצומה של ביצועים בתקשורת בין רכיבי המערכת השותהליכון, וזו הסיבה המרכזית לכך שארכיטקטורה זו נחשבת איטית יותר ופחות נפוצה במחשבים אישיים."}, {"questionId": "20594_mcq_029", "chapterId": 7, "moedTitle": null, "prompt": "איזו פעולה מן הפעולות הבאות אפשר לבצע אך ורק במצב ראשוני (kernel mode) במערכת ההפעלה Linux?", "options": ["א. חסימת פסיקות החומרה (disabling hardware interrupts).", "ב. החלפת תהליכותהליכון (thread switch) כאשר מדובר בספריית תהליכותהליכון ברמת המשתמש.", "ג. השמת ערך במשתנה גלובאלי.", "ד. השמת ערך במשתנה הנמצא באזור זיכרון משותף SHARED MEMORY."], "correctIndex": 0, "generalExplanation": "התשובה הנכונה היא א' - חסימת פסיקות החומרה (disabling hardware interrupts). הסבר לעומק:\nמערכת ההפעלה מסתמכת על פסיקות חומרה (Interrupts) כדי לנהל את המחשב. הפסיקה החשובה מכולן היא \"פסיקת השעון\" (Timer Interrupt), שמופעלת עשרות או מאות פעמים בשנייה ומאפשרת למתזמן של מערכת ההפעלה לקחת את השליטה מהתהליך הרץ ולהעביר אותה לתהליך אחר.\nאם תוכנית רגילה במצב משתמש (User Mode) הייתה יכולה לחסום או לנטרל את פסיקות החומרה, היא הייתה יכולה פשוט לכתוב פקודה של \"נטרל פסיקות\", להיכנס ללולאה אינסופית, ולהקפיא לחלוטין את כל המחשב. מערכת ההפעלה לא הייתה יכולה לעצור אותה כי השעון שמפעיל את מערכת ההפעלה נוטרל!\nלכן, פעולות שמשפיעות על החומרה בצורה כה דרסטית מוגדרות כפקודות מיוחסות (Privileged Instructions). החומרה עצמה (המעבד) אוכפת את הכלל הזה: אם תוכנית מנסה להריץ פקודה כזו בזמן שהיא ב-User Mode, המעבד יזרוק שגיאה (Trap) ומערכת ההפעלה תהרוג את התהליך הסורר. פעולה זו שמורה אך ורק ל-Kernel."}, {"questionId": "20594_mcq_030", "chapterId": 6, "moedTitle": null, "prompt": "מה מבין הפרוטוקולים (הגישות) הבאים מבטיח את מניעת קיפאון deadlock מוחלטת במערכת עם 5 סוגי משאבים resources שותהליכון?", "options": ["א. בכל נקודת זמן כל process יוכל לבקש ולהחזיק לא יותר מ 2 משאבים.", "ב. כל process ישחרר את כל המשאבים שהוא החזיק בהם (כולל אמצעי סנכרון) לפני שיסתיים.", "ג. כל process ישחרר את כל המשאבים שהוא קיבל תוך 10 שניות לכל היותר מרגע קבלת המשאב האחרון שביקש.", "ד. אף פרוטוקול מבין הנתותהליכון אינו מבטיח את מניעת קיפאון."], "correctIndex": 3, "generalExplanation": "התשובה הנכונה היא ד' - אף פרוטוקול מבין הנתותהליכון אינו מבטיח את מניעת קיפאון. הסבר לעומק:\nכדי להוכיח שאף פרוטוקול לא מונע קיפאון, עלינו להראות שעדיין ניתן להגיע למצב שבו מתקיימת המתנה מעגלית (Circular Wait) יחד עם החזק והמתן (Hold and Wait) תחת החוקים של כל אחד מהסעיפים. מערכת נכנסת לקיפאון כאשר קבוצה של תהליכים ממתינה לנצח למשאבים שמוחזקים על ידי תהליכים אחרים באותה קבוצה. אף אחד מהפרוטוקולים שהוצעו לא מבטל את האפשרות הזו, כפי שנראה כעת בניתוח התשובות השגויות."}, {"questionId": "20594_mcq_032", "chapterId": 7, "moedTitle": null, "prompt": "מה נכון לגבי HYPERVISOR מסוג 2 בתצורת HOSTED?", "options": ["א. הקצאת כל משאבי החומרה hardware resources נשלטת ע\"י מערכת ההפעלה האורחת.", "ב. מערכת הפעלה אורחת GUEST רצה במצב משתמש.", "ג. בתוך המכונה הוירטואלית ניתן להתקין רק את מערכת ההפעלה האורחת GUEST שתואמת את המערכת המארחת HOST.", "ד. לשתי מערכות- אורחת ומארחת חייב להיות אותו גרעין."], "correctIndex": 1, "generalExplanation": "התשובה הנכונה היא ב' - מערכת הפעלה אורחת GUEST רצה במצב משתמש. הסבר לעומק:\nבמודל של Hypervisor Type 2 (כמו VirtualBox או VMware Workstation), ההיפרוויזור מותקן כתוכנה רגילה על גבי מערכת ההפעלה המארחת (Host OS - למשל Windows או Linux).\nכדי לשמור על יציבות המערכת האמיתית ולהגן עליה, מערכת ההפעלה האורחת (Guest OS) אינה יכולה לרוץ במצב מערכת (Kernel Mode) אמיתי של המעבד הפיזי. אם היא הייתה רצה ב-Kernel Mode, היא הייתה יכולה לכבות פסיקות או לדרוס זיכרון של המערכת המארחת ולקריס את המחשב כולו.\nלכן, ההיפרוויזור מריץ את ה-Guest OS במצב משתמש (User Mode) פיזי. מערכת ההפעלה האורחת *חושבת* שהיא רצה ב-Kernel Mode (זהו ה\"אשליה\" של הוירטואליזציה), אך בפועל, בכל פעם שהיא מנסה לבצע פקודת חומרה רגישה, המעבד (שנמצא ב-User Mode) זורק שגיאה (Trap). ההיפרוויזור תופס את השגיאה הזו, מסמלץ עבורה את הפעולה, ומחזיר לה תשובה. זהו בדיוק מנגנון ה-Trap-and-Emulate שדיברנו עליו באחת השאלות הקודמות!"}, {"questionId": "20594_mcq_067", "chapterId": 9, "moedTitle": null, "prompt": "האם ניתן לשמור את רשימות יכולות(C-list) במרחב משתמש ובכל זאת למנוע שינוי לא מורשה שלהן?\nא. לא ניתן, שמירת הרשימות במרחב המשתמש תחשוף אותם לשינוי לא מורשה של תהליכי המשתמש.\nב. ניתן בעזרת הצפנה שמערכת הפעלה מבצעת.\nג. ניתן בעזרת מנגנון חומרה המאפשר בקרת רמת ההרשאות הנדרשת לשינוי היכולות.\nד. גם ב. וגם ג. הן תשובות נכונות.", "options": ["א. לא ניתן, שמירת הרשימות במרחב המשתמש תחשוף אותם לשינוי לא מורשה של תהליכי המשתמש.", "ב. ניתן בעזרת הצפנה שמערכת הפעלה מבצעת.", "ג. ניתן בעזרת מנגנון חומרה המאפשר בקרת רמת ההרשאות הנדרשת לשינוי היכולות.", "ד. גם ב. וגם ג. הן תשובות נכונות."], "correctIndex": 3, "generalExplanation": "התשובה הנכונה היא ד' - גם ב. וגם ג. הן תשובות נכונות. הסבר לעומק:\nרשימת יכולות (Capability List או C-list) משמשת כצרור מפתחות ההרשאות של תהליך. שמירתה במרחב המשתמש (User Space) ללא הגנה תאפשר לתהליך לערוך אותה ולזייף הרשאות. עם זאת, ישנן שתי דרכים מקובלות למנוע זאת: 1. הצפנה/חתימה קריפטוגרפית (סעיף ב'): מערכת ההפעלה מייצרת את היכולות ומחתימה אותן עם מפתח סודי הידוע רק ל-Kernel. המשתמש מחזיק את הרשימה במרחב המשתמש שלו, אך כל ניסיון שינוי יפסול את החתימה בעת הגשתה ל-Kernel.\n2. מנגנון חומרה - זיכרון מתויג (סעיף ג'): בארכיטקטורה זו (Tagged Architecture), החומרה מוסיפה ביט תיוג לכל מילת זיכרון, ומונעת מהמעבד במצב משתמש (User Mode) לערוך מילים המסומנות כ-Capabilities. רק במצב גרעין (Kernel Mode) ניתן לשנות מילים אלו."}, {"questionId": "20594_mcq_089", "chapterId": 10, "moedTitle": null, "prompt": "בהנחה ש-fork ו-pipe מצליחות, ובהנחה שלכל הקוד בתוכנית יש גישה למשתנה הגלובאלי fd, לאלו מהפונקציות הבאות יש גישה ל-pipe שנוצר בשורה 4? ```c\nint fd[2];\nint main { if(fork != 0) { pipe(fd); if(fork == 0) { C; if(fork == 0) D; } else A; } else B; return 0;\n}\n``` א. A\nב. A, B\nג. A, B, C\nד. A, B, C, D\nה. A, C, D", "options": ["א. A", "ב. A, B", "ג. A, B, C", "ד. A, B, C, D"], "correctIndex": 4, "generalExplanation": "התשובה הנכונה היא ה' - לפונקציות A, C, D יש גישה ל-pipe. הסבר לעומק:\nכדי לפתור שאלות מסוג זה, עלינו להבין שני חוקי ברזל במערכות הפעלה (Linux/Unix): 1. הורשת מתארי קבצים (File Descriptors): כאשר תהליך מבצע fork, נוצר תהליך בן שהוא עותק מדויק של תהליך האב. הבן יורש את כל מתארי הקבצים שהיו פתוחים אצל האב בדיוק ברגע ביצוע ה-fork. קבצים או צינורות (pipes) שייפתחו אחרי ה-fork לא יהיו מוכרים לתהליך שכבר התפצל.\n2. משתתהליכון גלובליים מול הזיכרון של התהליך: המערך fd מוגדר גלובלית, ולכן הוא קיים בזיכרון של כל התהליכים. עם זאת, כאשר התוכנית מתחילה, הוא מכיל ערכים התחלתיים בלבד (אפסים או זבל). רק לאחר שפונקציית pipe(fd) רצה בהצלחה, מערכת ההפעלה מקצה צינור וכותבת את מתארי הקבצים האמיתיים שלו לתוך המערך fd של התהליך שקרא לה. נעקוב אחר השתלשלות התהליכים צעד אחר צעד: * הפיצול הראשון (שורה 3): תהליך האב המקורי (P0) מבצע fork. נוצר תהליך בן ראשון (P1). פונקציית ה-fork מחזירה 0 אצל הבן, ולכן P1 קופץ מיד לבלוק ה-else ומריץ את הפונקציה B. בשלב זה, הפקודה pipe(fd) טרם התבצעה, ולכן P1 יורש מערך fd לא מאותחל שאינו מצביע לשום צינור. מכאן שלפונקציה B אין גישה לצינור.\n* יצירת הצינור והפיצול השני (שורות 4-5): תהליך האב (P0) נכנס לתוך ה-if (כי fork החזיר ערך שונה מאפס עבורו). הוא מבצע pipe(fd) ומקבל צינור פעיל. מיד לאחר מכן, P0 מבצע fork נוסף. נוצר תהליך בן חדש (P2). מכיוון ש-P2 נוצר לאחר שהצינור נפתח, P2 יורש את הגישה לצינור. תהליך האב (P0) מקבל ערך שונה מאפס, לכן הוא קופץ לבלוק ה-else הפנימי ומבצע את A (מכיוון ש-P0 יצר את הצינור, ל-A יש גישה).\n* המשך ריצת הבן השני והפיצול השלישי (שורות 6-8): תהליך P2 (עבורו ה-fork החזיר 0) נכנס לבלוק ה-if הפנימי ומריץ את C (מכיוון שירש את הצינור, ל-C יש גישה). לאחר מכן, P2 מבצע fork משלו, ונוצר תהליך בן שלישי (P3). היות ול-P2 הייתה גישה לצינור בזמן ה-fork, גם P3 יורש אותה, נכנס ל-if ומריץ את D. לכן ל-D יש גישה. לסיכום: הפונקציה היחידה שאין לה גישה לצינור היא B, משום שהתהליך שמריץ אותה התפצל לפני שהצינור נוצר. הפונקציות שיש להן גישה הן A, C, D."}, {"questionId": "20594_mcq_094", "chapterId": 10, "moedTitle": null, "prompt": "בחרו טענה נכונה לגבי מערכות ה-Exokernel: א. מערכות ה-Exokernel מתאפיינות בהקצאת משאבי מערכת למשתמשים המשתיתים על המשאבים הגולמיים האלה אבסטרקציות שלהם.\nב. גרעין מערכת ההפעלה מתפקד כדוור המריץ בקשות של לקוחות (תהליכים) אל שרתים עצמאיים המפוזרים במערכת, כגון שרתי מערכת הקבצים, מנהל הזיכרון וכו'. האבסטרקציות ממומשות ע\"י שרתים בלבד.\nג. מערכות ה-Exokernel מתאפיינות אספקה של שירותים של המכונה המורחבת ושל המכונה המדומה.\nד. כל התשובות הקודמות הן נכונות.", "options": ["א. מערכות ה-Exokernel מתאפיינות בהקצאת משאבי מערכת למשתמשים המשתיתים על המשאבים הגולמיים האלה אבסטרקציות שלהם.", "ב. גרעין מערכת ההפעלה מתפקד כדוור המריץ בקשות של לקוחות (תהליכים) אל שרתים עצמאיים המפוזרים במערכת, כגון שרתי מערכת הקבצים, מנהל הזיכרון וכו'. האבסטרקציות ממומשות ע\"י שרתים בלבד.", "ג. מערכות ה-Exokernel מתאפיינות אספקה של שירותים של המכונה המורחבת ושל המכונה המדומה.", "ד. כל התשובות הקודמות הן נכונות."], "correctIndex": 0, "generalExplanation": "התשובה הנכונה היא א' - מערכות ה-Exokernel מתאפיינות בהקצאת משאבי מערכת למשתמשים המשתיתים על המשאבים הגולמיים האלה אבסטרקציות שלהם. הסבר לעומק:\nכדי להבין את המהות של Exokernel, צריך להבין את הבעיה שהוא מנסה לפתור. מערכות הפעלה מסורתיות (כמו Windows או Linux) מספקות אבסטרקציות (הפשטות) כבדות – למשל, הן מסתירות את הדיסק הקשיח ומספקות במקומו אבסטרקציה של 'קובץ'. זה נוח מאוד למתכנת הממוצע, אבל פוגע בביצועים של אפליקציות מיוחדות (כמו מסדי נתותהליכון) שיודעות לנהל את הדיסק הרבה יותר טוב ממערכת ההפעלה וזקוקות לגישה ישירה אליו. הפילוסופיה של Exokernel היא שגרעין מערכת ההפעלה (ה-Kernel) לא צריך לספק שום אבסטרקציות. תפקידו היחיד הוא הקצאה ואבטחה של המשאבים הגולמיים (Raw Resources). ה-Exokernel פשוט מחלק למשתמשים (לאפליקציות) בלוקים פיזיים בדיסק, דפי זיכרון פיזיים או מסגרות רשת. האפליקציה עצמה מביאה איתה ספריה שנקראת Library OS (או LibOS), והספריה הזו היא זו שבונה את האבסטרקציה (למשל, מנהלת את מערכת הקבצים הפרטית שלה) על גבי אותם משאבים גולמיים. בצורה זו, כל אפליקציה משתיתה (בונה) את האבסטרקציות שמתאימות לה בדיוק, מה שמאפשר ביצועים אופטימליים וגמישות מקסימלית."}, {"questionId": "20594_mcq_104", "chapterId": 9, "moedTitle": null, "prompt": "האם ניתן לממש את אבטחה בשיטה \"רשימת יכולות\" (C-LISTS) במרחב כתובות של משתמש? א. כן, בעזרת מנגנון חומרה מיוחד שמאפשר לקבוע לגבי כל איזור זיכרון ראשי האם ניתן לכתוב.\nב. לא, בגלל שאז מערכת הפעלה לא תוכל לשנות אותן.\nג. לא, כי אז המשתמש עצמו יוכל לשנות את היכולות שלו.\nד. כן, כי אחרי שיכולות נקבעו ע\"י המערכת תהליך משתמש לא יוכל לשנות אותן.", "options": ["א. כן, בעזרת מנגנון חומרה מיוחד שמאפשר לקבוע לגבי כל איזור זיכרון ראשי האם ניתן לכתוב.", "ב. לא, בגלל שאז מערכת הפעלה לא תוכל לשנות אותן.", "ג. לא, כי אז המשתמש עצמו יוכל לשנות את היכולות שלו.", "ד. כן, כי אחרי שיכולות נקבעו ע\"י המערכת תהליך משתמש לא יוכל לשנות אותן."], "correctIndex": 0, "generalExplanation": "התשובה הנכונה היא א' - כן, בעזרת מנגנון חומרה מיוחד שמאפשר לקבוע לגבי כל איזור זיכרון ראשי האם ניתן לכתוב. הסבר לעומק:\nשיטת \"רשימת יכולות\" (Capability Lists / C-Lists) היא מודל אבטחה במערכות הפעלה שבו לכל תהליך מוגדרת רשימה של \"כרטיסים\" או \"מפתחות\" (Capabilities). כל יכולת כזו מצביעה על אובייקט מסוים (כמו קובץ, מקטע זיכרון או התקן) ומציינת אילו פעולות מותר לתהליך לבצע עליו (למשל Read/Write). כדי שהמערכת תהיה מאובטחת, הכלל החשוב ביותר הוא למנוע זיוף של יכולות. אם תהליך יוכל לייצר לעצמו \"מפתח מנהל\" (Admin) יש מאין, כל מערך האבטחה יקרוס. כברירת מחדל, רשימות אלו נשמרות במרחב הליבה (Kernel Space), המוגן לחלוטין מגישת המשתמש. עם זאת, השאלה בוחנת האם תיאורטית ניתן לאחסן את הרשימה במרחב הכתובות הוירטואלי הפרטי של התהליך (User Space).\nהתשובה היא כן, אך ורק אם קיים גיבוי חומרתי. ללא תמיכת חומרה, זיכרון במרחב המשתמש נתון לקריאה וכתיבה על ידי התהליך עצמו, ולכן הוא יוכל לזייף יכולות. אך אם המעבד ורכיב ניהול הזיכרון (MMU) תומכים במנגנון חומרה מיוחד (כגון ארכיטקטורה מבוססת תגיות - Tagged Architecture, שבה לכל מילת זיכרון יש סיבית חומרה המעידה אם היא \"נתון רגיל\" או \"יכולת\", או מנגנון המאפשר לנעול דפי זיכרון ספציפיים במרחב המשתמש לקריאה בלבד), המערכת תדע למנוע מפקודות השמה רגילות (Store) לדרוס או לשנות את ערכי היכולות הללו. במצב כזה, התהליך יכול לראות את הרשימה במרחב שלו, אך החומרה עצמה תחסום כל ניסיון שלו לשנות אותה ללא הרשאה מתאימה מהליבה. התשובות השגויות ולמה הן לא נכונות: * סעיף ב': \"לא, בגלל שאז מערכת הפעלה לא תוכל לשנות אותן.\" שגוי. מערכת ההפעלה, הרצה במצב מיוחס (Kernel Mode), מחזיקה בהרשאות עליונות על כלל הזיכרון הפיזי במערכת. אין דבר כזה \"מקום שמערכת ההפעלה לא יכולה לשנות\". גם אם הנתותהליכון ממוקמים בתוך מרחב הכתובות הוירטואלי של תהליך משתמש ספציפי, מערכת ההפעלה תמיד יכולה לגשת לאותו זיכרון, למפות אותו מחדש או לשנות את תוכנו. לכן, מיקום הרשימה במרחב המשתמש אינו מגביל את הליבה כלל.\n* סעיף ג': \"לא, כי אז המשתמש עצמו יוכל לשנות את היכולות שלו.\" שגוי. טענה זו מתארת במדויק את הסכנה שקיימת בשמירת הרשימה במרחב המשתמש ללא הגנת חומרה. אם היינו מסתמכים על תוכנה בלבד, זו הייתה בעיה בלתי פתירה והתשובה הייתה \"לא\". אולם, השאלה בוחנת היתכנות טכנית, וכפי שהוסבר, על ידי שילוב של מנגנון הגנה חומרתי מתאים, ניתן לחסום את המשתמש מלבצע שינויים באזור זיכרון זה, מה שהופך את המימוש לאפשרי ופוסל את התשובה השלילית המוחלטת.\n* סעיף ד': \"כן, כי אחרי שיכולות נקבעו ע\"י המערכת תהליך משתמש לא יוכל לשנות אותן.\" שגוי. תשובה זו שגויה משום שהיא מניחה שמניעת השינוי מתרחשת מעצמה או כבדרך קסם. במרחב כתובות של משתמש, כל משתנה שהתהליך מגדיר הוא משתנה שהתהליך רשאי לכתוב אליו (למעט קוד מקור וקבועים). ללא הפעלה מפורשת של מנגנון הגנה חומרתי (כמוזכר בסעיף א'), תהליך המשתמש כן יוכל לדרוס כל מבנה נתותהליכון שיונח במרחב שלו, כולל רשימת היכולות. לכן, המשפט כדיווח עובדתי עומד בסתירה לאופן פעולתן הבסיסי של מערכות מחשוב ללא הגנת חומרה."}, {"questionId": "mcq_2026א_97_q1", "chapterId": 1, "moedTitle": "מועד 97", "prompt": "מהו התיאור המדויק ביותר ליתרון של מערכת הפעלה מרובדת יחסית למונוליתית?", "options": ["מהירות ויעילות כללית.", "מהירות טיפול בפסיקות חומרה.", "מהירות טיפול בקריאות מערכת.", "קלות הכנסת שינויים ועדכונים."], "correctIndex": 3, "generalExplanation": "היתרון המובהק של מערכת הפעלה מרובדת (Layered Architecture) הוא הפשטות בתחזוקה. החלוקה לשכבות מאפשרת למפתחים לבודד בעיות, להכניס שינויים או לשדרג רכיבים בשכבה אחת מבלי להשפיע על שאר חלקי המערכת. מבחינת מהירות (סעיפים א, ב, ג), מערכת מונוליתית תמיד תהיה מהירה יותר מכיוון שאין בה תקורת תקשורת במעבר בין שכבות מבודדות. למה השאר שגויות? א. מהירות ויעילות כללית: מערכת מרובדת פחות מהירה בגלל תקורת המעבר בין השכבות. ב. מהירות טיפול בפסיקות חומרה: מערכת מונוליתית מהירה יותר בטיפול בפסיקות מכיוון שכל הקוד נמצא במרחב הליבה יחד, ללא צורך במעברי שכבות. ג. מהירות טיפול בקריאות מערכת: מעבר בין שכבות מעכב ולכן טיפול זה לא יהיה מהיר יותר במערכת מרובדת."}, {"questionId": "mcq_2026א_91_q1", "chapterId": 1, "moedTitle": "מועד 91", "prompt": "כאשר מדובר על מבנה מערכת הפעלה לפי מודל שרת-לקוח (client-server model) מהי התכונה אשר מהווה חסרון מובהק של המודל? א תקורה (overhead) התקשורת בין רכיבי המערכת ב חוסר אפשרות התאמה למערכות מבוזרות (distributed systems) ג תקורה (overhead) התקשורת בין תהליכי המשתמש ד המבנה מתאים רק מערכות רשתות תקשורת הפתרון המלא: התשובה הנכונה היא א' . החיסרון המובהק של ארכיטקטורת המיקרו-ליבה (שרת-לקוח) הוא התקורה (Overhead) הגבוהה. מכיוון שרכיבי הליבה השונים מופרדים לתהליכים שונים, כל פעולת מערכת פשוטה מצריכה תקשורת ענפה של העברת הודעות (Message Passing) בין רכיבי המערכת השונים, מה שפוגע בביצועי המערכת בהשוואה למודל המונוליתי. למה שאר האפשרויות שגויות? ב' שגוי בגלל שארכיטקטורת שרת-לקוח דווקא מקלה מאוד על התאמה למערכות מבוזרות. מכיוון שהתקשורת ממילא מתבצעת בהעברת הודעות, קל לשלוח את ההודעה לשרת שנמצא במחשב אחר ברשת. ג' שגוי בגלל שהתקורה העיקרית והכואבת היא לא בין תהליכי המשתמש לבין עצמם, אלא בין תהליכי המשתמש לשירותי הליבה השונים שהופרדו לשרתים. ד' שגוי בגלל שמודל זה פותח כארכיטקטורה כללית למערכות הפעלה (כדי להגביר אמינות ואבטחה), ואינו מוגבל רק לרשתות תקשורת.", "options": ["אפשרות א'", "אפשרות ב'", "אפשרות ג'", "אפשרות ד'"], "correctIndex": 0, "generalExplanation": "הפתרון מבוסס על עקרונות הקרנל במערכות הפעלה (20594)."}, {"questionId": "mcq_2026א_85_q1", "chapterId": 1, "moedTitle": "מועד 85", "prompt": "איזו פעולה מן הפעולות הבאות אפשר לבצע אך ורק במצב ראשוני (kernel mode) במערכת ההפעלה Linux ? א חסימת פסיקות החומרה (disabling hardware interrupts) ב החלפת תהליכונים (thread switch) כאשר מדובר בספריית תהליכונים ברמת המשתמש ג קבלת איתות(SIGNAL) מתהליך אחר ד הוספת פקודה חדשה לתוך תיקיית פקודות המערכת /bin הפתרון המלא: התשובה הנכונה היא א' . חסימת פסיקות חומרה (למשל הוראת `cli` בארכיטקטורת x86) היא פקודת מעבד פריווילגית. אילו משתמש רגיל היה יכול לחסום פסיקות, הוא היה עלול למנוע מפסיקת השעון (Timer Interrupt) להגיע, ובכך לתפוס את המעבד לנצח ולהקריס את המערכת. פעולה זו מותרת אך ורק כאשר המעבד נמצא ב-Kernel Mode. למה שאר האפשרויות שגויות? ב. החלפת תהליכונים: החלפת תהליכונים ברמת המשתמש מתבצעת לחלוטין במרחב המשתמש ע\"י ספריית התהליכונים וללא צורך ב-Kernel Mode. ג. קבלת איתותים: קבלת איתותים (Signals) והטיפול בהם קורית במצב משתמש (User Mode), שכן זהו מנגנון תקשורת סטנדרטי למרחב המשתמש. ד. העתקת פקודה: העתקת פקודה לתיקיית מערכת צורכת הרשאות משתמש קבצים בלבד (Root), אך אינה דורשת פקודת מעבד פריווילגית שמחייבת מצב ראשוני ברמת החומרה.", "options": ["אפשרות א'", "אפשרות ב'", "אפשרות ג'", "אפשרות ד'"], "correctIndex": 0, "generalExplanation": "הפתרון מבוסס על עקרונות הקרנל במערכות הפעלה (20594)."}, {"questionId": "mcq_2026ב_81_q1", "chapterId": 1, "moedTitle": "מועד 81", "prompt": "כאשר מדובר על מבנה מונוליתי של מערכת הפעלה, מהי התכונה אשר מהווה יתרון מובהק של המודל ביחס למודלים אחרים? א תקורה (overhead) תקשורת נמוכה בין כל רכיבי מערכת ההפעלה ב מהירות ביצוע כל קריאות המערכת ג תקורה (overhead) תקשורת נמוכה בין תהליכי המשתמש ד יציבות המערכת הפתרון המלא: התשובה הנכונה היא א' . היתרון המובהק והגדול ביותר של ארכיטקטורה מונוליתית הוא הביצועים הגבוהים הנובעים מ תקורה (Overhead) מזערית בתקשורת הפנימית של מערכת ההפעלה . מכיוון שכל הרכיבים חולקים את אותו מרחב זיכרון, אין צורך במנגנונים מורכבים וכבדים כדי שהם ידברו זה עם זה. התקשורת מתבצעת כקריאה רגילה לפונקציה. זאת בניגוד גמור למודלים כמו שרת-לקוח (Microkernel), שבהם רכיבים שונים רצים כתהליכים נפרדים ב-User Space. במודל כזה, כל תקשורת בין רכיבי המערכת דורשת מנגנון העברת הודעות (Message Passing), מעברים מרובים בין מצב משתמש למצב ליבה (Mode Switches) והחלפות הקשר (Context Switches), מה שיוצר תקורה גבוהה ומאט את המערכת משמעותית. למה שאר האפשרויות שגויות? ב' שגוי: למרות שקריאות מערכת במודל מונוליתי הן לרוב מהירות (שוב, בגלל שאין צורך ב-Message passing אחרי המעבר לליבה), לא ניתן לומר ככלל ש\"מהירות ביצוע כל קריאות המערכת\" היא היתרון המובהק של המבנה עצמו. היתרון האדריכלי שמגדיר את המודל הוא הדרך שבה הרכיבים בתוך הליבה מתקשרים זה עם זה, ולא בהכרח המהירות האבסולוטית של כל פנייה של המשתמש. ג' שגוי: תקשורת בין תהליכי משתמש (IPC - Inter-Process Communication) תמיד דורשת התערבות מסוימת של מערכת ההפעלה, ללא קשר למבנה שלה. היתרון של המודל המונוליתי מתייחס לתקשורת בין רכיבי מערכת ההפעלה עצמה , ולא בין תוכניות רגילות שרצות מחוץ לה. ד' שגוי בבירור: יציבות המערכת היא דווקא החיסרון המרכזי של מודל מונוליתי. מכיוון שכל רכיבי מערכת ההפעלה חולקים מרחב כתובות אחד, באג קריטי או קריסה של רכיב בודד עלולים לדרוס זיכרון של רכיב אחר ולהביא לקריסה של המערכת כולה (Kernel Panic). מודל Microkernel נחשב להרבה יותר יציב מהבחינה הזו.", "options": ["אפשרות א'", "אפשרות ב'", "אפשרות ג'", "אפשרות ד'"], "correctIndex": 0, "generalExplanation": "הפתרון מבוסס על עקרונות הקרנל במערכות הפעלה (20594)."}, {"questionId": "w8_ch8_mesi_invalidation", "chapterId": 8, "moedTitle": "", "prompt": "שתי ליבות (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Core 0</span> ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Core 1</span>) מחזיקות את אותו בלוק במצב <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Shared (S)</span>. כעת <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Core 0</span> מבצעת כתיבה לבלוק. מהם המצבים החדשים ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">MESI</span>?", "options": ["<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Core 0</span> עוברת ל-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Modified (M)</span> ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Core 1</span> עוברת ל-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Invalid (I)</span> לאחר שידור <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Invalidate</span> באפיק.", "שתי הליבות נשארות ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Shared (S)</span> כדי לחסוך תעבורת אפיק.", "<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Core 0</span> עוברת ל-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Exclusive (E)</span> ו-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Core 1</span> ל-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Modified (M)</span>.", "האפיק ננעל לצמיתות עד לסיום כל התהליכונים."], "correctIndex": 0, "generalExplanation": "בכתיבה לשורה במצב Shared, הליבה הכותבת משדרת Invalidate באפיק: Core 0 עוברת ל-Modified (M) ו-Core 1 עוברת ל-Invalid (I)."}, {"questionId": "w8_ch8_false_sharing", "chapterId": 8, "moedTitle": "", "prompt": "למרות שכל ליבה מעדכנת איבר נפרד במערך ואין מנעולים, זמן הריצה איטי פי 8 מהצפוי. מהי התופעה ומהו הפתרון?", "options": ["<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">False Sharing</span> — שני האיברים באותה שורת מטמון; הפתרון הוא ריפוד (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Padding</span>) להפרדתם לשורות מטמון שונות.", "התרחש <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Deadlock</span> ויש להוסיף מנעול <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Mutex</span> משותף.", "יש להשתמש ב-User-Level Threads להרצה מקבילית על 2 ליבות.", "יש להגדיל את שורת המטמון ל-256 בתים."], "correctIndex": 0, "generalExplanation": "counter[0] ו-counter[1] יושבים באותה שורת מטמון (64 בתים), מה שגורם ל-False Sharing (פינג-פונג של Invalidate בין הליבות). ריפוד (Padding) מפריד אותם לשורות מטמון נפרדות."}, {"questionId": "w8_ch8_gang_scheduling", "chapterId": 8, "moedTitle": "", "prompt": "מדוע משתמשים ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Gang Scheduling</span> עבור קבוצת תהליכונים המתקשרים ביניהם בתדירות גבוהה?", "options": ["כדי שכל התהליכונים השייכים לאותה קבוצה ירוצו בו-זמנית על ליבות שונות ויוכלו לתקשר מיד ללא המתנה.", "כדי למנוע מתהליכונים שונים לרוץ על אותה מכונה פיזית.", "כדי להבטיח שרק תהליכון אחד מהקבוצה ירוץ בכל רגע.", "כדי לבטל את הצורך ב-TLB."], "correctIndex": 0, "generalExplanation": "Gang Scheduling מתזמן את כל תהליכוני הקבוצה בו-זמנית על ליבות שונות כדי למנוע המתנה להחלפות הקשר בעת העברת הודעות."}, {"questionId": "w8_ch8_affinity_spinlock", "chapterId": 8, "moedTitle": "", "prompt": "מהו היתרון המרכזי של שמירה על זיקת מעבד (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Processor Affinity</span>) בעת תזמון תהליכונים?", "options": ["ניצול חום המטמון הפרטי (<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Warm Cache</span>) של אותה ליבה והפחתת החטאות מטמון.", "מניעת גישה של תהליכונים לזיכרון הראשי.", "הכפלת נפח ה-RAM הזמין לתהליך.", "ביטול פסיקות שעון בליבה הפעילה."], "correctIndex": 0, "generalExplanation": "חזרה לאותה ליבה מנצלת נתונים חמים שכבר נמצאים במטמון L1/L2 הפרטי וב-TLB שלה."}, {"questionId": "w8_ch9_acl_vs_capabilities", "chapterId": 9, "moedTitle": "", "prompt": "בהשוואה בין <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">ACL</span> לבין <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Capability List</span>: באיזו שיטה קל ומהיר יותר לשלול מיידית הרשאה של משתמש מסוים לקובץ ספציפי <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">F</span>?", "options": ["ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">ACL</span>, משום שההרשאות נשמרות בצמוד לקובץ <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">F</span> (עמודה במטריצה) ודי בעדכון נקודתי אחד.", "ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Capabilities</span>, כי מספיק למחוק את הקובץ מהדיסק.", "העלות זהה כי תמיד שומרים את המטריצה המלאה בזיכרון.", "ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Capabilities</span> בלבד כי <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">ACL</span> אינו תומך בשלילה."], "correctIndex": 0, "generalExplanation": "ACL נשמרת לפי עמודות (צמודה לכל קובץ), ולכן שלילה דורשת עדכון נקודתי אחד ב-ACL של F."}, {"questionId": "w8_ch9_setuid_pola", "chapterId": 9, "moedTitle": "", "prompt": "מדוע הפקודה <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">passwd</span> ב-UNIX זקוקה לסיבית <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">SETUID</span> על קובץ ההרצה השייך ל-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">root</span>?", "options": ["כדי שהתהליך יקבל זמנית <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Effective UID = root</span> ויוכל לעדכן בבטחה את קובץ הסיסמאות המוגן.", "כדי לאפשר לכל משתמש לערוך ישירות את <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">/etc/shadow</span> בעורך טקסט.", "כדי להעביר את התהליך לרוץ ב-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">Kernel Mode</span>.", "כדי לבטל את השימוש ב-Salt."], "correctIndex": 0, "generalExplanation": "SETUID מעניקה לתהליך זמנית Effective UID = root לצורך עדכון מבוקר של קובץ הסיסמאות בלי לתת למשתמש כתיבה חופשית."}, {"questionId": "w8_ch10_cfs_vruntime", "chapterId": 10, "moedTitle": "", "prompt": "במתזמן <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">CFS</span> של לינוקס, איזה תהליך נבחר לרוץ הבא מתוך העץ האדום-שחור, ואיך משפיע ערך <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">nice</span> נמוך על קצב גדילת ה-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">vruntime</span>?", "options": ["התהליך השמאלי ביותר (בעל <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">vruntime</span> מינימלי); לתהליך בעדיפות גבוהה ה-<span dir=\"ltr\" style=\"unicode-bidi: isolate;\">vruntime</span> גדל לאט יותר.", "התהליך הימני ביותר; עדיפות גבוהה מגדילה את קצב העלייה של <span dir=\"ltr\" style=\"unicode-bidi: isolate;\">vruntime</span>.", "שורש העץ נבחר תמיד.", "בחירה אקראית אחידה מכל העלים."], "correctIndex": 0, "generalExplanation": "CFS בוחר את הצומת השמאלי ביותר (vruntime מינימלי). לתהליך בעדיפות גבוהה (nice נמוך) משקל גדול יותר ולכן ה-vruntime שלו גדל לאט יותר."}];
+
+    Coach.init({ bundle: BUNDLE, questionsBank: SAMPLE_QS });
+    const inst = Coach.mount(document.getElementById('coach-mount-root'), {
+      bundle: BUNDLE,
+      questionsBank: SAMPLE_QS,
+      initialTab: 'planner'
+    });
+
+    window.OpenU.EventBus.on('xp:gained', () => {
+      const st = inst.getState();
+      document.getElementById('w9-xp-pill').textContent = '⚡ XP: ' + st.weeklyXp;
+    });
+
+    document.getElementById('w9-theme-btn').addEventListener('click', () => {
+      const root = document.documentElement;
+      const night = root.getAttribute('data-theme') === 'night';
+      root.setAttribute('data-theme', night ? 'day' : 'night');
+      document.getElementById('w9-theme-btn').textContent = night ? '🌙 לילה' : '☀️ יום';
+    });
+  })();
+  </script>
+</body>
+</html>

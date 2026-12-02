@@ -1,0 +1,264 @@
+{
+  "schemaVersion": "8.0.0",
+  "agentId": "agent_13",
+  "namespace": "window.OpenU.Wave8.Databases",
+  "generatedAt": "2026-11-19T10:16:44.224Z",
+  "indexedDb": {
+    "dbName": "openu_quest_v8_db",
+    "dbVersion": 1,
+    "objectStores": [
+      "kv",
+      "outbox"
+    ],
+    "fallbackChain": [
+      "indexeddb",
+      "localStorage",
+      "memory"
+    ]
+  },
+  "leagueTiers": [
+    {
+      "id": "bronze",
+      "nameHe": "ליגת ברונזה",
+      "minWeeklyXp": 0,
+      "badge": "🥉",
+      "color": "#b45309"
+    },
+    {
+      "id": "silver",
+      "nameHe": "ליגת כסף",
+      "minWeeklyXp": 300,
+      "badge": "🥈",
+      "color": "#64748b"
+    },
+    {
+      "id": "gold",
+      "nameHe": "ליגת זהב",
+      "minWeeklyXp": 800,
+      "badge": "🥇",
+      "color": "#ca8a04"
+    },
+    {
+      "id": "diamond",
+      "nameHe": "ליגת יהלום",
+      "minWeeklyXp": 1600,
+      "badge": "💎",
+      "color": "#0284c7"
+    },
+    {
+      "id": "kernel_master",
+      "nameHe": "קרנל מאסטר",
+      "minWeeklyXp": 2800,
+      "badge": "⚙️",
+      "color": "#7c3aed"
+    },
+    {
+      "id": "linus_torvalds",
+      "nameHe": "ליגת לינוס טורבאלדס",
+      "minWeeklyXp": 4500,
+      "badge": "👑",
+      "color": "#059669"
+    }
+  ],
+  "achievementsCount": 30,
+  "achievements": [
+    {
+      "id": "ach_01",
+      "titleHe": "צעד ראשון בקרנל",
+      "descHe": "השלמת תת-הפרק הראשון",
+      "xpBonus": 50
+    },
+    {
+      "id": "ach_02",
+      "titleHe": "אדריכל המכונה המורחבת",
+      "descHe": "השלמת פרק 1 במלואו",
+      "xpBonus": 120
+    },
+    {
+      "id": "ach_03",
+      "titleHe": "מאסטר תהליכונים",
+      "descHe": "השלמת 5 תתי-פרקים בפרק 2",
+      "xpBonus": 140
+    },
+    {
+      "id": "ach_04",
+      "titleHe": "שומר טבלת הדפים",
+      "descHe": "השלמת 5 תתי-פרקים בפרק 3",
+      "xpBonus": 140
+    },
+    {
+      "id": "ach_05",
+      "titleHe": "חוקר ה-Inode",
+      "descHe": "השלמת 4 תתי-פרקים בפרק 4",
+      "xpBonus": 140
+    },
+    {
+      "id": "ach_06",
+      "titleHe": "טייס זרוע הדיסק",
+      "descHe": "השלמת פרק 5 במלואו",
+      "xpBonus": 140
+    },
+    {
+      "id": "ach_07",
+      "titleHe": "שובר קיפאונות",
+      "descHe": "השלמת פרק 6 במלואו",
+      "xpBonus": 150
+    },
+    {
+      "id": "ach_08",
+      "titleHe": "מפקד הענן",
+      "descHe": "השלמת פרק 7 במלואו",
+      "xpBonus": 150
+    },
+    {
+      "id": "ach_09",
+      "titleHe": "קוהרנטיות מושלמת",
+      "descHe": "השלמת פרק 8 במלואו",
+      "xpBonus": 150
+    },
+    {
+      "id": "ach_10",
+      "titleHe": "שומר המבצר",
+      "descHe": "השלמת פרק 9 במלואו",
+      "xpBonus": 150
+    },
+    {
+      "id": "ach_11",
+      "titleHe": "קברניט xv6 ו-Docker",
+      "descHe": "השלמת פרק 10 במלואו",
+      "xpBonus": 200
+    },
+    {
+      "id": "ach_12",
+      "titleHe": "רצף של 3 ימים",
+      "descHe": "למידה 3 ימים ברצף",
+      "xpBonus": 75
+    },
+    {
+      "id": "ach_13",
+      "titleHe": "רצף שבועי לוהט",
+      "descHe": "למידה 7 ימים ברצף",
+      "xpBonus": 150
+    },
+    {
+      "id": "ach_14",
+      "titleHe": "רצף דו-שבועי",
+      "descHe": "למידה 14 ימים ברצף",
+      "xpBonus": 250
+    },
+    {
+      "id": "ach_15",
+      "titleHe": "מרתון חודשי",
+      "descHe": "למידה 30 ימים ברצף",
+      "xpBonus": 500
+    },
+    {
+      "id": "ach_16",
+      "titleHe": "500 נקודות XP",
+      "descHe": "צבירת 500 נקודות ניסיון",
+      "xpBonus": 60
+    },
+    {
+      "id": "ach_17",
+      "titleHe": "2,000 נקודות XP",
+      "descHe": "צבירת 2,000 נקודות ניסיון",
+      "xpBonus": 120
+    },
+    {
+      "id": "ach_18",
+      "titleHe": "5,000 נקודות XP",
+      "descHe": "צבירת 5,000 נקודות ניסיון",
+      "xpBonus": 250
+    },
+    {
+      "id": "ach_19",
+      "titleHe": "10,000 נקודות XP",
+      "descHe": "צבירת 10,000 נקודות ניסיון",
+      "xpBonus": 500
+    },
+    {
+      "id": "ach_20",
+      "titleHe": "חדות מחשבה (10 תשובות)",
+      "descHe": "10 תשובות נכונות בזירת השאלות",
+      "xpBonus": 80
+    },
+    {
+      "id": "ach_21",
+      "titleHe": "מומחה מבחנים (50 תשובות)",
+      "descHe": "50 תשובות נכונות בזירת השאלות",
+      "xpBonus": 180
+    },
+    {
+      "id": "ach_22",
+      "titleHe": "אנציקלופדיה מהלכת (150 תשובות)",
+      "descHe": "150 תשובות נכונות",
+      "xpBonus": 350
+    },
+    {
+      "id": "ach_23",
+      "titleHe": "אלוף משחק ראשון",
+      "descHe": "ניצחון באחד ממשחקי הפרקים",
+      "xpBonus": 100
+    },
+    {
+      "id": "ach_24",
+      "titleHe": "חצי ארקייד",
+      "descHe": "ניצחון ב-5 משחקי פרקים שונים",
+      "xpBonus": 220
+    },
+    {
+      "id": "ach_25",
+      "titleHe": "אלוף 10 המשחקים",
+      "descHe": "ניצחון בכל 10 משחקי הדגל",
+      "xpBonus": 500
+    },
+    {
+      "id": "ach_26",
+      "titleHe": "טיפוס לליגת זהב",
+      "descHe": "הגעה ל-800 XP שבועי",
+      "xpBonus": 120
+    },
+    {
+      "id": "ach_27",
+      "titleHe": "טיפוס לליגת יהלום",
+      "descHe": "הגעה ל-1,600 XP שבועי",
+      "xpBonus": 220
+    },
+    {
+      "id": "ach_28",
+      "titleHe": "תלמיד מתמיד של מעיין",
+      "descHe": "השלמת 15 נושאי שיחה",
+      "xpBonus": 110
+    },
+    {
+      "id": "ach_29",
+      "titleHe": "חצי קורס 20594",
+      "descHe": "השלמת 30 תתי-פרקים",
+      "xpBonus": 300
+    },
+    {
+      "id": "ach_30",
+      "titleHe": "בוגר פסגת 20594",
+      "descHe": "השלמת כל 61 תתי-הפרקים",
+      "xpBonus": 1000
+    }
+  ],
+  "cloudSyncAdapter": {
+    "providersSupported": [
+      "supabase",
+      "firebase",
+      "rest"
+    ],
+    "pattern": "Offline-First Idempotent Outbox + CRDT/LWW Merge",
+    "idempotencyKeyFormat": "UUID v4"
+  },
+  "qaStressTest": {
+    "subchaptersRecorded": 61,
+    "answersRecorded": 50,
+    "gamesRecorded": 2,
+    "exportImportZeroDataLoss": true,
+    "sandboxFallbackVerified": true,
+    "finalXpAfterRoundtrip": 7520,
+    "leagueRank": 1
+  }
+}

@@ -1,0 +1,465 @@
+{
+  "schemaVersion": "1.0.0",
+  "deckId": "ch10_linux_xv6_docker_20594",
+  "courseId": "20594_os",
+  "title": "חפיסת FSRS v4.5 — פרק 10: לינוקס, xv6, ממ\"נים 11–13 ו-Docker",
+  "strictTerminology": "תהליכונים (Threads)",
+  "totalCards": 35,
+  "cards": [
+    {
+      "cardId": "ch10_c01",
+      "subchapterId": "10.1",
+      "front": "מה ההבדל בין לינוקס (Kernel) לבין הפצת לינוקס (Distribution)?",
+      "back": "לינוקס היא הגרעין בלבד (Ring 0 — ניהול מעבד, זיכרון, פסיקות וחומרה). הפצה (כמו Ubuntu/Debian/Fedora) אורזת את הגרעין יחד עם ספריות (glibc), כלי GNU, מעטפת ומנהל חבילות למערכת הפעלה שלמה.",
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "state": "NEW",
+        "reps": 0,
+        "lapses": 0
+      }
+    },
+    {
+      "cardId": "ch10_c02",
+      "subchapterId": "10.1",
+      "front": "מהו ההבדל בין Point Release (Ubuntu LTS) לבין Rolling Release (Arch Linux)?",
+      "back": "ב-Point Release משוחררות גרסאות קבועות עם הקפאת ממשקים ותיקוני אבטחה לטובת יציבות; ב-Rolling Release המערכת מתעדכנת ברציפות יומיומית לגרסאות האחרונות.",
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "state": "NEW",
+        "reps": 0,
+        "lapses": 0
+      }
+    },
+    {
+      "cardId": "ch10_c03",
+      "subchapterId": "10.1",
+      "front": "מהן תיקיות /proc ו-/sys בלינוקס וכמה מקום הן תופסות בדיסק?",
+      "back": "מערכות קבצים פסאודו-וירטואליות (Pseudo-FS) שנוצרות דינמית ב-RAM ע\"י הגרעין ותופסות 0 בתים בדיסק. /proc חושפת נתוני תהליכים (PCB) וזיכרון; /sys חושפת את מודל ההתקנים והדרייברים.",
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "state": "NEW",
+        "reps": 0,
+        "lapses": 0
+      }
+    },
+    {
+      "cardId": "ch10_c04",
+      "subchapterId": "10.1",
+      "front": "מה ההבדל בין /dev/null לבין /dev/zero?",
+      "back": "/dev/null משמיד כל פלט שנכתב אליו ומחזיר EOF מיידי בקריאה; /dev/zero מספק בקריאה זרם אינסופי של בתי אפס (0x00).",
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "state": "NEW",
+        "reps": 0,
+        "lapses": 0
+      }
+    },
+    {
+      "cardId": "ch10_c05",
+      "subchapterId": "10.1",
+      "front": "מה קובע חוק לינוס (Linus's Law) ועקרון קירכהוף?",
+      "back": "חוק לינוס: 'Given enough eyeballs, all bugs are shallow' — שקיפות קוד פתוח מאתרת באגים ופרצות מהר יותר. עקרון קירכהוף: אבטחת מערכת נשענת על תכנונה והרשאותיה ולא על הסתרת קוד המקור.",
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "state": "NEW",
+        "reps": 0,
+        "lapses": 0
+      }
+    },
+    {
+      "cardId": "ch10_c06",
+      "subchapterId": "10.2",
+      "front": "מהם שלושת מתארי הקבצים הסטנדרטיים של כל תהליך בלינוקס?",
+      "back": "FD 0 = stdin (קלט רגיל), FD 1 = stdout (פלט רגיל), FD 2 = stderr (פלט שגיאות).",
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "state": "NEW",
+        "reps": 0,
+        "lapses": 0
+      }
+    },
+    {
+      "cardId": "ch10_c07",
+      "subchapterId": "10.2",
+      "front": "מה ההבדל בין ההפניה > לבין >>, ומה עושה 2>&1?",
+      "back": "> פותח קובץ בדריסה (O_TRUNC), >> פותח בהוספה לסוף הקובץ (O_APPEND), ו-2>&1 מעתיק את יעד FD 1 (stdout) לתא FD 2 (stderr) באמצעות dup2(1, 2).",
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "state": "NEW",
+        "reps": 0,
+        "lapses": 0
+      }
+    },
+    {
+      "cardId": "ch10_c08",
+      "subchapterId": "10.2",
+      "front": "כיצד המעטפת מממשת צינור (cmd1 | cmd2) ברמת קריאות המערכת?",
+      "back": "יוצרת חוצץ בגרעין עם pipe(), משכפלת שני תהליכים במקביל עם fork(), מנתבת stdout של הראשון ל-p[1] ו-stdin של השני ל-p[0] עם dup/dup2, וסוגרת את כל קצוות הצינור המיותרים.",
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "state": "NEW",
+        "reps": 0,
+        "lapses": 0
+      }
+    },
+    {
+      "cardId": "ch10_c09",
+      "subchapterId": "10.2",
+      "front": "מדוע חובה לסגור את קצה הכתיבה p[1] אצל התהליך האב ואצל הקורא בצינור?",
+      "back": "תהליך הקורא מקבל EOF (read == 0) אך ורק כאשר כל מתארי הקבצים המצביעים לקצה הכתיבה p[1] נסגרו. אם קצה הכתיבה יישאר פתוח, הקורא ייחסם לנצח!",
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "state": "NEW",
+        "reps": 0,
+        "lapses": 0
+      }
+    },
+    {
+      "cardId": "ch10_c10",
+      "subchapterId": "10.2",
+      "front": "מדוע הפקודה cd חייבת להיות פקודה פנימית ב-Shell (Built-in)?",
+      "back": "כדי לשנות את תיקיית העבודה הנוכחית (cwd) של תהליך המעטפת עצמו באמצעות chdir(). לו הייתה רצה בתהליך בן נפרד, השינוי היה נעלם מיד עם סיום הבן.",
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "state": "NEW",
+        "reps": 0,
+        "lapses": 0
+      }
+    },
+    {
+      "cardId": "ch10_c11",
+      "subchapterId": "10.3",
+      "front": "מדוע מלמדים בקורס את מערכת xv6 ולא את גרעין לינוקס המודרני?",
+      "back": "לינוקס מכילה מעל 30 מיליון שורות קוד, בעוד xv6 (MIT, שכתוב ANSI C של Unix V6) מכילה כ-10,000 שורות קוד בלבד ומממשת את כל רכיבי הליבה האמיתיים (תזמון, Paging, Spinlocks, FS עם Journaling).",
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "state": "NEW",
+        "reps": 0,
+        "lapses": 0
+      }
+    },
+    {
+      "cardId": "ch10_c12",
+      "subchapterId": "10.3",
+      "front": "מה ההבדל בין xv6.img לבין fs.img?",
+      "back": "xv6.img מכילה את ה-Bootloader ואת קוד הגרעין (Kernel Space); fs.img מכילה את מערכת הקבצים של המשתמש ואת תוכניות השירות (_ls, _cat, _sh, _ps).",
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "state": "NEW",
+        "reps": 0,
+        "lapses": 0
+      }
+    },
+    {
+      "cardId": "ch10_c13",
+      "subchapterId": "10.3",
+      "front": "מהם 6 המצבים האפשריים של תהליך ב-enum procstate ב-xv6?",
+      "back": "UNUSED (תא פנוי), EMBRYO (בתהליך יצירה ב-fork), SLEEPING (ישן על chan), RUNNABLE (מוכן למתזמן), RUNNING (רץ על ליבה), ZOMBIE (סיים ב-exit וממתין ל-wait של ההורה).",
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "state": "NEW",
+        "reps": 0,
+        "lapses": 0
+      }
+    },
+    {
+      "cardId": "ch10_c14",
+      "subchapterId": "10.3",
+      "front": "מה ההבדל בין struct trapframe (tf) לבין struct context ב-struct proc?",
+      "back": "tf שומר את כל אוגרי המשתמש בחציית Ring 3 <-> Ring 0 ב-Trap/פסיקה; context שומר רק 5 אוגרי גרעין (edi, esi, ebx, ebp, eip) בהחלפת מחסניות פנימית בפונקציה swtch().",
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "state": "NEW",
+        "reps": 0,
+        "lapses": 0
+      }
+    },
+    {
+      "cardId": "ch10_c15",
+      "subchapterId": "10.3",
+      "front": "מדוע ב-xv6 המנעול ptable.lock ננעל ע\"י הפונקציה המוותרת על המעבד ומשוחרר ע\"י המתזמן?",
+      "back": "כדי למנוע מליבה אחרת ב-SMP לבחור תהליך שכבר סומן כ-RUNNABLE ולהריץ אותו לפני שהליבה הראשונה סיימה להחליף את מחסנית הגרעין שלו ב-swtch().",
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "state": "NEW",
+        "reps": 0,
+        "lapses": 0
+      }
+    },
+    {
+      "cardId": "ch10_c16",
+      "subchapterId": "10.4",
+      "front": "מדוע תוכנית ps במרחב המשתמש לא יכולה לקרוא ישירות מ-ptable.proc?",
+      "back": "כי ptable.proc שמורה בזיכרון הגרעין המוגן (Ring 0), ותוכנית המשתמש רצה ב-Ring 3 עם מרחב כתובות מוגבל. גישה ישירה תגרום ל-Page Fault וחיסול התהליך.",
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "state": "NEW",
+        "reps": 0,
+        "lapses": 0
+      }
+    },
+    {
+      "cardId": "ch10_c17",
+      "subchapterId": "10.4",
+      "front": "מהם 6 הקבצים המעורבים בהוספת קריאת מערכת חדשה (כגון cps190) ב-xv6?",
+      "back": "user.h (הצהרה למשתמש), usys.S (מקרו SYSCALL עם int $T_SYSCALL), syscall.h (קבוע SYS_...), syscall.c (מערך syscalls[]), sysproc.c (מעטפת ושליפת ארגומנטים), ו-proc.c (+ defs.h) למימוש הליבה.",
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "state": "NEW",
+        "reps": 0,
+        "lapses": 0
+      }
+    },
+    {
+      "cardId": "ch10_c18",
+      "subchapterId": "10.4",
+      "front": "מה מבצע מקרו SYSCALL(name) בקובץ usys.S?",
+      "back": "טוען את מספר קריאת המערכת לאוגר %eax (movl $SYS_name, %eax), מפעיל פסיקת תוכנה (int $T_SYSCALL = 64) למעבר ל-Ring 0, ומבצע ret בסיום.",
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "state": "NEW",
+        "reps": 0,
+        "lapses": 0
+      }
+    },
+    {
+      "cardId": "ch10_c19",
+      "subchapterId": "10.4",
+      "front": "כיצד הגרעין ב-xv6 שולף ומאמת מצביעים שהעביר המשתמש (argptr)?",
+      "back": "argint קוראת ממחסנית המשתמש בכתובת tf->esp + 4 + 4*n, ו-argptr מוודאת שהטווח כולו חוקי ואינו חורג מ-curproc->sz (size >= 0 && addr < sz && addr+size <= sz).",
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "state": "NEW",
+        "reps": 0,
+        "lapses": 0
+      }
+    },
+    {
+      "cardId": "ch10_c20",
+      "subchapterId": "10.4",
+      "front": "מדוע בממ\"ן 11 מדפיסים מתוך proc.c עם cprintf ולא printf, ומתי מדפיסים PPID=0?",
+      "back": "cprintf כותבת ישירות ל-Console מתוך הגרעין ללא תלות בספריות המשתמש. מדפיסים PPID=0 אך ורק לתהליך init (התהליך הראשון שאין לו תהליך אב במרחב המשתמש).",
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "state": "NEW",
+        "reps": 0,
+        "lapses": 0
+      }
+    },
+    {
+      "cardId": "ch10_c21",
+      "subchapterId": "10.4",
+      "front": "באיזה קרנל מספר קריאות המערכת גדול יותר — מונוליתי או מיקרו-קרנל, ומדוע?",
+      "back": "במיקרו-קרנל, כי מערכת הקבצים, הדרייברים וניהול הזיכרון רצים כתהליכי משתמש נפרדים, וכל תקשורת ביניהם דורשת הודעות IPC דרך הקרנל.",
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "state": "NEW",
+        "reps": 0,
+        "lapses": 0
+      }
+    },
+    {
+      "cardId": "ch10_c22",
+      "subchapterId": "10.4",
+      "front": "מה קורה במודל תהליכונים M:1 כאשר תהליכון אחד נחסם בקריאת מערכת, ומה קורה ב-1:1?",
+      "back": "ב-M:1 הקרנל מכיר תהליך אחד בלבד ולכן כל התהליך נחסם ואין ניצול של ריבוי ליבות. ב-1:1 כל תהליכון משתמש ממופה לתהליכון גרעין נפרד, כך שחסימת אחד אינה חוסמת אחרים ויש מקביליות על מספר ליבות.",
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "state": "NEW",
+        "reps": 0,
+        "lapses": 0
+      }
+    },
+    {
+      "cardId": "ch10_c23",
+      "subchapterId": "10.5",
+      "front": "מהי הזהות הכפולה של תהליך בקונטיינר ב-xv6 (PID מול EXTPID)?",
+      "back": "PID (ns_pid) הוא המזהה הווירטואלי בתוך ה-PID Namespace של הקונטיינר (מתחיל מ-1); EXTPID הוא המזהה הגלובלי האובייקטיבי בטבלת התהליכים של המערכת המארחת.",
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "state": "NEW",
+        "reps": 0,
+        "lapses": 0
+      }
+    },
+    {
+      "cardId": "ch10_c24",
+      "subchapterId": "10.5",
+      "front": "מדוע הבדיקה if (p->pid == 1) לדיווח PPID=0 נכשלת בממ\"ן 12, ומה התיקון?",
+      "back": "כי לכל קונטיינר יש תהליך משלו שחושב ש-pid == 1, אך האב שלו הוא התהליך שיצר אותו מבחוץ (pouch, למשל 7). התיקון: לבדוק extpid == 1 (או p->parent == 0).",
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "state": "NEW",
+        "reps": 0,
+        "lapses": 0
+      }
+    },
+    {
+      "cardId": "ch10_c25",
+      "subchapterId": "10.5",
+      "front": "כיצד פועל מתזמן עדיפויות עם Aging ומתזמן CFS בלינוקס?",
+      "back": "Aging מונע הרעבה (Starvation) ע\"י הגדלת ניקוד ההמתנה (wait_ticks) של תהליכים מוכנים. CFS בלינוקס ממיין תהליכים בעץ אדום-שחור לפי vruntime ובוחר במינימום ב-O(1), מה שמעדיף טבעית תהליכי I/O-Bound.",
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "state": "NEW",
+        "reps": 0,
+        "lapses": 0
+      }
+    },
+    {
+      "cardId": "ch10_c26",
+      "subchapterId": "10.5",
+      "front": "באלגוריתם NRU, מי מדליק ומכבה את סיביות R ו-M, ולמה עדיף לפנות דף עם M=0?",
+      "back": "החומרה (MMU) מדליקה R (בגישה) ו-M (בכתיבה). ה-OS מכבה את R מחזורית, ואת M רק אחרי כתיבה לדיסק. עדיף לפנות M=0 כי אינו דורש כתיבת I/O איטית לדיסק.",
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "state": "NEW",
+        "reps": 0,
+        "lapses": 0
+      }
+    },
+    {
+      "cardId": "ch10_c27",
+      "subchapterId": "10.5",
+      "front": "מהי תופעת Aliasing בטבלת דפים?",
+      "back": "מצב שבו שני דפים וירטואליים שונים (Valid=1) ממופים לאותה מסגרת פיזית (Frame) — כתיבה לדף אחד תדרוס נתונים של הדף האחר (אלא אם תוכנן כ-Shared Memory).",
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "state": "NEW",
+        "reps": 0,
+        "lapses": 0
+      }
+    },
+    {
+      "cardId": "ch10_c28",
+      "subchapterId": "10.6",
+      "front": "מדוע תוכנית mounttest בממ\"ן 13 עוברת בהרצה הראשונה וקורסת בהרצה השנייה ב-Kernel Panic?",
+      "back": "בגלל דליפת משאבים מכוונת ב-mount_nsleave בקובץ mnt_ns.c: האובייקטים של mount_ns ו-mount_list אינם משוחררים בסיום הקונטיינר, ובהרצה השנייה המאגר מתמלא.",
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "state": "NEW",
+        "reps": 0,
+        "lapses": 0
+      }
+    },
+    {
+      "cardId": "ch10_c29",
+      "subchapterId": "10.6",
+      "front": "מהן 3 הפעולות החסרות ב-mount_nsleave(struct mount_ns* mount_ns) בממ\"ן 13?",
+      "back": "(1) הפחתת מונה הייחוסים mount_ns->ref--; (2) כאשר ref == 0, שמירת list_mounts, שחרור mountnstable.lock וקריאה ל-umountlist(mounts); (3) איפוס mount_ns->list_mounts = 0.",
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "state": "NEW",
+        "reps": 0,
+        "lapses": 0
+      }
+    },
+    {
+      "cardId": "ch10_c30",
+      "subchapterId": "10.6",
+      "front": "מדוע אסור לקרוא ל-umountlist() בזמן שמחזיקים את mountnstable.lock?",
+      "back": "כי umountlist קוראת ל-umount שנועלת sleeplock ועלולה לישון על פעולות דיסק/Inode, וב-xv6 אסור בתכלית האיסור לישון תוך החזקת spinlock.",
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "state": "NEW",
+        "reps": 0,
+        "lapses": 0
+      }
+    },
+    {
+      "cardId": "ch10_c31",
+      "subchapterId": "10.6",
+      "front": "מדוע Spinlock מבטל פסיקות מקומיות (pushcli) ומתי משתמשים ב-Sleeplock?",
+      "back": "Spinlock מבטל פסיקות כדי ששגרת פסיקה באותה ליבה לא תנסה לרכוש את אותו מנעול ותיכנס ל-Deadlock. ב-Sleeplock משתמשים לפעולות ארוכות כמו דיסק ו-Inodes כדי שהמעבד יוכל להריץ תהליכים אחרים.",
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "state": "NEW",
+        "reps": 0,
+        "lapses": 0
+      }
+    },
+    {
+      "cardId": "ch10_c32",
+      "subchapterId": "10.6",
+      "front": "כיצד sleep(chan, lk) מונעת Lost Wakeup ומדוע עוטפים אותה בלולאת while?",
+      "back": "sleep רוכשת את ptable.lock לפני שהיא משחררת את lk וכך מונעת מ-wakeup להחמיץ את ההרדמה. לולאת while הכרחית כי wakeup מעירה את כל הממתינים (Spurious Wakeups) ויש לבדוק את התנאי מחדש.",
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "state": "NEW",
+        "reps": 0,
+        "lapses": 0
+      }
+    },
+    {
+      "cardId": "ch10_c33",
+      "subchapterId": "10.7",
+      "front": "מה ההבדל בין VM לקונטיינר של Docker, ומה תפקיד Namespaces מול cgroups?",
+      "back": "VM מריצה Guest OS Kernel מלא מעל Hypervisor; קונטיינר חולק את ה-Host Kernel. Namespaces מבודדים ראות (PID, Mount, Network), ו-cgroups מגבילים משאבים פיזיים (CPU כגון --cpus=\"0.1\", RAM).",
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "state": "NEW",
+        "reps": 0,
+        "lapses": 0
+      }
+    },
+    {
+      "cardId": "ch10_c34",
+      "subchapterId": "10.7",
+      "front": "מה ההבדל בין docker build, Image, Container, ומה מקביל ב-xv6 ל-docker run ו-docker rm?",
+      "back": "docker build מפרשת Dockerfile ויוצרת Image (שכבות Read-Only, לא קונטיינר!). docker run מוסיפה שכבת Read-Write ומפעילה Container (מקביל ל-pouch start). docker rm משמידה קונטיינר (מקביל ל-pouch destroy).",
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "state": "NEW",
+        "reps": 0,
+        "lapses": 0
+      }
+    },
+    {
+      "cardId": "ch10_c35",
+      "subchapterId": "10.7",
+      "front": "כיצד עובדים Copy-on-Write (Copy-Up) ו-Whiteout במערכת OverlayFS של Docker?",
+      "back": "קריאה מתבצעת ישירות משכבת הבסיס (lowerdir, Read-Only). עריכת קובץ גורמת ל-Copy-Up אל שכבת הכתיבה העליונה של הקונטיינר (upperdir). מחיקת קובץ יוצרת ב-upperdir קובץ Whiteout (char 0/0) שמסתיר אותו.",
+      "fsrs": {
+        "stability": 0.0,
+        "difficulty": 5.0,
+        "state": "NEW",
+        "reps": 0,
+        "lapses": 0
+      }
+    }
+  ]
+}

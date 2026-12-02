@@ -1,0 +1,2254 @@
+{
+  "schemaVersion": "7.0.0-bottom-up-cs-map",
+  "bundleId": "cs_living_map_and_91_button_illustrations_v7",
+  "agentId": "Agent_01_BottomUp_CS_Map_And_3D_Buttons_Architect",
+  "courseId": "20594",
+  "courseTitle": "מערכות הפעלה (20594)",
+  "chapterOrder": "bottom_to_top",
+  "freeJumpEnabled": true,
+  "totalChapters": 10,
+  "totalCircles": 91,
+  "totalUniqueButtonIllustrations": 91,
+  "coursesCatalog": [
+    {
+      "code": "20594",
+      "title": "מערכות הפעלה",
+      "englishTitle": "Operating Systems",
+      "primary": "#0284c7",
+      "lip": "#0369a1",
+      "chaptersCount": 10
+    },
+    {
+      "code": "20109",
+      "title": "אלגברה לינארית 1",
+      "englishTitle": "Linear Algebra I",
+      "primary": "#e11d48",
+      "lip": "#be123c",
+      "chaptersCount": 12
+    },
+    {
+      "code": "20474",
+      "title": "חשבון אינפיניטסימלי 1",
+      "englishTitle": "Calculus I",
+      "primary": "#059669",
+      "lip": "#047857",
+      "chaptersCount": 8
+    },
+    {
+      "code": "20551",
+      "title": "מבוא לבינה מלאכותית",
+      "englishTitle": "Artificial Intelligence",
+      "primary": "#7c3aed",
+      "lip": "#5b21b6",
+      "chaptersCount": 11
+    },
+    {
+      "code": "20940",
+      "title": "אבטחת המרחב המקוון",
+      "englishTitle": "Cybersecurity",
+      "primary": "#0891b2",
+      "lip": "#155e75",
+      "chaptersCount": 8
+    },
+    {
+      "code": "20905",
+      "title": "שפות תכנות",
+      "englishTitle": "Programming Languages",
+      "primary": "#4338ca",
+      "lip": "#312e81",
+      "chaptersCount": 8
+    },
+    {
+      "code": "20906",
+      "title": "תכנות מונחה עצמים",
+      "englishTitle": "Object-Oriented Programming",
+      "primary": "#9333ea",
+      "lip": "#7e22ce",
+      "chaptersCount": 9
+    }
+  ],
+  "chapters": [
+    {
+      "chapterNumber": 1,
+      "worldId": "cs_world_01_motherboard_hardware",
+      "title": "פרק 1: מבוא למערכות הפעלה, חומרה וקריאות מערכת",
+      "altitudeLabel": "קומת החומרה והקרנל (Ring 0)",
+      "architectureTheme": "Motherboard PCB, IRQ Pulses, CPU PC/SP/PSW Registers, TRAP Gate & DMA",
+      "palette": {
+        "primary": "#0284c7",
+        "lip": "#0369a1",
+        "accent": "#f59e0b",
+        "glow": "#38bdf8",
+        "bgTop": "#0b192c",
+        "bgBottom": "#102a43",
+        "trace": "#38bdf8"
+      },
+      "hotspots": [
+        {
+          "id": "hs_1_irq",
+          "label": "IRQ",
+          "desc": "קו פסיקת חומרה המעביר את המעבד לטיפול מיידי באירוע קלט/פלט."
+        },
+        {
+          "id": "hs_1_psw",
+          "label": "PSW=0",
+          "desc": "סיבית המצב באוגר הבקרה קובעת אם המעבד רץ במצב משתמש או במצב גרעין."
+        },
+        {
+          "id": "hs_1_trap",
+          "label": "TRAP",
+          "desc": "שער הכניסה המבוקר ממרחב המשתמש אל טבלת קריאות המערכת."
+        }
+      ],
+      "pcbSvgOverlay": "<svg class=\"ou-v7-pcb-overlay\" viewBox=\"0 0 420 260\" preserveAspectRatio=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><g opacity=\"0.28\"><path d=\"M 20 240 L 20 175 L 75 130 L 75 20\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.5\" stroke-dasharray=\"8 6\"><animate attributeName=\"stroke-dashoffset\" from=\"0\" to=\"-56\" dur=\"3.2s\" repeatCount=\"indefinite\"/></path><path d=\"M 400 240 L 400 165 L 345 120 L 345 20\" fill=\"none\" stroke=\"#f59e0b\" stroke-width=\"2.5\" stroke-dasharray=\"10 6\"><animate attributeName=\"stroke-dashoffset\" from=\"0\" to=\"-64\" dur=\"2.8s\" repeatCount=\"indefinite\"/></path><circle cx=\"75\" cy=\"130\" r=\"5\" fill=\"#38bdf8\"/><circle cx=\"345\" cy=\"120\" r=\"5\" fill=\"#f59e0b\"/><text x=\"26\" y=\"232\" font-family=\"monospace\" font-size=\"10\" fill=\"#38bdf8\">BUS_CH01</text></g></svg>",
+      "circlesAscending": [
+        {
+          "nodeId": "1.1",
+          "circleId": "c_20594_1.1",
+          "chapterNumber": 1,
+          "nodeType": "subchapter",
+          "title": "1.1 מהי מערכת הפעלה?",
+          "shortTitle": "מהי מערכת הפעלה?",
+          "subtitle": "מכונה מורחבת ומנהל משאבים בזמן ובמרחב",
+          "motif": "layers_stack",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": true
+        },
+        {
+          "nodeId": "1.2",
+          "circleId": "c_20594_1.2",
+          "chapterNumber": 1,
+          "nodeType": "subchapter",
+          "title": "1.2 4 דורות המחשבים",
+          "shortTitle": "4 דורות המחשבים",
+          "subtitle": "משפופרות ריק ועד מיקרו-מעבדים וניצולת מעבד",
+          "motif": "four_gens",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "1.3",
+          "circleId": "c_20594_1.3",
+          "chapterNumber": 1,
+          "nodeType": "subchapter",
+          "title": "1.3 חומרת המחשב ופסיקות",
+          "shortTitle": "חומרת המחשב ופסיקות",
+          "subtitle": "אוגרי PC, SP, PSW, צינור עיבוד ובקר DMA",
+          "motif": "cpu_registers",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": true
+        },
+        {
+          "nodeId": "1.M",
+          "circleId": "c_20594_1.M",
+          "chapterNumber": 1,
+          "nodeType": "memory_boost",
+          "title": "1.M תחנת חיזוק זיכרון — פרק 1",
+          "shortTitle": "חיזוק זיכרון",
+          "subtitle": "סבב שליפה מהיר וממוקד על תתי-הפרקים הראשונים של פרק 1",
+          "motif": "memory_boost",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "1.4",
+          "circleId": "c_20594_1.4",
+          "chapterNumber": 1,
+          "nodeType": "subchapter",
+          "title": "1.4 גן החיות של מערכות ההפעלה",
+          "shortTitle": "גן החיות של מערכות ההפעלה",
+          "subtitle": "שרתים, זמן-אמת, מובייל ומערכות משובצות",
+          "motif": "os_zoo",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "1.5",
+          "circleId": "c_20594_1.5",
+          "chapterNumber": 1,
+          "nodeType": "subchapter",
+          "title": "1.5 מושגי יסוד במערכת",
+          "shortTitle": "מושגי יסוד במערכת",
+          "subtitle": "תהליכים, מרחב כתובות, קבצים, צינורות ומעטפת",
+          "motif": "process_pipe",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "1.6",
+          "circleId": "c_20594_1.6",
+          "chapterNumber": 1,
+          "nodeType": "subchapter",
+          "title": "1.6 קריאות מערכת ו-TRAP",
+          "shortTitle": "קריאות מערכת ו-TRAP",
+          "subtitle": "11 שלבי הביצוע של read() ומעבר מצב",
+          "motif": "trap_gate",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "1.7",
+          "circleId": "c_20594_1.7",
+          "chapterNumber": 1,
+          "nodeType": "subchapter",
+          "title": "1.7 מבנה מערכות הפעלה",
+          "shortTitle": "מבנה מערכות הפעלה",
+          "subtitle": "קרנל מונוליטי, שכבות, מיקרו-קרנל ווירטואליזציה",
+          "motif": "microkernel_ring",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "1.E",
+          "circleId": "c_20594_1.E",
+          "chapterNumber": 1,
+          "nodeType": "exam_checkpoint",
+          "title": "1.E תרגול מבחן מסכם — פרק 1",
+          "shortTitle": "תרגול מבחן",
+          "subtitle": "מקבץ שאלות עומק וסינתזה על פרק 1 וחיזוק מפרקים קודמים",
+          "motif": "exam_checkpoint",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "1.F",
+          "circleId": "c_20594_1.F",
+          "chapterNumber": 1,
+          "nodeType": "boss_finale",
+          "title": "1.F משחק סיום פרק 1",
+          "shortTitle": "סיום פרק 1",
+          "subtitle": "משחק אינטראקטיבי משולב עם שאלות סיכום וחיזוק לכל פרק 1",
+          "motif": "boss_finale",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        }
+      ]
+    },
+    {
+      "chapterNumber": 2,
+      "worldId": "cs_world_02_cpu_threads_sync",
+      "title": "פרק 2: תהליכים, תהליכונים, סנכרון ותזמון מעבד",
+      "altitudeLabel": "קומת המעבד והתהליכונים",
+      "architectureTheme": "PCB Process Queues, Parallel Thread Lanes, Mutex/Semaphore Signals & Gantt Scheduler",
+      "palette": {
+        "primary": "#059669",
+        "lip": "#047857",
+        "accent": "#f43f5e",
+        "glow": "#34d399",
+        "bgTop": "#062c22",
+        "bgBottom": "#0f2937",
+        "trace": "#34d399"
+      },
+      "hotspots": [
+        {
+          "id": "hs_2_pcb",
+          "label": "PCB",
+          "desc": "בלוק הבקרה של התהליך שומר את האוגרים, המצב וטבלת הקבצים הפתוחים."
+        },
+        {
+          "id": "hs_2_thr",
+          "label": "Threads",
+          "desc": "תהליכונים באותו תהליך חולקים מרחב כתובות אך מחזיקים מחסנית ו-PC נפרדים."
+        },
+        {
+          "id": "hs_2_sem",
+          "label": "Mutex",
+          "desc": "מנעול סנכרון המבטיח שרק תהליכון אחד נכנס לקטע הקריטי בכל רגע."
+        }
+      ],
+      "pcbSvgOverlay": "<svg class=\"ou-v7-pcb-overlay\" viewBox=\"0 0 420 260\" preserveAspectRatio=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><g opacity=\"0.28\"><path d=\"M 20 240 L 20 175 L 75 130 L 75 20\" fill=\"none\" stroke=\"#34d399\" stroke-width=\"2.5\" stroke-dasharray=\"8 6\"><animate attributeName=\"stroke-dashoffset\" from=\"0\" to=\"-56\" dur=\"3.2s\" repeatCount=\"indefinite\"/></path><path d=\"M 400 240 L 400 165 L 345 120 L 345 20\" fill=\"none\" stroke=\"#f43f5e\" stroke-width=\"2.5\" stroke-dasharray=\"10 6\"><animate attributeName=\"stroke-dashoffset\" from=\"0\" to=\"-64\" dur=\"2.8s\" repeatCount=\"indefinite\"/></path><circle cx=\"75\" cy=\"130\" r=\"5\" fill=\"#34d399\"/><circle cx=\"345\" cy=\"120\" r=\"5\" fill=\"#f43f5e\"/><text x=\"26\" y=\"232\" font-family=\"monospace\" font-size=\"10\" fill=\"#34d399\">BUS_CH02</text></g></svg>",
+      "circlesAscending": [
+        {
+          "nodeId": "2.1",
+          "circleId": "c_20594_2.1",
+          "chapterNumber": 2,
+          "nodeType": "subchapter",
+          "title": "2.1 מודל התהליכים ו-PCB",
+          "shortTitle": "מודל התהליכים ו-PCB",
+          "subtitle": "חמשת מצבי התהליך והחלפת הקשר במעבד",
+          "motif": "process_states",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "2.2",
+          "circleId": "c_20594_2.2",
+          "chapterNumber": 2,
+          "nodeType": "subchapter",
+          "title": "2.2 תהליכונים (Threads)",
+          "shortTitle": "תהליכונים (Threads)",
+          "subtitle": "תהליכונים במרחב המשתמש מול תהליכונים בקרנל",
+          "motif": "multi_threads",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "2.M",
+          "circleId": "c_20594_2.M",
+          "chapterNumber": 2,
+          "nodeType": "memory_boost",
+          "title": "2.M תחנת חיזוק זיכרון — פרק 2",
+          "shortTitle": "חיזוק זיכרון",
+          "subtitle": "סבב שליפה מהיר וממוקד על תתי-הפרקים הראשונים של פרק 2",
+          "motif": "memory_boost",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "2.3",
+          "circleId": "c_20594_2.3",
+          "chapterNumber": 2,
+          "nodeType": "subchapter",
+          "title": "2.3 תקשורת וסנכרון (IPC)",
+          "shortTitle": "תקשורת וסנכרון (IPC)",
+          "subtitle": "מרוץ נתונים, פטרסון, TSL, סמפורים ומוניטורים",
+          "motif": "semaphore_lock",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "2.4",
+          "circleId": "c_20594_2.4",
+          "chapterNumber": 2,
+          "nodeType": "subchapter",
+          "title": "2.4 בעיות סנכרון קלאסיות",
+          "shortTitle": "בעיות סנכרון קלאסיות",
+          "subtitle": "הפילוסופים הסועדים, קוראים-כותבים ויצרן-צרכן",
+          "motif": "philosophers_table",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "2.5",
+          "circleId": "c_20594_2.5",
+          "chapterNumber": 2,
+          "nodeType": "subchapter",
+          "title": "2.5 תזמון מעבד (CPU)",
+          "shortTitle": "תזמון מעבד (CPU)",
+          "subtitle": "FCFS, SJF, SRTN, Round-Robin ו-MLFQ",
+          "motif": "gantt_scheduler",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "2.E",
+          "circleId": "c_20594_2.E",
+          "chapterNumber": 2,
+          "nodeType": "exam_checkpoint",
+          "title": "2.E תרגול מבחן מסכם — פרק 2",
+          "shortTitle": "תרגול מבחן",
+          "subtitle": "מקבץ שאלות עומק וסינתזה על פרק 2 וחיזוק מפרקים קודמים",
+          "motif": "exam_checkpoint",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "2.F",
+          "circleId": "c_20594_2.F",
+          "chapterNumber": 2,
+          "nodeType": "boss_finale",
+          "title": "2.F משחק סיום פרק 2",
+          "shortTitle": "סיום פרק 2",
+          "subtitle": "משחק אינטראקטיבי משולב עם שאלות סיכום וחיזוק לכל פרק 2",
+          "motif": "boss_finale",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        }
+      ]
+    },
+    {
+      "chapterNumber": 3,
+      "worldId": "cs_world_03_mmu_tlb_memory",
+      "title": "פרק 3: ניהול זיכרון, דפדוף (Paging), TLB ו-WSClock",
+      "altitudeLabel": "קומת ה-MMU והזיכרון הווירטואלי",
+      "architectureTheme": "MMU Address Translator, Fast TLB Cache, Two-Level Page Tree & Rotating WSClock Hand",
+      "palette": {
+        "primary": "#4f46e5",
+        "lip": "#3730a3",
+        "accent": "#fbbf24",
+        "glow": "#818cf8",
+        "bgTop": "#16133a",
+        "bgBottom": "#1e1b4b",
+        "trace": "#818cf8"
+      },
+      "hotspots": [
+        {
+          "id": "hs_3_mmu",
+          "label": "MMU",
+          "desc": "יחידת ניהול הזיכרון מתרגמת כל כתובת וירטואלית למסגרת פיזית ב-RAM."
+        },
+        {
+          "id": "hs_3_tlb",
+          "label": "TLB Hit",
+          "desc": "מטמון התרגום המהיר חוסך גישה נוספת לטבלת הדפים בזיכרון הראשי."
+        },
+        {
+          "id": "hs_3_clk",
+          "label": "WSClock",
+          "desc": "אלגוריתם מחוג השעון בוחר דף לפינוי לפי סיביות R ו-M וגיל הדף."
+        }
+      ],
+      "pcbSvgOverlay": "<svg class=\"ou-v7-pcb-overlay\" viewBox=\"0 0 420 260\" preserveAspectRatio=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><g opacity=\"0.28\"><path d=\"M 20 240 L 20 175 L 75 130 L 75 20\" fill=\"none\" stroke=\"#818cf8\" stroke-width=\"2.5\" stroke-dasharray=\"8 6\"><animate attributeName=\"stroke-dashoffset\" from=\"0\" to=\"-56\" dur=\"3.2s\" repeatCount=\"indefinite\"/></path><path d=\"M 400 240 L 400 165 L 345 120 L 345 20\" fill=\"none\" stroke=\"#fbbf24\" stroke-width=\"2.5\" stroke-dasharray=\"10 6\"><animate attributeName=\"stroke-dashoffset\" from=\"0\" to=\"-64\" dur=\"2.8s\" repeatCount=\"indefinite\"/></path><circle cx=\"75\" cy=\"130\" r=\"5\" fill=\"#818cf8\"/><circle cx=\"345\" cy=\"120\" r=\"5\" fill=\"#fbbf24\"/><text x=\"26\" y=\"232\" font-family=\"monospace\" font-size=\"10\" fill=\"#818cf8\">BUS_CH03</text></g></svg>",
+      "circlesAscending": [
+        {
+          "nodeId": "3.1",
+          "circleId": "c_20594_3.1",
+          "chapterNumber": 3,
+          "nodeType": "subchapter",
+          "title": "3.1 זיכרון בסיסי ו-Swapping",
+          "shortTitle": "זיכרון בסיסי ו-Swapping",
+          "subtitle": "אוגרי Base ו-Limit, מפת סיביות ורשימת חורים",
+          "motif": "base_limit",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "3.2",
+          "circleId": "c_20594_3.2",
+          "chapterNumber": 3,
+          "nodeType": "subchapter",
+          "title": "3.2 דפדוף (Paging) ו-COW",
+          "shortTitle": "דפדוף (Paging) ו-COW",
+          "subtitle": "פיצול כתובת לדף והיסט, סיביות Present/R/M",
+          "motif": "paging_mmu",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "3.3",
+          "circleId": "c_20594_3.3",
+          "chapterNumber": 3,
+          "nodeType": "subchapter",
+          "title": "3.3 טבלאות דפים ו-TLB",
+          "shortTitle": "טבלאות דפים ו-TLB",
+          "subtitle": "האצת TLB, טבלאות רב-רמתיות וטבלה הפוכה",
+          "motif": "tlb_tree",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "3.M",
+          "circleId": "c_20594_3.M",
+          "chapterNumber": 3,
+          "nodeType": "memory_boost",
+          "title": "3.M תחנת חיזוק זיכרון — פרק 3",
+          "shortTitle": "חיזוק זיכרון",
+          "subtitle": "סבב שליפה מהיר וממוקד על תתי-הפרקים הראשונים של פרק 3",
+          "motif": "memory_boost",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "3.4",
+          "circleId": "c_20594_3.4",
+          "chapterNumber": 3,
+          "nodeType": "subchapter",
+          "title": "3.4 אלגוריתמי החלפת דפים",
+          "shortTitle": "אלגוריתמי החלפת דפים",
+          "subtitle": "OPT, FIFO, Clock, Aging ו-WSClock",
+          "motif": "wsclock_dial",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "3.5",
+          "circleId": "c_20594_3.5",
+          "chapterNumber": 3,
+          "nodeType": "subchapter",
+          "title": "3.5 סוגיות דפדוף ו-Thrashing",
+          "shortTitle": "סוגיות דפדוף ו-Thrashing",
+          "subtitle": "קבוצת עבודה, הקצאה מקומית מול גלובלית",
+          "motif": "thrashing_curve",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "3.6",
+          "circleId": "c_20594_3.6",
+          "chapterNumber": 3,
+          "nodeType": "subchapter",
+          "title": "3.6 סגמנטציה משולבת דפדוף",
+          "shortTitle": "סגמנטציה משולבת דפדוף",
+          "subtitle": "טבלת סגמנטים עם בסיס, גבול ודפדוף פנימי",
+          "motif": "segmentation_blocks",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "3.E",
+          "circleId": "c_20594_3.E",
+          "chapterNumber": 3,
+          "nodeType": "exam_checkpoint",
+          "title": "3.E תרגול מבחן מסכם — פרק 3",
+          "shortTitle": "תרגול מבחן",
+          "subtitle": "מקבץ שאלות עומק וסינתזה על פרק 3 וחיזוק מפרקים קודמים",
+          "motif": "exam_checkpoint",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "3.F",
+          "circleId": "c_20594_3.F",
+          "chapterNumber": 3,
+          "nodeType": "boss_finale",
+          "title": "3.F משחק סיום פרק 3",
+          "shortTitle": "סיום פרק 3",
+          "subtitle": "משחק אינטראקטיבי משולב עם שאלות סיכום וחיזוק לכל פרק 3",
+          "motif": "boss_finale",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        }
+      ]
+    },
+    {
+      "chapterNumber": 4,
+      "worldId": "cs_world_04_filesystems_inodes",
+      "title": "פרק 4: מערכות קבצים, צמתי מידע (Inodes) ואמינות",
+      "altitudeLabel": "קומת מערכת הקבצים וה-Inodes",
+      "architectureTheme": "Hierarchical Directory Tree, Inode Direct/Indirect Pointers, FDT->SFT->Inode & Journaling",
+      "palette": {
+        "primary": "#0d9488",
+        "lip": "#0f766e",
+        "accent": "#f59e0b",
+        "glow": "#2dd4bf",
+        "bgTop": "#042f2e",
+        "bgBottom": "#113838",
+        "trace": "#2dd4bf"
+      },
+      "hotspots": [
+        {
+          "id": "hs_4_ino",
+          "label": "Inode",
+          "desc": "צומת המידע שומר הרשאות, מונה קישורים ומצביעים ישירים ועקיפים לבלוקים."
+        },
+        {
+          "id": "hs_4_lnk",
+          "label": "Hard Link",
+          "desc": "שני שמות קבצים המצביעים לאותו מספר Inode בדיוק."
+        },
+        {
+          "id": "hs_4_jrn",
+          "label": "Journal",
+          "desc": "כתיבת פעולות ליומן לפני שינוי המטא-דאטה מבטיחה התאוששות מהירה מקריסה."
+        }
+      ],
+      "pcbSvgOverlay": "<svg class=\"ou-v7-pcb-overlay\" viewBox=\"0 0 420 260\" preserveAspectRatio=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><g opacity=\"0.28\"><path d=\"M 20 240 L 20 175 L 75 130 L 75 20\" fill=\"none\" stroke=\"#2dd4bf\" stroke-width=\"2.5\" stroke-dasharray=\"8 6\"><animate attributeName=\"stroke-dashoffset\" from=\"0\" to=\"-56\" dur=\"3.2s\" repeatCount=\"indefinite\"/></path><path d=\"M 400 240 L 400 165 L 345 120 L 345 20\" fill=\"none\" stroke=\"#f59e0b\" stroke-width=\"2.5\" stroke-dasharray=\"10 6\"><animate attributeName=\"stroke-dashoffset\" from=\"0\" to=\"-64\" dur=\"2.8s\" repeatCount=\"indefinite\"/></path><circle cx=\"75\" cy=\"130\" r=\"5\" fill=\"#2dd4bf\"/><circle cx=\"345\" cy=\"120\" r=\"5\" fill=\"#f59e0b\"/><text x=\"26\" y=\"232\" font-family=\"monospace\" font-size=\"10\" fill=\"#2dd4bf\">BUS_CH04</text></g></svg>",
+      "circlesAscending": [
+        {
+          "nodeId": "4.1",
+          "circleId": "c_20594_4.1",
+          "chapterNumber": 4,
+          "nodeType": "subchapter",
+          "title": "4.1 קבצים וספריות",
+          "shortTitle": "קבצים וספריות",
+          "subtitle": "מספר קסם, תכונות קובץ ושלוש טבלאות הקבצים",
+          "motif": "file_tables",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "4.2",
+          "circleId": "c_20594_4.2",
+          "chapterNumber": 4,
+          "nodeType": "subchapter",
+          "title": "4.2 מימוש קבצים ו-Inodes",
+          "shortTitle": "מימוש קבצים ו-Inodes",
+          "subtitle": "הקצאה רציפה, רשימה מקושרת, FAT ו-Inode",
+          "motif": "inode_pointers",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "4.M",
+          "circleId": "c_20594_4.M",
+          "chapterNumber": 4,
+          "nodeType": "memory_boost",
+          "title": "4.M תחנת חיזוק זיכרון — פרק 4",
+          "shortTitle": "חיזוק זיכרון",
+          "subtitle": "סבב שליפה מהיר וממוקד על תתי-הפרקים הראשונים של פרק 4",
+          "motif": "memory_boost",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "4.3",
+          "circleId": "c_20594_4.3",
+          "chapterNumber": 4,
+          "nodeType": "subchapter",
+          "title": "4.3 ספריות וקישורים",
+          "shortTitle": "ספריות וקישורים",
+          "subtitle": "קישור קשיח מול קישור סמלי ופענוח נתיבים",
+          "motif": "hard_sym_links",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "4.4",
+          "circleId": "c_20594_4.4",
+          "chapterNumber": 4,
+          "nodeType": "subchapter",
+          "title": "4.4 ניהול שטח הדיסק",
+          "shortTitle": "ניהול שטח הדיסק",
+          "subtitle": "גודל בלוק, מפת סיביות, מכסות וגיבויים",
+          "motif": "disk_bitmap",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "4.5",
+          "circleId": "c_20594_4.5",
+          "chapterNumber": 4,
+          "nodeType": "subchapter",
+          "title": "4.5 אמינות וביצועים (fsck)",
+          "shortTitle": "אמינות וביצועים (fsck)",
+          "subtitle": "בדיקת עקביות fsck, יומן Journaling ו-LFS",
+          "motif": "fsck_journal",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "4.E",
+          "circleId": "c_20594_4.E",
+          "chapterNumber": 4,
+          "nodeType": "exam_checkpoint",
+          "title": "4.E תרגול מבחן מסכם — פרק 4",
+          "shortTitle": "תרגול מבחן",
+          "subtitle": "מקבץ שאלות עומק וסינתזה על פרק 4 וחיזוק מפרקים קודמים",
+          "motif": "exam_checkpoint",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "4.F",
+          "circleId": "c_20594_4.F",
+          "chapterNumber": 4,
+          "nodeType": "boss_finale",
+          "title": "4.F משחק סיום פרק 4",
+          "shortTitle": "סיום פרק 4",
+          "subtitle": "משחק אינטראקטיבי משולב עם שאלות סיכום וחיזוק לכל פרק 4",
+          "motif": "boss_finale",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        }
+      ]
+    },
+    {
+      "chapterNumber": 5,
+      "worldId": "cs_world_05_io_disks_raid",
+      "title": "פרק 5: קלט/פלט, DMA, דיסקים, RAID, SSD ושעונים",
+      "altitudeLabel": "קומת התקני הקלט/פלט והאחסון",
+      "architectureTheme": "Spinning Magnetic Disk Platters, Elevator/LOOK Arm, RAID-5 XOR Parity & SSD FTL",
+      "palette": {
+        "primary": "#e11d48",
+        "lip": "#be123c",
+        "accent": "#38bdf8",
+        "glow": "#fb7185",
+        "bgTop": "#2d0a1a",
+        "bgBottom": "#4c0519",
+        "trace": "#fb7185"
+      },
+      "hotspots": [
+        {
+          "id": "hs_5_dma",
+          "label": "DMA",
+          "desc": "מעביר בלוקים שלמים בין ההתקן ל-RAM ישירות ללא העסקת המעבד בכל בית."
+        },
+        {
+          "id": "hs_5_arm",
+          "label": "LOOK",
+          "desc": "זרוע הדיסק נעה בכיוון אחד עד הבקשה האחרונה ומקטינה משמעותית זמן חיפוש."
+        },
+        {
+          "id": "hs_5_xor",
+          "label": "RAID 5",
+          "desc": "בלוקי זוגיות XOR מבוזרים מאפשרים שחזור מלא בעת כשל של דיסק בודד."
+        }
+      ],
+      "pcbSvgOverlay": "<svg class=\"ou-v7-pcb-overlay\" viewBox=\"0 0 420 260\" preserveAspectRatio=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><g opacity=\"0.28\"><path d=\"M 20 240 L 20 175 L 75 130 L 75 20\" fill=\"none\" stroke=\"#fb7185\" stroke-width=\"2.5\" stroke-dasharray=\"8 6\"><animate attributeName=\"stroke-dashoffset\" from=\"0\" to=\"-56\" dur=\"3.2s\" repeatCount=\"indefinite\"/></path><path d=\"M 400 240 L 400 165 L 345 120 L 345 20\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.5\" stroke-dasharray=\"10 6\"><animate attributeName=\"stroke-dashoffset\" from=\"0\" to=\"-64\" dur=\"2.8s\" repeatCount=\"indefinite\"/></path><circle cx=\"75\" cy=\"130\" r=\"5\" fill=\"#fb7185\"/><circle cx=\"345\" cy=\"120\" r=\"5\" fill=\"#38bdf8\"/><text x=\"26\" y=\"232\" font-family=\"monospace\" font-size=\"10\" fill=\"#fb7185\">BUS_CH05</text></g></svg>",
+      "circlesAscending": [
+        {
+          "nodeId": "5.1",
+          "circleId": "c_20594_5.1",
+          "chapterNumber": 5,
+          "nodeType": "subchapter",
+          "title": "5.1 חומרת קלט/פלט ו-DMA",
+          "shortTitle": "חומרת קלט/פלט ו-DMA",
+          "subtitle": "בקרי התקנים, MMIO וגישה ישירה לזיכרון",
+          "motif": "dma_controller",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "5.2",
+          "circleId": "c_20594_5.2",
+          "chapterNumber": 5,
+          "nodeType": "subchapter",
+          "title": "5.2 תוכנת קלט/פלט וחציצה",
+          "shortTitle": "תוכנת קלט/פלט וחציצה",
+          "subtitle": "חציצה כפולה, קיבוע דפים ופסיקות",
+          "motif": "double_buffer",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "5.M",
+          "circleId": "c_20594_5.M",
+          "chapterNumber": 5,
+          "nodeType": "memory_boost",
+          "title": "5.M תחנת חיזוק זיכרון — פרק 5",
+          "shortTitle": "חיזוק זיכרון",
+          "subtitle": "סבב שליפה מהיר וממוקד על תתי-הפרקים הראשונים של פרק 5",
+          "motif": "memory_boost",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "5.3",
+          "circleId": "c_20594_5.3",
+          "chapterNumber": 5,
+          "nodeType": "subchapter",
+          "title": "5.3 4 שכבות תוכנת ה-I/O",
+          "shortTitle": "4 שכבות תוכנת ה-I/O",
+          "subtitle": "מטפל פסיקות, דרייבר, שכבה בלתי-תלויה ו-Spooling",
+          "motif": "io_four_layers",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "5.4",
+          "circleId": "c_20594_5.4",
+          "chapterNumber": 5,
+          "nodeType": "subchapter",
+          "title": "5.4 דיסקים, RAID ו-SSD",
+          "shortTitle": "דיסקים, RAID ו-SSD",
+          "subtitle": "תזמון זרוע SCAN/LOOK, מערכי RAID ותרגום FTL",
+          "motif": "disk_platter_raid",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "5.5",
+          "circleId": "c_20594_5.5",
+          "chapterNumber": 5,
+          "nodeType": "subchapter",
+          "title": "5.5 שעונים וקוצבי זמן",
+          "shortTitle": "שעונים וקוצבי זמן",
+          "subtitle": "גביש קוורץ, רשימת הפרשים וטיימר Watchdog",
+          "motif": "quartz_timer",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "5.E",
+          "circleId": "c_20594_5.E",
+          "chapterNumber": 5,
+          "nodeType": "exam_checkpoint",
+          "title": "5.E תרגול מבחן מסכם — פרק 5",
+          "shortTitle": "תרגול מבחן",
+          "subtitle": "מקבץ שאלות עומק וסינתזה על פרק 5 וחיזוק מפרקים קודמים",
+          "motif": "exam_checkpoint",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "5.F",
+          "circleId": "c_20594_5.F",
+          "chapterNumber": 5,
+          "nodeType": "boss_finale",
+          "title": "5.F משחק סיום פרק 5",
+          "shortTitle": "סיום פרק 5",
+          "subtitle": "משחק אינטראקטיבי משולב עם שאלות סיכום וחיזוק לכל פרק 5",
+          "motif": "boss_finale",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        }
+      ]
+    },
+    {
+      "chapterNumber": 6,
+      "worldId": "cs_world_06_deadlocks_banker",
+      "title": "פרק 6: קיפאון (Deadlocks), גרף RAG ואלגוריתם הבנקאי",
+      "altitudeLabel": "קומת הקיפאון ואלגוריתם הבנקאי",
+      "architectureTheme": "Resource Allocation Graph (RAG), Circular Wait Detection & Dijkstra Banker's Vault",
+      "palette": {
+        "primary": "#7c3aed",
+        "lip": "#5b21b6",
+        "accent": "#fbbf24",
+        "glow": "#a78bfa",
+        "bgTop": "#1b1035",
+        "bgBottom": "#2e1065",
+        "trace": "#a78bfa"
+      },
+      "hotspots": [
+        {
+          "id": "hs_6_rag",
+          "label": "RAG",
+          "desc": "בגרף עם מופע יחיד לכל משאב, מעגל בגרף מהווה תנאי הכרחי ומספיק לקיפאון."
+        },
+        {
+          "id": "hs_6_bnk",
+          "label": "Safe State",
+          "desc": "אלגוריתם הבנקאי מאשר בקשה רק אם קיימת סדרת סיום בטוחה לכל התהליכים."
+        },
+        {
+          "id": "hs_6_ord",
+          "label": "Order",
+          "desc": "רכישת משאבים בסדר מספרי עולה שוברת מתמטית את תנאי ההמתנה המעגלית."
+        }
+      ],
+      "pcbSvgOverlay": "<svg class=\"ou-v7-pcb-overlay\" viewBox=\"0 0 420 260\" preserveAspectRatio=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><g opacity=\"0.28\"><path d=\"M 20 240 L 20 175 L 75 130 L 75 20\" fill=\"none\" stroke=\"#a78bfa\" stroke-width=\"2.5\" stroke-dasharray=\"8 6\"><animate attributeName=\"stroke-dashoffset\" from=\"0\" to=\"-56\" dur=\"3.2s\" repeatCount=\"indefinite\"/></path><path d=\"M 400 240 L 400 165 L 345 120 L 345 20\" fill=\"none\" stroke=\"#fbbf24\" stroke-width=\"2.5\" stroke-dasharray=\"10 6\"><animate attributeName=\"stroke-dashoffset\" from=\"0\" to=\"-64\" dur=\"2.8s\" repeatCount=\"indefinite\"/></path><circle cx=\"75\" cy=\"130\" r=\"5\" fill=\"#a78bfa\"/><circle cx=\"345\" cy=\"120\" r=\"5\" fill=\"#fbbf24\"/><text x=\"26\" y=\"232\" font-family=\"monospace\" font-size=\"10\" fill=\"#a78bfa\">BUS_CH06</text></g></svg>",
+      "circlesAscending": [
+        {
+          "nodeId": "6.1",
+          "circleId": "c_20594_6.1",
+          "chapterNumber": 6,
+          "nodeType": "subchapter",
+          "title": "6.1 סיווג משאבים",
+          "shortTitle": "סיווג משאבים",
+          "subtitle": "משאבים ניתנים להפקעה מול בלתי-ניתנים להפקעה",
+          "motif": "resource_gems",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "6.2",
+          "circleId": "c_20594_6.2",
+          "chapterNumber": 6,
+          "nodeType": "subchapter",
+          "title": "6.2 4 תנאי קופמן ו-RAG",
+          "shortTitle": "4 תנאי קופמן ו-RAG",
+          "subtitle": "הגדרת קיפאון וזיהוי מעגל בגרף הקצאת משאבים",
+          "motif": "rag_cycle",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "6.3",
+          "circleId": "c_20594_6.3",
+          "chapterNumber": 6,
+          "nodeType": "subchapter",
+          "title": "6.3 אסטרטגיות ובת היענה",
+          "shortTitle": "אסטרטגיות ובת היענה",
+          "subtitle": "ארבע דרכי התמודדות ואלגוריתם בת היענה",
+          "motif": "ostrich_choice",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "6.M",
+          "circleId": "c_20594_6.M",
+          "chapterNumber": 6,
+          "nodeType": "memory_boost",
+          "title": "6.M תחנת חיזוק זיכרון — פרק 6",
+          "shortTitle": "חיזוק זיכרון",
+          "subtitle": "סבב שליפה מהיר וממוקד על תתי-הפרקים הראשונים של פרק 6",
+          "motif": "memory_boost",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "6.4",
+          "circleId": "c_20594_6.4",
+          "chapterNumber": 6,
+          "nodeType": "subchapter",
+          "title": "6.4 גילוי קיפאון והתאוששות",
+          "shortTitle": "גילוי קיפאון והתאוששות",
+          "subtitle": "מטריצות Allocation/Request ו-Rollback",
+          "motif": "matrix_detect",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "6.5",
+          "circleId": "c_20594_6.5",
+          "chapterNumber": 6,
+          "nodeType": "subchapter",
+          "title": "6.5 אלגוריתם הבנקאי",
+          "shortTitle": "אלגוריתם הבנקאי",
+          "subtitle": "מצב בטוח, בדיקת Need <= Work וסדרה בטוחה",
+          "motif": "banker_vault",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "6.6",
+          "circleId": "c_20594_6.6",
+          "chapterNumber": 6,
+          "nodeType": "subchapter",
+          "title": "6.6 מניעת קיפאון",
+          "shortTitle": "מניעת קיפאון",
+          "subtitle": "שבירת כל אחד מארבעת תנאי קופמן ומספור עולה",
+          "motif": "ordered_locks",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "6.7",
+          "circleId": "c_20594_6.7",
+          "chapterNumber": 6,
+          "nodeType": "subchapter",
+          "title": "6.7 2PL, Livelock והרעבה",
+          "shortTitle": "2PL, Livelock והרעבה",
+          "subtitle": "נעילה דו-שלבית, קיפאון חי ומנגנון Aging",
+          "motif": "livelock_aging",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "6.E",
+          "circleId": "c_20594_6.E",
+          "chapterNumber": 6,
+          "nodeType": "exam_checkpoint",
+          "title": "6.E תרגול מבחן מסכם — פרק 6",
+          "shortTitle": "תרגול מבחן",
+          "subtitle": "מקבץ שאלות עומק וסינתזה על פרק 6 וחיזוק מפרקים קודמים",
+          "motif": "exam_checkpoint",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "6.F",
+          "circleId": "c_20594_6.F",
+          "chapterNumber": 6,
+          "nodeType": "boss_finale",
+          "title": "6.F משחק סיום פרק 6",
+          "shortTitle": "סיום פרק 6",
+          "subtitle": "משחק אינטראקטיבי משולב עם שאלות סיכום וחיזוק לכל פרק 6",
+          "motif": "boss_finale",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        }
+      ]
+    },
+    {
+      "chapterNumber": 7,
+      "worldId": "cs_world_07_virtualization_cloud",
+      "title": "פרק 7: וירטואליזציה, Hypervisor, EPT וענן",
+      "altitudeLabel": "קומת הווירטואליזציה והענן",
+      "architectureTheme": "Transparent Hypervisor Layer, Floating Guest VMs, 2D EPT Paging & Cloud Live Migration",
+      "palette": {
+        "primary": "#0ea5e9",
+        "lip": "#0369a1",
+        "accent": "#ec4899",
+        "glow": "#38bdf8",
+        "bgTop": "#082f49",
+        "bgBottom": "#0c4a6e",
+        "trace": "#38bdf8"
+      },
+      "hotspots": [
+        {
+          "id": "hs_7_pg",
+          "label": "Popek",
+          "desc": "וירטואליזציה ב-Trap-and-Emulate אפשרית כשכל פקודה רגישה היא גם חסויה."
+        },
+        {
+          "id": "hs_7_ept",
+          "label": "EPT 2D",
+          "desc": "תרגום כתובת אורח לפיזית מארח דרך שתי טבלאות דפים בחומרה."
+        },
+        {
+          "id": "hs_7_mig",
+          "label": "Live Mig",
+          "desc": "העתקת דפי זיכרון חמה מעבירה מכונה וירטואלית בין שרתים כמעט ללא השבתה."
+        }
+      ],
+      "pcbSvgOverlay": "<svg class=\"ou-v7-pcb-overlay\" viewBox=\"0 0 420 260\" preserveAspectRatio=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><g opacity=\"0.28\"><path d=\"M 20 240 L 20 175 L 75 130 L 75 20\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.5\" stroke-dasharray=\"8 6\"><animate attributeName=\"stroke-dashoffset\" from=\"0\" to=\"-56\" dur=\"3.2s\" repeatCount=\"indefinite\"/></path><path d=\"M 400 240 L 400 165 L 345 120 L 345 20\" fill=\"none\" stroke=\"#ec4899\" stroke-width=\"2.5\" stroke-dasharray=\"10 6\"><animate attributeName=\"stroke-dashoffset\" from=\"0\" to=\"-64\" dur=\"2.8s\" repeatCount=\"indefinite\"/></path><circle cx=\"75\" cy=\"130\" r=\"5\" fill=\"#38bdf8\"/><circle cx=\"345\" cy=\"120\" r=\"5\" fill=\"#ec4899\"/><text x=\"26\" y=\"232\" font-family=\"monospace\" font-size=\"10\" fill=\"#38bdf8\">BUS_CH07</text></g></svg>",
+      "circlesAscending": [
+        {
+          "nodeId": "7.1",
+          "circleId": "c_20594_7.1",
+          "chapterNumber": 7,
+          "nodeType": "subchapter",
+          "title": "7.1 מבוא לווירטואליזציה",
+          "shortTitle": "מבוא לווירטואליזציה",
+          "subtitle": "מוטיבציה, שימושים ומיקום שכבת ה-VMM",
+          "motif": "vm_stack",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "7.2",
+          "circleId": "c_20594_7.2",
+          "chapterNumber": 7,
+          "nodeType": "subchapter",
+          "title": "7.2 משפט Popek-Goldberg",
+          "shortTitle": "משפט Popek-Goldberg",
+          "subtitle": "פקודות רגישות מול חסויות ו-Trap-and-Emulate",
+          "motif": "popek_sets",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "7.3",
+          "circleId": "c_20594_7.3",
+          "chapterNumber": 7,
+          "nodeType": "subchapter",
+          "title": "7.3 Type 1 מול Type 2",
+          "shortTitle": "Type 1 מול Type 2",
+          "subtitle": "היפרווייזור Bare-Metal מול Hosted ו-KVM",
+          "motif": "hypervisor_types",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "7.4",
+          "circleId": "c_20594_7.4",
+          "chapterNumber": 7,
+          "nodeType": "subchapter",
+          "title": "7.4 תרגום בינארי ו-VT-x",
+          "shortTitle": "תרגום בינארי ו-VT-x",
+          "subtitle": "Dynamic Binary Translation מול VMX Root/Non-Root",
+          "motif": "vtx_bridge",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "7.5",
+          "circleId": "c_20594_7.5",
+          "chapterNumber": 7,
+          "nodeType": "subchapter",
+          "title": "7.5 פרא-וירטואליזציה",
+          "shortTitle": "פרא-וירטואליזציה",
+          "subtitle": "Hypercalls ושינוי מבוקר בקרנל האורח",
+          "motif": "hypercall_beam",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "7.M",
+          "circleId": "c_20594_7.M",
+          "chapterNumber": 7,
+          "nodeType": "memory_boost",
+          "title": "7.M תחנת חיזוק זיכרון — פרק 7",
+          "shortTitle": "חיזוק זיכרון",
+          "subtitle": "סבב שליפה מהיר וממוקד על תתי-הפרקים הראשונים של פרק 7",
+          "motif": "memory_boost",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "7.6",
+          "circleId": "c_20594_7.6",
+          "chapterNumber": 7,
+          "nodeType": "subchapter",
+          "title": "7.6 זיכרון ו-EPT/Balloon",
+          "shortTitle": "זיכרון ו-EPT/Balloon",
+          "subtitle": "טבלאות צל, EPT דו-ממדי, Balloon Driver ו-KSM",
+          "motif": "ept_balloon",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "7.7",
+          "circleId": "c_20594_7.7",
+          "chapterNumber": 7,
+          "nodeType": "subchapter",
+          "title": "7.7 וירטואליזציית I/O",
+          "shortTitle": "וירטואליזציית I/O",
+          "subtitle": "אמולציה, VirtIO Split-Driver, IOMMU ו-SR-IOV",
+          "motif": "sriov_nic",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "7.8",
+          "circleId": "c_20594_7.8",
+          "chapterNumber": 7,
+          "nodeType": "subchapter",
+          "title": "7.8 מכונות מרובות vCPU",
+          "shortTitle": "מכונות מרובות vCPU",
+          "subtitle": "Lock Holder Preemption ו-Co-Scheduling",
+          "motif": "vcpu_sync",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "7.9",
+          "circleId": "c_20594_7.9",
+          "chapterNumber": 7,
+          "nodeType": "subchapter",
+          "title": "7.9 מחשוב ענן והגירה חיה",
+          "shortTitle": "מחשוב ענן והגירה חיה",
+          "subtitle": "IaaS/PaaS/SaaS ו-Pre-Copy Live Migration",
+          "motif": "live_migration",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "7.10",
+          "circleId": "c_20594_7.10",
+          "chapterNumber": 7,
+          "nodeType": "subchapter",
+          "title": "7.10 קונטיינרים בענן",
+          "shortTitle": "קונטיינרים בענן",
+          "subtitle": "בידוד ברמת הקרנל: Namespaces ו-cgroups",
+          "motif": "cloud_containers",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "7.E",
+          "circleId": "c_20594_7.E",
+          "chapterNumber": 7,
+          "nodeType": "exam_checkpoint",
+          "title": "7.E תרגול מבחן מסכם — פרק 7",
+          "shortTitle": "תרגול מבחן",
+          "subtitle": "מקבץ שאלות עומק וסינתזה על פרק 7 וחיזוק מפרקים קודמים",
+          "motif": "exam_checkpoint",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "7.F",
+          "circleId": "c_20594_7.F",
+          "chapterNumber": 7,
+          "nodeType": "boss_finale",
+          "title": "7.F משחק סיום פרק 7",
+          "shortTitle": "סיום פרק 7",
+          "subtitle": "משחק אינטראקטיבי משולב עם שאלות סיכום וחיזוק לכל פרק 7",
+          "motif": "boss_finale",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        }
+      ]
+    },
+    {
+      "chapterNumber": 8,
+      "worldId": "cs_world_08_multiprocessors_mesi",
+      "title": "פרק 8: מערכות מרובות מעבדים, MESI ו-Gang Scheduling",
+      "altitudeLabel": "קומת ריבוי הליבות וה-MESI",
+      "architectureTheme": "Quad-Core SMP/NUMA Mesh, Live MESI Coherence Bus, MCS Queue Locks & Gang Scheduling",
+      "palette": {
+        "primary": "#db2777",
+        "lip": "#9d174d",
+        "accent": "#10b981",
+        "glow": "#f472b6",
+        "bgTop": "#2e0824",
+        "bgBottom": "#4a044e",
+        "trace": "#f472b6"
+      },
+      "hotspots": [
+        {
+          "id": "hs_8_msi",
+          "label": "MESI",
+          "desc": "ארבעת מצבי שורת המטמון (M/E/S/I) שומרים על תצוגת זיכרון אחידה בין הליבות."
+        },
+        {
+          "id": "hs_8_fs",
+          "label": "Padding",
+          "desc": "הפרדת משתנים לשורות מטמון שונות מונעת פינג-פונג של שיתוף כוזב."
+        },
+        {
+          "id": "hs_8_gng",
+          "label": "Gang",
+          "desc": "תזמון סימולטני של תהליכונים מתקשרים מונע המתנות סרק בין ליבות."
+        }
+      ],
+      "pcbSvgOverlay": "<svg class=\"ou-v7-pcb-overlay\" viewBox=\"0 0 420 260\" preserveAspectRatio=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><g opacity=\"0.28\"><path d=\"M 20 240 L 20 175 L 75 130 L 75 20\" fill=\"none\" stroke=\"#f472b6\" stroke-width=\"2.5\" stroke-dasharray=\"8 6\"><animate attributeName=\"stroke-dashoffset\" from=\"0\" to=\"-56\" dur=\"3.2s\" repeatCount=\"indefinite\"/></path><path d=\"M 400 240 L 400 165 L 345 120 L 345 20\" fill=\"none\" stroke=\"#10b981\" stroke-width=\"2.5\" stroke-dasharray=\"10 6\"><animate attributeName=\"stroke-dashoffset\" from=\"0\" to=\"-64\" dur=\"2.8s\" repeatCount=\"indefinite\"/></path><circle cx=\"75\" cy=\"130\" r=\"5\" fill=\"#f472b6\"/><circle cx=\"345\" cy=\"120\" r=\"5\" fill=\"#10b981\"/><text x=\"26\" y=\"232\" font-family=\"monospace\" font-size=\"10\" fill=\"#f472b6\">BUS_CH08</text></g></svg>",
+      "circlesAscending": [
+        {
+          "nodeId": "8.1.1",
+          "circleId": "c_20594_8.1.1",
+          "chapterNumber": 8,
+          "nodeType": "subchapter",
+          "title": "8.1.1 חומרת UMA, NUMA ו-MESI",
+          "shortTitle": "חומרת UMA, NUMA ו-MESI",
+          "subtitle": "ארכיטקטורות זיכרון משותף וקוהרנטיות מטמון",
+          "motif": "quadcore_mesi",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "8.1.2",
+          "circleId": "c_20594_8.1.2",
+          "chapterNumber": 8,
+          "nodeType": "subchapter",
+          "title": "8.1.2 ארגון מערכות מרובות ליבות",
+          "shortTitle": "ארגון מערכות מרובות ליבות",
+          "subtitle": "Master-Slave מול ריבוי עיבוד סימטרי (SMP)",
+          "motif": "smp_cores",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "8.M",
+          "circleId": "c_20594_8.M",
+          "chapterNumber": 8,
+          "nodeType": "memory_boost",
+          "title": "8.M תחנת חיזוק זיכרון — פרק 8",
+          "shortTitle": "חיזוק זיכרון",
+          "subtitle": "סבב שליפה מהיר וממוקד על תתי-הפרקים הראשונים של פרק 8",
+          "motif": "memory_boost",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "8.1.3",
+          "circleId": "c_20594_8.1.3",
+          "chapterNumber": 8,
+          "nodeType": "subchapter",
+          "title": "8.1.3 סנכרון ו-False Sharing",
+          "shortTitle": "סנכרון ו-False Sharing",
+          "subtitle": "שיתוף כוזב, TTAS, CAS ומנעולי תור MCS",
+          "motif": "mcs_lock_queue",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "8.1.4",
+          "circleId": "c_20594_8.1.4",
+          "chapterNumber": 8,
+          "nodeType": "subchapter",
+          "title": "8.1.4 תזמון מרובה מעבדים",
+          "shortTitle": "תזמון מרובה מעבדים",
+          "subtitle": "זיקת מטמון, גניבת עבודה ו-Gang Scheduling",
+          "motif": "gang_schedule",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "8.1.5",
+          "circleId": "c_20594_8.1.5",
+          "chapterNumber": 8,
+          "nodeType": "subchapter",
+          "title": "8.1.5 סוגיות קצה בחומרה",
+          "shortTitle": "סוגיות קצה בחומרה",
+          "subtitle": "מחסומי זיכרון, עקביות ומקרי קצה בבחינה",
+          "motif": "memory_barrier",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "8.E",
+          "circleId": "c_20594_8.E",
+          "chapterNumber": 8,
+          "nodeType": "exam_checkpoint",
+          "title": "8.E תרגול מבחן מסכם — פרק 8",
+          "shortTitle": "תרגול מבחן",
+          "subtitle": "מקבץ שאלות עומק וסינתזה על פרק 8 וחיזוק מפרקים קודמים",
+          "motif": "exam_checkpoint",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "8.F",
+          "circleId": "c_20594_8.F",
+          "chapterNumber": 8,
+          "nodeType": "boss_finale",
+          "title": "8.F משחק סיום פרק 8",
+          "shortTitle": "סיום פרק 8",
+          "subtitle": "משחק אינטראקטיבי משולב עם שאלות סיכום וחיזוק לכל פרק 8",
+          "motif": "boss_finale",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        }
+      ]
+    },
+    {
+      "chapterNumber": 9,
+      "worldId": "cs_world_09_protection_rings",
+      "title": "פרק 9: מנגנוני הגנה, תחומי הגנה, ACL ו-Capabilities",
+      "altitudeLabel": "קומת טבעות ההגנה והסייבר",
+      "architectureTheme": "Concentric Protection Rings 0..3, Access Control Matrix, ACL vs Capabilities & SETUID Gate",
+      "palette": {
+        "primary": "#0891b2",
+        "lip": "#155e75",
+        "accent": "#fbbf24",
+        "glow": "#22d3ee",
+        "bgTop": "#06202a",
+        "bgBottom": "#0f2c3f",
+        "trace": "#22d3ee"
+      },
+      "hotspots": [
+        {
+          "id": "hs_9_rng",
+          "label": "Ring 0..3",
+          "desc": "טבעות ההגנה הקונצנטריות מפרידות בין הרשאות הקרנל להרשאות המשתמש."
+        },
+        {
+          "id": "hs_9_acl",
+          "label": "ACL",
+          "desc": "פיצול מטריצת ההגנה לפי עמודות שומר ליד כל אובייקט מי רשאי לגשת אליו."
+        },
+        {
+          "id": "hs_9_cap",
+          "label": "C-List",
+          "desc": "פיצול לפי שורות מעניק לכל תחום כרטיסי יכולת חתומים לגישה לאובייקטים."
+        }
+      ],
+      "pcbSvgOverlay": "<svg class=\"ou-v7-pcb-overlay\" viewBox=\"0 0 420 260\" preserveAspectRatio=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><g opacity=\"0.28\"><path d=\"M 20 240 L 20 175 L 75 130 L 75 20\" fill=\"none\" stroke=\"#22d3ee\" stroke-width=\"2.5\" stroke-dasharray=\"8 6\"><animate attributeName=\"stroke-dashoffset\" from=\"0\" to=\"-56\" dur=\"3.2s\" repeatCount=\"indefinite\"/></path><path d=\"M 400 240 L 400 165 L 345 120 L 345 20\" fill=\"none\" stroke=\"#fbbf24\" stroke-width=\"2.5\" stroke-dasharray=\"10 6\"><animate attributeName=\"stroke-dashoffset\" from=\"0\" to=\"-64\" dur=\"2.8s\" repeatCount=\"indefinite\"/></path><circle cx=\"75\" cy=\"130\" r=\"5\" fill=\"#22d3ee\"/><circle cx=\"345\" cy=\"120\" r=\"5\" fill=\"#fbbf24\"/><text x=\"26\" y=\"232\" font-family=\"monospace\" font-size=\"10\" fill=\"#22d3ee\">BUS_CH09</text></g></svg>",
+      "circlesAscending": [
+        {
+          "nodeId": "9.2",
+          "circleId": "c_20594_9.2",
+          "chapterNumber": 9,
+          "nodeType": "subchapter",
+          "title": "9.2 עקרונות הגנה ו-POLA",
+          "shortTitle": "עקרונות הגנה ו-POLA",
+          "subtitle": "עקרון ההרשאה המינימלית וסיבית SETUID",
+          "motif": "pola_shield",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "9.2.1",
+          "circleId": "c_20594_9.2.1",
+          "chapterNumber": 9,
+          "nodeType": "subchapter",
+          "title": "9.2.1 תחומי הגנה ומטריצת גישה",
+          "shortTitle": "תחומי הגנה ומטריצת גישה",
+          "subtitle": "הגדרת Protection Domains ומעבר בין תחומים",
+          "motif": "access_matrix",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "9.M",
+          "circleId": "c_20594_9.M",
+          "chapterNumber": 9,
+          "nodeType": "memory_boost",
+          "title": "9.M תחנת חיזוק זיכרון — פרק 9",
+          "shortTitle": "חיזוק זיכרון",
+          "subtitle": "סבב שליפה מהיר וממוקד על תתי-הפרקים הראשונים של פרק 9",
+          "motif": "memory_boost",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "9.2.2",
+          "circleId": "c_20594_9.2.2",
+          "chapterNumber": 9,
+          "nodeType": "subchapter",
+          "title": "9.2.2 רשימות בקרת גישה (ACL)",
+          "shortTitle": "רשימות בקרת גישה (ACL)",
+          "subtitle": "מימוש עמודות המטריצה, קבוצות ומסכות הרשאה",
+          "motif": "acl_columns",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "9.2.3",
+          "circleId": "c_20594_9.2.3",
+          "chapterNumber": 9,
+          "nodeType": "subchapter",
+          "title": "9.2.3 רשימות יכולות (C-Lists)",
+          "shortTitle": "רשימות יכולות (C-Lists)",
+          "subtitle": "כרטיסי יכולת, חתימה קריפטוגרפית וביטול הרשאות",
+          "motif": "capability_key",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "9.E",
+          "circleId": "c_20594_9.E",
+          "chapterNumber": 9,
+          "nodeType": "exam_checkpoint",
+          "title": "9.E תרגול מבחן מסכם — פרק 9",
+          "shortTitle": "תרגול מבחן",
+          "subtitle": "מקבץ שאלות עומק וסינתזה על פרק 9 וחיזוק מפרקים קודמים",
+          "motif": "exam_checkpoint",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "9.F",
+          "circleId": "c_20594_9.F",
+          "chapterNumber": 9,
+          "nodeType": "boss_finale",
+          "title": "9.F משחק סיום פרק 9",
+          "shortTitle": "סיום פרק 9",
+          "subtitle": "משחק אינטראקטיבי משולב עם שאלות סיכום וחיזוק לכל פרק 9",
+          "motif": "boss_finale",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        }
+      ]
+    },
+    {
+      "chapterNumber": 10,
+      "worldId": "cs_world_10_linux_xv6_docker_summit",
+      "title": "פרק 10: לינוקס, xv6, ממ\"נים 11–13 ו-Docker (הפסגה!)",
+      "altitudeLabel": "פסגת הקרנל — לינוקס, xv6 ו-Docker",
+      "architectureTheme": "Linux Process Tree (init/systemd), xv6 Golden Kernel Core & Docker OverlayFS Containers",
+      "palette": {
+        "primary": "#d97706",
+        "lip": "#b45309",
+        "accent": "#0ea5e9",
+        "glow": "#fbbf24",
+        "bgTop": "#1e1b4b",
+        "bgBottom": "#451a03",
+        "trace": "#fbbf24"
+      },
+      "hotspots": [
+        {
+          "id": "hs_10_cfs",
+          "label": "CFS",
+          "desc": "מתזמן לינוקס שומר על הוגנות באמצעות עץ אדום-שחור הממוין לפי vruntime."
+        },
+        {
+          "id": "hs_10_xv6",
+          "label": "xv6",
+          "desc": "קרנל לימודי נקי המאפשר לקרוא ולהרחיב את fork, swtch וטבלאות התהליכים."
+        },
+        {
+          "id": "hs_10_dck",
+          "label": "Docker",
+          "desc": "משלב Namespaces לבידוד, cgroups להגבלת משאבים ו-OverlayFS לשכבות קבצים."
+        }
+      ],
+      "pcbSvgOverlay": "<svg class=\"ou-v7-pcb-overlay\" viewBox=\"0 0 420 260\" preserveAspectRatio=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><g opacity=\"0.28\"><path d=\"M 20 240 L 20 175 L 75 130 L 75 20\" fill=\"none\" stroke=\"#fbbf24\" stroke-width=\"2.5\" stroke-dasharray=\"8 6\"><animate attributeName=\"stroke-dashoffset\" from=\"0\" to=\"-56\" dur=\"3.2s\" repeatCount=\"indefinite\"/></path><path d=\"M 400 240 L 400 165 L 345 120 L 345 20\" fill=\"none\" stroke=\"#0ea5e9\" stroke-width=\"2.5\" stroke-dasharray=\"10 6\"><animate attributeName=\"stroke-dashoffset\" from=\"0\" to=\"-64\" dur=\"2.8s\" repeatCount=\"indefinite\"/></path><circle cx=\"75\" cy=\"130\" r=\"5\" fill=\"#fbbf24\"/><circle cx=\"345\" cy=\"120\" r=\"5\" fill=\"#0ea5e9\"/><text x=\"26\" y=\"232\" font-family=\"monospace\" font-size=\"10\" fill=\"#fbbf24\">BUS_CH10</text></g></svg>",
+      "circlesAscending": [
+        {
+          "nodeId": "10.1",
+          "circleId": "c_20594_10.1",
+          "chapterNumber": 10,
+          "nodeType": "subchapter",
+          "title": "10.1 עקרונות לינוקס והפצות",
+          "shortTitle": "עקרונות לינוקס והפצות",
+          "subtitle": "מבנה קרנל לינוקס, מודולים ותהליך init",
+          "motif": "linux_penguin_core",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "10.2",
+          "circleId": "c_20594_10.2",
+          "chapterNumber": 10,
+          "nodeType": "subchapter",
+          "title": "10.2 שורת הפקודה (Terminal)",
+          "shortTitle": "שורת הפקודה (Terminal)",
+          "subtitle": "צינורות, הפניות קלט/פלט, הרשאות ופקודות מערכת",
+          "motif": "terminal_prompt",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "10.3",
+          "circleId": "c_20594_10.3",
+          "chapterNumber": 10,
+          "nodeType": "subchapter",
+          "title": "10.3 היכרות עם קרנל xv6",
+          "shortTitle": "היכרות עם קרנל xv6",
+          "subtitle": "ארכיטקטורת xv6, אתחול וטבלת ptable",
+          "motif": "xv6_chip",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "10.M",
+          "circleId": "c_20594_10.M",
+          "chapterNumber": 10,
+          "nodeType": "memory_boost",
+          "title": "10.M תחנת חיזוק זיכרון — פרק 10",
+          "shortTitle": "חיזוק זיכרון",
+          "subtitle": "סבב שליפה מהיר וממוקד על תתי-הפרקים הראשונים של פרק 10",
+          "motif": "memory_boost",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "10.4",
+          "circleId": "c_20594_10.4",
+          "chapterNumber": 10,
+          "nodeType": "subchapter",
+          "title": "10.4 קריאות מערכת ב-xv6 (ממ\"ן 11)",
+          "shortTitle": "קריאות מערכת ב-xv6 (ממ\"ן 11)",
+          "subtitle": "הוספת קריאת מערכת חדשה ופקודת ps",
+          "motif": "xv6_syscall",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "10.5",
+          "circleId": "c_20594_10.5",
+          "chapterNumber": 10,
+          "nodeType": "subchapter",
+          "title": "10.5 עולם הבועות ב-xv6 (ממ\"ן 12)",
+          "shortTitle": "עולם הבועות ב-xv6 (ממ\"ן 12)",
+          "subtitle": "מימוש PID Namespaces ובידוד עץ תהליכים",
+          "motif": "pid_bubbles",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "10.6",
+          "circleId": "c_20594_10.6",
+          "chapterNumber": 10,
+          "nodeType": "subchapter",
+          "title": "10.6 אקולוגיית משאבים (ממ\"ן 13)",
+          "shortTitle": "אקולוגיית משאבים (ממ\"ן 13)",
+          "subtitle": "Mount Namespace ובידוד מערכת קבצים",
+          "motif": "mount_tree",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "10.7",
+          "circleId": "c_20594_10.7",
+          "chapterNumber": 10,
+          "nodeType": "subchapter",
+          "title": "10.7 Docker במציאות",
+          "shortTitle": "Docker במציאות",
+          "subtitle": "Namespaces, cgroups ושכבות OverlayFS",
+          "motif": "docker_layers",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "10.E",
+          "circleId": "c_20594_10.E",
+          "chapterNumber": 10,
+          "nodeType": "exam_checkpoint",
+          "title": "10.E תרגול מבחן מסכם — פרק 10",
+          "shortTitle": "תרגול מבחן",
+          "subtitle": "מקבץ שאלות עומק וסינתזה על פרק 10 וחיזוק מפרקים קודמים",
+          "motif": "exam_checkpoint",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        },
+        {
+          "nodeId": "10.F",
+          "circleId": "c_20594_10.F",
+          "chapterNumber": 10,
+          "nodeType": "boss_finale",
+          "title": "10.F משחק סיום פרק 10",
+          "shortTitle": "סיום פרק 10",
+          "subtitle": "משחק אינטראקטיבי משולב עם שאלות סיכום וחיזוק לכל פרק 10",
+          "motif": "boss_finale",
+          "unlockedByDefault": true,
+          "freeJumpEnabled": true,
+          "decayedCrown": false
+        }
+      ]
+    }
+  ],
+  "buttonIllustrations": {
+    "1.1": {
+      "nodeId": "1.1",
+      "chapterNumber": 1,
+      "nodeType": "subchapter",
+      "motif": "layers_stack",
+      "svg": "<svg data-node-svg=\"1_1\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"10\" y=\"10\" width=\"44\" height=\"10\" rx=\"3\" fill=\"white\" opacity=\"0.95\"/>\n          <rect x=\"10\" y=\"26\" width=\"44\" height=\"12\" rx=\"3\" fill=\"#f59e0b\">\n            <animate attributeName=\"opacity\" values=\"0.8;1;0.8\" dur=\"2.2s\" repeatCount=\"indefinite\"/>\n          </rect>\n          <rect x=\"10\" y=\"44\" width=\"44\" height=\"10\" rx=\"3\" fill=\"#e2e8f0\" opacity=\"0.9\"/>\n          <path d=\"M32 20 V26 M32 38 V44\" stroke=\"white\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n          <text x=\"32\" y=\"34.5\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"900\" fill=\"#0f172a\" font-family=\"monospace\">OS</text>\n        </svg>"
+    },
+    "1.2": {
+      "nodeId": "1.2",
+      "chapterNumber": 1,
+      "nodeType": "subchapter",
+      "motif": "four_gens",
+      "svg": "<svg data-node-svg=\"1_2\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"8\" y=\"38\" width=\"10\" height=\"16\" rx=\"2\" fill=\"#e2e8f0\"/>\n          <rect x=\"21\" y=\"30\" width=\"10\" height=\"24\" rx=\"2\" fill=\"#bae6fd\"/>\n          <rect x=\"34\" y=\"21\" width=\"10\" height=\"33\" rx=\"2\" fill=\"white\"/>\n          <rect x=\"47\" y=\"11\" width=\"10\" height=\"43\" rx=\"2\" fill=\"#f59e0b\">\n            <animate attributeName=\"y\" values=\"13;10;13\" dur=\"2s\" repeatCount=\"indefinite\"/>\n          </rect>\n          <path d=\"M12 34 L26 25 L39 16 L52 8\" fill=\"none\" stroke=\"white\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n        </svg>"
+    },
+    "1.3": {
+      "nodeId": "1.3",
+      "chapterNumber": 1,
+      "nodeType": "subchapter",
+      "motif": "cpu_registers",
+      "svg": "<svg data-node-svg=\"1_3\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"16\" y=\"16\" width=\"32\" height=\"32\" rx=\"6\" fill=\"white\" opacity=\"0.95\"/>\n          <rect x=\"21\" y=\"21\" width=\"22\" height=\"6\" rx=\"2\" fill=\"#0284c7\"/>\n          <rect x=\"21\" y=\"30\" width=\"14\" height=\"5\" rx=\"2\" fill=\"#f59e0b\">\n            <animate attributeName=\"width\" values=\"10;22;10\" dur=\"2.4s\" repeatCount=\"indefinite\"/>\n          </rect>\n          <rect x=\"21\" y=\"38\" width=\"22\" height=\"5\" rx=\"2\" fill=\"#0f172a\" opacity=\"0.8\"/>\n          <path d=\"M24 8 V16 M32 8 V16 M40 8 V16 M24 48 V56 M32 48 V56 M40 48 V56 M8 24 H16 M8 32 H16 M8 40 H16 M48 24 H56 M48 32 H56 M48 40 H56\" stroke=\"white\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n        </svg>"
+    },
+    "1.M": {
+      "nodeId": "1.M",
+      "chapterNumber": 1,
+      "nodeType": "memory_boost",
+      "motif": "memory_boost",
+      "svg": "<svg data-node-svg=\"1_M\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <path d=\"M32 10 C19 10 12 20 14 32 C16 44 24 52 32 54 C40 52 48 44 50 32 C52 20 45 10 32 10 Z\" fill=\"none\" stroke=\"white\" stroke-width=\"2.8\"/>\n          <polygon points=\"34,17 24,33 32,33 30,47 41,29 33,29\" fill=\"#fde047\">\n            <animate attributeName=\"opacity\" values=\"0.7;1;0.7\" dur=\"1.6s\" repeatCount=\"indefinite\"/>\n          </polygon>\n        </svg>"
+    },
+    "1.4": {
+      "nodeId": "1.4",
+      "chapterNumber": 1,
+      "nodeType": "subchapter",
+      "motif": "os_zoo",
+      "svg": "<svg data-node-svg=\"1_4\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"10\" y=\"10\" width=\"20\" height=\"18\" rx=\"4\" fill=\"white\"/>\n          <rect x=\"34\" y=\"10\" width=\"20\" height=\"18\" rx=\"4\" fill=\"#f59e0b\"/>\n          <rect x=\"10\" y=\"34\" width=\"20\" height=\"20\" rx=\"4\" fill=\"#e0f2fe\"/>\n          <circle cx=\"44\" cy=\"44\" r=\"10\" fill=\"none\" stroke=\"white\" stroke-width=\"3\"/>\n          <path d=\"M44 44 L44 38 M44 44 L49 44\" stroke=\"#f59e0b\" stroke-width=\"2.5\" stroke-linecap=\"round\">\n            <animateTransform attributeName=\"transform\" type=\"rotate\" from=\"0 44 44\" to=\"360 44 44\" dur=\"5s\" repeatCount=\"indefinite\"/>\n          </path>\n        </svg>"
+    },
+    "1.5": {
+      "nodeId": "1.5",
+      "chapterNumber": 1,
+      "nodeType": "subchapter",
+      "motif": "process_pipe",
+      "svg": "<svg data-node-svg=\"1_5\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <circle cx=\"16\" cy=\"32\" r=\"9\" fill=\"white\"/>\n          <circle cx=\"48\" cy=\"32\" r=\"9\" fill=\"#f59e0b\"/>\n          <rect x=\"25\" y=\"27\" width=\"14\" height=\"10\" rx=\"3\" fill=\"none\" stroke=\"white\" stroke-width=\"2.5\"/>\n          <circle cx=\"29\" cy=\"32\" r=\"2.2\" fill=\"white\">\n            <animate attributeName=\"cx\" values=\"26;38;26\" dur=\"1.8s\" repeatCount=\"indefinite\"/>\n          </circle>\n          <text x=\"16\" y=\"35\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"900\" fill=\"#0f172a\">P1</text>\n          <text x=\"48\" y=\"35\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"900\" fill=\"#0f172a\">P2</text>\n        </svg>"
+    },
+    "1.6": {
+      "nodeId": "1.6",
+      "chapterNumber": 1,
+      "nodeType": "subchapter",
+      "motif": "trap_gate",
+      "svg": "<svg data-node-svg=\"1_6\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <line x1=\"8\" y1=\"32\" x2=\"56\" y2=\"32\" stroke=\"white\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/>\n          <polygon points=\"34,10 22,34 32,34 29,54 43,29 33,29\" fill=\"#f59e0b\" stroke=\"white\" stroke-width=\"1.5\">\n            <animate attributeName=\"opacity\" values=\"0.75;1;0.75\" dur=\"1.5s\" repeatCount=\"indefinite\"/>\n          </polygon>\n          <text x=\"14\" y=\"22\" font-size=\"8\" font-weight=\"900\" fill=\"white\" font-family=\"monospace\">U</text>\n          <text x=\"14\" y=\"48\" font-size=\"8\" font-weight=\"900\" fill=\"#fde047\" font-family=\"monospace\">K</text>\n        </svg>"
+    },
+    "1.7": {
+      "nodeId": "1.7",
+      "chapterNumber": 1,
+      "nodeType": "subchapter",
+      "motif": "microkernel_ring",
+      "svg": "<svg data-node-svg=\"1_7\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <circle cx=\"32\" cy=\"32\" r=\"21\" fill=\"none\" stroke=\"white\" stroke-width=\"2.5\" stroke-dasharray=\"6 4\">\n            <animateTransform attributeName=\"transform\" type=\"rotate\" from=\"0 32 32\" to=\"360 32 32\" dur=\"12s\" repeatCount=\"indefinite\"/>\n          </circle>\n          <circle cx=\"32\" cy=\"32\" r=\"10\" fill=\"#f59e0b\"/>\n          <circle cx=\"32\" cy=\"11\" r=\"4\" fill=\"white\"/>\n          <circle cx=\"53\" cy=\"32\" r=\"4\" fill=\"white\"/>\n          <circle cx=\"32\" cy=\"53\" r=\"4\" fill=\"white\"/>\n          <circle cx=\"11\" cy=\"32\" r=\"4\" fill=\"white\"/>\n        </svg>"
+    },
+    "1.E": {
+      "nodeId": "1.E",
+      "chapterNumber": 1,
+      "nodeType": "exam_checkpoint",
+      "motif": "exam_checkpoint",
+      "svg": "<svg data-node-svg=\"1_E\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"13\" y=\"10\" width=\"38\" height=\"44\" rx=\"6\" fill=\"white\"/>\n          <path d=\"M22 25 L28 31 L42 18\" fill=\"none\" stroke=\"#0284c7\" stroke-width=\"3.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n          <line x1=\"21\" y1=\"39\" x2=\"43\" y2=\"39\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n          <line x1=\"21\" y1=\"46\" x2=\"36\" y2=\"46\" stroke=\"#94a3b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n        </svg>"
+    },
+    "1.F": {
+      "nodeId": "1.F",
+      "chapterNumber": 1,
+      "nodeType": "boss_finale",
+      "motif": "boss_finale",
+      "svg": "<svg data-node-svg=\"1_F\" viewBox=\"0 0 64 64\" width=\"48\" height=\"48\" xmlns=\"http://www.w3.org/2000/svg\">\n          <path d=\"M10 44 L14 20 L25 31 L32 14 L39 31 L50 20 L54 44 Z\" fill=\"#fef08a\" stroke=\"white\" stroke-width=\"2.5\" stroke-linejoin=\"round\">\n            <animateTransform attributeName=\"transform\" type=\"scale\" values=\"1;1.05;1\" additive=\"sum\" dur=\"2s\" repeatCount=\"indefinite\"/>\n          </path>\n          <rect x=\"12\" y=\"46\" width=\"40\" height=\"7\" rx=\"3\" fill=\"white\"/>\n          <circle cx=\"32\" cy=\"14\" r=\"3\" fill=\"#f97316\"/>\n        </svg>"
+    },
+    "2.1": {
+      "nodeId": "2.1",
+      "chapterNumber": 2,
+      "nodeType": "subchapter",
+      "motif": "process_states",
+      "svg": "<svg data-node-svg=\"2_1\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <circle cx=\"32\" cy=\"15\" r=\"8\" fill=\"white\"/>\n          <circle cx=\"15\" cy=\"46\" r=\"8\" fill=\"#f43f5e\"/>\n          <circle cx=\"49\" cy=\"46\" r=\"8\" fill=\"#fde047\"/>\n          <path d=\"M26 21 L18 38 M23 46 H41 M46 38 L38 21\" stroke=\"white\" stroke-width=\"2.4\" fill=\"none\" stroke-dasharray=\"4 3\">\n            <animate attributeName=\"stroke-dashoffset\" from=\"0\" to=\"-14\" dur=\"1.8s\" repeatCount=\"indefinite\"/>\n          </path>\n        </svg>"
+    },
+    "2.2": {
+      "nodeId": "2.2",
+      "chapterNumber": 2,
+      "nodeType": "subchapter",
+      "motif": "multi_threads",
+      "svg": "<svg data-node-svg=\"2_2\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"8\" y=\"10\" width=\"48\" height=\"44\" rx=\"10\" fill=\"none\" stroke=\"white\" stroke-width=\"2.5\"/>\n          <path d=\"M16 20 C24 14, 40 26, 48 20\" fill=\"none\" stroke=\"white\" stroke-width=\"3\" stroke-linecap=\"round\">\n            <animate attributeName=\"stroke-dasharray\" values=\"4 2;10 2;4 2\" dur=\"2s\" repeatCount=\"indefinite\"/>\n          </path>\n          <path d=\"M16 32 C24 26, 40 38, 48 32\" fill=\"none\" stroke=\"#f43f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n          <path d=\"M16 44 C24 38, 40 50, 48 44\" fill=\"none\" stroke=\"#fde047\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n        </svg>"
+    },
+    "2.M": {
+      "nodeId": "2.M",
+      "chapterNumber": 2,
+      "nodeType": "memory_boost",
+      "motif": "memory_boost",
+      "svg": "<svg data-node-svg=\"2_M\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <path d=\"M32 10 C19 10 12 20 14 32 C16 44 24 52 32 54 C40 52 48 44 50 32 C52 20 45 10 32 10 Z\" fill=\"none\" stroke=\"white\" stroke-width=\"2.8\"/>\n          <polygon points=\"34,17 24,33 32,33 30,47 41,29 33,29\" fill=\"#fde047\">\n            <animate attributeName=\"opacity\" values=\"0.7;1;0.7\" dur=\"1.6s\" repeatCount=\"indefinite\"/>\n          </polygon>\n        </svg>"
+    },
+    "2.3": {
+      "nodeId": "2.3",
+      "chapterNumber": 2,
+      "nodeType": "subchapter",
+      "motif": "semaphore_lock",
+      "svg": "<svg data-node-svg=\"2_3\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"20\" y=\"10\" width=\"24\" height=\"44\" rx=\"8\" fill=\"#0f172a\" stroke=\"white\" stroke-width=\"2.5\"/>\n          <circle cx=\"32\" cy=\"22\" r=\"5.5\" fill=\"#ef4444\">\n            <animate attributeName=\"opacity\" values=\"1;0.25;1\" dur=\"2.2s\" repeatCount=\"indefinite\"/>\n          </circle>\n          <circle cx=\"32\" cy=\"42\" r=\"5.5\" fill=\"#22c55e\">\n            <animate attributeName=\"opacity\" values=\"0.25;1;0.25\" dur=\"2.2s\" repeatCount=\"indefinite\"/>\n          </circle>\n        </svg>"
+    },
+    "2.4": {
+      "nodeId": "2.4",
+      "chapterNumber": 2,
+      "nodeType": "subchapter",
+      "motif": "philosophers_table",
+      "svg": "<svg data-node-svg=\"2_4\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <circle cx=\"32\" cy=\"32\" r=\"14\" fill=\"white\" opacity=\"0.95\"/>\n          <circle cx=\"32\" cy=\"10\" r=\"5\" fill=\"#f43f5e\"/>\n          <circle cx=\"52\" cy=\"26\" r=\"5\" fill=\"#fde047\"/>\n          <circle cx=\"45\" cy=\"50\" r=\"5\" fill=\"#38bdf8\"/>\n          <circle cx=\"19\" cy=\"50\" r=\"5\" fill=\"#34d399\"/>\n          <circle cx=\"12\" cy=\"26\" r=\"5\" fill=\"white\"/>\n        </svg>"
+    },
+    "2.5": {
+      "nodeId": "2.5",
+      "chapterNumber": 2,
+      "nodeType": "subchapter",
+      "motif": "gantt_scheduler",
+      "svg": "<svg data-node-svg=\"2_5\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"10\" y=\"14\" width=\"24\" height=\"9\" rx=\"3\" fill=\"white\"/>\n          <rect x=\"24\" y=\"27\" width=\"28\" height=\"9\" rx=\"3\" fill=\"#f43f5e\">\n            <animate attributeName=\"x\" values=\"20;26;20\" dur=\"2.4s\" repeatCount=\"indefinite\"/>\n          </rect>\n          <rect x=\"14\" y=\"40\" width=\"32\" height=\"9\" rx=\"3\" fill=\"#fde047\"/>\n          <line x1=\"10\" y1=\"53\" x2=\"54\" y2=\"53\" stroke=\"white\" stroke-width=\"2\"/>\n        </svg>"
+    },
+    "2.E": {
+      "nodeId": "2.E",
+      "chapterNumber": 2,
+      "nodeType": "exam_checkpoint",
+      "motif": "exam_checkpoint",
+      "svg": "<svg data-node-svg=\"2_E\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"13\" y=\"10\" width=\"38\" height=\"44\" rx=\"6\" fill=\"white\"/>\n          <path d=\"M22 25 L28 31 L42 18\" fill=\"none\" stroke=\"#059669\" stroke-width=\"3.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n          <line x1=\"21\" y1=\"39\" x2=\"43\" y2=\"39\" stroke=\"#f43f5e\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n          <line x1=\"21\" y1=\"46\" x2=\"36\" y2=\"46\" stroke=\"#94a3b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n        </svg>"
+    },
+    "2.F": {
+      "nodeId": "2.F",
+      "chapterNumber": 2,
+      "nodeType": "boss_finale",
+      "motif": "boss_finale",
+      "svg": "<svg data-node-svg=\"2_F\" viewBox=\"0 0 64 64\" width=\"48\" height=\"48\" xmlns=\"http://www.w3.org/2000/svg\">\n          <path d=\"M10 44 L14 20 L25 31 L32 14 L39 31 L50 20 L54 44 Z\" fill=\"#fef08a\" stroke=\"white\" stroke-width=\"2.5\" stroke-linejoin=\"round\">\n            <animateTransform attributeName=\"transform\" type=\"scale\" values=\"1;1.05;1\" additive=\"sum\" dur=\"2s\" repeatCount=\"indefinite\"/>\n          </path>\n          <rect x=\"12\" y=\"46\" width=\"40\" height=\"7\" rx=\"3\" fill=\"white\"/>\n          <circle cx=\"32\" cy=\"14\" r=\"3\" fill=\"#f97316\"/>\n        </svg>"
+    },
+    "3.1": {
+      "nodeId": "3.1",
+      "chapterNumber": 3,
+      "nodeType": "subchapter",
+      "motif": "base_limit",
+      "svg": "<svg data-node-svg=\"3_1\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"14\" y=\"10\" width=\"36\" height=\"44\" rx=\"5\" fill=\"none\" stroke=\"white\" stroke-width=\"2.5\"/>\n          <rect x=\"17\" y=\"22\" width=\"30\" height=\"20\" rx=\"2\" fill=\"#fbbf24\" opacity=\"0.92\"/>\n          <line x1=\"10\" y1=\"22\" x2=\"54\" y2=\"22\" stroke=\"white\" stroke-width=\"2.5\"/>\n          <line x1=\"10\" y1=\"42\" x2=\"54\" y2=\"42\" stroke=\"#fde047\" stroke-width=\"2.5\"/>\n        </svg>"
+    },
+    "3.2": {
+      "nodeId": "3.2",
+      "chapterNumber": 3,
+      "nodeType": "subchapter",
+      "motif": "paging_mmu",
+      "svg": "<svg data-node-svg=\"3_2\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"8\" y=\"14\" width=\"18\" height=\"36\" rx=\"4\" fill=\"white\"/>\n          <rect x=\"38\" y=\"14\" width=\"18\" height=\"36\" rx=\"4\" fill=\"#fbbf24\"/>\n          <path d=\"M26 24 L38 38 M26 38 L38 24\" stroke=\"white\" stroke-width=\"2.6\" stroke-linecap=\"round\"/>\n          <text x=\"17\" y=\"35\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"900\" fill=\"#0f172a\">VA</text>\n          <text x=\"47\" y=\"35\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"900\" fill=\"#0f172a\">PA</text>\n        </svg>"
+    },
+    "3.3": {
+      "nodeId": "3.3",
+      "chapterNumber": 3,
+      "nodeType": "subchapter",
+      "motif": "tlb_tree",
+      "svg": "<svg data-node-svg=\"3_3\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"12\" y=\"10\" width=\"40\" height=\"14\" rx=\"4\" fill=\"#fbbf24\"/>\n          <text x=\"32\" y=\"20\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"900\" fill=\"#0f172a\" font-family=\"monospace\">TLB</text>\n          <rect x=\"10\" y=\"36\" width=\"18\" height=\"16\" rx=\"3\" fill=\"white\"/>\n          <rect x=\"36\" y=\"36\" width=\"18\" height=\"16\" rx=\"3\" fill=\"#e0f2fe\"/>\n          <path d=\"M26 24 L19 36 M38 24 L45 36\" stroke=\"white\" stroke-width=\"2.4\"/>\n        </svg>"
+    },
+    "3.M": {
+      "nodeId": "3.M",
+      "chapterNumber": 3,
+      "nodeType": "memory_boost",
+      "motif": "memory_boost",
+      "svg": "<svg data-node-svg=\"3_M\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <path d=\"M32 10 C19 10 12 20 14 32 C16 44 24 52 32 54 C40 52 48 44 50 32 C52 20 45 10 32 10 Z\" fill=\"none\" stroke=\"white\" stroke-width=\"2.8\"/>\n          <polygon points=\"34,17 24,33 32,33 30,47 41,29 33,29\" fill=\"#fde047\">\n            <animate attributeName=\"opacity\" values=\"0.7;1;0.7\" dur=\"1.6s\" repeatCount=\"indefinite\"/>\n          </polygon>\n        </svg>"
+    },
+    "3.4": {
+      "nodeId": "3.4",
+      "chapterNumber": 3,
+      "nodeType": "subchapter",
+      "motif": "wsclock_dial",
+      "svg": "<svg data-node-svg=\"3_4\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <circle cx=\"32\" cy=\"32\" r=\"21\" fill=\"none\" stroke=\"white\" stroke-width=\"3\" stroke-dasharray=\"8 4\"/>\n          <circle cx=\"32\" cy=\"32\" r=\"4\" fill=\"#fbbf24\"/>\n          <line x1=\"32\" y1=\"32\" x2=\"32\" y2=\"14\" stroke=\"#fbbf24\" stroke-width=\"3.2\" stroke-linecap=\"round\">\n            <animateTransform attributeName=\"transform\" type=\"rotate\" from=\"0 32 32\" to=\"360 32 32\" dur=\"6s\" repeatCount=\"indefinite\"/>\n          </line>\n        </svg>"
+    },
+    "3.5": {
+      "nodeId": "3.5",
+      "chapterNumber": 3,
+      "nodeType": "subchapter",
+      "motif": "thrashing_curve",
+      "svg": "<svg data-node-svg=\"3_5\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <path d=\"M10 50 H54 M10 50 V12\" stroke=\"white\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n          <path d=\"M12 46 Q26 12, 36 16 T52 46\" fill=\"none\" stroke=\"#fbbf24\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n          <circle cx=\"35\" cy=\"17\" r=\"4\" fill=\"white\">\n            <animate attributeName=\"r\" values=\"3.5;5.5;3.5\" dur=\"1.8s\" repeatCount=\"indefinite\"/>\n          </circle>\n        </svg>"
+    },
+    "3.6": {
+      "nodeId": "3.6",
+      "chapterNumber": 3,
+      "nodeType": "subchapter",
+      "motif": "segmentation_blocks",
+      "svg": "<svg data-node-svg=\"3_6\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"10\" y=\"10\" width=\"20\" height=\"18\" rx=\"3\" fill=\"white\"/>\n          <rect x=\"34\" y=\"10\" width=\"20\" height=\"28\" rx=\"3\" fill=\"#fbbf24\"/>\n          <rect x=\"10\" y=\"32\" width=\"20\" height=\"22\" rx=\"3\" fill=\"#bae6fd\"/>\n          <rect x=\"34\" y=\"42\" width=\"20\" height=\"12\" rx=\"3\" fill=\"white\"/>\n        </svg>"
+    },
+    "3.E": {
+      "nodeId": "3.E",
+      "chapterNumber": 3,
+      "nodeType": "exam_checkpoint",
+      "motif": "exam_checkpoint",
+      "svg": "<svg data-node-svg=\"3_E\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"13\" y=\"10\" width=\"38\" height=\"44\" rx=\"6\" fill=\"white\"/>\n          <path d=\"M22 25 L28 31 L42 18\" fill=\"none\" stroke=\"#4f46e5\" stroke-width=\"3.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n          <line x1=\"21\" y1=\"39\" x2=\"43\" y2=\"39\" stroke=\"#fbbf24\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n          <line x1=\"21\" y1=\"46\" x2=\"36\" y2=\"46\" stroke=\"#94a3b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n        </svg>"
+    },
+    "3.F": {
+      "nodeId": "3.F",
+      "chapterNumber": 3,
+      "nodeType": "boss_finale",
+      "motif": "boss_finale",
+      "svg": "<svg data-node-svg=\"3_F\" viewBox=\"0 0 64 64\" width=\"48\" height=\"48\" xmlns=\"http://www.w3.org/2000/svg\">\n          <path d=\"M10 44 L14 20 L25 31 L32 14 L39 31 L50 20 L54 44 Z\" fill=\"#fef08a\" stroke=\"white\" stroke-width=\"2.5\" stroke-linejoin=\"round\">\n            <animateTransform attributeName=\"transform\" type=\"scale\" values=\"1;1.05;1\" additive=\"sum\" dur=\"2s\" repeatCount=\"indefinite\"/>\n          </path>\n          <rect x=\"12\" y=\"46\" width=\"40\" height=\"7\" rx=\"3\" fill=\"white\"/>\n          <circle cx=\"32\" cy=\"14\" r=\"3\" fill=\"#f97316\"/>\n        </svg>"
+    },
+    "4.1": {
+      "nodeId": "4.1",
+      "chapterNumber": 4,
+      "nodeType": "subchapter",
+      "motif": "file_tables",
+      "svg": "<svg data-node-svg=\"4_1\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"8\" y=\"16\" width=\"13\" height=\"32\" rx=\"3\" fill=\"white\"/>\n          <rect x=\"25.5\" y=\"16\" width=\"13\" height=\"32\" rx=\"3\" fill=\"#f59e0b\"/>\n          <rect x=\"43\" y=\"16\" width=\"13\" height=\"32\" rx=\"3\" fill=\"#e0f2fe\"/>\n          <path d=\"M21 28 H25.5 M38.5 34 H43\" stroke=\"white\" stroke-width=\"2.5\"/>\n        </svg>"
+    },
+    "4.2": {
+      "nodeId": "4.2",
+      "chapterNumber": 4,
+      "nodeType": "subchapter",
+      "motif": "inode_pointers",
+      "svg": "<svg data-node-svg=\"4_2\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"21\" y=\"8\" width=\"22\" height=\"14\" rx=\"4\" fill=\"#f59e0b\"/>\n          <path d=\"M26 22 L14 42 M32 22 L32 42 M38 22 L50 42\" stroke=\"white\" stroke-width=\"2.4\"/>\n          <rect x=\"8\" y=\"42\" width=\"12\" height=\"12\" rx=\"2\" fill=\"white\"/>\n          <rect x=\"26\" y=\"42\" width=\"12\" height=\"12\" rx=\"2\" fill=\"white\"/>\n          <rect x=\"44\" y=\"42\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#fde047\"/>\n        </svg>"
+    },
+    "4.M": {
+      "nodeId": "4.M",
+      "chapterNumber": 4,
+      "nodeType": "memory_boost",
+      "motif": "memory_boost",
+      "svg": "<svg data-node-svg=\"4_M\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <path d=\"M32 10 C19 10 12 20 14 32 C16 44 24 52 32 54 C40 52 48 44 50 32 C52 20 45 10 32 10 Z\" fill=\"none\" stroke=\"white\" stroke-width=\"2.8\"/>\n          <polygon points=\"34,17 24,33 32,33 30,47 41,29 33,29\" fill=\"#fde047\">\n            <animate attributeName=\"opacity\" values=\"0.7;1;0.7\" dur=\"1.6s\" repeatCount=\"indefinite\"/>\n          </polygon>\n        </svg>"
+    },
+    "4.3": {
+      "nodeId": "4.3",
+      "chapterNumber": 4,
+      "nodeType": "subchapter",
+      "motif": "hard_sym_links",
+      "svg": "<svg data-node-svg=\"4_3\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <circle cx=\"18\" cy=\"18\" r=\"7\" fill=\"white\"/>\n          <circle cx=\"46\" cy=\"18\" r=\"7\" fill=\"white\"/>\n          <rect x=\"22\" y=\"40\" width=\"20\" height=\"14\" rx=\"4\" fill=\"#f59e0b\"/>\n          <path d=\"M20 25 L29 40\" stroke=\"white\" stroke-width=\"2.6\"/>\n          <path d=\"M44 25 L35 40\" stroke=\"#fde047\" stroke-width=\"2.6\" stroke-dasharray=\"4 3\"/>\n        </svg>"
+    },
+    "4.4": {
+      "nodeId": "4.4",
+      "chapterNumber": 4,
+      "nodeType": "subchapter",
+      "motif": "disk_bitmap",
+      "svg": "<svg data-node-svg=\"4_4\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"10\" y=\"10\" width=\"12\" height=\"12\" rx=\"2\" fill=\"white\"/>\n          <rect x=\"26\" y=\"10\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#f59e0b\"/>\n          <rect x=\"42\" y=\"10\" width=\"12\" height=\"12\" rx=\"2\" fill=\"white\"/>\n          <rect x=\"10\" y=\"26\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#f59e0b\"/>\n          <rect x=\"26\" y=\"26\" width=\"12\" height=\"12\" rx=\"2\" fill=\"white\"/>\n          <rect x=\"42\" y=\"26\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#f59e0b\"/>\n          <rect x=\"10\" y=\"42\" width=\"12\" height=\"12\" rx=\"2\" fill=\"white\"/>\n          <rect x=\"26\" y=\"42\" width=\"12\" height=\"12\" rx=\"2\" fill=\"white\"/>\n          <rect x=\"42\" y=\"42\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#f59e0b\"/>\n        </svg>"
+    },
+    "4.5": {
+      "nodeId": "4.5",
+      "chapterNumber": 4,
+      "nodeType": "subchapter",
+      "motif": "fsck_journal",
+      "svg": "<svg data-node-svg=\"4_5\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"14\" y=\"10\" width=\"36\" height=\"44\" rx=\"6\" fill=\"white\"/>\n          <path d=\"M22 24 L29 31 L43 18\" fill=\"none\" stroke=\"#0d9488\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n          <line x1=\"22\" y1=\"40\" x2=\"42\" y2=\"40\" stroke=\"#f59e0b\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n        </svg>"
+    },
+    "4.E": {
+      "nodeId": "4.E",
+      "chapterNumber": 4,
+      "nodeType": "exam_checkpoint",
+      "motif": "exam_checkpoint",
+      "svg": "<svg data-node-svg=\"4_E\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"13\" y=\"10\" width=\"38\" height=\"44\" rx=\"6\" fill=\"white\"/>\n          <path d=\"M22 25 L28 31 L42 18\" fill=\"none\" stroke=\"#0d9488\" stroke-width=\"3.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n          <line x1=\"21\" y1=\"39\" x2=\"43\" y2=\"39\" stroke=\"#f59e0b\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n          <line x1=\"21\" y1=\"46\" x2=\"36\" y2=\"46\" stroke=\"#94a3b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n        </svg>"
+    },
+    "4.F": {
+      "nodeId": "4.F",
+      "chapterNumber": 4,
+      "nodeType": "boss_finale",
+      "motif": "boss_finale",
+      "svg": "<svg data-node-svg=\"4_F\" viewBox=\"0 0 64 64\" width=\"48\" height=\"48\" xmlns=\"http://www.w3.org/2000/svg\">\n          <path d=\"M10 44 L14 20 L25 31 L32 14 L39 31 L50 20 L54 44 Z\" fill=\"#fef08a\" stroke=\"white\" stroke-width=\"2.5\" stroke-linejoin=\"round\">\n            <animateTransform attributeName=\"transform\" type=\"scale\" values=\"1;1.05;1\" additive=\"sum\" dur=\"2s\" repeatCount=\"indefinite\"/>\n          </path>\n          <rect x=\"12\" y=\"46\" width=\"40\" height=\"7\" rx=\"3\" fill=\"white\"/>\n          <circle cx=\"32\" cy=\"14\" r=\"3\" fill=\"#f97316\"/>\n        </svg>"
+    },
+    "5.1": {
+      "nodeId": "5.1",
+      "chapterNumber": 5,
+      "nodeType": "subchapter",
+      "motif": "dma_controller",
+      "svg": "<svg data-node-svg=\"5_1\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"8\" y=\"22\" width=\"16\" height=\"20\" rx=\"3\" fill=\"white\"/>\n          <rect x=\"40\" y=\"22\" width=\"16\" height=\"20\" rx=\"3\" fill=\"#38bdf8\"/>\n          <path d=\"M24 32 H40\" stroke=\"white\" stroke-width=\"3.5\" stroke-dasharray=\"5 3\">\n            <animate attributeName=\"stroke-dashoffset\" from=\"0\" to=\"-16\" dur=\"1.4s\" repeatCount=\"indefinite\"/>\n          </path>\n          <text x=\"32\" y=\"16\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"900\" fill=\"white\" font-family=\"monospace\">DMA</text>\n        </svg>"
+    },
+    "5.2": {
+      "nodeId": "5.2",
+      "chapterNumber": 5,
+      "nodeType": "subchapter",
+      "motif": "double_buffer",
+      "svg": "<svg data-node-svg=\"5_2\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"10\" y=\"14\" width=\"44\" height=\"14\" rx=\"4\" fill=\"white\"/>\n          <rect x=\"10\" y=\"36\" width=\"44\" height=\"14\" rx=\"4\" fill=\"#38bdf8\"/>\n          <path d=\"M22 28 V36 M42 36 V28\" stroke=\"#fde047\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n        </svg>"
+    },
+    "5.M": {
+      "nodeId": "5.M",
+      "chapterNumber": 5,
+      "nodeType": "memory_boost",
+      "motif": "memory_boost",
+      "svg": "<svg data-node-svg=\"5_M\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <path d=\"M32 10 C19 10 12 20 14 32 C16 44 24 52 32 54 C40 52 48 44 50 32 C52 20 45 10 32 10 Z\" fill=\"none\" stroke=\"white\" stroke-width=\"2.8\"/>\n          <polygon points=\"34,17 24,33 32,33 30,47 41,29 33,29\" fill=\"#fde047\">\n            <animate attributeName=\"opacity\" values=\"0.7;1;0.7\" dur=\"1.6s\" repeatCount=\"indefinite\"/>\n          </polygon>\n        </svg>"
+    },
+    "5.3": {
+      "nodeId": "5.3",
+      "chapterNumber": 5,
+      "nodeType": "subchapter",
+      "motif": "io_four_layers",
+      "svg": "<svg data-node-svg=\"5_3\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"12\" y=\"8\" width=\"40\" height=\"9\" rx=\"3\" fill=\"white\"/>\n          <rect x=\"12\" y=\"21\" width=\"40\" height=\"9\" rx=\"3\" fill=\"#bae6fd\"/>\n          <rect x=\"12\" y=\"34\" width=\"40\" height=\"9\" rx=\"3\" fill=\"#38bdf8\"/>\n          <rect x=\"12\" y=\"47\" width=\"40\" height=\"9\" rx=\"3\" fill=\"#fde047\"/>\n        </svg>"
+    },
+    "5.4": {
+      "nodeId": "5.4",
+      "chapterNumber": 5,
+      "nodeType": "subchapter",
+      "motif": "disk_platter_raid",
+      "svg": "<svg data-node-svg=\"5_4\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <circle cx=\"32\" cy=\"32\" r=\"21\" fill=\"white\" opacity=\"0.95\"/>\n          <circle cx=\"32\" cy=\"32\" r=\"13\" fill=\"none\" stroke=\"#e11d48\" stroke-width=\"2.5\" stroke-dasharray=\"8 4\">\n            <animateTransform attributeName=\"transform\" type=\"rotate\" from=\"0 32 32\" to=\"360 32 32\" dur=\"4s\" repeatCount=\"indefinite\"/>\n          </circle>\n          <circle cx=\"32\" cy=\"32\" r=\"5\" fill=\"#38bdf8\"/>\n          <line x1=\"50\" y1=\"50\" x2=\"36\" y2=\"35\" stroke=\"#0f172a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n        </svg>"
+    },
+    "5.5": {
+      "nodeId": "5.5",
+      "chapterNumber": 5,
+      "nodeType": "subchapter",
+      "motif": "quartz_timer",
+      "svg": "<svg data-node-svg=\"5_5\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <polygon points=\"32,8 50,24 50,40 32,56 14,40 14,24\" fill=\"none\" stroke=\"white\" stroke-width=\"3\"/>\n          <path d=\"M22 32 L28 22 L36 42 L42 32\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n        </svg>"
+    },
+    "5.E": {
+      "nodeId": "5.E",
+      "chapterNumber": 5,
+      "nodeType": "exam_checkpoint",
+      "motif": "exam_checkpoint",
+      "svg": "<svg data-node-svg=\"5_E\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"13\" y=\"10\" width=\"38\" height=\"44\" rx=\"6\" fill=\"white\"/>\n          <path d=\"M22 25 L28 31 L42 18\" fill=\"none\" stroke=\"#e11d48\" stroke-width=\"3.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n          <line x1=\"21\" y1=\"39\" x2=\"43\" y2=\"39\" stroke=\"#38bdf8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n          <line x1=\"21\" y1=\"46\" x2=\"36\" y2=\"46\" stroke=\"#94a3b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n        </svg>"
+    },
+    "5.F": {
+      "nodeId": "5.F",
+      "chapterNumber": 5,
+      "nodeType": "boss_finale",
+      "motif": "boss_finale",
+      "svg": "<svg data-node-svg=\"5_F\" viewBox=\"0 0 64 64\" width=\"48\" height=\"48\" xmlns=\"http://www.w3.org/2000/svg\">\n          <path d=\"M10 44 L14 20 L25 31 L32 14 L39 31 L50 20 L54 44 Z\" fill=\"#fef08a\" stroke=\"white\" stroke-width=\"2.5\" stroke-linejoin=\"round\">\n            <animateTransform attributeName=\"transform\" type=\"scale\" values=\"1;1.05;1\" additive=\"sum\" dur=\"2s\" repeatCount=\"indefinite\"/>\n          </path>\n          <rect x=\"12\" y=\"46\" width=\"40\" height=\"7\" rx=\"3\" fill=\"white\"/>\n          <circle cx=\"32\" cy=\"14\" r=\"3\" fill=\"#f97316\"/>\n        </svg>"
+    },
+    "6.1": {
+      "nodeId": "6.1",
+      "chapterNumber": 6,
+      "nodeType": "subchapter",
+      "motif": "resource_gems",
+      "svg": "<svg data-node-svg=\"6_1\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <polygon points=\"32,8 52,26 32,56 12,26\" fill=\"#fbbf24\" stroke=\"white\" stroke-width=\"2.5\"/>\n          <polyline points=\"12,26 52,26\" stroke=\"white\" stroke-width=\"2\"/>\n          <polyline points=\"32,8 24,26 32,56 40,26 32,8\" fill=\"none\" stroke=\"white\" stroke-width=\"1.8\"/>\n        </svg>"
+    },
+    "6.2": {
+      "nodeId": "6.2",
+      "chapterNumber": 6,
+      "nodeType": "subchapter",
+      "motif": "rag_cycle",
+      "svg": "<svg data-node-svg=\"6_2\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <circle cx=\"16\" cy=\"18\" r=\"8\" fill=\"white\"/>\n          <rect x=\"40\" y=\"10\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#fbbf24\"/>\n          <circle cx=\"48\" cy=\"46\" r=\"8\" fill=\"white\"/>\n          <rect x=\"8\" y=\"38\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#fbbf24\"/>\n          <path d=\"M24 18 H40 M48 26 V38 M40 46 H24 M16 38 V26\" stroke=\"#fde047\" stroke-width=\"2.6\" stroke-dasharray=\"5 3\">\n            <animate attributeName=\"stroke-dashoffset\" from=\"0\" to=\"-16\" dur=\"1.6s\" repeatCount=\"indefinite\"/>\n          </path>\n        </svg>"
+    },
+    "6.3": {
+      "nodeId": "6.3",
+      "chapterNumber": 6,
+      "nodeType": "subchapter",
+      "motif": "ostrich_choice",
+      "svg": "<svg data-node-svg=\"6_3\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <circle cx=\"32\" cy=\"32\" r=\"20\" fill=\"none\" stroke=\"white\" stroke-width=\"2.5\"/>\n          <path d=\"M20 38 Q32 22 44 38\" fill=\"none\" stroke=\"#fbbf24\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n          <circle cx=\"24\" cy=\"24\" r=\"3\" fill=\"white\"/>\n          <circle cx=\"40\" cy=\"24\" r=\"3\" fill=\"white\"/>\n        </svg>"
+    },
+    "6.M": {
+      "nodeId": "6.M",
+      "chapterNumber": 6,
+      "nodeType": "memory_boost",
+      "motif": "memory_boost",
+      "svg": "<svg data-node-svg=\"6_M\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <path d=\"M32 10 C19 10 12 20 14 32 C16 44 24 52 32 54 C40 52 48 44 50 32 C52 20 45 10 32 10 Z\" fill=\"none\" stroke=\"white\" stroke-width=\"2.8\"/>\n          <polygon points=\"34,17 24,33 32,33 30,47 41,29 33,29\" fill=\"#fde047\">\n            <animate attributeName=\"opacity\" values=\"0.7;1;0.7\" dur=\"1.6s\" repeatCount=\"indefinite\"/>\n          </polygon>\n        </svg>"
+    },
+    "6.4": {
+      "nodeId": "6.4",
+      "chapterNumber": 6,
+      "nodeType": "subchapter",
+      "motif": "matrix_detect",
+      "svg": "<svg data-node-svg=\"6_4\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <path d=\"M14 12 H10 V52 H14 M50 12 H54 V52 H50\" fill=\"none\" stroke=\"white\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n          <circle cx=\"23\" cy=\"22\" r=\"4\" fill=\"white\"/>\n          <circle cx=\"41\" cy=\"22\" r=\"4\" fill=\"#fbbf24\"/>\n          <circle cx=\"23\" cy=\"42\" r=\"4\" fill=\"#fbbf24\"/>\n          <circle cx=\"41\" cy=\"42\" r=\"4\" fill=\"white\"/>\n        </svg>"
+    },
+    "6.5": {
+      "nodeId": "6.5",
+      "chapterNumber": 6,
+      "nodeType": "subchapter",
+      "motif": "banker_vault",
+      "svg": "<svg data-node-svg=\"6_5\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"10\" y=\"10\" width=\"44\" height=\"44\" rx=\"10\" fill=\"white\"/>\n          <circle cx=\"32\" cy=\"32\" r=\"13\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"3.5\"/>\n          <path d=\"M32 19 V45 M19 32 H45\" stroke=\"#fbbf24\" stroke-width=\"3\">\n            <animateTransform attributeName=\"transform\" type=\"rotate\" from=\"0 32 32\" to=\"360 32 32\" dur=\"9s\" repeatCount=\"indefinite\"/>\n          </path>\n          <circle cx=\"32\" cy=\"32\" r=\"4\" fill=\"#0f172a\"/>\n        </svg>"
+    },
+    "6.6": {
+      "nodeId": "6.6",
+      "chapterNumber": 6,
+      "nodeType": "subchapter",
+      "motif": "ordered_locks",
+      "svg": "<svg data-node-svg=\"6_6\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"10\" y=\"38\" width=\"12\" height=\"16\" rx=\"3\" fill=\"white\"/>\n          <rect x=\"26\" y=\"26\" width=\"12\" height=\"28\" rx=\"3\" fill=\"#e0f2fe\"/>\n          <rect x=\"42\" y=\"12\" width=\"12\" height=\"42\" rx=\"3\" fill=\"#fbbf24\"/>\n          <text x=\"16\" y=\"49\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"900\" fill=\"#0f172a\">1</text>\n          <text x=\"32\" y=\"43\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"900\" fill=\"#0f172a\">2</text>\n          <text x=\"48\" y=\"36\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"900\" fill=\"#0f172a\">3</text>\n        </svg>"
+    },
+    "6.7": {
+      "nodeId": "6.7",
+      "chapterNumber": 6,
+      "nodeType": "subchapter",
+      "motif": "livelock_aging",
+      "svg": "<svg data-node-svg=\"6_7\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <path d=\"M18 32 A14 14 0 1 1 46 32\" fill=\"none\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n          <path d=\"M46 32 A14 14 0 1 1 18 32\" fill=\"none\" stroke=\"#fbbf24\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n          <circle cx=\"32\" cy=\"32\" r=\"4\" fill=\"#fde047\"/>\n        </svg>"
+    },
+    "6.E": {
+      "nodeId": "6.E",
+      "chapterNumber": 6,
+      "nodeType": "exam_checkpoint",
+      "motif": "exam_checkpoint",
+      "svg": "<svg data-node-svg=\"6_E\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"13\" y=\"10\" width=\"38\" height=\"44\" rx=\"6\" fill=\"white\"/>\n          <path d=\"M22 25 L28 31 L42 18\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"3.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n          <line x1=\"21\" y1=\"39\" x2=\"43\" y2=\"39\" stroke=\"#fbbf24\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n          <line x1=\"21\" y1=\"46\" x2=\"36\" y2=\"46\" stroke=\"#94a3b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n        </svg>"
+    },
+    "6.F": {
+      "nodeId": "6.F",
+      "chapterNumber": 6,
+      "nodeType": "boss_finale",
+      "motif": "boss_finale",
+      "svg": "<svg data-node-svg=\"6_F\" viewBox=\"0 0 64 64\" width=\"48\" height=\"48\" xmlns=\"http://www.w3.org/2000/svg\">\n          <path d=\"M10 44 L14 20 L25 31 L32 14 L39 31 L50 20 L54 44 Z\" fill=\"#fef08a\" stroke=\"white\" stroke-width=\"2.5\" stroke-linejoin=\"round\">\n            <animateTransform attributeName=\"transform\" type=\"scale\" values=\"1;1.05;1\" additive=\"sum\" dur=\"2s\" repeatCount=\"indefinite\"/>\n          </path>\n          <rect x=\"12\" y=\"46\" width=\"40\" height=\"7\" rx=\"3\" fill=\"white\"/>\n          <circle cx=\"32\" cy=\"14\" r=\"3\" fill=\"#f97316\"/>\n        </svg>"
+    },
+    "7.1": {
+      "nodeId": "7.1",
+      "chapterNumber": 7,
+      "nodeType": "subchapter",
+      "motif": "vm_stack",
+      "svg": "<svg data-node-svg=\"7_1\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"10\" y=\"10\" width=\"20\" height=\"16\" rx=\"4\" fill=\"white\"/>\n          <rect x=\"34\" y=\"10\" width=\"20\" height=\"16\" rx=\"4\" fill=\"#e0f2fe\"/>\n          <rect x=\"10\" y=\"30\" width=\"44\" height=\"10\" rx=\"3\" fill=\"#ec4899\"/>\n          <rect x=\"10\" y=\"44\" width=\"44\" height=\"10\" rx=\"3\" fill=\"white\" opacity=\"0.85\"/>\n        </svg>"
+    },
+    "7.2": {
+      "nodeId": "7.2",
+      "chapterNumber": 7,
+      "nodeType": "subchapter",
+      "motif": "popek_sets",
+      "svg": "<svg data-node-svg=\"7_2\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <circle cx=\"32\" cy=\"32\" r=\"21\" fill=\"none\" stroke=\"white\" stroke-width=\"3\"/>\n          <circle cx=\"32\" cy=\"35\" r=\"11\" fill=\"#ec4899\" opacity=\"0.9\"/>\n          <text x=\"32\" y=\"39\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"900\" fill=\"#0f172a\">S⊆P</text>\n        </svg>"
+    },
+    "7.3": {
+      "nodeId": "7.3",
+      "chapterNumber": 7,
+      "nodeType": "subchapter",
+      "motif": "hypervisor_types",
+      "svg": "<svg data-node-svg=\"7_3\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"8\" y=\"14\" width=\"21\" height=\"36\" rx=\"4\" fill=\"white\"/>\n          <rect x=\"35\" y=\"14\" width=\"21\" height=\"36\" rx=\"4\" fill=\"#ec4899\"/>\n          <text x=\"18.5\" y=\"35\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"900\" fill=\"#0f172a\">T1</text>\n          <text x=\"45.5\" y=\"35\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"900\" fill=\"#0f172a\">T2</text>\n        </svg>"
+    },
+    "7.4": {
+      "nodeId": "7.4",
+      "chapterNumber": 7,
+      "nodeType": "subchapter",
+      "motif": "vtx_bridge",
+      "svg": "<svg data-node-svg=\"7_4\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"12\" y=\"12\" width=\"40\" height=\"15\" rx=\"4\" fill=\"white\"/>\n          <rect x=\"12\" y=\"37\" width=\"40\" height=\"15\" rx=\"4\" fill=\"#ec4899\"/>\n          <path d=\"M24 27 V37 M40 37 V27\" stroke=\"#fde047\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n          <text x=\"32\" y=\"22.5\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"900\" fill=\"#0f172a\" font-family=\"monospace\">VT-x</text>\n        </svg>"
+    },
+    "7.5": {
+      "nodeId": "7.5",
+      "chapterNumber": 7,
+      "nodeType": "subchapter",
+      "motif": "hypercall_beam",
+      "svg": "<svg data-node-svg=\"7_5\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <circle cx=\"32\" cy=\"16\" r=\"8\" fill=\"white\"/>\n          <rect x=\"14\" y=\"42\" width=\"36\" height=\"12\" rx=\"4\" fill=\"#ec4899\"/>\n          <path d=\"M32 24 V42\" stroke=\"#fde047\" stroke-width=\"4\" stroke-dasharray=\"4 3\">\n            <animate attributeName=\"stroke-dashoffset\" from=\"0\" to=\"-14\" dur=\"1.2s\" repeatCount=\"indefinite\"/>\n          </path>\n        </svg>"
+    },
+    "7.M": {
+      "nodeId": "7.M",
+      "chapterNumber": 7,
+      "nodeType": "memory_boost",
+      "motif": "memory_boost",
+      "svg": "<svg data-node-svg=\"7_M\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <path d=\"M32 10 C19 10 12 20 14 32 C16 44 24 52 32 54 C40 52 48 44 50 32 C52 20 45 10 32 10 Z\" fill=\"none\" stroke=\"white\" stroke-width=\"2.8\"/>\n          <polygon points=\"34,17 24,33 32,33 30,47 41,29 33,29\" fill=\"#fde047\">\n            <animate attributeName=\"opacity\" values=\"0.7;1;0.7\" dur=\"1.6s\" repeatCount=\"indefinite\"/>\n          </polygon>\n        </svg>"
+    },
+    "7.6": {
+      "nodeId": "7.6",
+      "chapterNumber": 7,
+      "nodeType": "subchapter",
+      "motif": "ept_balloon",
+      "svg": "<svg data-node-svg=\"7_6\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <ellipse cx=\"32\" cy=\"26\" rx=\"15\" ry=\"17\" fill=\"#ec4899\" stroke=\"white\" stroke-width=\"2.5\">\n            <animate attributeName=\"rx\" values=\"13;17;13\" dur=\"2.6s\" repeatCount=\"indefinite\"/>\n          </ellipse>\n          <path d=\"M26 43 L28 52 H36 L38 43\" fill=\"white\"/>\n        </svg>"
+    },
+    "7.7": {
+      "nodeId": "7.7",
+      "chapterNumber": 7,
+      "nodeType": "subchapter",
+      "motif": "sriov_nic",
+      "svg": "<svg data-node-svg=\"7_7\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"10\" y=\"18\" width=\"44\" height=\"28\" rx=\"5\" fill=\"white\"/>\n          <rect x=\"16\" y=\"24\" width=\"10\" height=\"16\" rx=\"2\" fill=\"#0ea5e9\"/>\n          <rect x=\"30\" y=\"24\" width=\"18\" height=\"6\" rx=\"2\" fill=\"#ec4899\"/>\n          <rect x=\"30\" y=\"34\" width=\"18\" height=\"6\" rx=\"2\" fill=\"#ec4899\"/>\n        </svg>"
+    },
+    "7.8": {
+      "nodeId": "7.8",
+      "chapterNumber": 7,
+      "nodeType": "subchapter",
+      "motif": "vcpu_sync",
+      "svg": "<svg data-node-svg=\"7_8\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"10\" y=\"14\" width=\"18\" height=\"18\" rx=\"4\" fill=\"white\"/>\n          <rect x=\"36\" y=\"14\" width=\"18\" height=\"18\" rx=\"4\" fill=\"white\"/>\n          <rect x=\"23\" y=\"38\" width=\"18\" height=\"16\" rx=\"4\" fill=\"#ec4899\"/>\n          <path d=\"M19 32 L28 38 M45 32 L36 38\" stroke=\"#fde047\" stroke-width=\"2.6\"/>\n        </svg>"
+    },
+    "7.9": {
+      "nodeId": "7.9",
+      "chapterNumber": 7,
+      "nodeType": "subchapter",
+      "motif": "live_migration",
+      "svg": "<svg data-node-svg=\"7_9\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"8\" y=\"22\" width=\"16\" height=\"24\" rx=\"4\" fill=\"white\"/>\n          <rect x=\"40\" y=\"22\" width=\"16\" height=\"24\" rx=\"4\" fill=\"#ec4899\"/>\n          <path d=\"M16 20 Q32 6 48 20\" fill=\"none\" stroke=\"#fde047\" stroke-width=\"3\" stroke-dasharray=\"5 3\">\n            <animate attributeName=\"stroke-dashoffset\" from=\"0\" to=\"-16\" dur=\"1.5s\" repeatCount=\"indefinite\"/>\n          </path>\n        </svg>"
+    },
+    "7.10": {
+      "nodeId": "7.10",
+      "chapterNumber": 7,
+      "nodeType": "subchapter",
+      "motif": "cloud_containers",
+      "svg": "<svg data-node-svg=\"7_10\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"10\" y=\"26\" width=\"13\" height=\"14\" rx=\"2\" fill=\"white\"/>\n          <rect x=\"25.5\" y=\"26\" width=\"13\" height=\"14\" rx=\"2\" fill=\"#ec4899\"/>\n          <rect x=\"41\" y=\"26\" width=\"13\" height=\"14\" rx=\"2\" fill=\"white\"/>\n          <rect x=\"10\" y=\"44\" width=\"44\" height=\"9\" rx=\"3\" fill=\"#e0f2fe\"/>\n        </svg>"
+    },
+    "7.E": {
+      "nodeId": "7.E",
+      "chapterNumber": 7,
+      "nodeType": "exam_checkpoint",
+      "motif": "exam_checkpoint",
+      "svg": "<svg data-node-svg=\"7_E\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"13\" y=\"10\" width=\"38\" height=\"44\" rx=\"6\" fill=\"white\"/>\n          <path d=\"M22 25 L28 31 L42 18\" fill=\"none\" stroke=\"#0ea5e9\" stroke-width=\"3.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n          <line x1=\"21\" y1=\"39\" x2=\"43\" y2=\"39\" stroke=\"#ec4899\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n          <line x1=\"21\" y1=\"46\" x2=\"36\" y2=\"46\" stroke=\"#94a3b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n        </svg>"
+    },
+    "7.F": {
+      "nodeId": "7.F",
+      "chapterNumber": 7,
+      "nodeType": "boss_finale",
+      "motif": "boss_finale",
+      "svg": "<svg data-node-svg=\"7_F\" viewBox=\"0 0 64 64\" width=\"48\" height=\"48\" xmlns=\"http://www.w3.org/2000/svg\">\n          <path d=\"M10 44 L14 20 L25 31 L32 14 L39 31 L50 20 L54 44 Z\" fill=\"#fef08a\" stroke=\"white\" stroke-width=\"2.5\" stroke-linejoin=\"round\">\n            <animateTransform attributeName=\"transform\" type=\"scale\" values=\"1;1.05;1\" additive=\"sum\" dur=\"2s\" repeatCount=\"indefinite\"/>\n          </path>\n          <rect x=\"12\" y=\"46\" width=\"40\" height=\"7\" rx=\"3\" fill=\"white\"/>\n          <circle cx=\"32\" cy=\"14\" r=\"3\" fill=\"#f97316\"/>\n        </svg>"
+    },
+    "8.1.1": {
+      "nodeId": "8.1.1",
+      "chapterNumber": 8,
+      "nodeType": "subchapter",
+      "motif": "quadcore_mesi",
+      "svg": "<svg data-node-svg=\"8_1_1\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"10\" y=\"10\" width=\"18\" height=\"18\" rx=\"4\" fill=\"#f43f5e\"/>\n          <rect x=\"36\" y=\"10\" width=\"18\" height=\"18\" rx=\"4\" fill=\"#10b981\"/>\n          <rect x=\"10\" y=\"36\" width=\"18\" height=\"18\" rx=\"4\" fill=\"#38bdf8\"/>\n          <rect x=\"36\" y=\"36\" width=\"18\" height=\"18\" rx=\"4\" fill=\"#fbbf24\"/>\n          <circle cx=\"32\" cy=\"32\" r=\"5\" fill=\"white\">\n            <animate attributeName=\"r\" values=\"4;6.5;4\" dur=\"1.8s\" repeatCount=\"indefinite\"/>\n          </circle>\n        </svg>"
+    },
+    "8.1.2": {
+      "nodeId": "8.1.2",
+      "chapterNumber": 8,
+      "nodeType": "subchapter",
+      "motif": "smp_cores",
+      "svg": "<svg data-node-svg=\"8_1_2\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <circle cx=\"20\" cy=\"20\" r=\"8\" fill=\"white\"/>\n          <circle cx=\"44\" cy=\"20\" r=\"8\" fill=\"white\"/>\n          <rect x=\"12\" y=\"38\" width=\"40\" height=\"14\" rx=\"4\" fill=\"#10b981\"/>\n          <path d=\"M20 28 V38 M44 28 V38\" stroke=\"white\" stroke-width=\"3\"/>\n        </svg>"
+    },
+    "8.M": {
+      "nodeId": "8.M",
+      "chapterNumber": 8,
+      "nodeType": "memory_boost",
+      "motif": "memory_boost",
+      "svg": "<svg data-node-svg=\"8_M\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <path d=\"M32 10 C19 10 12 20 14 32 C16 44 24 52 32 54 C40 52 48 44 50 32 C52 20 45 10 32 10 Z\" fill=\"none\" stroke=\"white\" stroke-width=\"2.8\"/>\n          <polygon points=\"34,17 24,33 32,33 30,47 41,29 33,29\" fill=\"#fde047\">\n            <animate attributeName=\"opacity\" values=\"0.7;1;0.7\" dur=\"1.6s\" repeatCount=\"indefinite\"/>\n          </polygon>\n        </svg>"
+    },
+    "8.1.3": {
+      "nodeId": "8.1.3",
+      "chapterNumber": 8,
+      "nodeType": "subchapter",
+      "motif": "mcs_lock_queue",
+      "svg": "<svg data-node-svg=\"8_1_3\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <circle cx=\"14\" cy=\"32\" r=\"7\" fill=\"white\"/>\n          <circle cx=\"32\" cy=\"32\" r=\"7\" fill=\"#10b981\"/>\n          <circle cx=\"50\" cy=\"32\" r=\"7\" fill=\"#fde047\"/>\n          <path d=\"M21 32 H25 M39 32 H43\" stroke=\"white\" stroke-width=\"3\"/>\n        </svg>"
+    },
+    "8.1.4": {
+      "nodeId": "8.1.4",
+      "chapterNumber": 8,
+      "nodeType": "subchapter",
+      "motif": "gang_schedule",
+      "svg": "<svg data-node-svg=\"8_1_4\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"12\" y=\"12\" width=\"40\" height=\"10\" rx=\"3\" fill=\"white\"/>\n          <rect x=\"12\" y=\"27\" width=\"40\" height=\"10\" rx=\"3\" fill=\"#10b981\"/>\n          <rect x=\"12\" y=\"42\" width=\"40\" height=\"10\" rx=\"3\" fill=\"white\"/>\n          <line x1=\"20\" y1=\"8\" x2=\"20\" y2=\"56\" stroke=\"#fde047\" stroke-width=\"2.5\" stroke-dasharray=\"3 2\"/>\n        </svg>"
+    },
+    "8.1.5": {
+      "nodeId": "8.1.5",
+      "chapterNumber": 8,
+      "nodeType": "subchapter",
+      "motif": "memory_barrier",
+      "svg": "<svg data-node-svg=\"8_1_5\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"29\" y=\"10\" width=\"6\" height=\"44\" rx=\"2\" fill=\"#10b981\"/>\n          <path d=\"M10 24 H25 M10 40 H25 M39 24 H54 M39 40 H54\" stroke=\"white\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n        </svg>"
+    },
+    "8.E": {
+      "nodeId": "8.E",
+      "chapterNumber": 8,
+      "nodeType": "exam_checkpoint",
+      "motif": "exam_checkpoint",
+      "svg": "<svg data-node-svg=\"8_E\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"13\" y=\"10\" width=\"38\" height=\"44\" rx=\"6\" fill=\"white\"/>\n          <path d=\"M22 25 L28 31 L42 18\" fill=\"none\" stroke=\"#db2777\" stroke-width=\"3.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n          <line x1=\"21\" y1=\"39\" x2=\"43\" y2=\"39\" stroke=\"#10b981\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n          <line x1=\"21\" y1=\"46\" x2=\"36\" y2=\"46\" stroke=\"#94a3b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n        </svg>"
+    },
+    "8.F": {
+      "nodeId": "8.F",
+      "chapterNumber": 8,
+      "nodeType": "boss_finale",
+      "motif": "boss_finale",
+      "svg": "<svg data-node-svg=\"8_F\" viewBox=\"0 0 64 64\" width=\"48\" height=\"48\" xmlns=\"http://www.w3.org/2000/svg\">\n          <path d=\"M10 44 L14 20 L25 31 L32 14 L39 31 L50 20 L54 44 Z\" fill=\"#fef08a\" stroke=\"white\" stroke-width=\"2.5\" stroke-linejoin=\"round\">\n            <animateTransform attributeName=\"transform\" type=\"scale\" values=\"1;1.05;1\" additive=\"sum\" dur=\"2s\" repeatCount=\"indefinite\"/>\n          </path>\n          <rect x=\"12\" y=\"46\" width=\"40\" height=\"7\" rx=\"3\" fill=\"white\"/>\n          <circle cx=\"32\" cy=\"14\" r=\"3\" fill=\"#f97316\"/>\n        </svg>"
+    },
+    "9.2": {
+      "nodeId": "9.2",
+      "chapterNumber": 9,
+      "nodeType": "subchapter",
+      "motif": "pola_shield",
+      "svg": "<svg data-node-svg=\"9_2\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <path d=\"M32 8 L52 16 V32 C52 44 43 52 32 56 C21 52 12 44 12 32 V16 Z\" fill=\"white\" stroke=\"#fbbf24\" stroke-width=\"3\"/>\n          <circle cx=\"32\" cy=\"30\" r=\"6\" fill=\"#0891b2\"/>\n          <rect x=\"29\" y=\"34\" width=\"6\" height=\"10\" rx=\"2\" fill=\"#0891b2\"/>\n        </svg>"
+    },
+    "9.2.1": {
+      "nodeId": "9.2.1",
+      "chapterNumber": 9,
+      "nodeType": "subchapter",
+      "motif": "access_matrix",
+      "svg": "<svg data-node-svg=\"9_2_1\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"10\" y=\"10\" width=\"44\" height=\"44\" rx=\"6\" fill=\"none\" stroke=\"white\" stroke-width=\"2.5\"/>\n          <line x1=\"25\" y1=\"10\" x2=\"25\" y2=\"54\" stroke=\"white\" stroke-width=\"2\"/>\n          <line x1=\"40\" y1=\"10\" x2=\"40\" y2=\"54\" stroke=\"white\" stroke-width=\"2\"/>\n          <line x1=\"10\" y1=\"25\" x2=\"54\" y2=\"25\" stroke=\"white\" stroke-width=\"2\"/>\n          <line x1=\"10\" y1=\"40\" x2=\"54\" y2=\"40\" stroke=\"white\" stroke-width=\"2\"/>\n          <circle cx=\"32.5\" cy=\"32.5\" r=\"4.5\" fill=\"#fbbf24\"/>\n        </svg>"
+    },
+    "9.M": {
+      "nodeId": "9.M",
+      "chapterNumber": 9,
+      "nodeType": "memory_boost",
+      "motif": "memory_boost",
+      "svg": "<svg data-node-svg=\"9_M\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <path d=\"M32 10 C19 10 12 20 14 32 C16 44 24 52 32 54 C40 52 48 44 50 32 C52 20 45 10 32 10 Z\" fill=\"none\" stroke=\"white\" stroke-width=\"2.8\"/>\n          <polygon points=\"34,17 24,33 32,33 30,47 41,29 33,29\" fill=\"#fde047\">\n            <animate attributeName=\"opacity\" values=\"0.7;1;0.7\" dur=\"1.6s\" repeatCount=\"indefinite\"/>\n          </polygon>\n        </svg>"
+    },
+    "9.2.2": {
+      "nodeId": "9.2.2",
+      "chapterNumber": 9,
+      "nodeType": "subchapter",
+      "motif": "acl_columns",
+      "svg": "<svg data-node-svg=\"9_2_2\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"12\" y=\"10\" width=\"12\" height=\"44\" rx=\"3\" fill=\"#fbbf24\"/>\n          <rect x=\"28\" y=\"10\" width=\"10\" height=\"44\" rx=\"3\" fill=\"white\" opacity=\"0.6\"/>\n          <rect x=\"42\" y=\"10\" width=\"10\" height=\"44\" rx=\"3\" fill=\"white\" opacity=\"0.6\"/>\n        </svg>"
+    },
+    "9.2.3": {
+      "nodeId": "9.2.3",
+      "chapterNumber": 9,
+      "nodeType": "subchapter",
+      "motif": "capability_key",
+      "svg": "<svg data-node-svg=\"9_2_3\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <circle cx=\"22\" cy=\"32\" r=\"10\" fill=\"none\" stroke=\"#fbbf24\" stroke-width=\"4\"/>\n          <path d=\"M32 32 H54 M44 32 V40 M50 32 V38\" stroke=\"white\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n        </svg>"
+    },
+    "9.E": {
+      "nodeId": "9.E",
+      "chapterNumber": 9,
+      "nodeType": "exam_checkpoint",
+      "motif": "exam_checkpoint",
+      "svg": "<svg data-node-svg=\"9_E\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"13\" y=\"10\" width=\"38\" height=\"44\" rx=\"6\" fill=\"white\"/>\n          <path d=\"M22 25 L28 31 L42 18\" fill=\"none\" stroke=\"#0891b2\" stroke-width=\"3.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n          <line x1=\"21\" y1=\"39\" x2=\"43\" y2=\"39\" stroke=\"#fbbf24\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n          <line x1=\"21\" y1=\"46\" x2=\"36\" y2=\"46\" stroke=\"#94a3b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n        </svg>"
+    },
+    "9.F": {
+      "nodeId": "9.F",
+      "chapterNumber": 9,
+      "nodeType": "boss_finale",
+      "motif": "boss_finale",
+      "svg": "<svg data-node-svg=\"9_F\" viewBox=\"0 0 64 64\" width=\"48\" height=\"48\" xmlns=\"http://www.w3.org/2000/svg\">\n          <path d=\"M10 44 L14 20 L25 31 L32 14 L39 31 L50 20 L54 44 Z\" fill=\"#fef08a\" stroke=\"white\" stroke-width=\"2.5\" stroke-linejoin=\"round\">\n            <animateTransform attributeName=\"transform\" type=\"scale\" values=\"1;1.05;1\" additive=\"sum\" dur=\"2s\" repeatCount=\"indefinite\"/>\n          </path>\n          <rect x=\"12\" y=\"46\" width=\"40\" height=\"7\" rx=\"3\" fill=\"white\"/>\n          <circle cx=\"32\" cy=\"14\" r=\"3\" fill=\"#f97316\"/>\n        </svg>"
+    },
+    "10.1": {
+      "nodeId": "10.1",
+      "chapterNumber": 10,
+      "nodeType": "subchapter",
+      "motif": "linux_penguin_core",
+      "svg": "<svg data-node-svg=\"10_1\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <ellipse cx=\"32\" cy=\"34\" rx=\"16\" ry=\"20\" fill=\"#0f172a\" stroke=\"white\" stroke-width=\"2.5\"/>\n          <ellipse cx=\"32\" cy=\"38\" rx=\"10\" ry=\"13\" fill=\"white\"/>\n          <polygon points=\"28,25 36,25 32,31\" fill=\"#0ea5e9\"/>\n          <circle cx=\"27\" cy=\"21\" r=\"2\" fill=\"white\"/>\n          <circle cx=\"37\" cy=\"21\" r=\"2\" fill=\"white\"/>\n        </svg>"
+    },
+    "10.2": {
+      "nodeId": "10.2",
+      "chapterNumber": 10,
+      "nodeType": "subchapter",
+      "motif": "terminal_prompt",
+      "svg": "<svg data-node-svg=\"10_2\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"8\" y=\"12\" width=\"48\" height=\"40\" rx=\"6\" fill=\"#0f172a\" stroke=\"white\" stroke-width=\"2.5\"/>\n          <polyline points=\"17,24 25,31 17,38\" fill=\"none\" stroke=\"#0ea5e9\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n          <line x1=\"30\" y1=\"38\" x2=\"45\" y2=\"38\" stroke=\"white\" stroke-width=\"3.5\" stroke-linecap=\"round\">\n            <animate attributeName=\"opacity\" values=\"1;0;1\" dur=\"1.1s\" repeatCount=\"indefinite\"/>\n          </line>\n        </svg>"
+    },
+    "10.3": {
+      "nodeId": "10.3",
+      "chapterNumber": 10,
+      "nodeType": "subchapter",
+      "motif": "xv6_chip",
+      "svg": "<svg data-node-svg=\"10_3\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"12\" y=\"12\" width=\"40\" height=\"40\" rx=\"8\" fill=\"white\"/>\n          <text x=\"32\" y=\"37\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"900\" fill=\"#d97706\" font-family=\"monospace\">xv6</text>\n        </svg>"
+    },
+    "10.M": {
+      "nodeId": "10.M",
+      "chapterNumber": 10,
+      "nodeType": "memory_boost",
+      "motif": "memory_boost",
+      "svg": "<svg data-node-svg=\"10_M\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <path d=\"M32 10 C19 10 12 20 14 32 C16 44 24 52 32 54 C40 52 48 44 50 32 C52 20 45 10 32 10 Z\" fill=\"none\" stroke=\"white\" stroke-width=\"2.8\"/>\n          <polygon points=\"34,17 24,33 32,33 30,47 41,29 33,29\" fill=\"#fde047\">\n            <animate attributeName=\"opacity\" values=\"0.7;1;0.7\" dur=\"1.6s\" repeatCount=\"indefinite\"/>\n          </polygon>\n        </svg>"
+    },
+    "10.4": {
+      "nodeId": "10.4",
+      "chapterNumber": 10,
+      "nodeType": "subchapter",
+      "motif": "xv6_syscall",
+      "svg": "<svg data-node-svg=\"10_4\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"10\" y=\"14\" width=\"44\" height=\"36\" rx=\"6\" fill=\"none\" stroke=\"white\" stroke-width=\"2.5\"/>\n          <text x=\"32\" y=\"30\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"900\" fill=\"#0ea5e9\" font-family=\"monospace\">ps()</text>\n          <line x1=\"18\" y1=\"39\" x2=\"46\" y2=\"39\" stroke=\"white\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n        </svg>"
+    },
+    "10.5": {
+      "nodeId": "10.5",
+      "chapterNumber": 10,
+      "nodeType": "subchapter",
+      "motif": "pid_bubbles",
+      "svg": "<svg data-node-svg=\"10_5\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <circle cx=\"23\" cy=\"30\" r=\"13\" fill=\"none\" stroke=\"white\" stroke-width=\"2.8\"/>\n          <circle cx=\"43\" cy=\"34\" r=\"11\" fill=\"none\" stroke=\"#0ea5e9\" stroke-width=\"2.8\"/>\n          <circle cx=\"23\" cy=\"30\" r=\"4\" fill=\"white\"/>\n          <circle cx=\"43\" cy=\"34\" r=\"3.5\" fill=\"#0ea5e9\"/>\n        </svg>"
+    },
+    "10.6": {
+      "nodeId": "10.6",
+      "chapterNumber": 10,
+      "nodeType": "subchapter",
+      "motif": "mount_tree",
+      "svg": "<svg data-node-svg=\"10_6\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <circle cx=\"32\" cy=\"14\" r=\"6\" fill=\"#0ea5e9\"/>\n          <path d=\"M32 20 V34 M32 34 L16 48 M32 34 L48 48\" stroke=\"white\" stroke-width=\"2.8\" stroke-linecap=\"round\"/>\n          <rect x=\"10\" y=\"46\" width=\"12\" height=\"10\" rx=\"2\" fill=\"white\"/>\n          <rect x=\"42\" y=\"46\" width=\"12\" height=\"10\" rx=\"2\" fill=\"white\"/>\n        </svg>"
+    },
+    "10.7": {
+      "nodeId": "10.7",
+      "chapterNumber": 10,
+      "nodeType": "subchapter",
+      "motif": "docker_layers",
+      "svg": "<svg data-node-svg=\"10_7\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"14\" y=\"14\" width=\"10\" height=\"10\" rx=\"2\" fill=\"white\"/>\n          <rect x=\"27\" y=\"14\" width=\"10\" height=\"10\" rx=\"2\" fill=\"#0ea5e9\"/>\n          <rect x=\"40\" y=\"14\" width=\"10\" height=\"10\" rx=\"2\" fill=\"white\"/>\n          <path d=\"M8 32 H54 C52 46 42 52 28 52 C14 52 10 44 8 32 Z\" fill=\"white\" opacity=\"0.95\"/>\n        </svg>"
+    },
+    "10.E": {
+      "nodeId": "10.E",
+      "chapterNumber": 10,
+      "nodeType": "exam_checkpoint",
+      "motif": "exam_checkpoint",
+      "svg": "<svg data-node-svg=\"10_E\" viewBox=\"0 0 64 64\" width=\"44\" height=\"44\" xmlns=\"http://www.w3.org/2000/svg\">\n          <rect x=\"13\" y=\"10\" width=\"38\" height=\"44\" rx=\"6\" fill=\"white\"/>\n          <path d=\"M22 25 L28 31 L42 18\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"3.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n          <line x1=\"21\" y1=\"39\" x2=\"43\" y2=\"39\" stroke=\"#0ea5e9\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n          <line x1=\"21\" y1=\"46\" x2=\"36\" y2=\"46\" stroke=\"#94a3b8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n        </svg>"
+    },
+    "10.F": {
+      "nodeId": "10.F",
+      "chapterNumber": 10,
+      "nodeType": "boss_finale",
+      "motif": "boss_finale",
+      "svg": "<svg data-node-svg=\"10_F\" viewBox=\"0 0 64 64\" width=\"48\" height=\"48\" xmlns=\"http://www.w3.org/2000/svg\">\n          <path d=\"M10 44 L14 20 L25 31 L32 14 L39 31 L50 20 L54 44 Z\" fill=\"#fef08a\" stroke=\"white\" stroke-width=\"2.5\" stroke-linejoin=\"round\">\n            <animateTransform attributeName=\"transform\" type=\"scale\" values=\"1;1.05;1\" additive=\"sum\" dur=\"2s\" repeatCount=\"indefinite\"/>\n          </path>\n          <rect x=\"12\" y=\"46\" width=\"40\" height=\"7\" rx=\"3\" fill=\"white\"/>\n          <circle cx=\"32\" cy=\"14\" r=\"3\" fill=\"#f97316\"/>\n        </svg>"
+    }
+  }
+}

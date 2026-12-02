@@ -1,0 +1,61 @@
+{
+  "wave": "10.0.0",
+  "agentId": "w10_06",
+  "namespace": "window.OpenU.Wave10.DatabasesAndGhostDuels",
+  "status": "READY_FOR_INTEGRATION",
+  "producedFiles": [
+    {
+      "filename": "supabase_v10_hardened_schema.sql",
+      "role": "schema",
+      "targetIntegrationSlot": "supabase_postgres_migration"
+    },
+    {
+      "filename": "w10_06_anticheat_sql_tests.sql",
+      "role": "test_suite",
+      "targetIntegrationSlot": "supabase_sql_verification"
+    },
+    {
+      "filename": "db_and_league_sync_v10.js",
+      "role": "module",
+      "targetIntegrationSlot": "core/db_and_league_sync_v10.js"
+    },
+    {
+      "filename": "supabase_keepalive_backup.yml",
+      "role": "ci_workflow",
+      "targetIntegrationSlot": ".github/workflows/supabase_keepalive_backup.yml"
+    },
+    {
+      "filename": "SUPABASE_OAUTH_SMTP_AND_HARDENING_GUIDE.md",
+      "role": "docs",
+      "targetIntegrationSlot": "docs/SUPABASE_OAUTH_SMTP_AND_HARDENING_GUIDE.md"
+    },
+    {
+      "filename": "w10_06_db_anticheat_ghost_duels_demo.html",
+      "role": "demo",
+      "targetIntegrationSlot": "standalone_security_and_ghost_duels_console"
+    }
+  ],
+  "replacesOrExtendsWave8And9": [
+    "00_unified_supabase_master_schema.sql",
+    "w8_13_databases_local_and_competitive_sync.module.js"
+  ],
+  "goBeyondUpgrades": [
+    "Column-level XP immutability trigger (`trg_guard_profile_xp`) blocking direct REST XP mutation on `profiles`",
+    "Sliding 60-minute `MAX_XP_PER_HOUR = 1200` + `MAX_XP_PER_EVENT = 150` + atomic `processed_sync_batches` idempotency + `anti_cheat_audit_log`",
+    "Full transactional SQL Anti-Cheat test suite (`w10_06_anticheat_sql_tests.sql`)",
+    "Ghost Replay Duels (`GhostRecorder`, `GhostReplayer`, `submit_ghost_replay`, `get_ghost_matchmaking`) operating at 0 Supabase Realtime WebSocket connections",
+    "Zero-loss FSRS v4/v4.5/v5 -> FSRS-6 card state migration + `fsrs6_card_states` Postgres table synced with Agent 04",
+    "Interactive Anti-Cheat & Ghost Replay Duel Verification Console (`w10_06_db_anticheat_ghost_duels_demo.html`)"
+  ],
+  "qaChecksPassed": {
+    "passed": 18,
+    "failed": 0,
+    "notes": "Verified node --check, 7/7 SQL RLS policies, YAML workflow validity, check_web_app.py, replay attack block, +99999 XP clamp to 150, 1200/hr burst clamp, FSRS-6 migration, 5,000-record stress export/import + tamper rejection, 5-viewport 0px overflow, and 0 console errors."
+  },
+  "crossAgentNotes": [
+    "Agent 01: Import `core/db_and_league_sync_v10.js` inside the <500KB core bundle (only ~17KB raw / ~5KB gzipped!).",
+    "Agent 04: Persist unified FSRS-6 cards via `DatabasesAndGhostDuels.saveFsrs6Card(courseId, cardId, cardObj)` — schema matches `public.fsrs6_card_states` 1-to-1.",
+    "Agent 07: `course_mastery` supports all 9 canonical OpenU course IDs (`^[0-9]{5}(_[a-z0-9_]+)?$`).",
+    "Agent 08: Place `supabase_keepalive_backup.yml` in `.github/workflows/` and configure `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, and `SUPABASE_DB_URL` repository secrets."
+  ]
+}

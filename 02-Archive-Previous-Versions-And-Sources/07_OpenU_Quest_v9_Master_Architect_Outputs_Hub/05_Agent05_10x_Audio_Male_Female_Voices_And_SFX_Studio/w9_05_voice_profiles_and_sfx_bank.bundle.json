@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "9.0.0",
+  "agentId": "w9_05",
+  "namespace": "window.OpenU.Wave9.StudioAudioAndVoices10x",
+  "wave8DiagnosisSummary": {
+    "replacedFiles": [
+      "w8_12_adaptive_audio_music_and_5voices.module.js",
+      "w8_12_audio_presets_and_sfx.bundle.json"
+    ],
+    "rootCausesFixed": [
+      "Eliminated all raw sawtooth (5) and square (3) oscillators that sounded robotic or harsh",
+      "Added smooth 20% Auto-Ducking on musicBus whenever any character speaks (was 0% in v8.2)",
+      "Added DynamicsCompressor + Brickwall Limiter (-1.2dB ceiling) to prevent clipping and volume spikes",
+      "Added Smart Hebrew Male/Female Voice Cast Resolver with Windows/Android/Chrome/Edge/Safari scoring and manual override",
+      "Added 40-term Hebrew CS Pronunciation Lexicon with automatic merge for Agent 03 lexicon",
+      "Added Headphones vs Phone Speaker 3-Band EQ profiles and live Agent 06 settings:changed sync"
+    ]
+  },
+  "characterVoiceProfiles": {
+    "avital": {
+      "nameHe": "אביטל",
+      "gender": "female",
+      "rate": 1.0,
+      "pitch": 1.05,
+      "volume": 0.96,
+      "preferredSystemVoices": ["Microsoft Hila", "Google עברית", "Carmit", "Hila"],
+      "fallbackInstrument": "felt_piano",
+      "fallbackMotifMidi": [60, 64, 67]
+    },
+    "maayan": {
+      "nameHe": "מעיין",
+      "gender": "female",
+      "rate": 1.04,
+      "pitch": 1.18,
+      "volume": 0.94,
+      "preferredSystemVoices": ["Microsoft Hila", "Google עברית", "Carmit"],
+      "fallbackInstrument": "marimba",
+      "fallbackMotifMidi": [67, 71, 74]
+    },
+    "yair": {
+      "nameHe": "יאיר",
+      "gender": "male",
+      "rate": 1.02,
+      "pitch": 0.94,
+      "volume": 0.96,
+      "preferredSystemVoices": ["Microsoft Avri", "Asaf", "Avri"],
+      "fallbackInstrument": "kalimba",
+      "fallbackMotifMidi": [62, 69]
+    },
+    "dino": {
+      "nameHe": "דינו",
+      "gender": "male",
+      "rate": 1.06,
+      "pitch": 1.04,
+      "volume": 0.95,
+      "preferredSystemVoices": ["Microsoft Avri", "Asaf", "Avri"],
+      "fallbackInstrument": "marimba",
+      "fallbackMotifMidi": [65, 69, 72]
+    },
+    "yossi": {
+      "nameHe": "פרופ׳ יוסי",
+      "gender": "male",
+      "rate": 0.94,
+      "pitch": 0.85,
+      "volume": 0.98,
+      "preferredSystemVoices": ["Microsoft Avri", "Asaf", "Avri"],
+      "fallbackInstrument": "rhodes",
+      "fallbackMotifMidi": [55, 62]
+    }
+  },
+  "masterBusAndDucking": {
+    "compressor": { "thresholdDb": -16, "kneeDb": 18, "ratio": 6, "attackSec": 0.006, "releaseSec": 0.14 },
+    "brickwallLimiter": { "thresholdDb": -1.2, "ratio": 20, "attackSec": 0.001, "releaseSec": 0.05 },
+    "autoDucking": { "duckGainLevel": 0.2, "attackTauSec": 0.055, "releaseTauSec": 0.18, "safetyRestoreMs": 18000 },
+    "eqProfiles": {
+      "headphones": { "highPassHz": 35, "lowShelfDb": 1.5, "midPeakDb": 0.5, "highShelfDb": -1.0 },
+      "phone_speaker": { "highPassHz": 130, "lowShelfDb": -2.5, "midPeakDb": 3.2, "highShelfDb": 1.5 }
+    }
+  },
+  "sfxBank": [
+    "button_3d", "hover_tick", "bubble_pop", "pop_in", "correct", "wrong",
+    "level_up", "chapter_unlock", "whoosh", "sim_complete", "topic_complete",
+    "xp_gain", "tlb_hit", "page_fault", "context_switch", "combo_step"
+  ],
+  "eventBusContract": {
+    "listens": ["settings:changed", "character:speak", "question:answered", "xp:gained", "topic:completed", "game:completed", "node:open", "path:buttonHover", "video:play"],
+    "emits": ["voice:speakStart", "voice:speakEnd", "voice:rateChanged"]
+  }
+}

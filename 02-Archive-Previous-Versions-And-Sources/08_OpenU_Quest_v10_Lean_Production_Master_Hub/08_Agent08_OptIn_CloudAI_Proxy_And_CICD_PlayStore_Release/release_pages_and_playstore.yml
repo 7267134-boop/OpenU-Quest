@@ -1,0 +1,289 @@
+# .github/workflows/release_pages_and_playstore.yml
+# OpenU Quest v10 Lean Production — Full CI/CD Pipeline (Agent 08)
+# Stages:
+#   1. Static Security, Terminology & Dec 1 2026 API Deprecation Gate
+#   2. Vite Lean Production Build + Strict Size Budget (<500KB entry, <10MB max asset)
+#   3. Playwright 5-Viewport Behavioral E2E Gate (Agent 02)
+#   4. Cloudflare Worker AI Proxy + Cloudflare Pages Deployment
+#   5. Capacitor 6 Android Debug APK + Signed Release AAB (il.ac.openu.quest) -> Google Play Closed Testing
+
+name: OpenU Quest v10 Release (Pages + Worker + Google Play)
+
+on:
+  push:
+    branches: [main]
+    tags: ["v10.*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      deploy_playstore:
+        description: "Upload signed AAB to Google Play Closed Testing (alpha)"
+        required: false
+        default: "false"
+        type: choice
+        options: ["false", "true"]
+
+permissions:
+  contents: read
+  deployments: write
+
+concurrency:
+  group: openu-quest-v10-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # =========================================================================
+  # STAGE 1 & 2: Static Compliance Gate + Vite Lean Production Build
+  # =========================================================================
+  build_and_lean_gate:
+    name: Static Gate & Vite Lean Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: OWASP, Terminology & Dec 1 2026 API Deprecation Gate
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            const forbidden = [
+              { name: "eval()", re: /\beval\s*\(/ },
+              { name: "new Function()", re: /\bnew\s+Function\s*\(/ },
+              { name: "Deprecated Gemini 2.5 model", re: /gemini-2\.5/i },
+              { name: "Hardcoded Google API Key", re: /AIza[0-9A-Za-z\-_]{25,}/ },
+              { name: "Forbidden Thread Term", re: /חוטי\s+ליבה/ }
+            ];
+            function walk(dir, out = []) {
+              if (!fs.existsSync(dir)) return out;
+              for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+                const full = path.join(dir, ent.name);
+                if (ent.isDirectory() && !["node_modules", "dist", ".git", "android"].includes(ent.name)) {
+                  walk(full, out);
+                } else if (/\.(js|ts|jsx|tsx|html|json)$/.test(ent.name)) {
+                  out.push(full);
+                }
+              }
+              return out;
+            }
+            const errors = [];
+            for (const file of walk("src").concat(walk("workers"))) {
+              const txt = fs.readFileSync(file, "utf8");
+              for (const rule of forbidden) {
+                if (rule.re.test(txt)) errors.push(`${rule.name} in ${file}`);
+              }
+            }
+            if (errors.length) {
+              console.error("FAIL-FAST GATE FAILED:\n" + errors.join("\n"));
+              process.exit(1);
+            }
+            console.log("Static OWASP, Terminology & Dec 1 2026 API Gate PASSED.");
+          '
+
+      - name: Build Vite Lean Production Bundle
+        run: npm run build
+
+      - name: Enforce Lean Bundle Budgets (<500KB entry, <10MB max single asset)
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            const distDir = "dist";
+            const MAX_ASSET_BYTES = 10 * 1024 * 1024;
+            const MAX_ENTRY_BYTES = 500 * 1024;
+            let entryBytes = 0;
+            function check(dir) {
+              for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+                const full = path.join(dir, ent.name);
+                if (ent.isDirectory()) check(full);
+                else {
+                  const sz = fs.statSync(full).size;
+                  if (sz > MAX_ASSET_BYTES) {
+                    console.error(`Asset exceeds 10MB Cloudflare safety cap: ${full} (${sz} bytes)`);
+                    process.exit(1);
+                  }
+                  if (ent.name === "index.html" || /index-.*\.(js|css)$/.test(ent.name)) {
+                    entryBytes += sz;
+                  }
+                }
+              }
+            }
+            check(distDir);
+            console.log(`Initial Entry Bundle Size: ${(entryBytes / 1024).toFixed(1)} KB`);
+            if (entryBytes > MAX_ENTRY_BYTES) {
+              console.error(`Initial bundle exceeds 500KB lean budget!`);
+              process.exit(1);
+            }
+          '
+
+      - name: Upload Vite dist artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: openu-quest-v10-dist
+          path: dist/
+          retention-days: 7
+
+  # =========================================================================
+  # STAGE 3: Playwright 5-Viewport Behavioral E2E Gate (Agent 02)
+  # =========================================================================
+  playwright_e2e_gate:
+    name: Playwright 5-Viewport E2E Gate
+    needs: build_and_lean_gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies & Chromium
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: Download Vite dist artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: openu-quest-v10-dist
+          path: dist/
+
+      - name: Run 5-Viewport Behavioral E2E Gate (360px to 1280px)
+        run: npx playwright test tests/w10_02_playwright_e2e_gate.spec.js --reporter=list
+
+  # =========================================================================
+  # STAGE 4: Cloudflare Worker Proxy + Cloudflare Pages Deployment
+  # =========================================================================
+  deploy_cloudflare:
+    name: Deploy Cloudflare Worker & Pages
+    needs: playwright_e2e_gate
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v10.')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download Vite dist artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: openu-quest-v10-dist
+          path: dist/
+
+      - name: Deploy Opt-In Cloud AI Worker Proxy
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: workers
+
+      - name: Deploy Lean Modular App to Cloudflare Pages
+        uses: cloudflare/pages-action@v1
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          projectName: openu-quest
+          directory: dist
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+
+  # =========================================================================
+  # STAGE 5: Capacitor 6 Android Debug APK + Signed AAB -> Google Play
+  # =========================================================================
+  android_capacitor_and_playstore:
+    name: Build Capacitor 6 Android (APK + Signed AAB)
+    needs: playwright_e2e_gate
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v10.') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Setup Java 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install dependencies & sync Capacitor 6
+        run: npm ci
+
+      - name: Download Vite dist artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: openu-quest-v10-dist
+          path: dist/
+
+      - name: Capacitor 6 Sync Android (il.ac.openu.quest)
+        run: npx cap sync android
+
+      - name: Build Debug APK
+        working-directory: android
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload Debug APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: openu-quest-v10-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Decode Release Keystore & Build Signed AAB
+        if: secrets.ANDROID_KEYSTORE_BASE64 != ''
+        working-directory: android
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > app/release-keystore.jks
+          ./gradlew bundleRelease \
+            -Pandroid.injected.signing.store.file="$(pwd)/app/release-keystore.jks" \
+            -Pandroid.injected.signing.store.password="$ANDROID_KEYSTORE_PASSWORD" \
+            -Pandroid.injected.signing.key.alias="$ANDROID_KEY_ALIAS" \
+            -Pandroid.injected.signing.key.password="$ANDROID_KEY_PASSWORD"
+          rm -f app/release-keystore.jks
+
+      - name: Upload Signed AAB Artifact
+        if: secrets.ANDROID_KEYSTORE_BASE64 != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: openu-quest-v10-release-aab
+          path: android/app/build/outputs/bundle/release/app-release.aab
+
+      - name: Publish Signed AAB to Google Play Closed Testing (alpha)
+        if: (startsWith(github.ref, 'refs/tags/v10.') || inputs.deploy_playstore == 'true') && secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON != ''
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: il.ac.openu.quest
+          releaseFiles: android/app/build/outputs/bundle/release/app-release.aab
+          track: alpha
+          status: completed
+          inAppUpdatePriority: 2

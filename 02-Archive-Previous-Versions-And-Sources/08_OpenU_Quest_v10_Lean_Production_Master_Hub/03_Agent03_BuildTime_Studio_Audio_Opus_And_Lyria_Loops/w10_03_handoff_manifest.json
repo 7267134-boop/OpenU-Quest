@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "10.0.0-handoff-manifest",
+  "wave": 10,
+  "agentId": "agent_03_buildtime_studio_audio",
+  "agentNumber": 3,
+  "targetDriveFolderId": "1PxLmPgPJmfAR0jOv5iNcC_yUizpZxIyC",
+  "namespace": "window.OpenU.Wave10.OpusAudioPlayer",
+  "generatedAtUtc": "2026-11-19T22:24:21.754178+00:00",
+  "leanPolicyCompliance": {
+    "playerModuleSizeKB": 23.48,
+    "localAiModelDownloadMB": 0,
+    "opusVoiceBitrate": "16kbps (~7.2 MB/hour)",
+    "opusMusicBitrate": "24kbps stereo seamless loops",
+    "autoDuckingGain": 0.2,
+    "masterLimiterTruePeakDb": -1.0,
+    "r2LazyChapterShardsCount": 10
+  },
+  "apiComplianceDec2026": {
+    "ttsModel": "gemini-3.8-flash-tts",
+    "musicModel": "lyria-3.5",
+    "deprecatedGemini25References": 0,
+    "clientApiKeysCount": 0
+  },
+  "qaVerification": {
+    "roundsPassed": 4,
+    "score": "100/100",
+    "verifiedOpusBinaryFiles": 11,
+    "viewportsTestedZeroOverflow": [
+      "360x800",
+      "390x844",
+      "412x915",
+      "768x1024",
+      "1280x800",
+      "360x800-night"
+    ],
+    "browserConsoleSevereErrors": 0,
+    "owaspViolations": 0,
+    "forbiddenTerminologyCount": 0
+  },
+  "integrationHooksForAgents": {
+    "agent01_vite_sw": "Register Cache API prefix 'openu-quest-v10-audio-chXX' and lazy-load per-chapter R2 manifests from catalog.chapterAudioShards.",
+    "agent02_e2e_gate": "Call window.OpenU.Wave10.OpusAudioPlayer.getTelemetry() (pure JSON) to assert duckingActive === true during speech and 0 console errors.",
+    "agent08_cicd": "Run 'python3 w10_03_buildtime_tts_batch_pipeline.py --local-demo' or Batch API submission in CI before Cloudflare Pages & R2 deploy."
+  },
+  "deliverables": [
+    {
+      "filename": "w10_03_buildtime_tts_batch_pipeline.py",
+      "mimeType": "text/x-python",
+      "sizeBytes": 26637,
+      "sizeKB": 26.01,
+      "sha256": "26201fd57ea34f66e0ef7448d6a5f663fac408262ce8a5d4f1b59158f68cb5ed",
+      "description": "Build-Time TTS (gemini-3.8-flash-tts Batch API -50%) + Lyria 3.5 + FFmpeg Opus 16kbps/24kbps Studio Pipeline"
+    },
+    {
+      "filename": "w10_03_opus_audio_player_v10.module.js",
+      "mimeType": "application/javascript",
+      "sizeBytes": 24048,
+      "sizeKB": 23.48,
+      "sha256": "00969a2675e33a6cd813fa6e207677f580b79b1188ac19488a6829057c092964",
+      "description": "Lean 23KB Web Audio Opus Player, 6 Lyria Loops Crossfade, Master Limiter (-1dBTP), 20% Auto-Ducking & Cache API Manager"
+    },
+    {
+      "filename": "w10_03_lyria_loops_and_5voices_catalog.bundle.json",
+      "mimeType": "application/json",
+      "sizeBytes": 321270,
+      "sizeKB": 313.74,
+      "sha256": "2fe316ae34317297f1810d07f75ebef7511512869532eaf38dbafbee2d1bfea5",
+      "description": "5 Hebrew Studio Voice Profiles + 6 Lyria 3.5 Loops + 10-Chapter R2 Shard Budget + 11 Real Verified Binary Opus Clips"
+    },
+    {
+      "filename": "w10_03_studio_audio_mixer_showcase.html",
+      "mimeType": "application/octet-stream",
+      "sizeBytes": 364587,
+      "sizeKB": 356.04,
+      "sha256": "a2b96d9e7c91b90fa982ee74a4c65454fe76f919cf7ce00b6a0e5062a06b539e",
+      "description": "Self-contained Interactive Studio Audio Lab & Live Auto-Ducking / 5-Voice / 6-Loop Mixer Showcase"
+    }
+  ]
+}

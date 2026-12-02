@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "2.0.0",
+  "institution": "האוניברסיטה הפתוחה — מדעי המחשב והמתמטיקה",
+  "author": "יאיר קורצמן (Yair Kurtzman)",
+  "architectureFolderDriveUrl": "https://drive.google.com/drive/folders/19IxyRujuvgQVQZVzlheq4JhBPjT8U0Z0",
+  "courses": [
+    {
+      "courseId": "20594_os",
+      "courseNumber": "20594",
+      "title": "מערכות הפעלה (Operating Systems)",
+      "status": "active_full_production",
+      "totalWorlds": 9,
+      "totalSubchapters": 35,
+      "totalMcqQuestions": 116,
+      "totalFlashcards": 200,
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1RTh8SyJMJSy-u4TE5mxwvg-lj1Rt7qaH",
+      "americanQuestionsUrl": "https://drive.google.com/file/d/1AfGZnNwlvftorcolqwOq5XtE6JcWb-tF/view?usp=drivesdk",
+      "examsArchiveUrl": "https://drive.google.com/file/d/1jaG_swkJWoICtngXmemDzUt_xEYxJ_Ma/view?usp=drivesdk",
+      "themeColor": "#0284c7"
+    },
+    {
+      "courseId": "20109_linear_algebra_1",
+      "courseNumber": "20109",
+      "title": "אלגברה לינארית 1 (Linear Algebra I)",
+      "status": "plug_and_play_ready",
+      "totalWorlds": 7,
+      "totalSubchapters": 28,
+      "totalMcqQuestions": 80,
+      "totalFlashcards": 140,
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1_hyh-kPP-MavudNDidLCqfJ4lTv7orKq",
+      "summaryFileUrl": "https://drive.google.com/file/d/1JMkj86nZZd3fnuqOS1SsyEEM3T0lcqKq/view?usp=drivesdk",
+      "themeColor": "#4f46e5"
+    },
+    {
+      "courseId": "20474_infi_1",
+      "courseNumber": "20474",
+      "title": "חשבון אינפיניטסימלי 1 (Infinitesimal Calculus I)",
+      "status": "plug_and_play_ready",
+      "totalWorlds": 8,
+      "totalSubchapters": 32,
+      "totalMcqQuestions": 90,
+      "totalFlashcards": 160,
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1gmm2npZRs19uykXd3mvaF-QXvSOAohWl",
+      "summaryFileUrl": "https://drive.google.com/file/d/19w1BVN6TVdbhPVu_9GdVWmL3oQ--i_lZ/view?usp=drivesdk",
+      "themeColor": "#059669"
+    },
+    {
+      "courseId": "20582_networks",
+      "courseNumber": "20582",
+      "title": "רשתות תקשורת מחשבים (Computer Networks)",
+      "status": "plug_and_play_ready",
+      "totalWorlds": 7,
+      "totalSubchapters": 26,
+      "totalMcqQuestions": 75,
+      "totalFlashcards": 130,
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1n89f-gQjd4eTf3eeYoALy3WA9_hSpcNM",
+      "themeColor": "#0d9488"
+    },
+    {
+      "courseId": "20940_cyber",
+      "courseNumber": "20940",
+      "title": "מבוא לאבטחת המרחב המקוון (Cyber Security)",
+      "status": "plug_and_play_ready",
+      "totalWorlds": 6,
+      "totalSubchapters": 24,
+      "totalMcqQuestions": 70,
+      "totalFlashcards": 120,
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1XyFYFaxhWDWgrBkew1VAMTnHcOWci4Y1",
+      "themeColor": "#7c3aed"
+    },
+    {
+      "courseId": "20906_oop",
+      "courseNumber": "20906",
+      "title": "תכנות מונחה עצמים (Object-Oriented Programming)",
+      "status": "plug_and_play_ready",
+      "totalWorlds": 6,
+      "totalSubchapters": 24,
+      "totalMcqQuestions": 65,
+      "totalFlashcards": 110,
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1nq4OggqioIdbpb9VAd1ZO-jstowkqRCK",
+      "themeColor": "#e11d48"
+    }
+  ]
+}

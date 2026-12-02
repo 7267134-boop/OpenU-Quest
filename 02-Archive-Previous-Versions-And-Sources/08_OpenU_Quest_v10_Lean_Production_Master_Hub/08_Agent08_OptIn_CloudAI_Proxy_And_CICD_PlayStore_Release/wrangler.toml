@@ -1,0 +1,29 @@
+# wrangler.toml — OpenU Quest v10 Opt-In Cloud AI Proxy (Agent 08)
+# Deploy via: npx wrangler deploy
+# Secrets (NEVER commit keys!):
+#   npx wrangler secret put GEMINI_API_KEY
+
+name = "openu-quest-v10-ai-proxy"
+main = "cloudflare_worker_ai_proxy.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[observability]
+enabled = true
+
+[vars]
+DAILY_BUDGET_CAP_USD = "0.00"
+MAX_OPEN_GRADES_PER_DAY = "60"
+MAX_PROJECT_GRADES_PER_DAY = "40000"
+MAX_ORAL_EXAMS_PER_DAY = "5"
+ALLOWED_ORIGINS = "https://openu-quest.pages.dev,https://localhost,capacitor://localhost"
+
+# Bind a Cloudflare KV namespace for distributed rate-limiting & spend-cap enforcement:
+# Create via: npx wrangler kv:namespace create OPENU_RATE_LIMIT_KV
+# [[kv_namespaces]]
+# binding = "OPENU_RATE_LIMIT_KV"
+# id = "<REPLACE_WITH_PRODUCTION_KV_NAMESPACE_ID>"
+
+[env.staging]
+name = "openu-quest-v10-ai-proxy-staging"
+vars = { DAILY_BUDGET_CAP_USD = "0.00", MAX_OPEN_GRADES_PER_DAY = "25", MAX_ORAL_EXAMS_PER_DAY = "3", ALLOWED_ORIGINS = "https://openu-quest.pages.dev,http://localhost:5173" }

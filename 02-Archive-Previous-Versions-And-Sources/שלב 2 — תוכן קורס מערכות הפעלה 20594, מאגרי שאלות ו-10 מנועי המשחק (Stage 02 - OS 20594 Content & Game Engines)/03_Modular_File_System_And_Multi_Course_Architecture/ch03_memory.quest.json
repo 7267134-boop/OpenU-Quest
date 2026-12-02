@@ -1,0 +1,288 @@
+{
+  "schemaVersion": "1.0.0",
+  "courseId": "20594_os",
+  "worldId": 3,
+  "chapterId": 3,
+  "questId": "ch03_memory",
+  "title": "עולם 3: ניהול זיכרון ודפדוף",
+  "subtitle": "Base & Limit, דפדוף (Paging), MMU, TLB, טבלאות רב-שכבתיות ואלגוריתמי החלפת דפים",
+  "sourceHtmlFile": "chapter_3.html",
+  "sourceDriveUrl": "https://drive.google.com/file/d/1tE0qpMhcgJFh7T_0ncKKK6kfY1YlZ1ej/view?usp=drivesdk",
+  "bossTitle": "אדריכל פסיקות הדף וה-Thrashing (The Page-Fault Titan)",
+  "unlockRequires": "ch02_processes",
+  "subchapters": [
+    {
+      "subchapterId": "3.1",
+      "domTabId": "tab-3-2",
+      "title": "הפשטת הזיכרון, אוגרי Base & Limit והחלפה (Swapping)",
+      "xpReward": 60,
+      "studyCards": [
+        {
+          "mode": "eyelevel",
+          "title": "בגובה העיניים: איך מונעים מתהליך לפלוש לזיכרון של השכן?",
+          "content": "לפני המצאת הדפדוף, הפתרון הפשוט ביותר ליצירת מרחב כתובות פרטי ומוגן היה זוג אוגרי חומרה במעבד: Base (כתובת ההתחלה הפיזית של התהליך ב-RAM) ו-Limit (אורך האזור שלו). בכל גישה לזיכרון, המעבד בודק ש-$\\text{Address} < \\text{Limit}$ ומוסיף לה את $\\text{Base}$."
+        },
+        {
+          "mode": "formal",
+          "title": "הגדרה פורמלית: שברור פנימי (Internal) מול שברור חיצוני (External Fragmentation)",
+          "content": "שברור חיצוני נוצר כאשר מקצים זיכרון ביחידות באורך משתנה (כגון Swapping או סגמנטציה): בין התהליכים נוצרים 'חורים' פנויים קטנים שאינם רציפים, ואיחודם דורש פעולת דחיסה (Compaction) יקרה. שברור פנימי נוצר כאשר מקצים זיכרון ביחידות בגודל קבוע (כגון דפים ב-Paging): בדף האחרון של התהליך נותר שטח מבוזבז בתוך המסגרת שהוקצתה."
+        },
+        {
+          "mode": "exam_tip",
+          "title": "מלכודת מבחן: איזה שברור קיים בדפדוף (Paging)?",
+          "content": "בדפדוף טהור (Paging) אין שברור חיצוני כלל (כי כל מסגרת פנויה מתאימה לכל דף!), ויש אך ורק שברור פנימי בדף האחרון של התהליך (בממוצע חצי דף לתהליך)."
+        }
+      ],
+      "games": [
+        {
+          "stageId": "3.1.g1",
+          "gameType": "G06_ConceptMatchMatrix",
+          "title": "ניהול זיכרון רציף, Base/Limit וניהול שטחים פנויים",
+          "timeLimitSec": 45,
+          "pairs": [
+            {
+              "term": "אוגר Base ואוגר Limit",
+              "match": "תרגום דינמי בחומרה (Physical = Virtual + Base) והגנה מפני חריגת גבול"
+            },
+            {
+              "term": "שברור חיצוני (External Fragmentation)",
+              "match": "חורים פנויים מפוזרים בזיכרון שאינם רציפים ודורשים Compaction"
+            },
+            {
+              "term": "שברור פנימי (Internal Fragmentation)",
+              "match": "שטח מבוזבז בתוך יחידת הקצאה בגודל קבוע (כגון בסוף הדף האחרון)"
+            },
+            {
+              "term": "First Fit (התאמה ראשונה)",
+              "match": "סריקת רשימת החורים מהתחלה ובחירת החור הראשון שמספיק גדול (מהיר ויעיל)"
+            },
+            {
+              "term": "Best Fit (התאמה מיטבית)",
+              "match": "חיפוש בכל הרשימה למציאת החור הקטן ביותר שמספיק (יוצר שברי חורים זעירים!)"
+            },
+            {
+              "term": "מפת סיביות (Bitmap) מול רשימה מקושרת",
+              "match": "שיטות למעקב אחר אזורים תפוסים ופנויים בזיכרון או בדיסק"
+            }
+          ]
+        }
+      ],
+      "extractedSourceMetadata": {
+        "tabHeading": "הפשטת זיכרון – מרחב כתובות",
+        "extractedConceptsCount": 0,
+        "extractedThoughtsCount": 0,
+        "extractedTipsCount": 0,
+        "sampleExtractedSnippet": "הקפיצה הראשונה בדרך לניהול זיכרון מודרני: מעבר מגישה ישירה וחופשית לגישה מנוהלת ומאובטחת. כדי לאפשר\n                    למספר תוכניות לרוץ יחד (Multiprogramming) מבלי שידרסו אחת את השנייה או יפגעו במערכת ההפעלה, יש ליצור\n                    חציצה."
+      }
+    },
+    {
+      "subchapterId": "3.2",
+      "domTabId": "paging-concepts",
+      "title": "זיכרון וירטואלי, דפדוף (Paging), MMU ומבנה רשומת PTE",
+      "xpReward": 70,
+      "studyCards": [
+        {
+          "mode": "eyelevel",
+          "title": "בגובה העיניים: איך ה-MMU מתרגם כתובת וירטואלית לכתובת פיזית?",
+          "content": "מרחב הכתובות הווירטואלי מחולק לדפים (Pages) בגודל קבוע (למשל $4\\text{KB} = 2^{12}$ בתים), והזיכרון הפיזי מחולק למסגרות (Page Frames) באותו גודל בדיוק. כתובת וירטואלית מפוצלת לשניים: הביטים הנמוכים הם ההיסט (Offset) שעובר כמו שהוא ללא שינוי! הביטים הגבוהים הם מספר הדף (VPN) שמשמש כאינדקס לטבלת הדפים כדי לשלוף את מספר המסגרת הפיזית (PFN)."
+        },
+        {
+          "mode": "formal",
+          "title": "הגדרה פורמלית: שדות רשומת טבלת הדפים (PTE - Page Table Entry)",
+          "content": "כל כניסה בטבלת הדפים (PTE) מכילה: (1) Frame Number (PFN); (2) ביט Present/Absent (1 אם הדף ב-RAM, 0 אם אינו בזיכרון וגישה אליו תגרום ל-Page Fault Trap); (3) ביטי Protection (R/W/X); (4) ביט Modified / Dirty (M=1 אם נכתב לדף ולכן חובה לכתוב אותו לדיסק בעת פינוי); (5) ביט Referenced (R=1 אם נקרא או נכתב, משמש אלגוריתמי החלפה)."
+        },
+        {
+          "mode": "exam_tip",
+          "title": "נוסחת זהב לכל מבחן במערכות הפעלה",
+          "content": "אם גודל דף הוא $2^k$ בתים וכתובת וירטואלית היא בת $n$ ביטים, אזי $k$ הביטים הימניים הם ה-Offset, ו-$n-k$ הביטים השמאליים הם מספר הדף — כלומר יש בדיוק $2^{n-k}$ כניסות בטבלת דפים חד-שכבתית!"
+        }
+      ],
+      "games": [
+        {
+          "stageId": "3.2.g1",
+          "gameType": "G03_AddressTranslatorMMU",
+          "mode": "mmu_paging",
+          "title": "מפצח הכתובות ב-MMU (16-bit Virtual Address, 4KB Pages)",
+          "virtualAddressHex": "0x2A7F",
+          "pageSizeKB": 4,
+          "offsetBits": 12,
+          "vpn": 2,
+          "offsetHex": "0xA7F",
+          "pageTable": {
+            "0": {
+              "present": 1,
+              "pfn": 5,
+              "dirty": 0
+            },
+            "1": {
+              "present": 0,
+              "pfn": null,
+              "dirty": 0
+            },
+            "2": {
+              "present": 1,
+              "pfn": 6,
+              "dirty": 1
+            },
+            "3": {
+              "present": 1,
+              "pfn": 1,
+              "dirty": 0
+            }
+          },
+          "expectedPhysicalHex": "0x6A7F"
+        }
+      ],
+      "extractedSourceMetadata": {
+        "tabHeading": "עקרונות הדפדוף (Paging)",
+        "extractedConceptsCount": 0,
+        "extractedThoughtsCount": 0,
+        "extractedTipsCount": 0,
+        "sampleExtractedSnippet": "הבנת מנגנון הדפדוף, מבנה רשומת טבלת הדפים (PTE), מאיץ החומרה TLB וטבלאות דפים למרחבי זיכרון גדולים."
+      }
+    },
+    {
+      "subchapterId": "3.3",
+      "domTabId": "implementation-issues",
+      "title": "האצת תרגום באמצעות TLB וטבלאות דפים רב-שכבתיות והפוכות",
+      "xpReward": 70,
+      "studyCards": [
+        {
+          "mode": "eyelevel",
+          "title": "בגובה העיניים: שתי הבעיות הגדולות של טבלת הדפים והפתרון שלהן",
+          "content": "בעיה 1 (מהירות): טבלת הדפים יושבת ב-RAM, ולכן כל גישה לזיכרון דורשת שתי גישות ל-RAM! הפתרון: TLB — מטמון חומרה אסוציאטיבי מהיר בתוך ה-MMU ששומר את התרגומים האחרונים. בעיה 2 (נפח): במרחב של 32 או 64 ביט, טבלת דפים שטוחה לכל תהליך תתפוס גיגה-בייטים! הפתרון: טבלת דפים רב-שכבתית (שבה לא מקצים טבלאות פנימיות לאזורים ריקים) או טבלת דפים הפוכה (כניסה אחת לכל מסגרת פיזית ב-RAM)."
+        },
+        {
+          "mode": "formal",
+          "title": "הגדרה פורמלית: זמן גישה אפקטיבי לזיכרון (EMAT)",
+          "content": "בהינתן זמן חיפוש ב-TLB של $t_{TLB}$, זמן גישה ל-RAM של $t_{mem}$, ושיעור פגיעה (Hit Ratio) ב-TLB של $\\alpha$: בפגיעה ב-TLB (TLB Hit) התרגום מתבצע בחומרה וניגשים פעם אחת ל-RAM ($t_{TLB} + t_{mem}$). בהחטאה (TLB Miss) בודקים את טבלת הדפים ב-RAM ($k$ רמות) ואז ניגשים לנתון: $\\text{EMAT} = \\alpha(t_{TLB} + t_{mem}) + (1-\\alpha)(t_{TLB} + (k+1)t_{mem})$."
+        },
+        {
+          "mode": "exam_tip",
+          "title": "מלכודת מבחן: מה חייבים לעשות ל-TLB בעת החלפת הקשר בין תהליכים?",
+          "content": "מכיוון שלכל תהליך יש מיפוי דפים וירטואליים משלו, בעת Context Switch לתהליך אחר חובה לרוקן את ה-TLB (TLB Flush), או להוסיף לכל שורת TLB שדה מזהה תהליך (ASID - Address Space ID)!"
+        }
+      ],
+      "games": [
+        {
+          "stageId": "3.3.g1",
+          "gameType": "G09_SpeedBlitzQuiz",
+          "title": "בליץ חישובי TLB, טבלאות רב-שכבתיות וטבלאות הפוכות",
+          "worldId": 3,
+          "topicFilter": "זיכרון וירטואלי ודפדוף"
+        }
+      ],
+      "extractedSourceMetadata": {
+        "tabHeading": "סוגיות מימוש במערכות מבוססות\n                        דפדוף",
+        "extractedConceptsCount": 0,
+        "extractedThoughtsCount": 0,
+        "extractedTipsCount": 0,
+        "sampleExtractedSnippet": "רצף 12 השלבים בטיפול בפסיקת דף, שחזור הוראות (Instruction Backup), נעילת דפים DMA וניהול\n                        ה-Backing Store."
+      }
+    },
+    {
+      "subchapterId": "3.4",
+      "domTabId": "tab-3-4",
+      "title": "אלגוריתמי החלפת דפים (Optimal, NRU, FIFO, Second Chance, Clock, LRU, Working Set)",
+      "xpReward": 75,
+      "studyCards": [
+        {
+          "mode": "eyelevel",
+          "title": "בגובה העיניים: את מי מפנים מה-RAM כשאין מקום?",
+          "content": "האלגוריתם האופטימלי (OPT) מפנה את הדף שיפנו אליו בעוד הכי הרבה זמן בעתיד — הוא מעולה כמדד השוואה אך בלתי אפשרי למימוש כי איננו נביאים. FIFO מפנה את הדף הוותיק ביותר אך סובל מהאנומליה של בלאדי (הוספת מסגרות עלולה להגדיל פסיקות דף!). Clock (הזדמנות שנייה) בודק את ביט $R$: אם $R=1$ הוא מאפס ל-0 וממשיך הלאה; אם $R=0$ הוא מפנה. LRU מפנה את הדף שלא נגעו בו הכי הרבה זמן בעבר."
+        },
+        {
+          "mode": "formal",
+          "title": "הגדרה פורמלית: קבוצת העבודה (Working Set) ומניעת Thrashing",
+          "content": "קבוצת העבודה $W(k, t)$ של תהליך היא קבוצת הדפים שהתהליך התייחס אליהם ב-$k$ ההפניות האחרונות (או בחלון הזמן $\\tau$). אם סכום גדלי קבוצות העבודה של כלל התהליכים הפעילים עולה על מספר המסגרות הפיזיות הזמינות ב-RAM, המערכת נכנסת ל-Thrashing (התהליכים מבזבזים את כל זמנם בהמתנה לדיסק עקב Page Faults בלתי פוסקים)."
+        },
+        {
+          "mode": "exam_tip",
+          "title": "מלכודת מבחן: באילו אלגוריתמים תיתכן האנומליה של בלאדי (Belady's Anomaly)?",
+          "content": "האנומליה של בלאדי מתרחשת ב-FIFO, אך לעולם לא יכולה להתרחש ב'אלגוריתמי מחסנית' (Stack Algorithms) כגון LRU ו-Optimal, שבהם קבוצת הדפים בזיכרון עם $m$ מסגרות מוכלת תמיד בקבוצת הדפים עם $m+1$ מסגרות!"
+        }
+      ],
+      "games": [
+        {
+          "stageId": "3.4.g1",
+          "gameType": "G05_PageReplacementTetris",
+          "title": "טטריס מסגרות זיכרון: פנה את הדף הנכון לפי LRU!",
+          "algorithm": "LRU",
+          "framesCount": 3,
+          "referenceString": [
+            7,
+            0,
+            1,
+            2,
+            0,
+            3,
+            0,
+            4
+          ],
+          "challengeStep": {
+            "currentFrames": [
+              2,
+              0,
+              3
+            ],
+            "lastUsedOrder": [
+              2,
+              3,
+              0
+            ],
+            "incomingPage": 4,
+            "correctEvictPage": 2,
+            "explanation": "הדפים במסגרות הם 2, 0, 3. הדף 0 נקרא בצעד האחרון, לפניו 3, והדף שלא השתמשו בו הכי הרבה זמן (Least Recently Used) הוא דף 2!"
+          }
+        }
+      ],
+      "extractedSourceMetadata": {
+        "tabHeading": "אלגוריתמים בסיסיים להחלפת דפים",
+        "extractedConceptsCount": 0,
+        "extractedThoughtsCount": 0,
+        "extractedTipsCount": 0,
+        "sampleExtractedSnippet": "בחינת האלגוריתמים הבסיסיים לפינוי דפים (Optimal, NRU, FIFO, Second Chance, Clock) ושילוב סימולטור\n                    אינטראקטיבי."
+      }
+    },
+    {
+      "subchapterId": "3.5",
+      "domTabId": "segmentation",
+      "title": "הקצאה מקומית מול גלובלית, Thrashing וסגמנטציה (Segmentation)",
+      "xpReward": 80,
+      "studyCards": [
+        {
+          "mode": "eyelevel",
+          "title": "בגובה העיניים: למה סגמנטציה נוחה למתכנת ודפדוף נוח לחומרה?",
+          "content": "בדפדוף (Paging) לתהליך יש מרחב כתובות חד-ממדי אחד מ-0 עד המקסימום, אז אם המחסנית וטבלת הסמלים גדלות במקביל הן עלולות להתנגש. בסגמנטציה (Segmentation), התהליך רואה מספר מרחבי כתובות לוגיים עצמאיים (סגמנט קוד, סגמנט מחסנית, סגמנט ערימה) שכל אחד מהם גדל ומתכווץ בנפרד וניתן לשיתוף והגנה ( למשל סגמנט קוד משותף לקריאה והרצה בלבד)!"
+        },
+        {
+          "mode": "formal",
+          "title": "הגדרה פורמלית: הקצאת מסגרות מקומית (Local) מול גלובלית (Global)",
+          "content": "בהחלפת דפים מקומית, בעת Page Fault של תהליך $A$ מפנים אך ורק דף השייך לתהליך $A$ עצמו (מספר מסגרות קבוע לתהליך). בהחלפה גלובלית ניתן לפנות דף של כל תהליך בזיכרון: שיטה זו מנצלת טוב יותר את ה-RAM כי קבוצת העבודה של תהליך משתנה דינמית בזמן ריצה."
+        },
+        {
+          "mode": "exam_tip",
+          "title": "מלכודת מבחן: שילוב סגמנטציה עם דפדוף (MULTICS / x86)",
+          "content": "כשמשלבים סגמנטציה עם דפדוף, כל סגמנט מחולק לדפים בגודל קבוע: כך מרוויחים את היתרונות הלוגיים של סגמנטציה (שיתוף והגנה ברמת סגמנט) ובו-זמנית מבטלים לחלוטין את השברור החיצוני!"
+        }
+      ],
+      "games": [
+        {
+          "stageId": "3.5.boss",
+          "gameType": "G10_BossRaidSimulator",
+          "title": "בוס עולם 3: אדריכל פסיקות הדף וה-Thrashing",
+          "bossHp": 100,
+          "worldId": 3,
+          "questionCount": 5
+        }
+      ],
+      "extractedSourceMetadata": {
+        "tabHeading": "קיטוע זיכרון (Segmentation)",
+        "extractedConceptsCount": 0,
+        "extractedThoughtsCount": 0,
+        "extractedTipsCount": 0,
+        "sampleExtractedSnippet": "ניהול זיכרון לוגי דו-ממדי, קיטוע טהור מול קיטוע משולב דפדוף וארכיטקטורת המעבדים של אינטל x86."
+      }
+    }
+  ]
+}

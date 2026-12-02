@@ -1,0 +1,694 @@
+{
+  "reportId": "w8_14_wave8_comprehensive_qa_report",
+  "version": "8.0.0",
+  "agentId": "agent_14",
+  "auditedAtUtc": "2026-11-19T10:13:40.927286+00:00",
+  "summary": {
+    "totalChecks": 95,
+    "passedChecks": 92,
+    "failedChecks": 3,
+    "overallScorePct": 96.8,
+    "auditedAssetsCount": 17
+  },
+  "auditedAssets": [
+    {
+      "label": "Agent 01",
+      "filename": "w8_01_core_shell_map_and_transitions.module.js",
+      "bytes": 168931,
+      "extension": ".js"
+    },
+    {
+      "label": "Agent 02",
+      "filename": "w8_02_cumulative_dialogue_feed_player.module.js",
+      "bytes": 48922,
+      "extension": ".js"
+    },
+    {
+      "label": "Agent 02 Showcase",
+      "filename": "w8_02_dialogue_feed_ux_showcase.html",
+      "bytes": 63724,
+      "extension": ".html"
+    },
+    {
+      "label": "Agent 03",
+      "filename": "w8_03_character_director_engine.module.js",
+      "bytes": 16514,
+      "extension": ".js"
+    },
+    {
+      "label": "Agent 03 Atlas",
+      "filename": "w8_03_nanobanana_cast_150_poses_atlas.bundle.json",
+      "bytes": 2360689,
+      "extension": ".json"
+    },
+    {
+      "label": "Agent 04",
+      "filename": "w8_04_dynamic_world_backdrop_engine.module.js",
+      "bytes": 21815,
+      "extension": ".js"
+    },
+    {
+      "label": "Agent 04 Atlas",
+      "filename": "w8_04_nanobanana_100_cs_backgrounds_atlas.bundle.json",
+      "bytes": 1338509,
+      "extension": ".json"
+    },
+    {
+      "label": "Agent 05",
+      "filename": "w8_05_animated_video_clips_engine.module.js",
+      "bytes": 28951,
+      "extension": ".js"
+    },
+    {
+      "label": "Agent 06",
+      "filename": "w8_06_61_nextgen_interactive_sims.module.js",
+      "bytes": 399885,
+      "extension": ".js"
+    },
+    {
+      "label": "Agent 07",
+      "filename": "w8_07_dialogues_ch01_to_ch05.bundle.json",
+      "bytes": 2338500,
+      "extension": ".json"
+    },
+    {
+      "label": "Agent 08",
+      "filename": "w8_08_dialogues_ch06_to_ch10.bundle.json",
+      "bytes": 1325142,
+      "extension": ".json"
+    },
+    {
+      "label": "Agent 09",
+      "filename": "w8_09_pedagogy_fsrs_and_questions_engine.module.js",
+      "bytes": 72098,
+      "extension": ".js"
+    },
+    {
+      "label": "Agent 10",
+      "filename": "w8_10_flagship_games_ch01_to_ch05.module.js",
+      "bytes": 102631,
+      "extension": ".js"
+    },
+    {
+      "label": "Agent 11",
+      "filename": "w8_11_flagship_games_ch06_to_ch10.module.js",
+      "bytes": 86495,
+      "extension": ".js"
+    },
+    {
+      "label": "Agent 12",
+      "filename": "w8_12_adaptive_audio_music_and_5voices.module.js",
+      "bytes": 31299,
+      "extension": ".js"
+    },
+    {
+      "label": "Agent 13",
+      "filename": "w8_13_databases_local_and_competitive_sync.module.js",
+      "bytes": 22514,
+      "extension": ".js"
+    },
+    {
+      "label": "Agent 15 Master App",
+      "filename": "OpenU_Quest_v8_Flagship_Master_App.html",
+      "bytes": 5391236,
+      "extension": ".html"
+    }
+  ],
+  "findings": [
+    "[01_Zero_Meta_And_Terminology] Agent 02 clean terminology: hits=['חוטי ליבה', 'היסט אגודל', 'פתח דוגמת קרנל', 'Hot-Retry', 'זורם זורם', '-36px']",
+    "[01_Zero_Meta_And_Terminology] Agent 02 Showcase clean terminology: hits=['חוטי ליבה', 'היסט אגודל', 'פתח דוגמת קרנל', 'Hot-Retry', 'זורם זורם', '-36px']",
+    "[01_Zero_Meta_And_Terminology] Agent 15 Master App clean terminology: hits=['חוטי ליבה', 'היסט אגודל', 'פתח דוגמת קרנל', 'Hot-Retry', 'זורם זורם', '-36px']"
+  ],
+  "checks": [
+    {
+      "category": "00_Asset_Presence",
+      "check": "Agent 01 exists & non-empty",
+      "passed": true,
+      "detail": "168,931 bytes"
+    },
+    {
+      "category": "01_Zero_Meta_And_Terminology",
+      "check": "Agent 01 clean terminology",
+      "passed": true,
+      "detail": "0 violations"
+    },
+    {
+      "category": "10_OWASP_Security_Offline",
+      "check": "Agent 01 zero eval/new Function",
+      "passed": true,
+      "detail": "eval=False, newFunction=False"
+    },
+    {
+      "category": "10_OWASP_Security_Offline",
+      "check": "Agent 01 zero external CDN",
+      "passed": true,
+      "detail": "100% offline-ready"
+    },
+    {
+      "category": "00_JS_Syntax",
+      "check": "Agent 01 node --check syntax",
+      "passed": true,
+      "detail": "Valid JS"
+    },
+    {
+      "category": "00_Wave8_Contract",
+      "check": "Agent 01 Wave8 namespace & cleanup()",
+      "passed": true,
+      "detail": "Wave8=True, cleanup=True"
+    },
+    {
+      "category": "00_Asset_Presence",
+      "check": "Agent 02 exists & non-empty",
+      "passed": true,
+      "detail": "48,922 bytes"
+    },
+    {
+      "category": "01_Zero_Meta_And_Terminology",
+      "check": "Agent 02 clean terminology",
+      "passed": false,
+      "detail": "hits=['חוטי ליבה', 'היסט אגודל', 'פתח דוגמת קרנל', 'Hot-Retry', 'זורם זורם', '-36px']"
+    },
+    {
+      "category": "10_OWASP_Security_Offline",
+      "check": "Agent 02 zero eval/new Function",
+      "passed": true,
+      "detail": "eval=False, newFunction=False"
+    },
+    {
+      "category": "10_OWASP_Security_Offline",
+      "check": "Agent 02 zero external CDN",
+      "passed": true,
+      "detail": "100% offline-ready"
+    },
+    {
+      "category": "00_JS_Syntax",
+      "check": "Agent 02 node --check syntax",
+      "passed": true,
+      "detail": "Valid JS"
+    },
+    {
+      "category": "00_Wave8_Contract",
+      "check": "Agent 02 Wave8 namespace & cleanup()",
+      "passed": true,
+      "detail": "Wave8=True, cleanup=True"
+    },
+    {
+      "category": "00_Asset_Presence",
+      "check": "Agent 02 Showcase exists & non-empty",
+      "passed": true,
+      "detail": "63,724 bytes"
+    },
+    {
+      "category": "01_Zero_Meta_And_Terminology",
+      "check": "Agent 02 Showcase clean terminology",
+      "passed": false,
+      "detail": "hits=['חוטי ליבה', 'היסט אגודל', 'פתח דוגמת קרנל', 'Hot-Retry', 'זורם זורם', '-36px']"
+    },
+    {
+      "category": "10_OWASP_Security_Offline",
+      "check": "Agent 02 Showcase zero eval/new Function",
+      "passed": true,
+      "detail": "eval=False, newFunction=False"
+    },
+    {
+      "category": "10_OWASP_Security_Offline",
+      "check": "Agent 02 Showcase zero external CDN",
+      "passed": true,
+      "detail": "100% offline-ready"
+    },
+    {
+      "category": "00_Asset_Presence",
+      "check": "Agent 03 exists & non-empty",
+      "passed": true,
+      "detail": "16,514 bytes"
+    },
+    {
+      "category": "01_Zero_Meta_And_Terminology",
+      "check": "Agent 03 clean terminology",
+      "passed": true,
+      "detail": "0 violations"
+    },
+    {
+      "category": "10_OWASP_Security_Offline",
+      "check": "Agent 03 zero eval/new Function",
+      "passed": true,
+      "detail": "eval=False, newFunction=False"
+    },
+    {
+      "category": "10_OWASP_Security_Offline",
+      "check": "Agent 03 zero external CDN",
+      "passed": true,
+      "detail": "100% offline-ready"
+    },
+    {
+      "category": "00_JS_Syntax",
+      "check": "Agent 03 node --check syntax",
+      "passed": true,
+      "detail": "Valid JS"
+    },
+    {
+      "category": "00_Wave8_Contract",
+      "check": "Agent 03 Wave8 namespace & cleanup()",
+      "passed": true,
+      "detail": "Wave8=True, cleanup=True"
+    },
+    {
+      "category": "00_Asset_Presence",
+      "check": "Agent 03 Atlas exists & non-empty",
+      "passed": true,
+      "detail": "2,360,689 bytes"
+    },
+    {
+      "category": "01_Zero_Meta_And_Terminology",
+      "check": "Agent 03 Atlas clean terminology",
+      "passed": true,
+      "detail": "0 violations"
+    },
+    {
+      "category": "00_JSON_Integrity",
+      "check": "Agent 03 Atlas valid JSON parse",
+      "passed": true,
+      "detail": "keys=['schemaVersion', 'bundleId', 'agentId', 'contractNamespace', 'zeroMetaLabelsEnforced', 'terminologyStandard']"
+    },
+    {
+      "category": "00_Asset_Presence",
+      "check": "Agent 04 exists & non-empty",
+      "passed": true,
+      "detail": "21,815 bytes"
+    },
+    {
+      "category": "01_Zero_Meta_And_Terminology",
+      "check": "Agent 04 clean terminology",
+      "passed": true,
+      "detail": "0 violations"
+    },
+    {
+      "category": "10_OWASP_Security_Offline",
+      "check": "Agent 04 zero eval/new Function",
+      "passed": true,
+      "detail": "eval=False, newFunction=False"
+    },
+    {
+      "category": "10_OWASP_Security_Offline",
+      "check": "Agent 04 zero external CDN",
+      "passed": true,
+      "detail": "100% offline-ready"
+    },
+    {
+      "category": "00_JS_Syntax",
+      "check": "Agent 04 node --check syntax",
+      "passed": true,
+      "detail": "Valid JS"
+    },
+    {
+      "category": "00_Wave8_Contract",
+      "check": "Agent 04 Wave8 namespace & cleanup()",
+      "passed": true,
+      "detail": "Wave8=True, cleanup=True"
+    },
+    {
+      "category": "00_Asset_Presence",
+      "check": "Agent 04 Atlas exists & non-empty",
+      "passed": true,
+      "detail": "1,338,509 bytes"
+    },
+    {
+      "category": "01_Zero_Meta_And_Terminology",
+      "check": "Agent 04 Atlas clean terminology",
+      "passed": true,
+      "detail": "0 violations"
+    },
+    {
+      "category": "00_JSON_Integrity",
+      "check": "Agent 04 Atlas valid JSON parse",
+      "passed": true,
+      "detail": "keys=['schemaVersion', 'bundleId', 'agentId', 'namespace', 'courseId', 'terminologyStandard']"
+    },
+    {
+      "category": "00_Asset_Presence",
+      "check": "Agent 05 exists & non-empty",
+      "passed": true,
+      "detail": "28,951 bytes"
+    },
+    {
+      "category": "01_Zero_Meta_And_Terminology",
+      "check": "Agent 05 clean terminology",
+      "passed": true,
+      "detail": "0 violations"
+    },
+    {
+      "category": "10_OWASP_Security_Offline",
+      "check": "Agent 05 zero eval/new Function",
+      "passed": true,
+      "detail": "eval=False, newFunction=False"
+    },
+    {
+      "category": "10_OWASP_Security_Offline",
+      "check": "Agent 05 zero external CDN",
+      "passed": true,
+      "detail": "100% offline-ready"
+    },
+    {
+      "category": "00_JS_Syntax",
+      "check": "Agent 05 node --check syntax",
+      "passed": true,
+      "detail": "Valid JS"
+    },
+    {
+      "category": "00_Wave8_Contract",
+      "check": "Agent 05 Wave8 namespace & cleanup()",
+      "passed": true,
+      "detail": "Wave8=True, cleanup=True"
+    },
+    {
+      "category": "00_Asset_Presence",
+      "check": "Agent 06 exists & non-empty",
+      "passed": true,
+      "detail": "399,885 bytes"
+    },
+    {
+      "category": "01_Zero_Meta_And_Terminology",
+      "check": "Agent 06 clean terminology",
+      "passed": true,
+      "detail": "0 violations"
+    },
+    {
+      "category": "10_OWASP_Security_Offline",
+      "check": "Agent 06 zero eval/new Function",
+      "passed": true,
+      "detail": "eval=False, newFunction=False"
+    },
+    {
+      "category": "10_OWASP_Security_Offline",
+      "check": "Agent 06 zero external CDN",
+      "passed": true,
+      "detail": "100% offline-ready"
+    },
+    {
+      "category": "00_JS_Syntax",
+      "check": "Agent 06 node --check syntax",
+      "passed": true,
+      "detail": "Valid JS"
+    },
+    {
+      "category": "00_Wave8_Contract",
+      "check": "Agent 06 Wave8 namespace & cleanup()",
+      "passed": true,
+      "detail": "Wave8=True, cleanup=True"
+    },
+    {
+      "category": "00_Asset_Presence",
+      "check": "Agent 07 exists & non-empty",
+      "passed": true,
+      "detail": "2,338,500 bytes"
+    },
+    {
+      "category": "01_Zero_Meta_And_Terminology",
+      "check": "Agent 07 clean terminology",
+      "passed": true,
+      "detail": "0 violations"
+    },
+    {
+      "category": "00_JSON_Integrity",
+      "check": "Agent 07 valid JSON parse",
+      "passed": true,
+      "detail": "keys=['bundleId', 'version', 'schemaVersion', 'namespace', 'agentId', 'courseId']"
+    },
+    {
+      "category": "00_Asset_Presence",
+      "check": "Agent 08 exists & non-empty",
+      "passed": true,
+      "detail": "1,325,142 bytes"
+    },
+    {
+      "category": "01_Zero_Meta_And_Terminology",
+      "check": "Agent 08 clean terminology",
+      "passed": true,
+      "detail": "0 violations"
+    },
+    {
+      "category": "00_JSON_Integrity",
+      "check": "Agent 08 valid JSON parse",
+      "passed": true,
+      "detail": "keys=['schemaVersion', 'bundleId', 'namespace', 'agentId', 'courseId', 'courseTitle']"
+    },
+    {
+      "category": "00_Asset_Presence",
+      "check": "Agent 09 exists & non-empty",
+      "passed": true,
+      "detail": "72,098 bytes"
+    },
+    {
+      "category": "01_Zero_Meta_And_Terminology",
+      "check": "Agent 09 clean terminology",
+      "passed": true,
+      "detail": "0 violations"
+    },
+    {
+      "category": "10_OWASP_Security_Offline",
+      "check": "Agent 09 zero eval/new Function",
+      "passed": true,
+      "detail": "eval=False, newFunction=False"
+    },
+    {
+      "category": "10_OWASP_Security_Offline",
+      "check": "Agent 09 zero external CDN",
+      "passed": true,
+      "detail": "100% offline-ready"
+    },
+    {
+      "category": "00_JS_Syntax",
+      "check": "Agent 09 node --check syntax",
+      "passed": true,
+      "detail": "Valid JS"
+    },
+    {
+      "category": "00_Wave8_Contract",
+      "check": "Agent 09 Wave8 namespace & cleanup()",
+      "passed": true,
+      "detail": "Wave8=True, cleanup=True"
+    },
+    {
+      "category": "00_Asset_Presence",
+      "check": "Agent 10 exists & non-empty",
+      "passed": true,
+      "detail": "102,631 bytes"
+    },
+    {
+      "category": "01_Zero_Meta_And_Terminology",
+      "check": "Agent 10 clean terminology",
+      "passed": true,
+      "detail": "0 violations"
+    },
+    {
+      "category": "10_OWASP_Security_Offline",
+      "check": "Agent 10 zero eval/new Function",
+      "passed": true,
+      "detail": "eval=False, newFunction=False"
+    },
+    {
+      "category": "10_OWASP_Security_Offline",
+      "check": "Agent 10 zero external CDN",
+      "passed": true,
+      "detail": "100% offline-ready"
+    },
+    {
+      "category": "00_JS_Syntax",
+      "check": "Agent 10 node --check syntax",
+      "passed": true,
+      "detail": "Valid JS"
+    },
+    {
+      "category": "00_Wave8_Contract",
+      "check": "Agent 10 Wave8 namespace & cleanup()",
+      "passed": true,
+      "detail": "Wave8=True, cleanup=True"
+    },
+    {
+      "category": "00_Asset_Presence",
+      "check": "Agent 11 exists & non-empty",
+      "passed": true,
+      "detail": "86,495 bytes"
+    },
+    {
+      "category": "01_Zero_Meta_And_Terminology",
+      "check": "Agent 11 clean terminology",
+      "passed": true,
+      "detail": "0 violations"
+    },
+    {
+      "category": "10_OWASP_Security_Offline",
+      "check": "Agent 11 zero eval/new Function",
+      "passed": true,
+      "detail": "eval=False, newFunction=False"
+    },
+    {
+      "category": "10_OWASP_Security_Offline",
+      "check": "Agent 11 zero external CDN",
+      "passed": true,
+      "detail": "100% offline-ready"
+    },
+    {
+      "category": "00_JS_Syntax",
+      "check": "Agent 11 node --check syntax",
+      "passed": true,
+      "detail": "Valid JS"
+    },
+    {
+      "category": "00_Wave8_Contract",
+      "check": "Agent 11 Wave8 namespace & cleanup()",
+      "passed": true,
+      "detail": "Wave8=True, cleanup=True"
+    },
+    {
+      "category": "00_Asset_Presence",
+      "check": "Agent 12 exists & non-empty",
+      "passed": true,
+      "detail": "31,299 bytes"
+    },
+    {
+      "category": "01_Zero_Meta_And_Terminology",
+      "check": "Agent 12 clean terminology",
+      "passed": true,
+      "detail": "0 violations"
+    },
+    {
+      "category": "10_OWASP_Security_Offline",
+      "check": "Agent 12 zero eval/new Function",
+      "passed": true,
+      "detail": "eval=False, newFunction=False"
+    },
+    {
+      "category": "10_OWASP_Security_Offline",
+      "check": "Agent 12 zero external CDN",
+      "passed": true,
+      "detail": "100% offline-ready"
+    },
+    {
+      "category": "00_JS_Syntax",
+      "check": "Agent 12 node --check syntax",
+      "passed": true,
+      "detail": "Valid JS"
+    },
+    {
+      "category": "00_Wave8_Contract",
+      "check": "Agent 12 Wave8 namespace & cleanup()",
+      "passed": true,
+      "detail": "Wave8=True, cleanup=True"
+    },
+    {
+      "category": "00_Asset_Presence",
+      "check": "Agent 13 exists & non-empty",
+      "passed": true,
+      "detail": "22,514 bytes"
+    },
+    {
+      "category": "01_Zero_Meta_And_Terminology",
+      "check": "Agent 13 clean terminology",
+      "passed": true,
+      "detail": "0 violations"
+    },
+    {
+      "category": "10_OWASP_Security_Offline",
+      "check": "Agent 13 zero eval/new Function",
+      "passed": true,
+      "detail": "eval=False, newFunction=False"
+    },
+    {
+      "category": "10_OWASP_Security_Offline",
+      "check": "Agent 13 zero external CDN",
+      "passed": true,
+      "detail": "100% offline-ready"
+    },
+    {
+      "category": "00_JS_Syntax",
+      "check": "Agent 13 node --check syntax",
+      "passed": true,
+      "detail": "Valid JS"
+    },
+    {
+      "category": "00_Wave8_Contract",
+      "check": "Agent 13 Wave8 namespace & cleanup()",
+      "passed": true,
+      "detail": "Wave8=True, cleanup=True"
+    },
+    {
+      "category": "00_Asset_Presence",
+      "check": "Agent 15 Master App exists & non-empty",
+      "passed": true,
+      "detail": "5,391,236 bytes"
+    },
+    {
+      "category": "01_Zero_Meta_And_Terminology",
+      "check": "Agent 15 Master App clean terminology",
+      "passed": false,
+      "detail": "hits=['חוטי ליבה', 'היסט אגודל', 'פתח דוגמת קרנל', 'Hot-Retry', 'זורם זורם', '-36px']"
+    },
+    {
+      "category": "10_OWASP_Security_Offline",
+      "check": "Agent 15 Master App zero eval/new Function",
+      "passed": true,
+      "detail": "eval=False, newFunction=False"
+    },
+    {
+      "category": "10_OWASP_Security_Offline",
+      "check": "Agent 15 Master App zero external CDN",
+      "passed": true,
+      "detail": "100% offline-ready"
+    },
+    {
+      "category": "02_Bottom_To_Top_Map",
+      "check": "Bottom-to-top map & 10 chapters",
+      "passed": true,
+      "detail": "Verified bottom-up progression markers"
+    },
+    {
+      "category": "03_Cumulative_Dialogue_UX",
+      "check": "Dialogue player supports avital/yair/maayan & scrollIntoView",
+      "passed": true,
+      "detail": "Verified 3 dialogue speakers"
+    },
+    {
+      "category": "04_Cast_And_Maayan_Visuals",
+      "check": "Cast atlas includes Maayan & multi-pose sprites",
+      "passed": true,
+      "detail": "size=2,360,689 bytes"
+    },
+    {
+      "category": "05_Videos_And_61_Sims",
+      "check": "Video engine & 61 Sims white surface & RAF cleanup",
+      "passed": true,
+      "detail": "Verified RAF cleanup in both engines"
+    },
+    {
+      "category": "06_Flagship_Games_100x",
+      "check": "Games G01-G05 & G06-G10 pointer/touch & 3-wave progression",
+      "passed": true,
+      "detail": "Verified interactive touch/pointer handlers"
+    },
+    {
+      "category": "07_Database_And_League",
+      "check": "IndexedDB + Sandbox fallback + Export/Import + 6 Leagues",
+      "passed": true,
+      "detail": "Verified dual-layer DB & 6 leagues"
+    },
+    {
+      "category": "08_Audio_And_5_Voices",
+      "check": "6 Music Modes + 5 Character Voices + Gesture Unlock",
+      "passed": true,
+      "detail": "Verified 6 modes & 5 voices"
+    },
+    {
+      "category": "09_Headless_Browser_Runtime",
+      "check": "OpenU_Quest_v8_Flagship_Master_App.html runtime & console check",
+      "passed": true,
+      "detail": "OK: no issues found."
+    },
+    {
+      "category": "11_Pedagogical_Completeness",
+      "check": "Chapters 1-10 full subchapter dialogue coverage",
+      "passed": true,
+      "detail": "Ch1-5 subchapters=28, Ch6-10 subchapters=33"
+    }
+  ]
+}

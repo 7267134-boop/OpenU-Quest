@@ -1,0 +1,585 @@
+{
+  "deckId": "20594_os_core_flashcards",
+  "courseId": "20594_os",
+  "title": "חפיסת 72 כרטיסיות המושגים המלאה — מערכות הפעלה (20594)",
+  "algorithm": "FSRS v4.5 (Free Spaced Repetition Scheduler)",
+  "totalCards": 72,
+  "cards": [
+    {
+      "cardId": "FC_1_01",
+      "chapterId": 1,
+      "subchapterId": "1.1",
+      "term": "מערכת הפעלה כמכונה מדומה (Top-Down)",
+      "match": "הפשטת חומרה מורכבת (בלוקים, פסיקות, אוגרים) לממשק נקי של קבצים, תהליכים ושיחות מערכת עבור המשתמש.",
+      "category": "מבוא וארכיטקטורה"
+    },
+    {
+      "cardId": "FC_1_02",
+      "chapterId": 1,
+      "subchapterId": "1.1",
+      "term": "מערכת הפעלה כמנהל משאבים (Bottom-Up)",
+      "match": "חלוקה הוגנת, בטוחה ויעילה של מעבד, זיכרון והתקני I/O בין תוכניות מתחרות במניעת דריסת נתונים.",
+      "category": "מבוא וארכיטקטורה"
+    },
+    {
+      "cardId": "FC_1_03",
+      "chapterId": 1,
+      "subchapterId": "1.2",
+      "term": "אוגר מצב התוכנית (PSW - Program Status Word)",
+      "match": "אוגר חומרה המכיל את ביט המצב (Mode Bit: User/Kernel), דגלי תנאי (Zero/Carry) ומסכת פסיקות.",
+      "category": "חומרה ואוגרים"
+    },
+    {
+      "cardId": "FC_1_04",
+      "chapterId": 1,
+      "subchapterId": "1.2",
+      "term": "וקטור הפסיקות (Interrupt Vector)",
+      "match": "מערך כתובות בזיכרון הקרנל הממפה כל מספר פסיקה לכתובת ההתחלה של שגרת הטיפול שלה (ISR).",
+      "category": "חומרה ואוגרים"
+    },
+    {
+      "cardId": "FC_1_05",
+      "chapterId": 1,
+      "subchapterId": "1.3",
+      "term": "פקודת מלכודת (TRAP / Syscall Instruction)",
+      "match": "פקודת מכונה סינכרונית המעבירה את המעבד מ-User Mode ל-Kernel Mode וקופצת לשגרת קריאת מערכת מוגדרת.",
+      "category": "מצבי מעבד"
+    },
+    {
+      "cardId": "FC_1_06",
+      "chapterId": 1,
+      "subchapterId": "1.4",
+      "term": "גרעין מונוליתי (Monolithic Kernel)",
+      "match": "ארכיטקטורה שבה כל שירותי מערכת ההפעלה (מערכת קבצים, דרייברים, תזמון) רצים במרחב כתובות יחיד ב-Kernel Mode.",
+      "category": "מבני מערכת הפעלה"
+    },
+    {
+      "cardId": "FC_1_07",
+      "chapterId": 1,
+      "subchapterId": "1.4",
+      "term": "מיקרו-קרנל (Microkernel)",
+      "match": "גרעין מינימלי המכיל רק IPC, תזמון בסיסי וניהול זיכרון, בעוד דרייברים ומערכות קבצים רצים כתהליכי משתמש.",
+      "category": "מבני מערכת הפעלה"
+    },
+    {
+      "cardId": "FC_1_08",
+      "chapterId": 1,
+      "subchapterId": "1.3",
+      "term": "פקודה חסויה (Privileged Instruction)",
+      "match": "פקודת חומרה (כגון שינוי טבלת דפים, כיבוי פסיקות או קלט/פלט ישיר) המותרת להרצה אך ורק ב-Kernel Mode.",
+      "category": "מצבי מעבד"
+    },
+    {
+      "cardId": "FC_2_01",
+      "chapterId": 2,
+      "subchapterId": "2.1",
+      "term": "בלוק בקרת תהליך (PCB - Process Control Block)",
+      "match": "מבנה נתונים בטבלת התהליכים בקרנל השומר אוגרים, PC, SP, מצב תהליך, טבלת דפים ורשימת קבצים פתוחים.",
+      "category": "תהליכים"
+    },
+    {
+      "cardId": "FC_2_02",
+      "chapterId": 2,
+      "subchapterId": "2.1",
+      "term": "מעבר מ-Running ל-Blocked",
+      "match": "מעבר רצוני שמתרחש כאשר התהליך מבקש משאב שאינו זמין מיד (למשל קריאה מדיסק או המתנה על סמפור).",
+      "category": "מצבי תהליך"
+    },
+    {
+      "cardId": "FC_2_03",
+      "chapterId": 2,
+      "subchapterId": "2.2",
+      "term": "תהליכונים במרחב המשתמש (ULT - User-Level Threads)",
+      "match": "תהליכונים המנוהלים בספרייה ללא ידיעת הקרנל: החלפת הקשר מהירה מאוד, אך קריאת מערכת חוסמת עוצרת את כל התהליך.",
+      "category": "תהליכונים"
+    },
+    {
+      "cardId": "FC_2_04",
+      "chapterId": 2,
+      "subchapterId": "2.2",
+      "term": "משאבים פרטיים לכל תהליכון (Per-Thread State)",
+      "match": "מונה תוכנית (PC), אוגרי מעבד, מחסנית קריאות (Stack) ומצב התהליכון (בעוד קוד, גלובליים וקבצים משותפים).",
+      "category": "תהליכונים"
+    },
+    {
+      "cardId": "FC_2_05",
+      "chapterId": 2,
+      "subchapterId": "2.3",
+      "term": "מרוץ תהליכים (Race Condition)",
+      "match": "מצב שבו מספר תהליכונים ניגשים לנתון משותף בו-זמנית והתוצאה הסופית תלויה בסדר הריצה המדויק של המתזמן.",
+      "category": "סנכרון"
+    },
+    {
+      "cardId": "FC_2_06",
+      "chapterId": 2,
+      "subchapterId": "2.4",
+      "term": "פקודת TSL (Test and Set Lock)",
+      "match": "פקודת חומרה אטומית הקוראת תוכן מילת זיכרון לאוגר וכותבת לתוכה ערך שונה מ-0 בפעולה בלתי ניתנת לפסיקה.",
+      "category": "סנכרון"
+    },
+    {
+      "cardId": "FC_2_07",
+      "chapterId": 2,
+      "subchapterId": "2.4",
+      "term": "פיוטקס (Futex - Fast Userspace Mutex)",
+      "match": "מנעול היברידי בלינוקס: כשאין תחרות ננעל ב-User Space בפעולה אטומית אחת, ורק בהתנגשות מבצע קריאת מערכת להרדמה.",
+      "category": "סנכרון"
+    },
+    {
+      "cardId": "FC_2_08",
+      "chapterId": 2,
+      "subchapterId": "2.5",
+      "term": "אלגוריתם SRTF (Shortest Remaining Time First)",
+      "match": "הגרסה המקדימה (Preemptive) של SJF הממזערת מתמטית את זמן השהייה הממוצע (Turnaround Time).",
+      "category": "תזמון מעבד"
+    },
+    {
+      "cardId": "FC_3_01",
+      "chapterId": 3,
+      "subchapterId": "3.1",
+      "term": "אוגרי Base ו-Limit",
+      "match": "צמד אוגרי חומרה למיקום מחדש והגנה: כל כתובת וירטואלית נבדקת שהיא קטנה מ-Limit ומתווספת ל-Base.",
+      "category": "ניהול זיכרון"
+    },
+    {
+      "cardId": "FC_3_02",
+      "chapterId": 3,
+      "subchapterId": "3.2",
+      "term": "ביט השינוי (Dirty / Modified Bit) ב-PTE",
+      "match": "ביט בטבלת הדפים המציין שהדף נכתב בזיכרון הפיזי ולכן חובה לכתוב אותו חזרה לדיסק בעת פינויו.",
+      "category": "דפדוף"
+    },
+    {
+      "cardId": "FC_3_03",
+      "chapterId": 3,
+      "subchapterId": "3.3",
+      "term": "מטמון תרגום כתובות (TLB - Translation Lookaside Buffer)",
+      "match": "זיכרון אסוציאטיבי מהיר בתוך ה-MMU השומר תרגומים אחרונים ממספר דף וירטואלי למספר מסגרת פיזית.",
+      "category": "דפדוף"
+    },
+    {
+      "cardId": "FC_3_04",
+      "chapterId": 3,
+      "subchapterId": "3.3",
+      "term": "טבלת דפים הפוכה (Inverted Page Table)",
+      "match": "טבלה גלובלית אחת עם רשומה לכל מסגרת פיזית ב-RAM (במקום לכל דף וירטואלי), חיונית למרחבי כתובות של 64 ביט.",
+      "category": "דפדוף"
+    },
+    {
+      "cardId": "FC_3_05",
+      "chapterId": 3,
+      "subchapterId": "3.4",
+      "term": "אנומליית בלאדי (Belady's Anomaly)",
+      "match": "תופעה באלגוריתם FIFO שבה הגדלת מספר מסגרות הזיכרון הפיזיות גורמת דווקא לעלייה במספר פסיקות הדף.",
+      "category": "החלפת דפים"
+    },
+    {
+      "cardId": "FC_3_06",
+      "chapterId": 3,
+      "subchapterId": "3.4",
+      "term": "אלגוריתם השעון (Clock / Second Chance)",
+      "match": "קירוב יעיל ל-LRU באמצעות רשימה מעגלית וביט התייחסות R: אם R=1 מאפסים אותו ל-0 ונותנים הזדמנות שנייה.",
+      "category": "החלפת דפים"
+    },
+    {
+      "cardId": "FC_3_07",
+      "chapterId": 3,
+      "subchapterId": "3.5",
+      "term": "חבטות (Thrashing)",
+      "match": "מצב שבו קבוצת העבודה (Working Set) עולה על גודל ה-RAM והמערכת מבלה את כל זמנה בהחלפת דפים לדיסק.",
+      "category": "החלפת דפים"
+    },
+    {
+      "cardId": "FC_3_08",
+      "chapterId": 3,
+      "subchapterId": "3.5",
+      "term": "שברור פנימי (Internal Fragmentation)",
+      "match": "בזבוז זיכרון בתוך יחידת הקצאה קבועה (כגון החלק הריק בדף האחרון של תהליך).",
+      "category": "ניהול זיכרון"
+    },
+    {
+      "cardId": "FC_4_01",
+      "chapterId": 4,
+      "subchapterId": "4.1",
+      "term": "קישור קשיח (Hard Link)",
+      "match": "רשומת ספרייה המצביעה ישירות לאותו מספר I-Node ומעלה את מונה הקישורים (Link Count); אינה חוצה מחיצות.",
+      "category": "מערכות קבצים"
+    },
+    {
+      "cardId": "FC_4_02",
+      "chapterId": 4,
+      "subchapterId": "4.1",
+      "term": "קישור סימבולי (Symbolic / Soft Link)",
+      "match": "קובץ מיוחד בעל I-Node משלו המכיל מחרוזת נתיב (Path) לקובץ היעד; יכול לחצות מחיצות אך עלול להפוך ל-Dangling.",
+      "category": "מערכות קבצים"
+    },
+    {
+      "cardId": "FC_4_03",
+      "chapterId": 4,
+      "subchapterId": "4.2",
+      "term": "טבלת הקצאת קבצים (FAT - File Allocation Table)",
+      "match": "ריכוז כל מצביעי הרשימה המקושרת של בלוקי הדיסק בטבלה אחת בזיכרון ה-RAM לגישה אקראית מהירה.",
+      "category": "הקצאת בלוקים"
+    },
+    {
+      "cardId": "FC_4_04",
+      "chapterId": 4,
+      "subchapterId": "4.2",
+      "term": "צומת מידע (I-Node)",
+      "match": "מבנה נתונים קבוע לכל קובץ השומר הרשאות, גודל, זמנים, מצביעים ישירים ומצביעים עקיפים (רמה 1, 2, 3) לבלוקי הנתונים.",
+      "category": "הקצאת בלוקים"
+    },
+    {
+      "cardId": "FC_4_05",
+      "chapterId": 4,
+      "subchapterId": "4.2",
+      "term": "מצביע עקיף כפול (Double Indirect Pointer)",
+      "match": "מצביע ב-I-Node המפנה לבלוק של מצביעים, שכל אחד מהם מפנה לבלוק נוסף של מצביעים לבלוקי נתונים ($K^2$ בלוקים).",
+      "category": "הקצאת בלוקים"
+    },
+    {
+      "cardId": "FC_4_06",
+      "chapterId": 4,
+      "subchapterId": "4.3",
+      "term": "מערכת קבצים מתועדת (Journaling File System)",
+      "match": "רישום פעולות עדכון מטא-דאטה ביומן (Log) כטרנזקציה אטומית ואידמפוטנטית לפני ביצוען לשיקום מהיר מקריסה.",
+      "category": "אמינות ושטחים פנויים"
+    },
+    {
+      "cardId": "FC_4_07",
+      "chapterId": 4,
+      "subchapterId": "4.3",
+      "term": "מפת סיביות (Bitmap) לשטחים פנויים",
+      "match": "ייצוג כל בלוק בדיסק באמצעות ביט יחיד (0=פנוי, 1=תפוס) המאפשר איתור מהיר של בלוקים פנויים רציפים.",
+      "category": "אמינות ושטחים פנויים"
+    },
+    {
+      "cardId": "FC_4_08",
+      "chapterId": 4,
+      "subchapterId": "4.3",
+      "term": "מדיניות Write-Through מול Delayed Write במטמון בלוקים",
+      "match": "כתיבה מיידית לדיסק לאמינות גבוהה לעומת השהיית כתיבה ב-Buffer Cache לחיסכון בגישות דיסק.",
+      "category": "אמינות ושטחים פנויים"
+    },
+    {
+      "cardId": "FC_5_01",
+      "chapterId": 5,
+      "subchapterId": "5.1",
+      "term": "קלט/פלט ממופה-זיכרון (Memory-Mapped I/O)",
+      "match": "מיפוי אוגרי הבקרה של התקני הקלט/פלט למרחב הכתובות של הזיכרון כך שניגשים אליהם בפקודות MOV/LOAD רגילות.",
+      "category": "חומרת I/O"
+    },
+    {
+      "cardId": "FC_5_02",
+      "chapterId": 5,
+      "subchapterId": "5.2",
+      "term": "גישה ישירה לזיכרון (DMA - Direct Memory Access)",
+      "match": "בקר חומרה המעביר בלוק שלם בין התקן לזיכרון הראשי ללא מעורבות המעבד ושולח פסיקה אחת בלבד בסיום הבלוק.",
+      "category": "שיטות I/O"
+    },
+    {
+      "cardId": "FC_5_03",
+      "chapterId": 5,
+      "subchapterId": "5.2",
+      "term": "גניבת מחזורים (Cycle Stealing)",
+      "match": "מצב שבו בקר ה-DMA תופס את אפיק הזיכרון למחזור שעון בודד לפני המעבד כדי להעביר מילה ל-RAM.",
+      "category": "שיטות I/O"
+    },
+    {
+      "cardId": "FC_5_04",
+      "chapterId": 5,
+      "subchapterId": "5.3",
+      "term": "אגירה כפולה (Double Buffering)",
+      "match": "שימוש בשני חוצצים בקרנל: בזמן שהבקר ממלא חוצץ א' בנתונים מהתקן, התהליך קורא מחוצץ ב' במקביל.",
+      "category": "שכבות תוכנת I/O"
+    },
+    {
+      "cardId": "FC_5_05",
+      "chapterId": 5,
+      "subchapterId": "5.3",
+      "term": "שיגור (Spooling)",
+      "match": "ניהול התקן ייעודי (כגון מדפסת) באמצעות תהליך דמון ותיקיית תור בדיסק למניעת החזקת ההתקן ישירות על ידי תהליכים.",
+      "category": "שכבות תוכנת I/O"
+    },
+    {
+      "cardId": "FC_5_06",
+      "chapterId": 5,
+      "subchapterId": "5.4",
+      "term": "אלגוריתם SSTF (Shortest Seek Time First)",
+      "match": "תזמון זרוע דיסק הבוחר את הבקשה הקרובה ביותר למיקום הנוכחי של הראש; מקצר זמן חיפוש אך עלול לגרום להרעבה בקצוות.",
+      "category": "דיסקים ו-RAID"
+    },
+    {
+      "cardId": "FC_5_07",
+      "chapterId": 5,
+      "subchapterId": "5.4",
+      "term": "אלגוריתם המעלית (SCAN / C-SCAN)",
+      "match": "תנועת ראש הדיסק בכיוון אחד תוך שירות כל הבקשות בדרך עד לקצה, המבטיחה חסם עליון ומונעת הרעבה.",
+      "category": "דיסקים ו-RAID"
+    },
+    {
+      "cardId": "FC_5_08",
+      "chapterId": 5,
+      "subchapterId": "5.4",
+      "term": "מערך RAID 5 (Block-Interleaved Distributed Parity)",
+      "match": "פיזור פסים (Striping) של נתונים ושל בלוקי זוגיות (Parity) על פני כל הדיסקים, עמיד בפני נפילת דיסק יחיד ללא צוואר בקבוק.",
+      "category": "דיסקים ו-RAID"
+    },
+    {
+      "cardId": "FC_6_01",
+      "chapterId": 6,
+      "subchapterId": "6.1",
+      "term": "ארבעת תנאי קופמן לקיפאון (Coffman Conditions)",
+      "match": "מניעה הדדית, החזק והמתן (Hold & Wait), אי-חילוץ (No Preemption), והמתנה מעגלית (Circular Wait).",
+      "category": "קיפאון"
+    },
+    {
+      "cardId": "FC_6_02",
+      "chapterId": 6,
+      "subchapterId": "6.1",
+      "term": "משאב נפקע (Preemptable) מול בלתי-נפקע",
+      "match": "משאב נפקע (כמו RAM/CPU) ניתן להילקח מתהליך ללא נזק; משאב בלתי-נפקע (מדפסת/מנעול) מעורר סכנת קיפאון.",
+      "category": "קיפאון"
+    },
+    {
+      "cardId": "FC_6_03",
+      "chapterId": 6,
+      "subchapterId": "6.2",
+      "term": "מעגל בגרף הקצאת משאבים (RAG)",
+      "match": "כשיש עותק יחיד מכל משאב, מעגל הוא תנאי הכרחי ומספיק לקיפאון; בעותקים מרובים, מעגל הוא תנאי הכרחי בלבד.",
+      "category": "זיהוי קיפאון"
+    },
+    {
+      "cardId": "FC_6_04",
+      "chapterId": 6,
+      "subchapterId": "6.3",
+      "term": "מצב בטוח (Safe State) באלגוריתם הבנקאי",
+      "match": "מצב שבו קיימת סדרת סיום (Safe Sequence) שבה כל תהליך יכול לקבל את מלוא המשאבים המרביים שהוא עלול לבקש.",
+      "category": "הימנעות מקיפאון"
+    },
+    {
+      "cardId": "FC_6_05",
+      "chapterId": 6,
+      "subchapterId": "6.3",
+      "term": "מצב לא-בטוח (Unsafe State) מול מצב קיפאון",
+      "match": "מצב לא-בטוח אינו בהכרח קיפאון! תהליך עדיין עשוי לשחרר משאבים בלי לבקש את המקסימום שלו, אך הבנקאי אינו יכול להבטיח זאת.",
+      "category": "הימנעות מקיפאון"
+    },
+    {
+      "cardId": "FC_6_06",
+      "chapterId": 6,
+      "subchapterId": "6.4",
+      "term": "שבירת תנאי ההמתנה המעגלית",
+      "match": "מספור גלובלי של כלל המשאבים במערכת וחיוב כל תהליך לבקש משאבים אך ורק בסדר מספרי עולה ממש.",
+      "category": "מניעת קיפאון"
+    },
+    {
+      "cardId": "FC_6_07",
+      "chapterId": 6,
+      "subchapterId": "6.4",
+      "term": "קיפאון חי (Livelock)",
+      "match": "מצב שבו תהליכים אינם חסומים (הם רצים ומשנים מצב בניסיון מנומס לוותר זה לזה), אך אף אחד מהם אינו מתקדם.",
+      "category": "הרעבה ו-Livelock"
+    },
+    {
+      "cardId": "FC_6_08",
+      "chapterId": 6,
+      "subchapterId": "6.4",
+      "term": "הרעבה (Starvation)",
+      "match": "דחייה אינסופית של תהליך מוכן לריצה עקב מדיניות תזמון או הקצאה המעדיפה תמיד תהליכים אחרים (פתרון: Aging).",
+      "category": "הרעבה ו-Livelock"
+    },
+    {
+      "cardId": "FC_7_01",
+      "chapterId": 7,
+      "subchapterId": "7.1",
+      "term": "Hypervisor Type 1 מול Type 2",
+      "match": "Type 1 (Bare-Metal) רץ ישירות על החומרה במצב Kernel; Type 2 (Hosted) רץ כתהליך מעל מערכת הפעלה מארחת.",
+      "category": "וירטואליזציה"
+    },
+    {
+      "cardId": "FC_7_02",
+      "chapterId": 7,
+      "subchapterId": "7.1",
+      "term": "משפט פופק וגולדברג (Popek & Goldberg)",
+      "match": "וירטואליזציה יעילה בשיטת Trap-and-Emulate אפשרית אם ורק אם קבוצת הפקודות הרגישות היא תת-קבוצה של הפקודות החסויות.",
+      "category": "וירטואליזציה"
+    },
+    {
+      "cardId": "FC_7_03",
+      "chapterId": 7,
+      "subchapterId": "7.1",
+      "term": "דה-פריבילגציה (De-privileging) ו-Trap-and-Emulate",
+      "match": "הרצת מערכת ההפעלה האורחת (Guest OS) ב-Ring 1/3 כך שכל פקודה חסויה שלה תגרום ל-Trap שיטופל על ידי ה-Hypervisor.",
+      "category": "וירטואליזציה"
+    },
+    {
+      "cardId": "FC_7_04",
+      "chapterId": 7,
+      "subchapterId": "7.2",
+      "term": "תרגום בינארי דינמי (Binary Translation)",
+      "match": "סריקת קוד הקרנל האורח בזמן ריצה והחלפת פקודות רגישות שאינן גורמות ל-Trap בקריאות בטוחות ל-Hypervisor.",
+      "category": "וירטואליזציה"
+    },
+    {
+      "cardId": "FC_7_05",
+      "chapterId": 7,
+      "subchapterId": "7.2",
+      "term": "פארא-וירטואליזציה (Paravirtualization)",
+      "match": "שינוי קוד המקור של מערכת ההפעלה האורחת כך שבמקום פקודות חומרה רגישות תבצע קריאות Hypercall מפורשות.",
+      "category": "וירטואליזציה"
+    },
+    {
+      "cardId": "FC_7_06",
+      "chapterId": 7,
+      "subchapterId": "7.3",
+      "term": "טבלת דפים צללית (Shadow Page Table)",
+      "match": "טבלת דפים המנוהלת על ידי ה-Hypervisor וממפה ישירות מכתובת וירטואלית של האורח (GVA) לכתובת פיזית של המארח (HPA).",
+      "category": "וירטואליזציית זיכרון"
+    },
+    {
+      "cardId": "FC_7_07",
+      "chapterId": 7,
+      "subchapterId": "7.3",
+      "term": "דפדוף דו-ממדי בחומרה (EPT / NPT)",
+      "match": "סיוע חומרה ב-MMU המבצע תרגום כפול (GVA -> GPA -> HPA) ללא צורך ב-VM Exit על כל שינוי בטבלת הדפים של האורח.",
+      "category": "וירטואליזציית זיכרון"
+    },
+    {
+      "cardId": "FC_7_08",
+      "chapterId": 7,
+      "subchapterId": "7.3",
+      "term": "מודל הבלון (Ballooning) להחזרת זיכרון",
+      "match": "דרייבר מושתל בתוך ה-Guest OS ה'מתנפח' ותופס דפים כדי לאלץ את האורח לבצע Paging בעצמו של הדפים הפחות נחוצים.",
+      "category": "וירטואליזציית זיכרון"
+    },
+    {
+      "cardId": "FC_8_01",
+      "chapterId": 8,
+      "subchapterId": "8.1",
+      "term": "UMA מול NUMA במערכות מרובות מעבדים",
+      "match": "ב-UMA זמן הגישה לכל תא זיכרון זהה מכל ליבה; ב-NUMA גישה לזיכרון המקומי של הצומת מהירה משמעותית מגישה לצומת מרוחק.",
+      "category": "מרובי מעבדים"
+    },
+    {
+      "cardId": "FC_8_02",
+      "chapterId": 8,
+      "subchapterId": "8.1",
+      "term": "קוהרנטיות מטמון ופרוטוקול Snooping (MESI)",
+      "match": "האזנה של בקרי המטמון לאפיק המשותף ופסילת שורת מטמון (Invalidate) או עדכונה כאשר ליבה אחרת כותבת לאותה כתובת.",
+      "category": "קוהרנטיות מטמון"
+    },
+    {
+      "cardId": "FC_8_03",
+      "chapterId": 8,
+      "subchapterId": "8.1",
+      "term": "שיתוף כוזב (False Sharing)",
+      "match": "פגיעה קשה בביצועים כאשר שני תהליכונים בליבות שונות מעדכנים משתנים נפרדים היושבים באותה שורת מטמון (Cache Line).",
+      "category": "קוהרנטיות מטמון"
+    },
+    {
+      "cardId": "FC_8_04",
+      "chapterId": 8,
+      "subchapterId": "8.2",
+      "term": "ארכיטקטורת SMP (Symmetric Multiprocessing)",
+      "match": "עותק יחיד של הקרנל בזיכרון המשותף יכול לרוץ על כל ליבה, ומבני הנתונים של הקרנל מוגנים באמצעות מנעולים עדינים.",
+      "category": "מרובי מעבדים"
+    },
+    {
+      "cardId": "FC_8_05",
+      "chapterId": 8,
+      "subchapterId": "8.2",
+      "term": "מנעול Test-and-Test-and-Set (TTAS)",
+      "match": "לולאת ההמתנה קוראת את המנעול מהמטמון המקומי בלבד, ורק כשהוא מתפנה מבצעת פקודת TSL אטומית כדי לא לחנוק את האפיק.",
+      "category": "סנכרון במרובי ליבות"
+    },
+    {
+      "cardId": "FC_8_06",
+      "chapterId": 8,
+      "subchapterId": "8.3",
+      "term": "זיקת מעבד (CPU Affinity)",
+      "match": "העדפת המתזמן להריץ תהליכון על אותה ליבה שבה רץ קודם כדי לשמר מטמון חם (Warm Cache) ו-TLB.",
+      "category": "תזמון מרובי ליבות"
+    },
+    {
+      "cardId": "FC_8_07",
+      "chapterId": 8,
+      "subchapterId": "8.3",
+      "term": "תזמון קבוצתי (Gang Scheduling)",
+      "match": "הרצת כל התהליכונים המתקשרים של תוכנית מקבילית באותה קוונטת זמן על ליבות שונות למניעת המתנה לתהליכון רדום.",
+      "category": "תזמון מרובי ליבות"
+    },
+    {
+      "cardId": "FC_8_08",
+      "chapterId": 8,
+      "subchapterId": "8.3",
+      "term": "יירוט TLB (TLB Shootdown)",
+      "match": "שליחת פסיקה בין-מעבדית (IPI) מליבה ששינתה טבלת דפים לכל שאר הליבות המריצות את אותו תהליך כדי לנקות רשומות TLB מיושנות.",
+      "category": "תזמון מרובי ליבות"
+    },
+    {
+      "cardId": "FC_9_01",
+      "chapterId": 9,
+      "subchapterId": "9.1",
+      "term": "עקרון ההרשאה המזערית (Principle of Least Privilege)",
+      "match": "לכל תהליך ומשתמש יינתנו אך ורק ההרשאות המינימליות ההכרחיות לביצוע תפקידו הנוכחי.",
+      "category": "מנגנוני הגנה"
+    },
+    {
+      "cardId": "FC_9_02",
+      "chapterId": 9,
+      "subchapterId": "9.1",
+      "term": "ביט SETUID ב-Unix/Linux",
+      "match": "ביט הרשאה בקובץ הרצה הגורם לתהליך שמריץ אותו לקבל זמנית את ה-Effective UID של בעל הקובץ (כגון בפקודת passwd).",
+      "category": "מנגנוני הגנה"
+    },
+    {
+      "cardId": "FC_9_03",
+      "chapterId": 9,
+      "subchapterId": "9.2",
+      "term": "רשימת בקרת גישה (ACL - Access Control List)",
+      "match": "פירוק מטריצת הגישה לפי עמודות: לכל אובייקט מצורפת רשימת התהליכים/משתמשים והפעולות המותרות להם (קל לבטל הרשאות לאובייקט).",
+      "category": "ACL מול C-List"
+    },
+    {
+      "cardId": "FC_9_04",
+      "chapterId": 9,
+      "subchapterId": "9.2",
+      "term": "רשימת יכולות (Capability List / C-List)",
+      "match": "פירוק מטריצת הגישה לפי שורות: לכל תהליך רשימת כרטיסי גישה מוגנים קריפטוגרפית/בקרנל (קל להאציל הרשאה לתהליך אחר).",
+      "category": "ACL מול C-List"
+    },
+    {
+      "cardId": "FC_9_05",
+      "chapterId": 9,
+      "subchapterId": "9.3",
+      "term": "חמשת קובצי הליבה להוספת System Call ב-xv6",
+      "match": "syscall.h (מספר קריאה), user.h (הצהרה למשתמש), usys.S (מאקרו Trap), syscall.c (טבלת מצביעים), sysproc.c (מימוש בקרנל).",
+      "category": "xv6 וקריאות מערכת"
+    },
+    {
+      "cardId": "FC_9_06",
+      "chapterId": 9,
+      "subchapterId": "9.3",
+      "term": "פונקציות argint / argptr / argstr ב-xv6",
+      "match": "פונקציות עזר בקרנל של xv6 הקוראות בבטחה את ארגומנטי קריאת המערכת ממחסנית המשתמש לאחר ה-Trap.",
+      "category": "xv6 וקריאות מערכת"
+    },
+    {
+      "cardId": "FC_9_07",
+      "chapterId": 9,
+      "subchapterId": "9.4",
+      "term": "מרחבי שמות בלינוקס (Linux Namespaces)",
+      "match": "מנגנון בידוד תצוגה בקרנל (PID, NET, MNT, UTS, IPC, USER) הגורם לקונטיינר לראות עץ תהליכים ורשת משלו.",
+      "category": "קונטיינרים ו-Docker"
+    },
+    {
+      "cardId": "FC_9_08",
+      "chapterId": 9,
+      "subchapterId": "9.4",
+      "term": "קבוצות בקרה בלינוקס (Control Groups - cgroups)",
+      "match": "מנגנון בקרנל להגבלה, מדידה ותעדוף של צריכת משאבים פיזיים (CPU, RAM, I/O) של קבוצת תהליכים/קונטיינר.",
+      "category": "קונטיינרים ו-Docker"
+    }
+  ]
+}

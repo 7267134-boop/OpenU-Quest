@@ -1,0 +1,290 @@
+{
+  "schemaVersion": "1.0.0",
+  "courseId": "20594_os",
+  "worldId": 1,
+  "chapterId": 1,
+  "questId": "ch01_intro",
+  "title": "עולם 1: מבוא למערכות הפעלה",
+  "subtitle": "מכונה מדומה מול מנהל משאבים, אוגרים, פסיקות, Trap ומבני קרנל",
+  "sourceHtmlFile": "chapter_1.html",
+  "sourceDriveUrl": "https://drive.google.com/file/d/1RqIGdrAACVUlX5ZWtKe7rNN2ZBC9yLTL/view?usp=drivesdk",
+  "bossTitle": "שומר הסף של טבעת האפס (The Ring-0 Sentinel)",
+  "unlockRequires": null,
+  "subchapters": [
+    {
+      "subchapterId": "1.1",
+      "domTabId": "os-essence",
+      "title": "שני כובעי מערכת ההפעלה (מכונה מדומה מול מנהל משאבים)",
+      "xpReward": 50,
+      "studyCards": [
+        {
+          "mode": "eyelevel",
+          "title": "בגובה העיניים: שני הכובעים של מערכת ההפעלה",
+          "content": "דמיין שמערכת ההפעלה חובשת שני כובעים במקביל: כלפי מעלה (למתכנת) היא 'מכונה מדומה' שמסתירה את כאב הראש של שליטה במנועי הדיסק והאוגרים ומספקת קבצים וקריאות מערכת נקיות. כלפי מטה (לחומרה) היא 'מנהל משאבים' קשוח שמחלק את ה-CPU, ה-RAM והתקני ה-I/O בין תוכניות מתחרות בצורה הוגנת ובטוחה."
+        },
+        {
+          "mode": "formal",
+          "title": "הגדרה פורמלית (מדריך הלמידה פרק 1, סעיף 1.1)",
+          "content": "מערכת ההפעלה היא שכבת התוכנה הרצה במצב מיוחס (Kernel Mode / Ring 0). במבט מלמעלה-למטה (Top-Down) היא מספקת הפשטות (Abstractions) של תהליכים, מרחבי כתובות וקבצים; במבט מלמטה-למעלה (Bottom-Up) היא מבצעת ריבוב (Multiplexing) של משאבים בציר הזמן (Time Multiplexing - כגון CPU) ובציר המרחב (Space Multiplexing - כגון זיכרון RAM ודיסק)."
+        },
+        {
+          "mode": "exam_tip",
+          "title": "דגש ומלכודת למבחן: ריבוב בזמן מול ריבוב במרחב",
+          "content": "בשאלות אמריקאיות אוהבים לבלבל בין שני סוגי הריבוב: במעבד (CPU) ובמדפסת הריבוב הוא בציר הזמן (מי רץ עכשיו ומי ממתין בתור), ואילו בזיכרון הראשי (RAM) ובדיסק הקשיח הריבוב הוא בציר המרחב (חלוקת המשאב הפיזי בין מספר תהליכים בו-זמנית)."
+        }
+      ],
+      "games": [
+        {
+          "stageId": "1.1.g1",
+          "gameType": "G06_ConceptMatchMatrix",
+          "title": "התאמת תפקידי מערכת ההפעלה ודורות המחשוב",
+          "timeLimitSec": 45,
+          "pairs": [
+            {
+              "term": "מכונה מדומה (Top-Down)",
+              "match": "הסתרת פרטי החומרה והצגת הפשטות נוחות כגון קבצים ותהליכים"
+            },
+            {
+              "term": "מנהל משאבים (Bottom-Up)",
+              "match": "הקצאה מבוקרת והוגנת של CPU, זיכרון והתקנים בין תהליכים מתחרים"
+            },
+            {
+              "term": "ריבוב בזמן (Time Multiplexing)",
+              "match": "שיתוף משאב סדרתי כמו מעבד (CPU) בתורות בין תהליכים שונים"
+            },
+            {
+              "term": "ריבוב במרחב (Space Multiplexing)",
+              "match": "חלוקת משאב כמו RAM או דיסק לחלקים נפרדים עבור תהליכים במקביל"
+            },
+            {
+              "term": "ריבוי תוכניות (Multiprogramming)",
+              "match": "החזקת מספר עבודות ב-RAM כך שכאשר אחת ממתינה ל-I/O המעבד עובר לאחרת"
+            },
+            {
+              "term": "שיתוף זמן (Timesharing)",
+              "match": "חלוקת זמן המעבד לקוונטומים קצרים ליצירת אינטראקטיביות לכל משתמש"
+            }
+          ]
+        }
+      ],
+      "extractedSourceMetadata": {
+        "tabHeading": "מהי מערכת הפעלה? שתי נקודות מבט",
+        "extractedConceptsCount": 2,
+        "extractedThoughtsCount": 1,
+        "extractedTipsCount": 0,
+        "sampleExtractedSnippet": "מבט מלמעלה למטה: מכונה מדומה / מורחבת החומרה הפיזית של המחשב מורכבת ביותר ותובענית לתכנות. מערכת ההפעלה מסתירה מורכבות זו ומספקת\n                            למתכנת אבסטרקציה (הפשטה) נוחה ואחידה של מכונה מדומה או מורחבת (Extended\n                                Machine) . למשל: יי"
+      }
+    },
+    {
+      "subchapterId": "1.2",
+      "domTabId": "os-hardware",
+      "title": "חומרת המחשב, אוגרים (PC, SP, PSW), היררכיית זיכרון ופסיקות",
+      "xpReward": 60,
+      "studyCards": [
+        {
+          "mode": "eyelevel",
+          "title": "בגובה העיניים: שלושת האוגרים שמנהלים את ההצגה",
+          "content": "בתוך המעבד יושבים שלושה אוגרים קריטיים: ה-PC (מצביע הפקודה הבאה), ה-SP (ראש המחסנית), וה-PSW (אוגר מצב התוכנית שמחזיק את ביט ה-Mode: האם אנחנו במצב משתמש או במצב קרנל?). כשמגיעה פסיקה מהחומרה, המעבד דוחף את ה-PC וה-PSW למחסנית וקופץ לטבלת וקטור הפסיקות."
+        },
+        {
+          "mode": "formal",
+          "title": "הגדרה פורמלית: מחזור טיפול בפסיקה (Interrupt Handling)",
+          "content": "כאשר בקר התקן מרים קו פסיקה (IRQ) ובקר הפסיקות מאשר אותה: (1) החומרה שומרת את ה-PC וה-PSW הנוכחיים במחסנית הגרעין; (2) ביט המצב ב-PSW עובר ל-Kernel Mode; (3) ה-PC נטען בכתובת שגרת הטיפול (ISR) מתוך וקטור הפסיקות (Interrupt Vector); (4) שגרת ה-ISR ב-C רצה ומשחררת את החסימה."
+        },
+        {
+          "mode": "exam_tip",
+          "title": "מלכודת מבחן: מי שומר את ה-PC ומי שומר את שאר האוגרים?",
+          "content": "זכור היטב למבחן: החומרה עצמה חייבת לשמור את ה-PC ואת ה-PSW לפני הקפיצה ל-ISR (כי אחרת הכתובת שבה היינו תידרס מיד!). לעומת זאת, שמירת שאר האוגרים הכלליים ב-PCB נעשית על ידי קוד התוכנה של מערכת ההפעלה בתחילת ה-ISR."
+        }
+      ],
+      "games": [
+        {
+          "stageId": "1.2.g1",
+          "gameType": "G03_AddressTranslatorMMU",
+          "mode": "interrupt_pipeline",
+          "title": "בנה את מסלול הפסיקה בחומרה (Interrupt Pipeline Cracker)",
+          "scenario": "בקר הדיסק סיים לקרוא בלוק ושלח IRQ #14 למעבד בזמן שתהליך משתמש נמצא בכתובת PC=0x004012A0 במצב User Mode (Mode Bit = 1).",
+          "stepsOrder": [
+            "בקר הפסיקות (PIC/APIC) מזהה IRQ #14 ומעביר את מספר הווקטור על האפיק למעבד",
+            "החומרה דוחפת את PC=0x004012A0 ואת PSW (Mode=1) למחסנית הקרנל של התהליך",
+            "החומרה מאפסת את Mode Bit ב-PSW ל-0 (מעבר ל-Kernel Mode)",
+            "החומרה שולפת מכניסה 14 בטבלת וקטור הפסיקות (IDT) את כתובת ה-ISR וטוענת ל-PC",
+            "שגרת ה-ISR שומרת את האוגרים הכלליים, מטפלת בהתקן ומבצעת IRET לשחזור ה-PC וה-PSW"
+          ]
+        }
+      ],
+      "extractedSourceMetadata": {
+        "tabHeading": "סקירה של חומרת המחשב",
+        "extractedConceptsCount": 1,
+        "extractedThoughtsCount": 0,
+        "extractedTipsCount": 1,
+        "sampleExtractedSnippet": "📶 היררכיית הזיכרון (Memory Hierarchy) מערכת ההפעלה צריכה לאזן בין צורך בזיכרון מהיר לבין עלותו ונפחו הפיזי: סוג הזיכרון זמן גישה טיפוסי נפח טיפוסי ניהול ותכונות אוגרים (Registers) < 1 ns (מחזור שעון יחיד) כמה מאות בתים נדיף, יקר ומהיר ביותר, מובנה בליבת המעבד. זיכרון מטמון (Cache"
+      }
+    },
+    {
+      "subchapterId": "1.3",
+      "domTabId": "os-syscalls",
+      "title": "מצב משתמש (User Mode) מול מצב מערכת (Kernel Mode) ופקודת Trap",
+      "xpReward": 60,
+      "studyCards": [
+        {
+          "mode": "eyelevel",
+          "title": "בגובה העיניים: איך תוכנית רגילה מבקשת טובה מהקרנל?",
+          "content": "תוכנית במצב משתמש (User Mode) לא יכולה לגשת ישירות לדיסק או לשנות את טבלת הדפים — ניסיון כזה יגרום לחריגת חומרה. כדי לבקש שירות חוקי (כמו read או fork), היא מניחה את הפרמטרים באוגרים ומבצעת פקודת TRAP (או SYSCALL) שמעבירה את המעבד באופן מבוקר לקרנל."
+        },
+        {
+          "mode": "formal",
+          "title": "הגדרה פורמלית: Trap (פסיקת תוכנה סינכרונית) מול Interrupt",
+          "content": "הוראת Trap (נקראת גם פסיקת תוכנה / פנייה למערכת) היא אירוע סינכרוני הנובע ישירות מביצוע פקודה בתוכנית המשתמש. החומרה מעבירה את ביט המצב ב-PSW מ-User Mode ל-Kernel Mode וקופצת לכתובת קבועה מראש של ה-System Call Handler בקרנל (בדיקת מספר קריאת המערכת בטבלת הניתוב)."
+        },
+        {
+          "mode": "exam_tip",
+          "title": "דגש קריטי למבחן: אילו פקודות חייבות להיות חסויות (Privileged)?",
+          "content": "כל פקודה שמשנה את אוגר ה-PSW (ובו ביט ה-Mode), משנה אוגרי ניהול זיכרון (כגון אוגר בסיס טבלת הדפים CR3 או Base/Limit), מבצעת קלט/פלט ישיר או משביתה פסיקות (CLI) חייבת להיות חסויה ומותרת אך ורק ב-Kernel Mode!"
+        }
+      ],
+      "games": [
+        {
+          "stageId": "1.3.g1",
+          "gameType": "G08_LayerStackSorter",
+          "title": "ממיין הפקודות: Kernel Mode בלבד או מותר ב-User Mode?",
+          "buckets": [
+            {
+              "id": "kernel_only",
+              "label": "פקודה חסויה — Kernel Mode בלבד (אחרת Trap/Fault)"
+            },
+            {
+              "id": "user_allowed",
+              "label": "פקודה רגילה — מותרת ב-User Mode"
+            }
+          ],
+          "items": [
+            {
+              "text": "שינוי ביט המצב באוגר ה-PSW מ-User ל-Kernel",
+              "bucket": "kernel_only",
+              "why": "אילו היה מותר ב-User Mode, כל תהליך היה מעניק לעצמו הרשאות קרנל מלאות."
+            },
+            {
+              "text": "קריאת השעון או ביצוע חיבור אריתמטי באוגרים כלליים (ADD EAX, EBX)",
+              "bucket": "user_allowed",
+              "why": "פעולות חישוב על אוגרי התהליך עצמו אינן פוגעות בבידוד בין תהליכים."
+            },
+            {
+              "text": "השבתת פסיקות החומרה במעבד (CLI - Clear Interrupts)",
+              "bucket": "kernel_only",
+              "why": "תהליך משתמש שישבית פסיקות יוכל לתפוס את המעבד לנצח ולמנוע פסיקת שעון."
+            },
+            {
+              "text": "שינוי אוגר בסיס טבלת הדפים (Page Table Base Register / CR3)",
+              "bucket": "kernel_only",
+              "why": "שינוי טבלת הדפים מאפשר גישה לכל זיכרון פיזי של תהליכים אחרים."
+            },
+            {
+              "text": "ביצוע הוראת TRAP / SYSCALL למעבר מבוקר לקרנל",
+              "bucket": "user_allowed",
+              "why": "פקודת TRAP עצמה נועדה בדיוק לתהליך ב-User Mode כדי לבקש שירות מהקרנל!"
+            },
+            {
+              "text": "גישה ישירה לפורט חומרה של בקר הדיסק (IN/OUT Port)",
+              "bucket": "kernel_only",
+              "why": "גישת I/O ישירה עוקפת את הרשאות מערכת הקבצים ולכן חסומה ב-User Mode."
+            }
+          ]
+        }
+      ],
+      "extractedSourceMetadata": {
+        "tabHeading": "קריאות מערכת ומעבר מצב (Trap)",
+        "extractedConceptsCount": 2,
+        "extractedThoughtsCount": 1,
+        "extractedTipsCount": 0,
+        "sampleExtractedSnippet": "תפקידן של קריאות המערכת בגלל מגבלות ה-User Mode, תוכנית אינה יכולה לקרוא קובץ מהדיסק או לכתוב למסך ישירות. היא\n                            מחויבת לבקש זאת דרך הממשק המוגדר של מערכת ההפעלה (API). קריאות המערכת (System Calls) מהוות\n                            את הממשק הזה - רשימת פ"
+      }
+    },
+    {
+      "subchapterId": "1.4",
+      "domTabId": "os-structure",
+      "title": "קריאות מערכת (System Calls) ומבני מערכת הפעלה (מונוליתית מול מיקרו-קרנל)",
+      "xpReward": 80,
+      "studyCards": [
+        {
+          "mode": "eyelevel",
+          "title": "בגובה העיניים: מונוליתי (הכל בארמון אחד) מול מיקרו-קרנל (שירותים נפרדים)",
+          "content": "במערכת מונוליתית (כמו לינוקס ו-xv6), מנהלי ההתקנים, מערכת הקבצים וניהול הזיכרון רצים כולם יחד במרחב הכתובות של הקרנל: זה מהיר בטירוף (קריאת פונקציה רגילה), אבל באג בדרייבר של כרטיס קול עלול להפיל את כל המערכת (Kernel Panic). במיקרו-קרנל (כמו MINIX 3), בקרנל נשאר רק המינימום (IPC, תזמון בסיסי), וכל השאר רץ כתהליכי משתמש נפרדים."
+        },
+        {
+          "mode": "formal",
+          "title": "הגדרה פורמלית: Trade-off בין ביצועים לאמינות במבנה הקרנל",
+          "content": "בארכיטקטורה מונוליתית מעבר בין תת-מערכות מתבצע בקריאת פרוצדורה בתוך Ring 0 ללא החלפת הקשר (Context Switch) וללא החלפת מרחב כתובות. בארכיטקטורת מיקרו-קרנל, בקשת קובץ דורשת העברת הודעות (Message Passing / IPC) בין תהליך הלקוח, המיקרו-קרנל ושרת מערכת הקבצים ב-User Space — מה שמגדיל את התקורה (Overhead) אך מבודד תקלות."
+        },
+        {
+          "mode": "exam_tip",
+          "title": "מלכודת מבחן: ההבדל בין פונקציית ספרייה (Library Call) לקריאת מערכת (System Call)",
+          "content": "פונקציה כמו strcpy() או printf() היא פונקציית ספרייה ב-C: strcpy רצה ב-100% במרחב המשתמש ללא שום פניה לקרנל, ואילו printf אוגרת תווים ב-Buffer במרחב המשתמש ורק כשהוא מתמלא קוראת לקריאת המערכת write() שמבצעת Trap!"
+        }
+      ],
+      "games": [
+        {
+          "stageId": "1.4.g1",
+          "gameType": "G07_CodeBlockBuilder",
+          "title": "הרכבת זרימת קריאת מערכת read(fd, buf, count) ב-POSIX",
+          "prompt": "השלם את שלבי הביצוע של קריאת הספרייה read() מתוכנית משתמש ב-C ועד החזרה מהקרנל:",
+          "codeTemplate": [
+            "1. User Space: push parameters (fd, buf, count) & load syscall number into register ___1___",
+            "2. CPU Instruction: execute ___2___ instruction to switch Mode Bit to 0 (Kernel Mode)",
+            "3. Kernel Dispatcher: index into ___3___ table and invoke sys_read()",
+            "4. Kernel Return: place bytes read in return register & execute ___4___ back to User Mode"
+          ],
+          "blanks": [
+            {
+              "slot": "___1___",
+              "answer": "EAX / a7 (Syscall Num)",
+              "distractors": [
+                "SP",
+                "CR3"
+              ]
+            },
+            {
+              "slot": "___2___",
+              "answer": "TRAP / SYSCALL / ecall",
+              "distractors": [
+                "JMP",
+                "CLI"
+              ]
+            },
+            {
+              "slot": "___3___",
+              "answer": "syscalls[] dispatch",
+              "distractors": [
+                "PCB[]",
+                "TLB[]"
+              ]
+            },
+            {
+              "slot": "___4___",
+              "answer": "IRET / sret (Mode=1)",
+              "distractors": [
+                "exit()",
+                "HLT"
+              ]
+            }
+          ]
+        },
+        {
+          "stageId": "1.4.boss",
+          "gameType": "G10_BossRaidSimulator",
+          "title": "בוס עולם 1: שומר הסף של טבעת האפס (Ring-0 Sentinel)",
+          "bossHp": 100,
+          "worldId": 1,
+          "questionCount": 5
+        }
+      ],
+      "extractedSourceMetadata": {
+        "tabHeading": "מבנה מערכת ההפעלה (Operating\n                        System Structure)",
+        "extractedConceptsCount": 0,
+        "extractedThoughtsCount": 0,
+        "extractedTipsCount": 0,
+        "sampleExtractedSnippet": "מבנה הקוד של מערכת ההפעלה קובע את ביצועיה ויציבותה. נסקור חמש ארכיטקטורות עיקריות."
+      }
+    }
+  ]
+}

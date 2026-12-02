@@ -1,0 +1,378 @@
+{
+  "specVersion": "8.0.0",
+  "agentId": "agent_13",
+  "namespace": "window.OpenU.Wave8.Databases",
+  "generatedAt": "2026-11-19T12:05:00+02:00",
+  "description": "Wave 8 Flagship Dual-Layer Database Architecture (Local IndexedDB + Safe LocalStorage + In-Memory Fallback) and Shared Competitive Cloud Sync & Weekly League Specification for OpenU Quest.",
+  "storageArchitecture": {
+    "dbName": "OpenUQuestWave8DB",
+    "dbVersion": 8,
+    "fallbackOrder": [
+      "indexeddb",
+      "localstorage",
+      "memory"
+    ],
+    "sandboxSafetyGuarantee": "All browser storage access is wrapped in synchronous and asynchronous SecurityError/QuotaExceededError guards, ensuring 100% zero-crash operation inside strict sandboxed iframes and Android WebView.",
+    "stores": {
+      "playerProfile": {
+        "keyPath": "id",
+        "indexes": ["friendCode", "activeCourseId", "leagueTierId"],
+        "conflictStrategy": "LWW_VECTOR_CLOCK_WITH_MONOTONIC_MAX",
+        "fields": {
+          "id": "string (default: 'local_player')",
+          "cloudUserId": "string | null",
+          "deviceId": "string (UUID v4)",
+          "username": "string",
+          "friendCode": "string (OU-XXXXXX)",
+          "avatarId": "string",
+          "leagueTierId": "string (bronze|silver|gold|diamond|kernel_master|linus_torvalds)",
+          "totalXp": "number (monotonic max)",
+          "weeklyXp": "number",
+          "kernelBits": "number",
+          "hearts": "number (0-5)",
+          "activeCourseId": "string (default: '20594')",
+          "lastNodeId": "string (default: '1.1')",
+          "streak": {
+            "currentStreak": "number",
+            "longestStreak": "number",
+            "lastActiveDateIL": "string (YYYY-MM-DD Asia/Jerusalem)",
+            "freezesOwned": "number (0-2)",
+            "freezeHistory": "array"
+          },
+          "inventory": "object",
+          "unlockedAchievements": "string[] (CRDT G-Set union)",
+          "stats": "object",
+          "vectorClock": "Record<deviceId, number>",
+          "updatedAt": "number (epoch ms)"
+        }
+      },
+      "courseProgress": {
+        "keyPath": "pk",
+        "pkFormat": "{courseId}::{chapterId}::{subchapterId}",
+        "indexes": ["courseId", "chapterId", "status", "updatedAt"],
+        "conflictStrategy": "CRDT_MONOTONIC_MAX_STARS_AND_SCORE",
+        "fields": {
+          "pk": "string",
+          "courseId": "string",
+          "chapterId": "number",
+          "subchapterId": "string",
+          "status": "locked|available|in_progress|completed|mastered",
+          "stars": "number (0-3)",
+          "masteryPct": "number (0-100)",
+          "bestScore": "number (0-100)",
+          "attempts": "number",
+          "updatedAt": "number"
+        }
+      },
+      "topicProgress": {
+        "keyPath": "pk",
+        "pkFormat": "{courseId}::{subchapterId}::{topicId}",
+        "indexes": ["courseId", "subchapterId", "completed"],
+        "conflictStrategy": "CRDT_BOOLEAN_OR_AND_MAX_TURN",
+        "fields": {
+          "pk": "string",
+          "courseId": "string",
+          "subchapterId": "string",
+          "topicId": "string",
+          "lastTurnId": "number",
+          "totalTurns": "number",
+          "completed": "boolean",
+          "readTimeSec": "number",
+          "completedAt": "number | null",
+          "updatedAt": "number"
+        }
+      },
+      "questionHistory": {
+        "keyPath": "pk",
+        "pkFormat": "{courseId}::{qId}",
+        "indexes": ["courseId", "subchapterId", "lastCorrect", "updatedAt"],
+        "conflictStrategy": "CRDT_COUNTER_MERGE_AND_LWW",
+        "fields": {
+          "pk": "string",
+          "courseId": "string",
+          "chapterId": "number",
+          "subchapterId": "string",
+          "qId": "string",
+          "attempts": "number",
+          "correctCount": "number",
+          "consecutiveCorrect": "number",
+          "lastCorrect": "boolean",
+          "avgTimeMs": "number",
+          "updatedAt": "number"
+        }
+      },
+      "gameRecords": {
+        "keyPath": "pk",
+        "pkFormat": "{courseId}::{gameId}",
+        "indexes": ["courseId", "gameId", "stars"],
+        "conflictStrategy": "CRDT_MAX_STARS_MAX_SCORE_MIN_TIME",
+        "fields": {
+          "pk": "string",
+          "courseId": "string",
+          "gameId": "string (G01-G10)",
+          "stars": "number (0-3)",
+          "bestScore": "number",
+          "bestTimeMs": "number | null",
+          "maxWave": "number (0-3)",
+          "endlessHighScore": "number",
+          "plays": "number",
+          "updatedAt": "number"
+        }
+      },
+      "memoryCards": {
+        "keyPath": "pk",
+        "pkFormat": "{courseId}::{conceptId}",
+        "indexes": ["courseId", "chapterId", "subchapterId", "nextReviewAt"],
+        "conflictStrategy": "LWW_BY_LAST_REVIEW_AT",
+        "fields": {
+          "pk": "string",
+          "courseId": "string",
+          "chapterId": "number",
+          "subchapterId": "string",
+          "conceptId": "string",
+          "difficulty": "number (1.0-10.0)",
+          "stability": "number (days)",
+          "retrievability": "number (0.0-1.0)",
+          "reps": "number",
+          "lapses": "number",
+          "state": "new|learning|review|relearning",
+          "lastReviewAt": "number",
+          "nextReviewAt": "number"
+        }
+      },
+      "mistakeBank": {
+        "keyPath": "pk",
+        "pkFormat": "{courseId}::{qId}",
+        "indexes": ["courseId", "subchapterId", "resolved", "lastMistakeAt"],
+        "conflictStrategy": "LWW_WITH_TWO_CONSECUTIVE_FIX_RULE",
+        "fields": {
+          "pk": "string",
+          "courseId": "string",
+          "chapterId": "number",
+          "subchapterId": "string",
+          "qId": "string",
+          "promptPreview": "string",
+          "consecutiveFixes": "number (resolved when >= 2)",
+          "resolved": "boolean",
+          "lastMistakeAt": "number",
+          "updatedAt": "number"
+        }
+      },
+      "economyLedger": {
+        "keyPath": "idempotencyKey",
+        "indexes": ["actionType", "createdAt"],
+        "conflictStrategy": "IMMUTABLE_APPEND_ONLY_SET",
+        "fields": {
+          "idempotencyKey": "string (UUID v4 or deterministic action key)",
+          "actionType": "string",
+          "xpDelta": "number",
+          "bitsDelta": "number",
+          "meta": "object",
+          "createdAt": "number"
+        }
+      },
+      "dailyActivity": {
+        "keyPath": "dateKey",
+        "indexes": ["updatedAt"],
+        "conflictStrategy": "CRDT_MAX_COUNTERS_PER_DAY",
+        "fields": {
+          "dateKey": "string (YYYY-MM-DD Asia/Jerusalem)",
+          "xpEarned": "number",
+          "topicsDone": "number",
+          "questionsAnswered": "number",
+          "gamesPlayed": "number",
+          "studyMinutes": "number",
+          "quests": "array",
+          "chestClaimed": "boolean",
+          "updatedAt": "number"
+        }
+      },
+      "syncOutbox": {
+        "keyPath": "idempotencyKey",
+        "indexes": ["status", "opType", "createdAt"],
+        "conflictStrategy": "LOCAL_QUEUE_ONLY",
+        "fields": {
+          "idempotencyKey": "string (UUID v4)",
+          "opType": "string",
+          "entityType": "string",
+          "entityKey": "string",
+          "payload": "object",
+          "vectorClock": "object",
+          "status": "pending|inflight|synced|failed",
+          "retryCount": "number",
+          "createdAt": "number",
+          "syncedAt": "number | null"
+        }
+      },
+      "leagueState": {
+        "keyPath": "weekKey",
+        "indexes": ["tierId", "updatedAt"],
+        "conflictStrategy": "SERVER_AUTHORITATIVE_WITH_LOCAL_DELTA",
+        "fields": {
+          "weekKey": "string (YYYY-Www)",
+          "tierId": "string",
+          "playerWeeklyXp": "number",
+          "rivals": "array",
+          "headToHeadHistory": "array",
+          "updatedAt": "number"
+        }
+      }
+    }
+  },
+  "cloudSyncAdapters": {
+    "supportedProviders": ["offline_sim", "supabase", "firebase", "rest"],
+    "supabase": {
+      "rpcFunction": "submit_wave8_sync_batch",
+      "tables": [
+        "openu_profiles",
+        "openu_course_progress",
+        "openu_game_records",
+        "openu_weekly_leagues",
+        "openu_h2h_challenges",
+        "openu_sync_idempotency_log"
+      ],
+      "payloadSchema": {
+        "p_device_id": "uuid",
+        "p_batch_idempotency_key": "uuid",
+        "p_vector_clock": "jsonb",
+        "p_operations": "jsonb[]"
+      }
+    },
+    "firebase": {
+      "collections": [
+        "users/{uid}/profile",
+        "users/{uid}/progress/{courseId}",
+        "leagues/{weekKey}/tiers/{tierId}/standings/{uid}",
+        "h2hChallenges/{challengeId}"
+      ]
+    },
+    "rest": {
+      "syncEndpoint": "POST /api/v8/sync/batch",
+      "leaderboardEndpoint": "GET /api/v8/leagues/{weekKey}/{tierId}",
+      "h2hEndpoint": "POST /api/v8/challenges/h2h",
+      "headers": {
+        "Idempotency-Key": "UUID v4",
+        "X-OpenU-Schema-Version": "8.0.0"
+      }
+    },
+    "retryPolicy": {
+      "strategy": "exponential_backoff_with_jitter",
+      "baseDelayMs": 1500,
+      "maxDelayMs": 60000,
+      "maxRetries": 6
+    }
+  },
+  "competitiveLeagueSpec": {
+    "cohortSize": 16,
+    "resetSchedule": "Weekly Sunday 00:00 Asia/Jerusalem",
+    "tiers": [
+      {
+        "id": "bronze",
+        "order": 1,
+        "nameHe": "ליגת ברונזה",
+        "badge": "🥉",
+        "minTotalXp": 0,
+        "promoteTop": 5,
+        "demoteBottom": 0,
+        "weeklyRewardBits": 30,
+        "accentColor": "#b45309"
+      },
+      {
+        "id": "silver",
+        "order": 2,
+        "nameHe": "ליגת כסף",
+        "badge": "🥈",
+        "minTotalXp": 400,
+        "promoteTop": 5,
+        "demoteBottom": 3,
+        "weeklyRewardBits": 50,
+        "accentColor": "#475569"
+      },
+      {
+        "id": "gold",
+        "order": 3,
+        "nameHe": "ליגת זהב",
+        "badge": "🥇",
+        "minTotalXp": 1000,
+        "promoteTop": 4,
+        "demoteBottom": 3,
+        "weeklyRewardBits": 80,
+        "accentColor": "#d97706"
+      },
+      {
+        "id": "diamond",
+        "order": 4,
+        "nameHe": "ליגת יהלום",
+        "badge": "💎",
+        "minTotalXp": 2200,
+        "promoteTop": 4,
+        "demoteBottom": 3,
+        "weeklyRewardBits": 120,
+        "accentColor": "#0284c7"
+      },
+      {
+        "id": "kernel_master",
+        "order": 5,
+        "nameHe": "ליגת קרנל מאסטר",
+        "badge": "🛡️",
+        "minTotalXp": 4000,
+        "promoteTop": 3,
+        "demoteBottom": 4,
+        "weeklyRewardBits": 175,
+        "accentColor": "#7c3aed"
+      },
+      {
+        "id": "linus_torvalds",
+        "order": 6,
+        "nameHe": "ליגת לינוס טורבאלדס",
+        "badge": "👑",
+        "minTotalXp": 7000,
+        "promoteTop": 0,
+        "demoteBottom": 4,
+        "weeklyRewardBits": 250,
+        "accentColor": "#059669"
+      }
+    ],
+    "headToHeadGames": [
+      { "gameId": "G01", "chapter": 1, "nameHe": "שומר שער הקרנל", "parTimeSec": 65 },
+      { "gameId": "G02", "chapter": 2, "nameHe": "מאסטרו התהליכונים והמעבד", "parTimeSec": 75 },
+      { "gameId": "G03", "chapter": 3, "nameHe": "מעבדת ה-MMU ושעון הדפים", "parTimeSec": 80 },
+      { "gameId": "G04", "chapter": 4, "nameHe": "סייר מערכת הקבצים ו-fsck", "parTimeSec": 70 },
+      { "gameId": "G05", "chapter": 5, "nameHe": "מרוץ זרוע הדיסק וכספת RAID-5", "parTimeSec": 72 },
+      { "gameId": "G06", "chapter": 6, "nameHe": "כספת הבנקאי ושובר הקיפאון", "parTimeSec": 85 },
+      { "gameId": "G07", "chapter": 7, "nameHe": "מפקד הענן וההיפרווייזור", "parTimeSec": 78 },
+      { "gameId": "G08", "chapter": 8, "nameHe": "זירת 4 הליבות ו-MESI", "parTimeSec": 82 },
+      { "gameId": "G09", "chapter": 9, "nameHe": "מגן ההרשאות והיכולות", "parTimeSec": 68 },
+      { "gameId": "G10", "chapter": 10, "nameHe": "נמל Docker וליבת xv6", "parTimeSec": 95 }
+    ],
+    "antiCheatRules": {
+      "idempotentLedger": true,
+      "maxSingleActionXp": 500,
+      "minPlausibleGameTimeMs": 5000,
+      "checksumVerification": "SHA-256"
+    }
+  },
+  "courseCatalog": [
+    { "courseId": "20594", "titleHe": "מערכות הפעלה", "chapters": 10, "subchapters": 61, "flagship": true },
+    { "courseId": "20109", "titleHe": "אלגברה לינארית 1", "chapters": 6, "subchapters": 24, "flagship": false },
+    { "courseId": "20474", "titleHe": "מבני נתונים ומבוא לאלגוריתמים", "chapters": 8, "subchapters": 32, "flagship": false },
+    { "courseId": "20551", "titleHe": "מבוא לבינה מלאכותית", "chapters": 7, "subchapters": 28, "flagship": false },
+    { "courseId": "20940", "titleHe": "אבטחת מידע וסייבר", "chapters": 6, "subchapters": 24, "flagship": false },
+    { "courseId": "20905", "titleHe": "תכנות מונחה עצמים מתקדם", "chapters": 6, "subchapters": 24, "flagship": false },
+    { "courseId": "20906", "titleHe": "רשתות תקשורת מחשבים", "chapters": 7, "subchapters": 28, "flagship": false }
+  ],
+  "eventBusContract": {
+    "listensTo": [
+      "node:open",
+      "topic:completed",
+      "question:answered",
+      "game:completed",
+      "xp:gained",
+      "video:play",
+      "character:speak"
+    ],
+    "emits": [
+      "db:sync"
+    ]
+  }
+}

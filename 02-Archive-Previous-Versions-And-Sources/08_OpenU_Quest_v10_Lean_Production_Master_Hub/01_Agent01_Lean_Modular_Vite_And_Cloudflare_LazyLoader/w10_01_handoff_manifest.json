@@ -1,0 +1,101 @@
+{
+  "wave": 10,
+  "agentId": "w10_01",
+  "agentTitle": "Lean Modular Vite/esbuild Architecture, Chapter Lazy Chunks, HiDPI WebP, Service Worker & Cloudflare Pages/R2",
+  "namespace": "window.OpenU.Wave10.LazyChunkLoader",
+  "additionalNamespaces": [
+    "window.OpenU.Wave10.StorageQuotaManager",
+    "window.OpenU.Wave10.AppShell",
+    "window.OpenU.EventBus"
+  ],
+  "version": "10.0.0",
+  "status": "READY_FOR_INTEGRATION",
+  "targetDriveFolderId": "1Ntn2QPrRiMXL1b-MkEdqn5a20rPll83Q",
+  "targetDriveFolderName": "01_Agent01_Lean_Modular_Vite_And_Cloudflare_LazyLoader",
+  "readOnlyBaseUsed": {
+    "wave9FolderId": "1eR5eSpzJw4rSPBHdHlw4aB7DilWDlPR3",
+    "wave9ModularZipId": "1GwTdXPxjEJDCMhI3h8qsZj7HlHN0ju2s",
+    "wave82HdCastAtlasId": "1GXPhIkqYMMHi9RqphpD6K6Tph62TGHF9"
+  },
+  "leanPolicyCompliance": {
+    "localAiModelsForcedBytes": 0,
+    "initialEntryRawKB": 47.17,
+    "initialEntryGzipKB": 15.57,
+    "initialEntryBudgetLimitKB": 500,
+    "largestSingleAssetMB": 2.9,
+    "cloudflareSafetyLimitMB": 10.0,
+    "mobileBootTimeMs": 3.6,
+    "mobileBootBudgetMs": 1200,
+    "hdWebpStickerSizePx": 176,
+    "totalLazyChunksEmitted": 50
+  },
+  "producedFiles": [
+    {
+      "fileName": "vite.config.js",
+      "mimeType": "application/javascript",
+      "role": "Production Vite 5 + esbuild configuration with manualChunks code-splitting and Fail-Fast openuLeanBudgetGuard() plugin (<500KB entry, <10MB max asset, 0 local AI models)"
+    },
+    {
+      "fileName": "lazy_chunk_loader.js",
+      "mimeType": "application/javascript",
+      "role": "Production LazyChunkLoader (window.OpenU.Wave10.LazyChunkLoader) with Cloudflare R2 + Pages fallback, bounded LRU RAM cache, AbortController, request deduplication, retry backoff, and requestIdleCallback prefetching"
+    },
+    {
+      "fileName": "storage_quota_manager.js",
+      "mimeType": "application/javascript",
+      "role": "Smart Offline Storage & Quota Manager (window.OpenU.Wave10.StorageQuotaManager) for per-chapter offline download/eviction, navigator.storage.estimate() tracking, and Service Worker MessageChannel sync"
+    },
+    {
+      "fileName": "sw.js",
+      "mimeType": "application/javascript",
+      "role": "Offline-first Service Worker (Cache-First App Shell + On-Demand Chapter Lazy Chunks + LRU chunk quota eviction + explicit .gguf/.onnx/gemma local model blocker)"
+    },
+    {
+      "fileName": "preview_ch01.html",
+      "mimeType": "application/octet-stream",
+      "role": "Dual-Target standalone offline Chapter 1 preview (269.1 KB, boots in 1.9ms, embeds 10-chapter manifest + Ch 1 dialogues/13 MCQs/35 micro-videos + HiDPI 176x176px WebP characters)"
+    },
+    {
+      "fileName": "OpenU_Quest_v10_Lean_WWW_Dist.zip",
+      "mimeType": "application/zip",
+      "role": "Production Cloudflare Pages & Capacitor 6 dist/www/ bundle (59 files, 50 lazy chunks, hashed ESM/CSS entry 47.17 KB raw / 15.57 KB gzip, _headers, sw.js, manifest.json)"
+    },
+    {
+      "fileName": "OpenU_Quest_v10_Lean_Vite_Project.zip",
+      "mimeType": "application/zip",
+      "role": "Complete Vite 5 + Capacitor 6 + Wrangler source project (package.json, vite.config.js, capacitor.config.json, wrangler.toml, public/_headers, src/*, scripts/build_v10_lean_chunks.py, scripts/verify_lean_budget.mjs)"
+    },
+    {
+      "fileName": "w10_01_handoff_manifest.json",
+      "mimeType": "application/json",
+      "role": "Strict Wave 10 Agent 01 integration & QA handoff manifest"
+    }
+  ],
+  "qaChecksPassed": {
+    "verifyLeanBudgetPass": true,
+    "allJsNodeSyntaxCheckPass": true,
+    "chromium5ViewportsZeroOverflow": [
+      "360x800",
+      "390x844",
+      "412x915",
+      "768x1024",
+      "1280x800"
+    ],
+    "darkModeVerified": true,
+    "storageDrawer10ChaptersVerified": true,
+    "lazySwitchCh1Ch2Ch6Ch10Verified": true,
+    "hd176pxWebpRestoredVerified": true,
+    "standalonePreviewCh01Verified": true,
+    "zeroConsoleErrors": true,
+    "zeroMetaLabels": true,
+    "terminologyStandardVerified": "תהליכונים (0 occurrences of חוטי ליבה)",
+    "owaspNoEvalOrNewFunction": true,
+    "zeroGemini25References": true
+  },
+  "crossAgentNotes": {
+    "forAgent02_QuestionV10AndE2E": "Consume per-chapter questions directly from dist/www/chunks/chapters/ch01.json..ch10.json and exams from chunks/exams/exams_pack_1..4.json; target dist/www/index.html for Playwright 5-viewport E2E gate.",
+    "forAgent03_OpusAudioAndLyria": "Place per-chapter Opus 16kbps audio packs under chunks/audio/audio_ch01..ch10/ or R2 bucket openu-quest-v10-assets and load via LazyChunkLoader.r2BaseUrl.",
+    "forAgent07_Canonical9Courses": "Add On-Demand course packs under chunks/courses/course_<id>.json and register them in chunks/manifest.json.",
+    "forAgent08_CICDAndPlayStore": "Run npm run build:dual && npm run verify:budget in GitHub Actions, deploy dist/www/ to Cloudflare Pages (wrangler.toml + _headers included), and sync Android WebView via capacitor.config.json (il.ac.openu.quest)."
+  }
+}

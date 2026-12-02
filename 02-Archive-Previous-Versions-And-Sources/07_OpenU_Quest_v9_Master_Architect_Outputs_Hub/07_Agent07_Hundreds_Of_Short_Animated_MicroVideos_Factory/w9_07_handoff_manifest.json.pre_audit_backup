@@ -1,0 +1,47 @@
+{
+  "wave": "9.0.0",
+  "agentId": "w9_07",
+  "namespace": "window.OpenU.Wave9.MicroVideosFactoryV9",
+  "status": "READY_FOR_INTEGRATION",
+  "producedFiles": [
+    {
+      "filename": "w9_07_microvideos_engine_v9.module.js",
+      "role": "module",
+      "targetIntegrationSlot": "window.OpenU.Wave9.MicroVideosFactoryV9 (and Wave8 AnimatedVideoClipsStudio alias)"
+    },
+    {
+      "filename": "w9_07_hundreds_unit_microvideos.bundle.json",
+      "role": "bundle",
+      "targetIntegrationSlot": "MicroVideosFactoryV9.loadBundle(bundle)"
+    },
+    {
+      "filename": "w9_07_microvideos_reels_theater.html",
+      "role": "demo",
+      "targetIntegrationSlot": "Standalone Academic Reels & Micro-Videos QA Showcase"
+    },
+    {
+      "filename": "w9_07_handoff_manifest.json",
+      "role": "report",
+      "targetIntegrationSlot": "Agent 10 Master Sync Integrator Manifest"
+    }
+  ],
+  "replacesOrExtendsWave8": [
+    "Extends w8_05_animated_video_clips_engine.module.js with calibrated non-rushed speech pacing (Math.max(2400, wordCount*420)/rate), voice:speakEnd synchronization, and Academic Reels Vertical Review Theater",
+    "Extends w8_05_40_animated_clips_library.bundle.json from 60 clips to 304 clips (preserving all 60 Wave 8.2 clipIds + adding 244 syllabus-grounded unit clips across all 61 subchapters)"
+  ],
+  "goBeyondUpgrades": [
+    "304 calibrated micro-videos (4 per subchapter across all 61 subchapters: intuition, live mechanism, exam trap, flash recap + 60 upgraded Wave 8.2 clips)",
+    "Academic Reels / TikTok Vertical Review Theater with chapter & category filters, Understood (+10 XP) and Save for Review toggles",
+    "12 dedicated animated CS scene renderers on strict #ffffff canvas surface with 0.75x/1.0x/1.25x speed controls and EventBus sync to Agents 05 & 06"
+  ],
+  "qaChecksPassed": {
+    "passed": 12,
+    "failed": 0,
+    "notes": "Verified via node --check, bundle schema audit (304 clips, 61 subchapters, minBeatMs>=2400), 4-viewport Headless Chromium responsive + white canvas + interactive test (0 console errors, 0 meta-label leaks)."
+  },
+  "crossAgentNotes": [
+    "Agent 05 (StudioAudioAndVoices10x): MicroVideosFactoryV9 calls window.OpenU.Wave9.StudioAudioAndVoices10x.speak(character, ttsText, {rate}) and waits for voice:speakEnd before advancing beats.",
+    "Agent 06 (SettingsAndModesHub): MicroVideosFactoryV9 subscribes to settings:changed (speechRate, narrationEnabled) and voice:rateChanged.",
+    "Agent 04 (CastBubblesAndUnitButtons): Supports dynamic character avatars with Maayan WebP sticker and clean SVG fallbacks."
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "8.0.0",
+  "agentId": "agent_15",
+  "generatedAtUtc": "2026-11-19T10:07:49.063398+00:00",
+  "deliverables": {
+    "masterAppHtml": {
+      "fileName": "OpenU_Quest_v8_Flagship_Master_App.html",
+      "sizeBytes": 5391236
+    },
+    "androidStudioZip": {
+      "fileName": "OpenU_Quest_v8_Android_Studio_Project.zip",
+      "sizeBytes": 7121382
+    },
+    "assemblerScript": {
+      "fileName": "w8_15_master_flagship_assembler.py"
+    }
+  },
+  "integratedWave8Assets": {
+    "castPosesCount": 193,
+    "backgroundsCount": 115,
+    "animatedVideoClipsCount": 40,
+    "subchaptersCh1to5Count": 28,
+    "subchaptersCh6to10Count": 33,
+    "totalSubchapters": 61,
+    "interactiveSimulationsCount": 61,
+    "flagshipGamesCount": 10
+  },
+  "compressionMetrics": {
+    "castAtlas": {
+      "rawBytes": 2360689,
+      "gzipBytes": 1762724,
+      "b64Bytes": 2350300
+    },
+    "bgAtlas": {
+      "rawBytes": 1338509,
+      "gzipBytes": 980092,
+      "b64Bytes": 1306792
+    },
+    "clipsLib": {
+      "rawBytes": 111217,
+      "gzipBytes": 49772,
+      "b64Bytes": 66364
+    },
+    "simsGuides": {
+      "rawBytes": 108046,
+      "gzipBytes": 25419,
+      "b64Bytes": 33892
+    },
+    "dlg1to5": {
+      "rawBytes": 2034139,
+      "gzipBytes": 319004,
+      "b64Bytes": 425340
+    },
+    "dlg6to10": {
+      "rawBytes": 1125208,
+      "gzipBytes": 119926,
+      "b64Bytes": 159904
+    }
+  },
+  "securityChecks": {
+    "evalCountInBridgeAndOrchestrator": 0,
+    "newFunctionCountInBridgeAndOrchestrator": 0,
+    "offlineReady": true
+  },
+  "automatedVerification": {
+    "checkWebAppPy": "OK: no issues found",
+    "gzipRoundTripAll6Bundles": {
+      "castAtlas": {
+        "ok": true,
+        "keys": 10
+      },
+      "bgAtlas": {
+        "ok": true,
+        "keys": 11
+      },
+      "clipsLib": {
+        "ok": true,
+        "keys": 8
+      },
+      "simsGuides": {
+        "ok": true,
+        "keys": 8
+      },
+      "dlg1to5": {
+        "ok": true,
+        "keys": 13
+      },
+      "dlg6to10": {
+        "ok": true,
+        "keys": 11
+      }
+    },
+    "androidStudioZipValid": true,
+    "androidStudioZipEntries": 31,
+    "overallStatus": "PASS_100_PERCENT"
+  }
+}

@@ -1,0 +1,461 @@
+{
+  "bundleId": "w8_12_audio_presets_and_sfx_v8",
+  "version": "8.0.0",
+  "agentId": "agent_12",
+  "namespace": "window.OpenU.Wave8.AudioVoiceAndMusic",
+  "zeroDependencies": true,
+  "mobileAutoplaySafe": true,
+  "adaptiveMusicModes": {
+    "map": {
+      "id": "map",
+      "titleHe": "מפת הטיפוס",
+      "style": "C418 Ambient Felt Piano",
+      "bpm": 76,
+      "scale": "lydian",
+      "rootMidi": 60,
+      "chords": [
+        [
+          0,
+          4,
+          7,
+          11
+        ],
+        [
+          2,
+          5,
+          9,
+          12
+        ],
+        [
+          4,
+          7,
+          11,
+          14
+        ],
+        [
+          0,
+          4,
+          7,
+          9
+        ]
+      ],
+      "instrument": "felt_piano",
+      "euclideanPulses": 3,
+      "euclideanSteps": 8,
+      "crossfadeSec": 1.4,
+      "gain": 0.24
+    },
+    "dialogue": {
+      "id": "dialogue",
+      "titleHe": "זרם השיחה",
+      "style": "Lofi Rhodes Warmth",
+      "bpm": 82,
+      "scale": "dorian",
+      "rootMidi": 57,
+      "chords": [
+        [
+          0,
+          3,
+          7,
+          10
+        ],
+        [
+          5,
+          9,
+          12,
+          16
+        ],
+        [
+          2,
+          5,
+          9,
+          12
+        ],
+        [
+          7,
+          10,
+          14,
+          17
+        ]
+      ],
+      "instrument": "fm_rhodes",
+      "euclideanPulses": 4,
+      "euclideanSteps": 16,
+      "crossfadeSec": 1.2,
+      "gain": 0.2
+    },
+    "maayan_media": {
+      "id": "maayan_media",
+      "titleHe": "אנימציות וסימולציות עם מעיין",
+      "style": "Playful Marimba & Pluck",
+      "bpm": 104,
+      "scale": "pentatonic_major",
+      "rootMidi": 64,
+      "chords": [
+        [
+          0,
+          4,
+          7
+        ],
+        [
+          5,
+          9,
+          12
+        ],
+        [
+          7,
+          11,
+          14
+        ],
+        [
+          0,
+          4,
+          7
+        ]
+      ],
+      "instrument": "marimba_pluck",
+      "euclideanPulses": 5,
+      "euclideanSteps": 8,
+      "crossfadeSec": 0.9,
+      "gain": 0.22
+    },
+    "questions": {
+      "id": "questions",
+      "titleHe": "מסך השאלות",
+      "style": "Lena Raine Focus Pulse",
+      "bpm": 96,
+      "scale": "minor",
+      "rootMidi": 62,
+      "chords": [
+        [
+          0,
+          3,
+          7
+        ],
+        [
+          8,
+          12,
+          15
+        ],
+        [
+          5,
+          8,
+          12
+        ],
+        [
+          7,
+          10,
+          14
+        ]
+      ],
+      "instrument": "soft_synth_pulse",
+      "euclideanPulses": 5,
+      "euclideanSteps": 16,
+      "crossfadeSec": 0.8,
+      "gain": 0.21
+    },
+    "game": {
+      "id": "game",
+      "titleHe": "משחקי סיום הפרקים",
+      "style": "Toby Fox & Koji Kondo Arcade",
+      "bpm": 128,
+      "scale": "major",
+      "rootMidi": 65,
+      "chords": [
+        [
+          0,
+          4,
+          7
+        ],
+        [
+          5,
+          9,
+          12
+        ],
+        [
+          7,
+          11,
+          14
+        ],
+        [
+          9,
+          12,
+          16
+        ]
+      ],
+      "instrument": "chiptune_lead",
+      "euclideanPulses": 7,
+      "euclideanSteps": 16,
+      "crossfadeSec": 0.6,
+      "gain": 0.26
+    },
+    "victory": {
+      "id": "victory",
+      "titleHe": "ניצחון וליגה",
+      "style": "Triumphant League Fanfare",
+      "bpm": 116,
+      "scale": "lydian",
+      "rootMidi": 67,
+      "chords": [
+        [
+          0,
+          4,
+          7,
+          12
+        ],
+        [
+          7,
+          11,
+          14,
+          19
+        ],
+        [
+          9,
+          12,
+          16,
+          21
+        ],
+        [
+          0,
+          4,
+          7,
+          12
+        ]
+      ],
+      "instrument": "brass_bell",
+      "euclideanPulses": 4,
+      "euclideanSteps": 8,
+      "crossfadeSec": 0.5,
+      "gain": 0.28
+    }
+  },
+  "characterVoices": {
+    "avital": {
+      "id": "avital",
+      "nameHe": "אביטל",
+      "toneHe": "חם ובהיר",
+      "ttsLang": "he-IL",
+      "ttsPitch": 1.12,
+      "ttsRate": 1.0,
+      "preferredGender": "female",
+      "chimeMidi": [
+        69,
+        73,
+        76
+      ],
+      "chimeWave": "sine",
+      "formantF0": 235,
+      "vowel": "a",
+      "durationMs": 140
+    },
+    "yair": {
+      "id": "yair",
+      "nameHe": "יאיר",
+      "toneHe": "רגוע וחד",
+      "ttsLang": "he-IL",
+      "ttsPitch": 0.92,
+      "ttsRate": 1.03,
+      "preferredGender": "male",
+      "chimeMidi": [
+        57,
+        62,
+        64
+      ],
+      "chimeWave": "triangle",
+      "formantF0": 132,
+      "vowel": "e",
+      "durationMs": 135
+    },
+    "maayan": {
+      "id": "maayan",
+      "nameHe": "מעיין",
+      "toneHe": "קליל, סקרן, שובב ומלא חיים",
+      "ttsLang": "he-IL",
+      "ttsPitch": 1.42,
+      "ttsRate": 1.1,
+      "preferredGender": "female",
+      "chimeMidi": [
+        76,
+        81,
+        83,
+        88
+      ],
+      "chimeWave": "sine",
+      "formantF0": 320,
+      "vowel": "i",
+      "durationMs": 120
+    },
+    "dino": {
+      "id": "dino",
+      "nameHe": "דינו",
+      "toneHe": "קצבי ועליז",
+      "ttsLang": "he-IL",
+      "ttsPitch": 1.24,
+      "ttsRate": 1.08,
+      "preferredGender": "male",
+      "chimeMidi": [
+        67,
+        71,
+        74,
+        79
+      ],
+      "chimeWave": "triangle",
+      "formantF0": 195,
+      "vowel": "o",
+      "durationMs": 125
+    },
+    "yossi": {
+      "id": "yossi",
+      "nameHe": "פרופ' יוסי",
+      "toneHe": "עמוק, סמכותי ומדויק",
+      "ttsLang": "he-IL",
+      "ttsPitch": 0.78,
+      "ttsRate": 0.94,
+      "preferredGender": "male",
+      "chimeMidi": [
+        48,
+        55,
+        60
+      ],
+      "chimeWave": "sawtooth",
+      "formantF0": 102,
+      "vowel": "u",
+      "durationMs": 170
+    }
+  },
+  "sfxLibrary": {
+    "button_3d_press": {
+      "type": "tactile_pop",
+      "freq": 320,
+      "endFreq": 520,
+      "dur": 0.065,
+      "haptic": "light"
+    },
+    "dialogue_pop": {
+      "type": "bubble",
+      "freq": 420,
+      "endFreq": 640,
+      "dur": 0.08,
+      "haptic": "light"
+    },
+    "magnetic_lock": {
+      "type": "click_snap",
+      "freq": 880,
+      "endFreq": 440,
+      "dur": 0.055,
+      "haptic": "medium"
+    },
+    "tlb_hit": {
+      "type": "sparkle_ping",
+      "notes": [
+        76,
+        83,
+        88
+      ],
+      "dur": 0.14,
+      "haptic": "light"
+    },
+    "page_fault": {
+      "type": "low_alert",
+      "freq": 220,
+      "endFreq": 115,
+      "dur": 0.24,
+      "haptic": "error"
+    },
+    "context_switch": {
+      "type": "whoosh_swap",
+      "freq": 340,
+      "endFreq": 690,
+      "dur": 0.12,
+      "haptic": "light"
+    },
+    "trap_gate": {
+      "type": "gate_chime",
+      "notes": [
+        60,
+        67,
+        72
+      ],
+      "dur": 0.16,
+      "haptic": "medium"
+    },
+    "raid_xor": {
+      "type": "harmonic_lock",
+      "notes": [
+        64,
+        68,
+        71,
+        76
+      ],
+      "dur": 0.18,
+      "haptic": "medium"
+    },
+    "mesi_invalidate": {
+      "type": "bus_blip",
+      "freq": 740,
+      "endFreq": 510,
+      "dur": 0.09,
+      "haptic": "light"
+    },
+    "combo_step": {
+      "type": "ascending_scale",
+      "baseMidi": 60,
+      "dur": 0.11,
+      "haptic": "light"
+    },
+    "correct": {
+      "type": "triad_win",
+      "notes": [
+        64,
+        68,
+        71,
+        76
+      ],
+      "dur": 0.22,
+      "haptic": "success"
+    },
+    "wrong": {
+      "type": "soft_buzz",
+      "freq": 195,
+      "endFreq": 148,
+      "dur": 0.22,
+      "haptic": "error"
+    },
+    "chapter_unlock": {
+      "type": "fanfare",
+      "notes": [
+        60,
+        64,
+        67,
+        72,
+        76,
+        79
+      ],
+      "dur": 0.45,
+      "haptic": "success"
+    },
+    "league_up": {
+      "type": "fanfare",
+      "notes": [
+        62,
+        66,
+        69,
+        74,
+        78,
+        81
+      ],
+      "dur": 0.5,
+      "haptic": "success"
+    }
+  },
+  "eventBusRouting": {
+    "node:open": "Switch music to dialogue & play button_3d_press",
+    "topic:completed": "Play correct & transition music to questions",
+    "question:answered": "Play combo_step/correct or wrong with haptic",
+    "game:completed": "Play victory fanfare & switch music to victory",
+    "xp:gained": "Play subtle sparkle chime",
+    "video:play": "Crossfade music to maayan_media & play Maayan chime",
+    "character:speak": "Play character harmonic voice chime & optional Hebrew TTS",
+    "db:sync": "Play subtle confirmation tick"
+  }
+}

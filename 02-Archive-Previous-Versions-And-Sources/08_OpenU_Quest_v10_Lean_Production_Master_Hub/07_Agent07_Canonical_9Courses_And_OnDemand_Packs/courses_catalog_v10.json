@@ -1,0 +1,422 @@
+{
+  "schemaVersion": "10.0.0",
+  "catalogId": "openu_quest_courses_catalog_v10",
+  "agentId": "w10_07",
+  "generatedAt": "2026-11-19T22:26:51.729553+00:00",
+  "terminologyStandard": "תהליכונים",
+  "leanPolicy": {
+    "initialBundleBudgetKb": 500,
+    "localAiModelDownloadMb": 0,
+    "onDemandPackStrategy": "Fetch + SHA-256 verify + CacheStorage/IndexedDB per selected course",
+    "maxSinglePackGzipKb": 100.43
+  },
+  "summaryStats": {
+    "totalCanonicalCourses": 9,
+    "totalMasterclassTracks": 3,
+    "totalOnDemandPacks": 12,
+    "totalSubchaptersV10": 306,
+    "totalQuestionsV10": 283,
+    "liveCloudflareSitesLinked": 8
+  },
+  "discrepancyResolutionLedger": [
+    {
+      "id": "FIX-01",
+      "issue": "התנגשות 20940 מול 20609 עבור מבוא לאבטחת המרחב המקוון",
+      "officialResolution": "20940 הוא המספר הרשמי של 'מבוא לאבטחת המרחב המקוון' (4 נ״ז מתקדם, חובה במסלול סייבר). 20609 הוא 'מבנים אלגבריים' (4 נ״ז רגיל) ונפסל לחלוטין מהקטלוג.",
+      "verifiedSource": "https://www.openu.ac.il/courses/20940.htm"
+    },
+    {
+      "id": "FIX-02",
+      "issue": "ערבוב בין 20582 (רשתות תקשורת) ל-20905 (שפות תכנות)",
+      "officialResolution": "הפרדה מוחלטת: 20905 = 'שפות תכנות' (4 נ״ז מתקדם); 20582 (ומחליפו הפעיל 20948) = 'רשתות תקשורת מחשבים' (4 נ״ז מתקדם, Peterson & Davie 6th Ed).",
+      "verifiedSource": "https://academic.openu.ac.il/cs/computer/program/AF.aspx"
+    },
+    {
+      "id": "FIX-03",
+      "issue": "מיפוי 20440 מול 20604 (מודלים חישוביים) והוספתו לבורר",
+      "officialResolution": "נוסף לבורר כ-On-Demand Pack (מזהה קנוני 20440 + successorCourseId: 20604 — 5 נ״ז: 3 רגיל + 2 מתקדם, המאחד את 20440 ו-20585) עם קישור ישיר ל-computational-models.pages.dev.",
+      "verifiedSource": "https://www.openu.ac.il/courses/20604.htm"
+    },
+    {
+      "id": "FIX-04",
+      "issue": "דיוק נקודות זכות לקורסי המתמטיקה 20109 ו-20474",
+      "officialResolution": "אומת מול שנתון האו״פ: הן אלגברה לינארית 1 (20109) והן חשבון אינפיניטסימלי 1 (20474) מקנים 7 נ״ז רגיל כל אחד.",
+      "verifiedSource": "https://www.openu.ac.il/courses/20109.htm"
+    }
+  ],
+  "courses": [
+    {
+      "courseNumber": "20594",
+      "successorCourseId": null,
+      "legacyCourseIds": [
+        "20354"
+      ],
+      "aliases": [
+        "20594"
+      ],
+      "titleHe": "מערכות הפעלה",
+      "titleEn": "Operating Systems",
+      "credits": 4,
+      "levelHe": "מתקדם",
+      "departmentHe": "מדעי המחשב",
+      "openuCatalogUrl": "https://www.openu.ac.il/courses/20594.htm",
+      "cloudflarePagesUrl": "https://operating-system-5l3.pages.dev/",
+      "megaDriveFolderId": "1RzpDxDLGSPqCP_9vHNSRktM98ArtPDlZ",
+      "palette": {
+        "primary": "#0284c7",
+        "lip": "#0369a1",
+        "accent": "#6366f1",
+        "surface": "#f0f9ff"
+      },
+      "tier": "flagship_default",
+      "auditStatus": "VERIFIED_OFFICIAL_OPENU",
+      "auditNotesHe": "קורס הדגל הראשי — 4 נ״ז מתקדם, 10 פרקים, 71 יחידות, 258 שאלות ו-36 מועדי בחינה. 100% מינוח 'תהליכונים'.",
+      "packFile": "packs/pack_20594.json",
+      "packSha256": "d2016ec57a4b7d381c9c5102842c45fa6eaee7af0acc3139a5bbf5a10ad0b6d2",
+      "packRawBytes": 620205,
+      "packGzipBytes": 102836,
+      "chaptersCount": 10,
+      "subchaptersCount": 71,
+      "questionsCount": 258,
+      "packId": "pack_20594",
+      "onDemand": true
+    },
+    {
+      "courseNumber": "20109",
+      "successorCourseId": null,
+      "legacyCourseIds": [],
+      "aliases": [
+        "20109"
+      ],
+      "titleHe": "אלגברה לינארית 1",
+      "titleEn": "Linear Algebra I",
+      "credits": 7,
+      "levelHe": "רגיל",
+      "departmentHe": "מתמטיקה",
+      "openuCatalogUrl": "https://www.openu.ac.il/courses/20109.htm",
+      "cloudflarePagesUrl": null,
+      "megaDriveFolderId": "1FcLASxDVDiqC-nlu_dZsduFBN-ya3MKd",
+      "palette": {
+        "primary": "#4f46e5",
+        "lip": "#3730a3",
+        "accent": "#818cf8",
+        "surface": "#eef2ff"
+      },
+      "tier": "ondemand_pack",
+      "auditStatus": "VERIFIED_OFFICIAL_OPENU",
+      "auditNotesHe": "אומת מול שנתון האו״פ: 7 נ״ז רגיל (תוקן מהנחה ישנה של 6 נ״ז), 13 פרקים.",
+      "packFile": "packs/pack_20109.json",
+      "packSha256": "990c7c659d253c72ebdff26a74b63c69388d5bf85daa07d7eecae9ad7e66e055",
+      "packRawBytes": 35051,
+      "packGzipBytes": 6774,
+      "chaptersCount": 13,
+      "subchaptersCount": 21,
+      "questionsCount": 3,
+      "packId": "pack_20109",
+      "onDemand": true
+    },
+    {
+      "courseNumber": "20474",
+      "successorCourseId": null,
+      "legacyCourseIds": [
+        "20106"
+      ],
+      "aliases": [
+        "20474"
+      ],
+      "titleHe": "חשבון אינפיניטסימלי 1",
+      "titleEn": "Infinitesimal Calculus I",
+      "credits": 7,
+      "levelHe": "רגיל",
+      "departmentHe": "מתמטיקה",
+      "openuCatalogUrl": "https://www.openu.ac.il/courses/20474.htm",
+      "cloudflarePagesUrl": "https://infi-1.pages.dev/",
+      "megaDriveFolderId": "1UatJq6-qAqCTqtEMyLVzGOVQ0ir6XYqh",
+      "palette": {
+        "primary": "#059669",
+        "lip": "#047857",
+        "accent": "#34d399",
+        "surface": "#ecfdf5"
+      },
+      "tier": "ondemand_pack",
+      "auditStatus": "VERIFIED_OFFICIAL_OPENU",
+      "auditNotesHe": "אומת מול שנתון האו״פ: 7 נ״ז רגיל (החליף את 20106), אתר Cloudflare Pages פעיל.",
+      "packFile": "packs/pack_20474.json",
+      "packSha256": "667219a13ae53af2780cb2f49f1eb346361f9ab4605c246eff8b858f3ea18bf4",
+      "packRawBytes": 23780,
+      "packGzipBytes": 4832,
+      "chaptersCount": 8,
+      "subchaptersCount": 14,
+      "questionsCount": 2,
+      "packId": "pack_20474",
+      "onDemand": true
+    },
+    {
+      "courseNumber": "20551",
+      "successorCourseId": null,
+      "legacyCourseIds": [
+        "20596"
+      ],
+      "aliases": [
+        "20551"
+      ],
+      "titleHe": "מבוא לבינה מלאכותית",
+      "titleEn": "Introduction to Artificial Intelligence",
+      "credits": 4,
+      "levelHe": "מתקדם",
+      "departmentHe": "מדעי המחשב",
+      "openuCatalogUrl": "https://www.openu.ac.il/courses/20551.htm",
+      "cloudflarePagesUrl": "https://introduction-to-artificial-intelligence.pages.dev/",
+      "megaDriveFolderId": "1cYVgfl5kNPKgJu_yNQNmFz3rzIU74tSH",
+      "palette": {
+        "primary": "#7c3aed",
+        "lip": "#5b21b6",
+        "accent": "#a78bfa",
+        "surface": "#f5f3ff"
+      },
+      "tier": "ondemand_pack",
+      "auditStatus": "VERIFIED_OFFICIAL_OPENU",
+      "auditNotesHe": "אומת מול שנתון האו״פ: 4 נ״ז מתקדם, 12 פרקים (חיפוש יוריסטי A*, Minimax, CSP, למידת מכונה).",
+      "packFile": "packs/pack_20551.json",
+      "packSha256": "6941c81c566304045fa65848a1e61e8f7a18ce4d314f269f39e8060d5b61e7f5",
+      "packRawBytes": 80657,
+      "packGzipBytes": 12057,
+      "chaptersCount": 12,
+      "subchaptersCount": 48,
+      "questionsCount": 2,
+      "packId": "pack_20551",
+      "onDemand": true
+    },
+    {
+      "courseNumber": "20940",
+      "successorCourseId": null,
+      "legacyCourseIds": [],
+      "aliases": [
+        "20940"
+      ],
+      "rejectedErroneousCodes": [
+        "20609"
+      ],
+      "titleHe": "מבוא לאבטחת המרחב המקוון",
+      "titleEn": "Introduction to Cyberspace Security",
+      "credits": 4,
+      "levelHe": "מתקדם",
+      "departmentHe": "מדעי המחשב — מסלול סייבר",
+      "openuCatalogUrl": "https://www.openu.ac.il/courses/20940.htm",
+      "cloudflarePagesUrl": "https://introduction-to-cybersecurity.pages.dev/",
+      "megaDriveFolderId": "1XyFYFaxhWDWgrBkew1VAMTnHcOWci4Y1",
+      "palette": {
+        "primary": "#dc2626",
+        "lip": "#991b1b",
+        "accent": "#f87171",
+        "surface": "#fef2f2"
+      },
+      "tier": "ondemand_pack",
+      "auditStatus": "FIXED_AND_VERIFIED",
+      "auditNotesHe": "תוקנה סתירת המספרים: 20940 הוא המספר הרשמי למבוא לאבטחת המרחב המקוון (4 נ״ז מתקדם). 20609 שייך בכלל למבנים אלגבריים ונפסל לחלוטין.",
+      "packFile": "packs/pack_20940.json",
+      "packSha256": "f3d1f34057c3bfa1807ab8afecbc20db73feaf246f7d9e37ccad0ded328e2f18",
+      "packRawBytes": 63734,
+      "packGzipBytes": 10299,
+      "chaptersCount": 9,
+      "subchaptersCount": 36,
+      "questionsCount": 2,
+      "packId": "pack_20940",
+      "onDemand": true
+    },
+    {
+      "courseNumber": "20905",
+      "successorCourseId": null,
+      "legacyCourseIds": [],
+      "aliases": [
+        "20905"
+      ],
+      "titleHe": "שפות תכנות",
+      "titleEn": "Programming Languages",
+      "credits": 4,
+      "levelHe": "מתקדם",
+      "departmentHe": "מדעי המחשב",
+      "openuCatalogUrl": "https://www.openu.ac.il/courses/20905.htm",
+      "cloudflarePagesUrl": "https://summary-of-programming-languages.pages.dev/",
+      "megaDriveFolderId": "19xqSnI6XyOi06O2AF0I_W3WU7f6fkMj9",
+      "palette": {
+        "primary": "#b91c1c",
+        "lip": "#7f1d1d",
+        "accent": "#fb7185",
+        "surface": "#fff1f2"
+      },
+      "tier": "ondemand_pack",
+      "auditStatus": "FIXED_AND_VERIFIED",
+      "auditNotesHe": "הופרד לחלוטין מ-20582/20948 (רשתות תקשורת). 20905 מאומת כשפות תכנות (4 נ״ז מתקדם).",
+      "packFile": "packs/pack_20905.json",
+      "packSha256": "7e94dab2cb44405ac7932963786c93ff72737da4696ddb6c1689ca79198c0098",
+      "packRawBytes": 70356,
+      "packGzipBytes": 8764,
+      "chaptersCount": 9,
+      "subchaptersCount": 36,
+      "questionsCount": 1,
+      "packId": "pack_20905",
+      "onDemand": true
+    },
+    {
+      "courseNumber": "20906",
+      "successorCourseId": null,
+      "legacyCourseIds": [],
+      "aliases": [
+        "20906"
+      ],
+      "titleHe": "תכנות מונחה עצמים",
+      "titleEn": "Object-Oriented Programming",
+      "credits": 4,
+      "levelHe": "מתקדם",
+      "departmentHe": "מדעי המחשב והנדסת תוכנה",
+      "openuCatalogUrl": "https://www.openu.ac.il/courses/20906.htm",
+      "cloudflarePagesUrl": "https://object-oriented-programming.pages.dev/",
+      "megaDriveFolderId": "1nq4OggqioIdbpb9VAd1ZO-jstowkqRCK",
+      "palette": {
+        "primary": "#d97706",
+        "lip": "#b45309",
+        "accent": "#fbbf24",
+        "surface": "#fffbeb"
+      },
+      "tier": "ondemand_pack",
+      "auditStatus": "VERIFIED_OFFICIAL_OPENU",
+      "auditNotesHe": "אומת מול שנתון האו״פ: 4 נ״ז מתקדם — Pure OOP, Smalltalk וסביבת Squeak.",
+      "packFile": "packs/pack_20906.json",
+      "packSha256": "e43b0f3b2b2d53a89287623a55185d3c88c4b89b863b68b4fed0b894bc39ea41",
+      "packRawBytes": 79425,
+      "packGzipBytes": 9928,
+      "chaptersCount": 10,
+      "subchaptersCount": 40,
+      "questionsCount": 1,
+      "packId": "pack_20906",
+      "onDemand": true
+    },
+    {
+      "courseNumber": "20440",
+      "successorCourseId": "20604",
+      "legacyCourseIds": [
+        "20440",
+        "20585"
+      ],
+      "aliases": [
+        "20440",
+        "20604"
+      ],
+      "titleHe": "מודלים חישוביים (אוטומטים ושפות פורמליות)",
+      "titleEn": "Computational Models (Automata & Formal Languages)",
+      "credits": 5,
+      "creditsDetailHe": "20604: 5 נ״ז (3 רגיל + 2 מתקדם) | 20440: 4 נ״ז רגיל",
+      "levelHe": "רגיל / מתקדם",
+      "departmentHe": "מדעי המחשב",
+      "openuCatalogUrl": "https://www.openu.ac.il/courses/20604.htm",
+      "cloudflarePagesUrl": "https://computational-models.pages.dev/",
+      "megaDriveFolderId": "1mj1Q8jQFTeMSkSNb78GLgoMJdfTa-ihj",
+      "palette": {
+        "primary": "#2563eb",
+        "lip": "#1d4ed8",
+        "accent": "#60a5fa",
+        "surface": "#eff6ff"
+      },
+      "tier": "ondemand_pack_new_v10",
+      "auditStatus": "ADDED_AND_VERIFIED",
+      "auditNotesHe": "נוסף לבורר הקורסים בגל 10 כ-On-Demand Pack! אתר Cloudflare Pages פעיל; ממופה רשמית גם למחליף הפעיל 20604 (איחוד 20440 + 20585).",
+      "packFile": "packs/pack_20440.json",
+      "packSha256": "c910819c58237bced43585c87efdcf84e406e7d2f316201c150b6282e4dff113",
+      "packRawBytes": 26238,
+      "packGzipBytes": 4777,
+      "chaptersCount": 8,
+      "subchaptersCount": 18,
+      "questionsCount": 6,
+      "packId": "pack_20440",
+      "onDemand": true
+    },
+    {
+      "courseNumber": "20582",
+      "successorCourseId": "20948",
+      "legacyCourseIds": [
+        "20582"
+      ],
+      "aliases": [
+        "20582",
+        "20948"
+      ],
+      "titleHe": "רשתות תקשורת מחשבים",
+      "titleEn": "Computer Communication Networks",
+      "credits": 4,
+      "levelHe": "מתקדם",
+      "departmentHe": "מדעי המחשב",
+      "openuCatalogUrl": "https://www.openu.ac.il/courses/20582.htm",
+      "cloudflarePagesUrl": "https://communication-networks.pages.dev/",
+      "megaDriveFolderId": "1n89f-gQjd4eTf3eeYoALy3WA9_hSpcNM",
+      "palette": {
+        "primary": "#0d9488",
+        "lip": "#0f766e",
+        "accent": "#2dd4bf",
+        "surface": "#f0fdfa"
+      },
+      "tier": "ondemand_pack_new_v10",
+      "auditStatus": "ADDED_AND_VERIFIED",
+      "auditNotesHe": "נוסף לבורר הקורסים בגל 10 כ-On-Demand Pack! הופרד לחלוטין מ-20905 (שפות תכנות); אתר Cloudflare Pages פעיל וממופה למספר הפעיל 20948 (Peterson & Davie 6th Ed).",
+      "packFile": "packs/pack_20582.json",
+      "packSha256": "973db2375ed22ce96dc7c3426f78f3ccb2ae0d6fb629087264422bf3536e5a43",
+      "packRawBytes": 26833,
+      "packGzipBytes": 5555,
+      "chaptersCount": 6,
+      "subchaptersCount": 16,
+      "questionsCount": 5,
+      "packId": "pack_20582",
+      "onDemand": true
+    }
+  ],
+  "masterclassTracks": [
+    {
+      "trackId": "MC_AWS_CLOUD",
+      "packId": "pack_mc_aws_cloud",
+      "titleHe": "ארכיטקטורת ענן AWS ופריסה מודרנית",
+      "titleEn": "AWS Cloud Architecture & Modern Deployment",
+      "accentColor": "#FF9900",
+      "megaDriveFolderId": "19B-9-8AhCvsghX665G4YwqaPsq9_SrR3",
+      "onDemand": true,
+      "packFile": "packs/pack_mc_aws_cloud.json",
+      "packSha256": "a61458457f56313fc5764180136b8c99a28da8b25dbe2b2214a5baac64c15029",
+      "packRawBytes": 4136,
+      "packGzipBytes": 1424,
+      "chaptersCount": 1,
+      "subchaptersCount": 2,
+      "questionsCount": 1
+    },
+    {
+      "trackId": "MC_CICD_DEVOPS",
+      "packId": "pack_mc_cicd_devops",
+      "titleHe": "אוטומציית CI/CD, Docker ופריסה ל-Google Play",
+      "titleEn": "CI/CD Automation, Docker & Play Store",
+      "accentColor": "#0EA5E9",
+      "megaDriveFolderId": "1tFKMC0hKHS0ewDRo9r_vu8Pj8vRvpr5O",
+      "onDemand": true,
+      "packFile": "packs/pack_mc_cicd_devops.json",
+      "packSha256": "54328e72fe93bcaae15e0ebdf9d874f41aa01e09e9836f24f905bfc273720f5e",
+      "packRawBytes": 3523,
+      "packGzipBytes": 1349,
+      "chaptersCount": 1,
+      "subchaptersCount": 2,
+      "questionsCount": 1
+    },
+    {
+      "trackId": "MC_SYS_ARCH",
+      "packId": "pack_mc_sys_arch",
+      "titleHe": "תכנון ארכיטקטורת מערכות מבוזרות ו-Offline-First",
+      "titleEn": "Distributed Systems & Offline-First Architecture",
+      "accentColor": "#7C3AED",
+      "megaDriveFolderId": "1mtbM0mY2mdQb6cmMRYShxElyERKJLpHm",
+      "onDemand": true,
+      "packFile": "packs/pack_mc_sys_arch.json",
+      "packSha256": "f8ce0a48a0620d8e468d385734c33aca1bd726d7dcfd83ad5293b56c9f27e2dd",
+      "packRawBytes": 3561,
+      "packGzipBytes": 1331,
+      "chaptersCount": 1,
+      "subchaptersCount": 2,
+      "questionsCount": 1
+    }
+  ]
+}

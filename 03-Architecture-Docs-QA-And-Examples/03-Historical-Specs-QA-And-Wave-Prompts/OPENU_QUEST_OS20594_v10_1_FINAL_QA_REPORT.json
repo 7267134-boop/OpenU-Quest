@@ -1,0 +1,167 @@
+{
+  "version": "10.1.0-FINAL",
+  "viewports": {
+    "360x800": {
+      "horizontalOverflowPx": 0,
+      "pass": true
+    },
+    "390x844": {
+      "horizontalOverflowPx": 0,
+      "pass": true
+    },
+    "412x915": {
+      "horizontalOverflowPx": 0,
+      "pass": true
+    },
+    "768x1024": {
+      "horizontalOverflowPx": 0,
+      "pass": true
+    }
+  },
+  "nodesTested": [
+    {
+      "crashed": false,
+      "len": 168,
+      "nid": "1.1",
+      "rawSpan": false
+    },
+    {
+      "crashed": false,
+      "len": 247,
+      "nid": "1.2",
+      "rawSpan": false
+    },
+    {
+      "crashed": false,
+      "len": 289,
+      "nid": "1.3",
+      "rawSpan": false
+    },
+    {
+      "crashed": false,
+      "len": 0,
+      "nid": "2.1",
+      "rawSpan": false
+    },
+    {
+      "crashed": false,
+      "len": 178,
+      "nid": "3.1",
+      "rawSpan": false
+    },
+    {
+      "crashed": false,
+      "len": 251,
+      "nid": "4.1",
+      "rawSpan": false
+    },
+    {
+      "crashed": false,
+      "len": 244,
+      "nid": "5.1",
+      "rawSpan": false
+    },
+    {
+      "crashed": false,
+      "len": 311,
+      "nid": "6.1",
+      "rawSpan": false
+    },
+    {
+      "crashed": false,
+      "len": 170,
+      "nid": "7.1",
+      "rawSpan": false
+    },
+    {
+      "crashed": false,
+      "len": 167,
+      "nid": "8.1.1",
+      "rawSpan": false
+    },
+    {
+      "crashed": false,
+      "len": 162,
+      "nid": "9.2",
+      "rawSpan": false
+    },
+    {
+      "crashed": false,
+      "len": 180,
+      "nid": "10.1",
+      "rawSpan": false
+    },
+    {
+      "crashed": false,
+      "len": 175,
+      "nid": "1.E",
+      "rawSpan": false
+    },
+    {
+      "crashed": false,
+      "len": 518,
+      "nid": "1.F",
+      "rawSpan": false
+    },
+    {
+      "crashed": false,
+      "len": 0,
+      "nid": "10.F",
+      "rawSpan": false
+    }
+  ],
+  "dockTested": [
+    {
+      "crashed": false,
+      "key": "continue",
+      "len": 388
+    },
+    {
+      "crashed": false,
+      "key": "codelabs",
+      "len": 412
+    },
+    {
+      "crashed": false,
+      "key": "coach",
+      "len": 909
+    },
+    {
+      "crashed": false,
+      "key": "exams",
+      "len": 604
+    },
+    {
+      "crashed": false,
+      "key": "videos",
+      "len": 2062
+    },
+    {
+      "crashed": false,
+      "key": "audio",
+      "len": 745
+    },
+    {
+      "crashed": false,
+      "key": "settings",
+      "len": 0
+    },
+    {
+      "crashed": false,
+      "key": "league",
+      "len": 38
+    }
+  ],
+  "mcqAudit": {
+    "leakedSpoilersCount": 0,
+    "placeholderOptionsCount": 0,
+    "totalOsQuestions": 258
+  },
+  "severeErrors": [],
+  "labelClick1_1": {
+    "crashed": false,
+    "len": 236,
+    "rawSpan": false,
+    "title": "1.1 מהי מערכת הפעלה: מכונה מורחבת מול מנהל משאבים וריבוב"
+  }
+}

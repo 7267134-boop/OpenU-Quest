@@ -1,0 +1,46 @@
+{
+  "wave": "9.0.0",
+  "agentId": "w9_03",
+  "namespace": "window.OpenU.Wave9.DialogueFlowAndPronunciation",
+  "status": "READY_FOR_INTEGRATION",
+  "producedFiles": [
+    {
+      "filename": "w9_03_polished_dialogues_and_pronunciation_lexicon.bundle.json",
+      "role": "bundle",
+      "targetIntegrationSlot": "window.OpenU.Wave9.PolishedDialoguesBundle (overlays w8_07 + w8_08 dialogueThread html/ttsText/breathChunks/estimatedDurationMs)"
+    },
+    {
+      "filename": "w9_03_speech_flow_formatter.module.js",
+      "role": "module",
+      "targetIntegrationSlot": "window.OpenU.Wave9.DialogueFlowAndPronunciation"
+    },
+    {
+      "filename": "w9_03_handoff_manifest.json",
+      "role": "report",
+      "targetIntegrationSlot": "Agent 10 Master Sync Integrator Manifest"
+    }
+  ],
+  "replacesOrExtendsWave8": [
+    "Extends w8_07_dialogues_ch01_to_ch05.bundle.json (all 840 turns polished, 0 content deleted)",
+    "Extends w8_08_dialogues_ch06_to_ch10.bundle.json (all 601 turns polished, 0 content deleted)"
+  ],
+  "goBeyondUpgrades": [
+    "Diversified 778 repetitive boilerplate openers across Ch 1-10 into natural, varied character-authentic Hebrew",
+    "Eliminated 141 raw LaTeX/backslash leaks ($...$, \\implies, \\dots, \\ge) into crisp Unicode + LTR spans for display and spoken Hebrew for TTS",
+    "Fixed all 921 space-before-punctuation errors, broken Hebrew prefixes and misnested BiDi parentheses",
+    "Built 188-entry Hebrew vocalized (ניקוד-עזר) + CS English phonetic pronunciation lexicon for Agent 05 & Agent 07",
+    "Added dual-stream runtime formatter (displayHtml + calibrated ttsText + breathChunks + estimatedDurationMs) synced live with Agent 06 speechRate via EventBus",
+    "Added 15 enriched OS 20594 exam CS terms (Hoare, Mesa, BusRd, BusRdX, Ambient Authority, trapret, namex, PLE, vruntime, WSClock, swtch, EPT, Inode, Copy-on-Write, Belady) + Agent 06 nested settings:changed sync"
+  ],
+  "qaChecksPassed": {
+    "passed": 14,
+    "failed": 0,
+    "notes": "100% pass across 1,441 turns, 61 subchapters, 188 lexicon entries, Wave 9 Contract & OWASP checks"
+  },
+  "crossAgentNotes": [
+    "For Agent 05 (Voices): Call window.OpenU.Wave9.DialogueFlowAndPronunciation.formatSpeechBubble(html, characterId).ttsText or read turn.ttsText directly for accurate Hebrew vocalization & CS acronym pronunciation.",
+    "For Agent 06 (Settings): Emitting voice:rateChanged or settings:changed with { speechRate } automatically recalibrates estimateReadingDurationMs().",
+    "For Agent 07 (Micro-Videos): Use turn.estimatedDurationMs and turn.breathChunks (minimum 2400ms floor) so video captions never outpace Hebrew speech.",
+    "For Agent 10 (Integrator): Overlay w9_03_polished_dialogues_and_pronunciation_lexicon.bundle.json onto w8_07 + w8_08 after Agent 02 academic patches."
+  ]
+}

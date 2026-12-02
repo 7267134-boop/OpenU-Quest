@@ -1,0 +1,44 @@
+{
+  "appId": "il.ac.openu.quest",
+  "appName": "OpenU Quest",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "backgroundColor": "#0B1020",
+  "server": {
+    "androidScheme": "https",
+    "hostname": "openu-quest.local",
+    "allowNavigation": [
+      "*.supabase.co",
+      "openu-quest.pages.dev"
+    ]
+  },
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false,
+    "backgroundColor": "#0B1020",
+    "buildOptions": {
+      "keystorePath": "keystore/openu-quest-release.jks",
+      "keystoreAlias": "openu_quest_key",
+      "releaseType": "AAB"
+    }
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "launchAutoHide": true,
+      "backgroundColor": "#0B1020",
+      "androidScaleType": "CENTER_CROP",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#070B16",
+      "overlaysWebView": false
+    },
+    "Keyboard": {
+      "resize": "body",
+      "style": "DARK"
+    }
+  }
+}

@@ -1,0 +1,822 @@
+{
+  "schemaVersion": "3.0.0-openu-quest-mobile",
+  "bundleId": "ch03_full_mobile_unit",
+  "courseId": "20594_os",
+  "courseTitle": "מערכות הפעלה (20594) — האוניברסיטה הפתוחה",
+  "chapterNumber": 3,
+  "chapterId": "ch03_memory_management",
+  "chapterTitle": "פרק 3: ניהול זיכרון ודפדוף (Memory Management & Paging)",
+  "agentId": "Agent_03",
+  "strictTerminologyRule": "חובה להשתמש במונח תהליכונים עבור Threads (לעולם לא חוטי ליבה או נימים)",
+  "noExternalBookReferences": true,
+  "simulationCanvasBackground": "#ffffff",
+  "sourceFiles": [
+    {
+      "fileName": "chapter_3.html",
+      "driveFileId": "1tE0qpMhcgJFh7T_0ncKKK6kfY1YlZ1ej",
+      "driveUrl": "https://drive.google.com/file/d/1tE0qpMhcgJFh7T_0ncKKK6kfY1YlZ1ej/view"
+    },
+    {
+      "fileName": "full_summary.html",
+      "driveFileId": "1GBHme9F9tbIDanUpaGMrK_VSjgDYPM2H",
+      "driveUrl": "https://drive.google.com/file/d/1GBHme9F9tbIDanUpaGMrK_VSjgDYPM2H/view"
+    },
+    {
+      "fileName": "american_question.html",
+      "driveFileId": "1AfGZnNwlvftorcolqwOq5XtE6JcWb-tF",
+      "driveUrl": "https://drive.google.com/file/d/1AfGZnNwlvftorcolqwOq5XtE6JcWb-tF/view"
+    },
+    {
+      "fileName": "exams_archive.html",
+      "driveFileId": "1jaG_swkJWoICtngXmemDzUt_xEYxJ_Ma",
+      "driveUrl": "https://drive.google.com/file/d/1jaG_swkJWoICtngXmemDzUt_xEYxJ_Ma/view"
+    }
+  ],
+  "totalSubchapters": 6,
+  "totalEstimatedReadMinutes": 77,
+  "subchapters": [
+    {
+      "id": "3.1",
+      "unitNumber": "3.1",
+      "title": "ניהול זיכרון בסיסי, היררכיית זיכרון והחלפה (Swapping)",
+      "subtitle": "מזיכרון ישיר ללא הפשטה, דרך אוגרי Base ו-Limit ועד מפות סיביות, רשימות מקושרות ואלגוריתמי הקצאה רציפה",
+      "interactiveSimSteps": 8,
+      "SimId": "sim_3_1_contiguous_allocation",
+      "topicsCovered": [
+        "היררכיית הזיכרון (Registers, L1/L2/L3 Cache, DRAM, Disk/SSD) ונוסחת זמן גישה משוקלל (EAT)",
+        "עקרון המקומיות בזמן (Temporal Locality) ובמרחב (Spatial Locality) וסריקת מטריצות Row-Major מול Column-Major",
+        "מטמון מכיל (Inclusive) מול בלעדי (Exclusive) ומדיניות כתיבה Write-Through מול Write-Back (Dirty Bit)",
+        "ניהול זיכרון ללא הפשטה (3 תצורות היסטוריות, בעיית הקפיצות המוחלטות JMP, שינוי מיקום סטטי, מפתחות הגנה IBM 360 ומערכות משובצות RTOS/IoT)",
+        "הפשטת מרחב כתובות (Address Space) ושינוי מיקום דינמי באמצעות אוגרי Base ו-Limit",
+        "החלפה (Swapping), הקצאת מרווחי גידול למחסנית (Stack) ולערימה (Heap), שברור חיצוני (External Fragmentation) ודחיסת זיכרון (Compaction)",
+        "חוק ה-50% של קנות' (Knuth's 50% Rule) — הוכחה מתמטית ש-M ≈ N/2",
+        "ניהול זיכרון פנוי: מפת סיביות (Bitmaps) לעומת רשימות מקושרות (Linked Lists) ו-4 תרחישי מיזוג חורים (Coalescing)",
+        "אלגוריתמי הקצאה רציפה: First Fit, Next Fit, Best Fit, Worst Fit, Quick Fit ושיטת החברים (Buddy System)"
+      ],
+      "eyeLevelHtml": "\n<div class=\"space-y-4 text-slate-800 leading-relaxed text-[15px]\">\n  <p class=\"font-medium text-slate-900\">\n    דמיינו שאתם מנסים לבנות ספרייה שיש בה מיליוני ספרים, אבל אתם גם רוצים שכל ספר שתבקשו ינחת אצלכם ביד תוך אלפית שנייה. בעולם הפיזיקלי שלנו יש התנגשות חזיתית: זיכרון סופר-מהיר (כמו <span dir=\"ltr\" class=\"font-mono font-semibold\">SRAM</span> בתוך המעבד) הוא יקר להחריד וצורך שטח סיליקון עצום, בעוד שזיכרון ענק וזול (כמו <span dir=\"ltr\" class=\"font-mono font-semibold\">DRAM</span> או כונן <span dir=\"ltr\" class=\"font-mono font-semibold\">SSD/HDD</span>) הוא איטי פי מאות עד מיליוני מונים ממהירות המעבד. הפער הזה נקרא <strong>קיר הזיכרון (Memory Wall)</strong>.\n  </p>\n\n  <p>\n    איך פותרים את הסתירה הזו? במקום לבחור בין מהיר לקטן או בין איטי לענק, בונים <strong>היררכיית זיכרון</strong> — פירמידה שבראשה אוגרי המעבד (<span dir=\"ltr\" class=\"font-mono\">Registers</span>), מתחתיהם שלוש רמות של זיכרון מטמון (<span dir=\"ltr\" class=\"font-mono\">L1, L2, L3 Cache</span>), מתחתן הזיכרון הראשי (<span dir=\"ltr\" class=\"font-mono\">RAM</span>), ובתחתית הדיסק הקשיח. הסוד שמאפשר לפירמידה הזו לעבוד כמו קסם הוא <strong>עקרון המקומיות (Locality of Reference)</strong>: תוכניות לא קופצות באקראי בזיכרון, אלא מבלות 90% מהזמן שלהן על 10% מהקוד והנתונים!\n  </p>\n\n  <div class=\"bg-amber-50 border-r-4 border-amber-500 p-3.5 rounded-xl shadow-sm\">\n    <div class=\"font-bold text-amber-900 flex items-center gap-1.5 mb-1\">💡 אינטואיציה מהירה: שני סוגי המקומיות והשפעתם על הקוד שלכם</div>\n    <p class=\"text-sm text-amber-900\">\n      <strong>מקומיות בזמן (Temporal Locality)</strong> אומרת שאם נגעתם במשתנה עכשיו (כמו מונה לולאה <span dir=\"ltr\" class=\"font-mono\">i++</span>), סביר מאוד שתגעו בו שוב בדקה הקרובה — לכן נשמור אותו במטמון. <strong>מקומיות במרחב (Spatial Locality)</strong> אומרת שאם קראתם את תא 0 במערך, מיד אחריו תקראו את תא 1 — לכן החומרה לעולם לא מביאה בית בודד מה-RAM, אלא תמיד שורת מטמון שלמה (<span dir=\"ltr\" class=\"font-mono\">Cache Line</span> של 64 בתים) או דף זיכרון שלם (<span dir=\"ltr\" class=\"font-mono\">4KB</span>). בשפת C, מטריצות נשמרות שורה-אחר-שורה (<span dir=\"ltr\" class=\"font-mono\">Row-Major</span>); לכן סריקה לפי עמודות קופצת כל פעם שורה שלמה, מחטיאה את המטמון בכל איבר ומאטה את התוכנית פי 15 עד 1000!\n    </p>\n  </div>\n\n  <h4 class=\"font-bold text-base text-indigo-900 mt-4\">הימים הפרועים: ניהול זיכרון ללא הפשטה (No Memory Abstraction)</h4>\n  <p>\n    במחשבים הראשונים (וגם במערכות משובצות פשוטות היום), לא הייתה שום שכבת תיווך בין התוכנית לבין שבב ה-RAM. אם בקוד המכונה היה כתוב <span dir=\"ltr\" class=\"font-mono\">MOV AX, [1000]</span>, המעבד פנה ישירות לחוט החשמלי של תא פיזי מספר 1000 ב-RAM. במודל הזה היו שלוש תצורות קלאסיות: מערכת ההפעלה בתחתית ב-RAM, מערכת ההפעלה ב-ROM למעלה, או BIOS ב-ROM למעלה וקרנל ב-RAM למטה (כמו ב-MS-DOS).\n  </p>\n\n  <p>\n    אבל אז רצינו להריץ שתי תוכניות במקביל (ריבוי תוכניות — <span dir=\"ltr\" class=\"font-mono\">Multiprogramming</span>), והכל התרסק. למה? קודם כל בגלל <strong>בעיית ההגנה</strong>: כל תוכנית יכלה לדרוס בטעות (או בזדון) את הזיכרון של חברתה או של מערכת ההפעלה. שנית, בגלל <strong>בעיית שינוי המיקום (Relocation)</strong>: אם תוכנית א' ותוכנית ב' קומפלו שתיהן להתחיל מכתובת 0, וטענו את תוכנית ב' בכתובת הפיזית <span dir=\"ltr\" class=\"font-mono\">16,384</span>, ברגע שתוכנית ב' תבצע פקודת קפיצה מוחלטת כמו <span dir=\"ltr\" class=\"font-mono\">JMP 28</span>, המעבד יקפוץ לתא 28 הפיזי — לתוך הבטן של תוכנית א'!\n  </p>\n\n  <ul class=\"list-disc pr-5 space-y-1.5 text-sm\">\n    <li><strong>ניסיון פתרון 1 — מפתחות הגנה בחומרה (IBM 360):</strong> חילקו את ה-RAM לבלוקים של <span dir=\"ltr\" class=\"font-mono\">2KB</span> והצמידו לכל בלוק מפתח של 4 סיביות (ומפתח תואם באוגר ה-<span dir=\"ltr\" class=\"font-mono\">PSW</span>, כשהקרנל מחזיק במפתח מאסטר 0). זה מנע דריסה, אבל הגביל את המחשב ל-15 תוכניות משתמש בלבד (<span dir=\"ltr\" class=\"font-mono\">2^4 - 1</span>) ולא פתר את בעיית הקפיצות המוחלטות!</li>\n    <li><strong>ניסיון פתרון 2 — שינוי מיקום סטטי בזמן טעינה (Static Relocation):</strong> הטוען (<span dir=\"ltr\" class=\"font-mono\">Loader</span>) עובר בזמן עליית התוכנית על כל הקוד ומשכתב פיזית כל <span dir=\"ltr\" class=\"font-mono\">JMP 28</span> ל-<span dir=\"ltr\" class=\"font-mono\">JMP 16412</span>. החיסרון? טעינה איטית להחריד, אי אפשר להזיז את התוכנית ב-RAM אחרי שעלתה, ואין שום הגנה מפני מצביע סורר.</li>\n    <li><strong>מתי בכל זאת עובדים בלי הפשטת זיכרון גם היום?</strong> במיקרו-בקרים זעירים (<span dir=\"ltr\" class=\"font-mono\">IoT / Embedded</span>) ובמערכות זמן-אמת קשיח (כמו בקרת בלימה <span dir=\"ltr\" class=\"font-mono\">ABS</span> ברכב), שבהם חייבים לחסוך במחיר סיליקון וסוללה, ובעיקר חייבים <strong>דטרמיניזם מוחלט</strong> — לדעת בדיוק של ננו-שנייה כמה זמן תיקח כל פקודה בלי הפתעות של דפדוף.</li>\n  </ul>\n\n  <h4 class=\"font-bold text-base text-indigo-900 mt-4\">המהפכה הראשונה: מרחב כתובות ואוגרי Base ו-Limit</h4>\n  <p>\n    כדי שכל תוכנית תרגיש שהיא לבד בעולם ומתחילה מכתובת 0, יצרנו את ההפשטה של <strong>מרחב כתובות לוגי (Address Space)</strong>. הפתרון החומרתי הקלאסי והאלגנטי נקרא <strong>שינוי מיקום דינמי (Dynamic Relocation)</strong> בעזרת שני אוגרים במעבד: אוגר הבסיס (<span dir=\"ltr\" class=\"font-mono\">Base Register</span>) ששומר איפה התהליך מתחיל פיזית ב-RAM, ואוגר הגבול (<span dir=\"ltr\" class=\"font-mono\">Limit Register</span>) ששומר את אורך התהליך.\n  </p>\n\n  <p>\n    בכל פקודה ופקודה, החומרה בודקת אוטומטית: האם הכתובת הלוגית קטנה מ-<span dir=\"ltr\" class=\"font-mono\">Limit</span>? אם לא — נזרקת פסיקת חריגה (<span dir=\"ltr\" class=\"font-mono\">Trap</span>) והתהליך נעצר מיד! אם כן — החומרה מוסיפה את ערך ה-<span dir=\"ltr\" class=\"font-mono\">Base</span> לכתובת הלוגית ושולחת ל-RAM. כך פתרנו במכה אחת גם את ההגנה וגם את הניידות (אפשר להזיז תהליך ב-RAM ולעדכן רק את אוגר ה-<span dir=\"ltr\" class=\"font-mono\">Base</span>!).\n  </p>\n\n  <h4 class=\"font-bold text-base text-indigo-900 mt-4\">החלפה (Swapping), שברור חיצוני ודחיסת זיכרון</h4>\n  <p>\n    מה עושים כשיש יותר תהליכים ממקום ב-RAM? מפעילים <strong>החלפה (Swapping)</strong>: מעבירים תהליכים שלמים שממתינים לקלט/פלט אל הדיסק הקשיח, ומחזירים אותם ל-RAM כשתורם מגיע. מכיוון שתהליכים גדלים בזמן ריצה בשני כיוונים מנוגדים — ה-<strong>Heap (ערימה)</strong> צומח כלפי מעלה וה-<strong>Stack (מחסנית)</strong> צומח כלפי מטה — מערכת ההפעלה מקצה לכל תהליך מרווח ביטחון פנוי ביניהם כדי שלא תצטרך להזיז אותו בכל <span dir=\"ltr\" class=\"font-mono\">malloc</span>.\n  </p>\n\n  <p>\n    אלא שכניסה ויציאה של תהליכים בגדלים שונים יוצרת תופעה כואבת: הזיכרון מתמלא בחורים קטנים ומפוזרים בין התהליכים. מצב שבו יש סך הכל מספיק זיכרון פנוי במערכת אבל הוא מפורר לחורים קטנים מדי נקרא <strong>שברור חיצוני (External Fragmentation)</strong>. למעשה, <strong>חוק ה-50% של קנות' (Knuth's 50% Rule)</strong> מוכיח מתמטית שבמצב יציב, אם יש <span dir=\"ltr\" class=\"font-mono\">N</span> תהליכים ב-RAM, ייווצרו בממוצע <span dir=\"ltr\" class=\"font-mono\">N/2</span> חורים פנויים! אפשר אמנם לבצע <strong>דחיסת זיכרון (Memory Compaction)</strong> — לעצור הכל ולהצמיד את כל התהליכים לקצה אחד — אבל זו פעולה איטית בטירוף שאסור לבצע על תהליך שמבצע כרגע קלט/פלט ב-<span dir=\"ltr\" class=\"font-mono\">DMA</span>.\n  </p>\n\n  <h4 class=\"font-bold text-base text-indigo-900 mt-4\">איך עוקבים אחרי המקום הפנוי ואיפה משבצים תהליך חדש?</h4>\n  <p>\n    מערכת ההפעלה יכולה לנהל את מפת הזיכרון הפנוי בשתי דרכים: <strong>מפת סיביות (Bitmap)</strong> שבה כל יחידת הקצאה מיוצגת על ידי ביט יחיד (<span dir=\"ltr\" class=\"font-mono\">0</span>=פנוי, <span dir=\"ltr\" class=\"font-mono\">1</span>=תפוס) — קומפקטית מאוד בגודלה אך איטית בחיפוש רצף של <span dir=\"ltr\" class=\"font-mono\">k</span> אפסים; או <strong>רשימה מקושרת (Linked List)</strong> של מקטעי תהליכים (<span dir=\"ltr\" class=\"font-mono\">P</span>) וחורים (<span dir=\"ltr\" class=\"font-mono\">H</span>), שמאפשרת מיזוג מיידי (<span dir=\"ltr\" class=\"font-mono\">Coalescing</span>) של חורים סמוכים כשמשחררים תהליך.\n  </p>\n\n  <div class=\"bg-rose-50 border-r-4 border-rose-500 p-3.5 rounded-xl shadow-sm\">\n    <div class=\"font-bold text-rose-900 flex items-center gap-1.5 mb-1\">⚠️ מוקש נפוץ במבחן: המלכודת של Best Fit לעומת First Fit!</div>\n    <p class=\"text-sm text-rose-900\">\n      סטודנטים רבים בטוחים ש-<strong>Best Fit</strong> (בחירת החור הקטן ביותר שמספיק לתהליך) הוא האלגוריתם הטוב ביותר. במציאות ובמבחנים — <strong>First Fit</strong> (בחירת החור הראשון שמתאים) הוא גם מהיר יותר (לא סורק את כל הרשימה) וגם מנצל טוב יותר את הזיכרון! למה? כי Best Fit חותך חורים שמתאימים \"כמעט בול\", ובכך מייצר אינספור שאריות זעירות ובלתי שמישות (\"אבק זיכרון\") שסותמות את ה-RAM!\n    </p>\n  </div>\n\n  <!-- Interactive Micro-Simulation 3.1 (#ffffff background) -->\n  <div class=\"mt-4 bg-[#ffffff] border-2 border-indigo-200 rounded-2xl p-4 shadow-sm\" id=\"sim-container-3-1\">\n    <div class=\"flex items-center justify-between mb-2\">\n      <span class=\"text-xs font-extrabold uppercase tracking-wider bg-indigo-100 text-indigo-800 px-2.5 py-1 rounded-full\">סימולטור אינטראקטיבי 3.1</span>\n      <span class=\"text-xs font-semibold text-slate-500\">הקצאה רציפה: First Fit מול Best Fit</span>\n    </div>\n    <p class=\"text-xs text-slate-600 mb-3\">\n      בזיכרון של <span dir=\"ltr\" class=\"font-mono\">100KB</span> קיימים חורים בגדלים <span dir=\"ltr\" class=\"font-mono\">[24KB, 15KB, 32KB]</span>. נסו להקצות תהליך של <span dir=\"ltr\" class=\"font-mono\">14KB</span> ואחריו תהליך של <span dir=\"ltr\" class=\"font-mono\">22KB</span> בשתי השיטות, או בצעו דחיסת זיכרון (<span dir=\"ltr\" class=\"font-mono\">Compaction</span>):\n    </p>\n    <div class=\"flex flex-wrap gap-2 mb-3\">\n      <button type=\"button\" onclick=\"window.runSim31('first')\" class=\"px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-lg transition\">הרץ First Fit</button>\n      <button type=\"button\" onclick=\"window.runSim31('best')\" class=\"px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-lg transition\">הרץ Best Fit (ראה אבק זיכרון!)</button>\n      <button type=\"button\" onclick=\"window.runSim31('compact')\" class=\"px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg transition\">דחיסת זיכרון (Compaction)</button>\n      <button type=\"button\" onclick=\"window.runSim31('reset')\" class=\"px-3 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold rounded-lg transition\">איפוס</button>\n    </div>\n    <div id=\"sim31-bar\" class=\"w-full h-12 rounded-xl overflow-hidden flex border border-slate-300 bg-[#ffffff] text-[11px] font-bold\"></div>\n    <div id=\"sim31-log\" class=\"mt-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-slate-700 font-medium\">לחצו על אחד הכפתורים כדי לראות כיצד הרשימה המקושרת מתפצלת בזמן אמת.</div>\n  </div>\n</div>\n",
+      "formalHtml": "\n<div class=\"space-y-4 text-slate-800 leading-relaxed text-[14.5px]\">\n  <h4 class=\"font-bold text-base text-slate-900 border-b border-slate-200 pb-1.5\">1. היררכיית הזיכרון ונוסחת זמן הגישה האפקטיבי (EAT)</h4>\n  <p>\n    בהיררכיית זיכרון רב-שכבתית, בהינתן יחס פגיעה (<span dir=\"ltr\" class=\"font-mono\">Hit Ratio</span>) של $H_i$ וזמן גישה $T_i$ ברמה $i$, תוחלת זמן הגישה המשוקלל (<span dir=\"ltr\" class=\"font-mono\">Effective Access Time - EAT</span>) עבור שתי רמות מוגדרת:\n  </p>\n  <div class=\"bg-slate-50 border border-slate-200 rounded-xl p-3 font-mono text-xs text-center\" dir=\"ltr\">\n    EAT = H * T_1 + (1 - H) * (T_1 + T_2) &nbsp;&nbsp;[Sequential Lookup] <br/>\n    EAT = H * T_1 + (1 - H) * T_2 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Parallel / Total Penalty T_2]\n  </div>\n  <p class=\"text-xs text-slate-700\">\n    <strong>דוגמה פתורה ממבחן (היררכיה תלת-שלבית):</strong> נתון מטמון עם $T_{\text{cache}}=20\text{ ns}$ ויחס פגיעה $H_1=90\\%$. בהחטאת מטמון ניגשים ל-RAM ($T_{\text{ram}}=60\text{ ns}$) שבו יחס הפגיעה מתוך ההחטאות הוא $H_2=60\\%$. בהחטאת RAM ניגשים לדיסק ($T_{\text{disk}}=12\text{ ms} = 12,000,000\text{ ns}$).\n    <br/>חישוב: $\text{EAT} = 0.90 \times 20 + (0.10 \times 0.60) \times (20 + 60) + (0.10 \times 0.40) \times (20 + 60 + 12,000,000) = 18 + 4.8 + 480,003.2 = 480,026\text{ ns}$.\n  </p>\n\n  <h4 class=\"font-bold text-base text-slate-900 border-b border-slate-200 pb-1.5\">2. ארגון מטמונים ומדיניות כתיבה</h4>\n  <div class=\"grid grid-cols-1 gap-2.5 text-xs\">\n    <div class=\"bg-slate-50 p-3 rounded-xl border border-slate-200\">\n      <div class=\"font-bold text-indigo-900 mb-1\">Inclusive Cache לעומת Exclusive Cache</div>\n      <p>ב-<strong>Inclusive Cache</strong> מתקיים $L1 \\subseteq L2$: כל שורה ב-L1 חייבת להימצא גם ב-L2 (מקל על בדיקת קוהרנטיות Snooping, אך פינוי מ-L2 מחייב פינוי כפוי Back-Invalidation מ-L1). ב-<strong>Exclusive Cache</strong> שורה נמצאת לכל היותר ברמה אחת ($L1 \\cap L2 = \\emptyset$), מה שממקסם את הקיבולת האפקטיבית ל-$|L1|+|L2|$.</p>\n    </div>\n    <div class=\"bg-slate-50 p-3 rounded-xl border border-slate-200\">\n      <div class=\"font-bold text-indigo-900 mb-1\">Write-Through לעומת Write-Back</div>\n      <p>ב-<strong>Write-Through</strong> כל כתיבה מתבצעת סינכרונית למטמון ול-RAM (עקביות מיידית אך עומס אפיק גבוה, נעזר ב-Write Buffer). ב-<strong>Write-Back</strong> הכתיבה מתבצעת למטמון בלבד ומדליקה סיבית <span dir=\"ltr\" class=\"font-mono\">Dirty/Modified = 1</span>; כתיבה ל-RAM מתבצעת אך ורק בעת פינוי שורה מלוכלכת.</p>\n    </div>\n  </div>\n\n  <h4 class=\"font-bold text-base text-slate-900 border-b border-slate-200 pb-1.5\">3. תרגום והגנה באוגרי Base ו-Limit</h4>\n  <p>\n    עבור כתובת לוגית $v$, אוגר בסיס $B$ ואוגר גבול $L$ (הנשמרים ב-PCB של כל תהליך ונטענים בפקודה מיוחסת ב-Kernel Mode בעת החלפת הקשר):\n  </p>\n  <pre class=\"bg-slate-900 text-slate-100 p-3 rounded-xl text-xs font-mono overflow-x-auto\" style=\"direction: ltr !important; text-align: left !important;\">\n/* Hardware MMU Dynamic Relocation per Memory Reference */\nuint32_t translate_base_limit(uint32_t logical_addr, uint32_t base_reg, uint32_t limit_reg) {\n    if (logical_addr >= limit_reg) {\n        trigger_kernel_trap(TRAP_SEGMENTATION_FAULT); /* Protection violation */\n    }\n    return base_reg + logical_addr; /* Physical RAM address */\n}</pre>\n\n  <h4 class=\"font-bold text-base text-slate-900 border-b border-slate-200 pb-1.5\">4. חוק ה-50% של קנות' (Knuth's 50% Rule) ותקורת מפת סיביות</h4>\n  <ul class=\"list-disc pr-5 space-y-1.5 text-xs\">\n    <li><strong>הוכחת חוק ה-50% של קנות':</strong> במצב יציב (<span dir=\"ltr\" class=\"font-mono\">Steady State</span>) עם $N$ מקטעים תפוסים ו-$M$ חורים פנויים, כל חור פנוי מוקף משני צדדיו במקטעים תפוסים (כי שני חורים סמוכים מתמזגים מיידית). בהנחה שבעת שחרור או הקצאה ההסתברות שמעבר לגבול העליון של מקטע תפוס יימצא חור היא $1/2$, מתקיים בממוצע: $$M = \frac{N}{2} \\iff N = 2M$$</li>\n    <li><strong>חישוב גודל מפת סיביות (Bitmap):</strong> עבור זיכרון פיזי בגודל $S_{\text{RAM}}$ ויחידת הקצאה בגודל $u$ בתים, מספר היחידות הוא $K = S_{\text{RAM}} / u$, וגודל המפה בבתים הוא $\text{BitmapBytes} = \frac{S_{\text{RAM}}}{8 \\cdot u}$. לדוגמה: עבור $16\text{ GB} = 2^{34}\text{ B}$ ויחידת הקצאה $8\text{ KB} = 2^{13}\text{ B}$, גודל המפה הוא $2^{34} / (2^3 \\cdot 2^{13}) = 2^{18}\text{ B} = 256\text{ KB}$.</li>\n    <li><strong>4 מקרי מיזוג חורים (Coalescing) ברשימה מקושרת בעת שחרור תהליך $X$:</strong>\n      (1) <span dir=\"ltr\" class=\"font-mono\">[P1][X][P2] → [P1][H][P2]</span> (החלפת תג מ-P ל-H);\n      (2) <span dir=\"ltr\" class=\"font-mono\">[H1][X][P2] → [H1+X][P2]</span> (איחוד עם חור שמאלי);\n      (3) <span dir=\"ltr\" class=\"font-mono\">[P1][X][H2] → [P1][X+H2]</span> (איחוד עם חור ימני);\n      (4) <span dir=\"ltr\" class=\"font-mono\">[H1][X][H2] → [H1+X+H2]</span> (איחוד משולש ומחיקת צומת).</li>\n  </ul>\n\n  <h4 class=\"font-bold text-base text-slate-900 border-b border-slate-200 pb-1.5\">5. השוואת אלגוריתמי הקצאת זיכרון רציפה</h4>\n  <div class=\"space-y-2 text-xs\">\n    <div class=\"p-2.5 rounded-xl border border-slate-200 bg-white\"><strong>First Fit:</strong> סורק מתחילת הרשימה ובוחר את החור הראשון בגודל $\\ge S$. סיבוכיות ממוצעת מהירה, מרכז שברור בתחילת הזיכרון, בעל הביצועים המעשיים הטובים ביותר.</div>\n    <div class=\"p-2.5 rounded-xl border border-slate-200 bg-white\"><strong>Next Fit:</strong> ממשיך את הסריקה מהמיקום האחרון שבו הסתיימה ההקצאה הקודמת. מפזר חורים באופן שווה אך שובר את גוש הזיכרון הפנוי הגדול שבסוף הזיכרון ולכן מעט נחות מ-First Fit.</div>\n    <div class=\"p-2.5 rounded-xl border border-slate-200 bg-white\"><strong>Best Fit:</strong> סורק את <em>כל</em> הרשימה ($O(M)$) ובוחר את החור שמותיר שארית מינימלית $\\min(H_i - S)$. איטי ומייצר שאריות זעירות בלתי שמישות (שברור חיצוני חמור).</div>\n    <div class=\"p-2.5 rounded-xl border border-slate-200 bg-white\"><strong>Worst Fit:</strong> סורק את כל הרשימה ובוחר את החור הגדול ביותר $\\max(H_i)$. מפרק בלוקים גדולים ואינו יעיל בסימולציות אמת.</div>\n    <div class=\"p-2.5 rounded-xl border border-slate-200 bg-white\"><strong>Quick Fit:</strong> מחזיק רשימות נפרדות לגדלים נפוצים. הקצאה ב-$O(1)$, אך מיזוג חורים סמוכים (<span dir=\"ltr\" class=\"font-mono\">Coalescing</span>) בעת שחרור הוא יקר ומורכב מאוד.</div>\n    <div class=\"p-2.5 rounded-xl border border-slate-200 bg-white\"><strong>שיטת החברים (Buddy System):</strong> מקצה בלוקים בגדלים של חזקות של 2 ($2^k$). פיצול ואיחוד חברים ב-$O(\\log N)$ באמצעות פעולת <span dir=\"ltr\" class=\"font-mono\">XOR</span> על כתובת הבסיס, אך סובל מ<strong>שברור פנימי</strong> גבוה (בקשה של $65\text{KB}$ מקבלת $128\text{KB}$).</div>\n  </div>\n</div>\n",
+      "summaryCheatSheetHtml": "\n<div class=\"space-y-3 text-slate-800 text-xs leading-relaxed\">\n  <div class=\"p-3 bg-indigo-50 border border-indigo-200 rounded-xl\">\n    <div class=\"font-extrabold text-indigo-950 mb-1\">📌 חוקי ברזל ונוסחאות חובה למבחן — תת-פרק 3.1</div>\n    <ul class=\"list-disc pr-4 space-y-1\">\n      <li><strong>זמן גישה אפקטיבי (EAT):</strong> $\text{EAT} = H \\cdot T_1 + (1-H) \\cdot T_2$. ירידה קלה ב-$H$ מזניקה את ה-EAT פי עשרות מונים.</li>\n      <li><strong>תרגום Base & Limit:</strong> אם $\text{Logical} < \text{Limit}$ אז $\text{Physical} = \text{Base} + \text{Logical}$, אחרת <span dir=\"ltr\" class=\"font-mono\">Trap</span>.</li>\n      <li><strong>חוק ה-50% של קנות':</strong> במחיצות דינמיות רציפות, מספר החורים הפנויים הוא מחצית ממספר התהליכים התפוסים ($M \u0007pprox N/2$).</li>\n      <li><strong>גודל מפת סיביות (Bitmap):</strong> $\text{Bytes} = \frac{\text{RAM Size}}{\text{Unit Size} \times 8}$. חיפוש רצף של $k$ יחידות הוא איטי.</li>\n      <li><strong>First Fit מול Best Fit:</strong> <span dir=\"ltr\" class=\"font-mono\">First Fit</span> מנצח במהירות ובניצול זיכרון; <span dir=\"ltr\" class=\"font-mono\">Best Fit</span> סורק הכל ומייצר חורים זעירים בלתי שמישים.</li>\n      <li><strong>דחיסת זיכרון (Compaction):</strong> פותרת שברור חיצוני אך גוזלת זמן CPU עצום ואסורה על תהליכים המבצעים קלט/פלט ב-<span dir=\"ltr\" class=\"font-mono\">DMA</span>.</li>\n    </ul>\n  </div>\n</div>\n",
+      "subchapterId": "ch03_s1",
+      "icon": "layers",
+      "xpReward": 50,
+      "sourceRefs": [
+        "chapter_3.html (3.0–3.2)",
+        "full_summary.html (3.1)"
+      ],
+      "interactiveSim": {
+        "id": "sim_3_1_contiguous_allocation",
+        "title": "סימולטור הקצאה רציפה: First Fit מול Best Fit ודחיסת זיכרון",
+        "background": "#ffffff"
+      },
+      "guidingQuestions": [
+        {
+          "q": "מדוע אלגוריתם First Fit מציג לרוב ביצועים טובים יותר מ-Best Fit במערכות אמיתיות?",
+          "a": "First Fit עוצר מיד בחור הראשון המתאים (מהיר יותר), ואינו נוטה לייצר המוני שברים זעירים ובלתי שמישים. Best Fit סורק את כל הרשימה ובוחר את החור הקרוב ביותר לגודל המבוקש, ולכן מותיר שאריות זעירות ('אבק זיכרון') שמנפחות את הרשימה המקושרת ומגבירות שברור חיצוני."
+        },
+        {
+          "q": "הוכיחו את חוק ה-50% של קנות' (Knuth's 50% Rule) במחיצות משתנות.",
+          "a": "במצב יציב עם N מקטעים תפוסים ו-M חורים פנויים, כל חור פנוי מוקף משני צדדיו במקטעים תפוסים (כי חורים סמוכים מתמזגים מיד). ההסתברות שמעבר לגבול העליון של מקטע תפוס נמצא חור פנוי היא 1/2, ולכן בממוצע M ≈ N/2 (כלומר N ≈ 2M)."
+        },
+        {
+          "q": "מדוע מערכות משובצות (IoT / RTOS) כמו בקרת בלימה ABS עדיין פועלות ללא הפשטת זיכרון ו-MMU?",
+          "a": "משיקולי עלות סיליקון, צריכת סוללה נמוכה, ובעיקר צורך בדטרמיניזם מוחלט בזמן-אמת קשיח (Hard Real-Time): ללא MMU ודפדוף, זמן הגישה לכל כתובת ידוע מראש בדיוק של ננו-שנייה ללא הפתעות של Page Fault או TLB Miss."
+        }
+      ],
+      "mcqs": [
+        {
+          "question": "מערכת מחשב כוללת זיכרון מטמון עם זמן גישה של 2ns וזיכרון ראשי עם זמן גישה של 100ns. מהו יחס ההצלחה (H) המינימלי הנדרש כדי שזמן הגישה המשוקלל (EAT) לא יעלה על 4ns?",
+          "options": [
+            "90.0%",
+            "95.0%",
+            "כ-98.0%",
+            "99.5%"
+          ],
+          "correctIndex": 2,
+          "explanation": "נציב 2H + 100(1 - H) <= 4, כלומר 96 <= 98H, ולכן H >= 96/98 ≈ 97.96% ≈ 98.0%."
+        },
+        {
+          "question": "מערכת מכילה 16GB זיכרון פיזי ומשתמשת במפת סיביות (Bitmap) עם יחידת הקצאה של 8KB. מהו גודל מפת הסיביות?",
+          "options": [
+            "32MB",
+            "2MB",
+            "512KB",
+            "256KB"
+          ],
+          "correctIndex": 3,
+          "explanation": "מספר היחידות הוא 2^34 / 2^13 = 2^21. כל יחידה דורשת ביט אחד, ולכן בבתים: 2^21 / 8 = 2^18 בתים = 256KB."
+        },
+        {
+          "question": "בשפת C, סריקת מטריצה גדולה לפי עמודות איטית משמעותית מסריקה לפי שורות כי:",
+          "options": [
+            "שפת C אינה תומכת במטריצות מעל 1000 שורות",
+            "סריקה עמודית דורשת פי 15 יותר פקודות חיבור",
+            "שפת C שומרת מטריצות ב-Row-Major, וסריקת עמודות שוברת מקומיות מרחבית וגורמת ל-Cache Miss בכל גישה",
+            "המעבד משבית את ה-ALU בשינוי אינדקס עמודה"
+          ],
+          "correctIndex": 2,
+          "explanation": "ב-Row-Major איברי שורה סמוכים יושבים ברצף באותה שורת מטמון (64B). קפיצה מעמודה לעמודה מדלגת על שורה שלמה וגורמת להחטאת מטמון כמעט בכל איבר."
+        }
+      ],
+      "readingTime": {
+        "hebrewWords": 1290,
+        "technicalEnglishTerms": 395,
+        "totalWords": 1685,
+        "codeLinesOrFormulas": 23,
+        "interactiveSimSteps": 8,
+        "readSeconds": 930,
+        "estimatedReadMinutes": 16,
+        "readingTimeBadge": "⏱️ זמן קריאה משוער: 16 דק' (1685 מילים + סימולציה אינטראקטיבית)",
+        "formulaUsed": "ceil(HebrewWords/3.0 + TechnicalEnglishTerms/1.8 + CodeLinesOrFormulas*8 + InteractiveSimSteps*12)"
+      },
+      "estimatedReadMinutes": 16,
+      "readingTimeBadge": "⏱️ זמן קריאה משוער: 16 דק' (1685 מילים + סימולציה אינטראקטיבית)"
+    },
+    {
+      "id": "3.2",
+      "unitNumber": "3.2",
+      "title": "זיכרון וירטואלי, דפדוף (Paging) ו-Copy-On-Write (COW)",
+      "subtitle": "חלוקה לדפים ולמסגרות, תפקיד ה-MMU, מבנה רשומת PTE על 6 שדותיה ומנגנון ההעתקה בעת כתיבה ב-fork()",
+      "interactiveSimSteps": 9,
+      "SimId": "sim_3_2_mmu_and_cow",
+      "topicsCovered": [
+        "הפרדת מרחב כתובות וירטואלי (Virtual Address Space) ממרחב פיזי (Physical RAM)",
+        "דפים (Pages) לעומת מסגרות דף (Page Frames) ומדוע גודל הדף הוא תמיד חזקה של 2",
+        "פירוק כתובת וירטואלית למספר דף (VPN / p) ולהיסט (Offset / d) — חיווט סיביות ללא חילוק",
+        "מבנה רשומת טבלת הדפים (PTE): Frame Number, Present/Absent, Protection (R/W/X), Modified (Dirty), Referenced, Caching Disabled",
+        "מי מדליק ומי מאפס את הסיביות R ו-M (חומרת ה-MMU מדליקה, מערכת ההפעלה בתוכנה מאפסת)",
+        "פסיקת חוסר דף (Page Fault) וחישוב חסמים על מספר ה-Page Faults (לפחות N ולכל היותר P)",
+        "מנגנון העתקה בעת כתיבה (Copy-On-Write - COW) בקריאת fork(): שיתוף מסגרות כ-Read-Only, לכידת Protection Trap ושכפול עצל של הדף הבודד"
+      ],
+      "eyeLevelHtml": "\n<div class=\"space-y-4 text-slate-800 leading-relaxed text-[15px]\">\n  <p class=\"font-medium text-slate-900\">\n    ראינו שהקצאה רציפה של תהליכים שלמים ב-RAM סובלת משתי מכות קשות: שברור חיצוני המעקר שליש מהזיכרון, והעובדה שאי אפשר להריץ תוכנית שגודלה 8GB על מחשב שיש בו רק 4GB של RAM. <strong>זיכרון וירטואלי בדפדוף (Paging)</strong> פותר את שתי הבעיות הללו במכה אחת מבריקה: במקום לדרוש שהתהליך יישב ב-RAM כגוש אחד רציף, אנחנו חותכים את מרחב הכתובות של התהליך לחתיכות קטנות ושוות בגודלן שנקראות <strong>דפים (Pages)</strong>, ובמקביל חותכים את ה-RAM הפיזי לקופסאות באותו גודל בדיוק שנקראות <strong>מסגרות דף (Page Frames)</strong>.\n  </p>\n\n  <p>\n    התוצאה? דף 0 של התוכנית יכול לשבת במסגרת פיזית 12, דף 1 במסגרת 3, ודף 2 בכלל יכול להמתין בדיסק הקשיח! התוכנית עצמה חיה באשליה מושלמת שיש לה זיכרון רציף וענק משלה, ומי שמתרגם את האשליה הזו למציאות בכל ננו-שנייה הוא שבב החומרה <strong>MMU (Memory Management Unit)</strong>.\n  </p>\n\n  <div class=\"bg-amber-50 border-r-4 border-amber-500 p-3.5 rounded-xl shadow-sm\">\n    <div class=\"font-bold text-amber-900 flex items-center gap-1.5 mb-1\">💡 אינטואיציה מהירה: למה גודל דף הוא תמיד חזקה של 2 (כמו 4KB)?</div>\n    <p class=\"text-sm text-amber-900\">\n      אם גודל הדף היה 1,000 בתים, ה-MMU היה צריך לבצע פעולת חילוק מתמטית בכל גישה לזיכרון כדי לגלות באיזה דף אנחנו נמצאים. אבל כשגודל הדף הוא חזקה של 2 — למשל <span dir=\"ltr\" class=\"font-mono\">4KB = 4096 = 2^12</span> בתים — לא צריך שום חישוב! 12 הסיביות הימניות של הכתובת הן אוטומטית <strong>ההיסט (Offset)</strong> בתוך הדף, והסיביות השמאליות הן <strong>מספר הדף (VPN)</strong>. מכיוון שדף ומסגרת זהים בגודלם, ההיסט מועתק כמות שהוא (Copy-Paste בחוטים החשמליים!) מהכתובת הווירטואלית לכתובת הפיזית!\n    </p>\n  </div>\n\n  <h4 class=\"font-bold text-base text-indigo-900 mt-4\">מה באמת יש בתוך שורה בטבלת הדפים (PTE - Page Table Entry)?</h4>\n  <p>\n    לכל תהליך יש <strong>טבלת דפים (Page Table)</strong> משלו. כל שורה בטבלה (<span dir=\"ltr\" class=\"font-mono\">PTE</span>) מייצגת דף וירטואלי אחד ומכילה 6 שדות חיוניים שכל מהנדס מערכות חייב להכיר בעל פה:\n  </p>\n  <ul class=\"list-disc pr-5 space-y-1.5 text-sm\">\n    <li><strong>מספר מסגרת הדף (Page Frame Number - PFN):</strong> המספר הפיזי של הקופסה ב-RAM שבה יושב הדף כרגע.</li>\n    <li><strong>סיבית נוכחות (Present / Absent Bit):</strong> האם הדף נמצא כרגע ב-RAM (<span dir=\"ltr\" class=\"font-mono\">1</span>) או שהוא נמצא בדיסק / לא מוקצה (<span dir=\"ltr\" class=\"font-mono\">0</span>)? פנייה לדף עם סיבית <span dir=\"ltr\" class=\"font-mono\">0</span> מעוררת מיד <strong>פסיקת חוסר דף (Page Fault)</strong>!</li>\n    <li><strong>סיביות הגנה (Protection Bits - R/W/X):</strong> אילו פעולות מותרות בדף הזה? (למשל, דף קוד יסומן לקריאה והרצה בלבד <span dir=\"ltr\" class=\"font-mono\">R-X</span>; ניסיון כתיבה אליו יזרוק פסיקת הגנה).</li>\n    <li><strong>סיבית שינוי / \"מלוכלך\" (Modified / Dirty Bit - M):</strong> נדלקת אוטומטית בחומרה ל-<span dir=\"ltr\" class=\"font-mono\">1</span> ברגע שכותבים לדף. כשיגיע הזמן לפנות את הדף מה-RAM, אם <span dir=\"ltr\" class=\"font-mono\">M=1</span> חייבים לכתוב אותו לדיסק; אם <span dir=\"ltr\" class=\"font-mono\">M=0</span> (דף נקי), אפשר פשוט לדרוס אותו מיידית ולחסוך גישת דיסק יקרה!</li>\n    <li><strong>סיבית התייחסות (Referenced Bit - R):</strong> נדלקת אוטומטית בחומרה ל-<span dir=\"ltr\" class=\"font-mono\">1</span> בכל קריאה או כתיבה לדף. עוזרת למערכת ההפעלה לדעת אילו דפים נמצאים בשימוש פעיל ולא לפנות אותם.</li>\n    <li><strong>סיבית ביטול מטמון (Caching Disabled - D):</strong> מונעת מהמעבד לשמור את הדף במטמון L1/L2. קריטי עבור <strong>Memory-Mapped I/O</strong> (כשכתובת זיכרון מחוברת לאוגר של כרטיס חומרה וחייבים לקרוא תמיד את הערך העדכני מהחומרה ולא עותק ישן מהמטמון!).</li>\n  </ul>\n\n  <h4 class=\"font-bold text-base text-indigo-900 mt-4\">הקסם של Copy-On-Write (COW): איך fork() משכפל תהליך של 4GB במיקרו-שנייה?</h4>\n  <p>\n    כשתהליך אב קורא ל-<span dir=\"ltr\" class=\"font-mono\">fork()</span>, תהליך הבן אמור לקבל עותק זהה ועצמאי של כל מרחב הזיכרון של האב. אם היינו מעתיקים פיזית מיליוני בתים ב-RAM, המערכת הייתה קופאת — וגרוע מכך, ב-99% מהמקרים הבן קורא מיד אחר כך ל-<span dir=\"ltr\" class=\"font-mono\">exec()</span> ומוחק את כל הזיכרון שהרגע העתקנו!\n  </p>\n\n  <p>\n    מנגנון <strong>העתקה בעת כתיבה (Copy-On-Write - COW)</strong> עושה תרגיל גאוני: בזמן <span dir=\"ltr\" class=\"font-mono\">fork()</span>, מערכת ההפעלה <strong>לא מעתיקה אף דף פיזי ב-RAM</strong>! היא משכפלת אך ורק את <em>טבלת הדפים</em> של האב אל הבן, כך ששני התהליכים מצביעים בדיוק לאותן מסגרות פיזיות ב-RAM, ובמקביל היא משנה את הרשאות כל הדפים המשותפים ל-<strong>קריאה בלבד (<span dir=\"ltr\" class=\"font-mono\">Read-Only</span>)</strong> עבור האב והבן גם יחד.\n  </p>\n\n  <p>\n    כל עוד שניהם רק קוראים מהזיכרון — שניהם חולקים את אותם דפים פיזיים באפס עלות. ברגע שאחד מהם (האב או הבן) מנסה לכתוב למשתנה כלשהו, ה-MMU מזהה כתיבה לדף <span dir=\"ltr\" class=\"font-mono\">Read-Only</span> וזורק פסיקת חומרה (<span dir=\"ltr\" class=\"font-mono\">COW Page Fault</span>). הקרנל תופס את הפסיקה, מקצה מסגרת פיזית חדשה אחת בלבד, מעתיק אליה <strong>רק את הדף הספציפי שנכתב אליו</strong>, מעדכן את טבלת הדפים של הכותב להצביע למסגרת החדשה עם הרשאת <span dir=\"ltr\" class=\"font-mono\">Read/Write</span>, ומחזיר גם את הדף המקורי ל-<span dir=\"ltr\" class=\"font-mono\">Read/Write</span> (כי כעת רק תהליך אחד מצביע אליו).\n  </p>\n\n  <div class=\"bg-rose-50 border-r-4 border-rose-500 p-3.5 rounded-xl shadow-sm\">\n    <div class=\"font-bold text-rose-900 flex items-center gap-1.5 mb-1\">⚠️ מוקש נפוץ במבחן: טבלת הדפים אינה משותפת ב-COW ובזיכרון משותף!</div>\n    <p class=\"text-sm text-rose-900\">\n      במבחנים אוהבים לשאול: \"האם ב-COW או ב-Shared Memory שני התהליכים חולקים את אותה טבלת דפים?\" <strong>התשובה היא לא מוחלט!</strong> לכל תהליך יש תמיד טבלת דפים פרטית ונפרדת משלו. מה שמשותף הוא <strong>היעד</strong> — כלומר שתי טבלאות הדפים הפרטיות מכילות את אותו מספר מסגרת פיזית (<span dir=\"ltr\" class=\"font-mono\">PFN</span>) בשדות המיפוי שלהן!\n    </p>\n  </div>\n\n  <!-- Interactive Micro-Simulation 3.2 (#ffffff background) -->\n  <div class=\"mt-4 bg-[#ffffff] border-2 border-indigo-200 rounded-2xl p-4 shadow-sm\" id=\"sim-container-3-2\">\n    <div class=\"flex items-center justify-between mb-2\">\n      <span class=\"text-xs font-extrabold uppercase tracking-wider bg-indigo-100 text-indigo-800 px-2.5 py-1 rounded-full\">סימולטור אינטראקטיבי 3.2</span>\n      <span class=\"text-xs font-semibold text-slate-500\">תרגום MMU 16-ביט + הדמיית fork() COW</span>\n    </div>\n    <p class=\"text-xs text-slate-600 mb-3\">\n      במערכת 16-ביט עם דפים בגודל <span dir=\"ltr\" class=\"font-mono\">4KB (2^12)</span>: 4 סיביות עליונות הן מספר הדף (<span dir=\"ltr\" class=\"font-mono\">p</span>) ו-12 תחתונות הן ההיסט (<span dir=\"ltr\" class=\"font-mono\">d</span>). בדקו תרגום כתובת והפעילו כתיבת <span dir=\"ltr\" class=\"font-mono\">COW</span>:\n    </p>\n    <div class=\"flex flex-wrap gap-2 items-center mb-3\">\n      <input id=\"sim32-input\" type=\"text\" value=\"0x2049\" dir=\"ltr\" class=\"px-2.5 py-1.5 border border-slate-300 rounded-lg font-mono text-xs w-28 bg-[#ffffff]\" />\n      <button type=\"button\" onclick=\"window.runSim32Translate()\" class=\"px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-lg transition\">תרגם ב-MMU</button>\n      <button type=\"button\" onclick=\"window.runSim32Cow('fork')\" class=\"px-3 py-1.5 bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold rounded-lg transition\">1. בצע fork()</button>\n      <button type=\"button\" onclick=\"window.runSim32Cow('write')\" class=\"px-3 py-1.5 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-lg transition\">2. בן כותב לדף 2 (COW)</button>\n    </div>\n    <div id=\"sim32-output\" class=\"text-xs bg-slate-50 border border-slate-200 rounded-xl p-3 font-medium text-slate-800 space-y-1.5\"></div>\n  </div>\n</div>\n",
+      "formalHtml": "\n<div class=\"space-y-4 text-slate-800 leading-relaxed text-[14.5px]\">\n  <h4 class=\"font-bold text-base text-slate-900 border-b border-slate-200 pb-1.5\">1. מודל מתמטי של תרגום כתובות בדפדוף (Paging)</h4>\n  <p>\n    יהי מרחב כתובות וירטואלי בגודל $2^n$ בתים וגודל דף $P = 2^k$ בתים (כאשר יחידת ההתייחסות הקטנה ביותר היא בית אחד). כל כתובת וירטואלית $v \\in [0, 2^n - 1]$ מתפרקת לצמד $(p, d)$:\n  </p>\n  <div class=\"bg-slate-50 border border-slate-200 rounded-xl p-3 font-mono text-xs text-center\" dir=\"ltr\">\n    p = floor(v / 2^k) = v &gt;&gt; k &nbsp;&nbsp;(n - k bits: Virtual Page Number - VPN)<br/>\n    d = v mod 2^k = v &amp; (2^k - 1) &nbsp;(k bits: Page Offset)<br/>\n    Physical Address = (PFN * 2^k) + d = (PFN &lt;&lt; k) | d\n  </div>\n  <p class=\"text-xs text-slate-700\">\n    <strong>דוגמה פתורה ממבחן:</strong> נתון גודל דף $1\text{ KB} = 1024\text{ bytes}$ וכתובת וירטואלית עשרונית $v = 1097$, כאשר דף וירטואלי 1 ממופה למסגרת פיזית 6.\n    <br/>חישוב: $p = \\lfloor 1097 / 1024 \rfloor = 1$, וההיסט $d = 1097 \bmod 1024 = 73$. הכתובת הפיזית היא: $\text{PA} = 6 \times 1024 + 73 = 6144 + 73 = 6217$.\n  </p>\n  <p class=\"text-xs text-slate-700\">\n    <strong>דוגמה נוספת ממבחן (חישוב סיביות מסגרת עם מילים של 4 בתים):</strong> נתון זיכרון פיזי של $1\text{ GB} = 2^{30}\text{ bytes}$ וגודל דף/מסגרת של $64\text{ KB} = 2^{16}\text{ bytes}$ (אורך מילה של 4 בתים הוא נתון מסיח לגבי מספר המסגרות!). מספר המסגרות הפיזיות הוא $2^{30} / 2^{16} = 2^{14}$, ולכן נדרשות בדיוק <strong>14 סיביות</strong> להחזקת מספר המסגרת (<span dir=\"ltr\" class=\"font-mono\">PFN</span>).\n  </p>\n\n  <h4 class=\"font-bold text-base text-slate-900 border-b border-slate-200 pb-1.5\">2. מבנה רשומת טבלת דפים (PTE - Page Table Entry)</h4>\n  <div class=\"space-y-1.5 text-xs\">\n    <div class=\"p-2.5 bg-slate-50 border border-slate-200 rounded-xl\"><strong>Page Frame Number (PFN):</strong> כתובת הבסיס של המסגרת הפיזית ב-RAM (גודל השדה כמספר הסיביות הנדרש לאינדוקס כל מסגרות ה-RAM).</div>\n    <div class=\"p-2.5 bg-slate-50 border border-slate-200 rounded-xl\"><strong>Present / Absent Bit (P/V):</strong> $1$ אם הדף תקף ונמצא ב-RAM; $0$ אם אינו ב-RAM (גורם ל-MMU לחולל <span dir=\"ltr\" class=\"font-mono\">Page Fault Trap</span>).</div>\n    <div class=\"p-2.5 bg-slate-50 border border-slate-200 rounded-xl\"><strong>Protection Bits (R/W/X):</strong> מגדירים הרשאות קריאה, כתיבה והרצה (3 ביטים או ביט 1 של Read/Write). הפרה גוררת <span dir=\"ltr\" class=\"font-mono\">Protection Fault</span>.</div>\n    <div class=\"p-2.5 bg-slate-50 border border-slate-200 rounded-xl\"><strong>Modified / Dirty Bit (M):</strong> מודלק ל-$1$ ע\"י החומרה בכל כתיבה. מחייב כתיבת הדף לדיסק (<span dir=\"ltr\" class=\"font-mono\">Swap Out</span>) בטרם פינויו. מאופס ע\"י ה-OS לאחר השלמת הכתיבה לדיסק.</div>\n    <div class=\"p-2.5 bg-slate-50 border border-slate-200 rounded-xl\"><strong>Referenced Bit (R):</strong> מודלק ל-$1$ ע\"י החומרה בכל גישת קריאה או כתיבה. מאופס מחזורית ע\"י ה-OS בפסיקת שעון לצורך אלגוריתמי החלפת דפים.</div>\n    <div class=\"p-2.5 bg-slate-50 border border-slate-200 rounded-xl\"><strong>Caching Disabled Bit (D):</strong> אוסר על שמירת הדף ב-CPU Cache עבור כתובות <span dir=\"ltr\" class=\"font-mono\">Memory-Mapped I/O</span>.</div>\n  </div>\n\n  <h4 class=\"font-bold text-base text-slate-900 border-b border-slate-200 pb-1.5\">3. חסמים מתמטיים על מספר פסיקות הדף (Page Faults Bounds)</h4>\n  <p class=\"text-xs\">\n    תהליך מבצע סדרה של $P$ גישות לזיכרון הכוללת התייחסויות ל-$N$ דפים ייחודיים שונים, כאשר לרשותו $M$ מסגרות דף ($1 \\le M \\le N$) והזיכרון מתחיל ריק:\n    <br/>• <strong>חסם תחתון (מינימום פסיקות דף):</strong> $N$ פסיקות דף בדיוק (פסיקת טעינה ראשונה הכרחית — <span dir=\"ltr\" class=\"font-mono\">Cold-Start / Compulsory Miss</span> — עבור כל אחד מ-$N$ הדפים השונים, אם כולם מופיעים בבלוקים רציפים ללא חזרה לדף שפונה).\n    <br/>• <strong>חסם עליון (מקסימום פסיקות דף):</strong> $P$ פסיקות דף (במקרה הגרוע ביותר שבו כל גישה בסדרה פונה לדף שאינו נמצא כרגע ב-$M$ המסגרות).\n  </p>\n\n  <h4 class=\"font-bold text-base text-slate-900 border-b border-slate-200 pb-1.5\">4. מימוש Copy-On-Write (COW) בקרנל בעת fork() ופסיקת כתיבה</h4>\n  <pre class=\"bg-slate-900 text-slate-100 p-3 rounded-xl text-xs font-mono overflow-x-auto\" style=\"direction: ltr !important; text-align: left !important;\">\n/* 1. During sys_fork(): Share frames &amp; mark PTEs Read-Only + COW */\nfor (int vpn = 0; vpn &lt; NUM_PAGES; vpn++) {\n    if (parent_pt[vpn].present &amp;&amp; parent_pt[vpn].writable) {\n        parent_pt[vpn].writable = 0;\n        parent_pt[vpn].cow_flag = 1;\n        frame_refcount[parent_pt[vpn].pfn]++;\n    }\n    child_pt[vpn] = parent_pt[vpn]; /* Copy PTE only, NOT physical frame! */\n}\nflush_tlb(); /* Critical so CPU sees new Read-Only protection! */\n\n/* 2. Inside Page Fault Handler on Write Protection Trap: */\nvoid handle_cow_fault(pte_t *pte, uint32_t faulting_va) {\n    uint32_t old_pfn = pte-&gt;pfn;\n    if (frame_refcount[old_pfn] &gt; 1) {\n        uint32_t new_pfn = alloc_physical_frame();\n        memcpy(phys_addr(new_pfn), phys_addr(old_pfn), PAGE_SIZE);\n        frame_refcount[old_pfn]--;\n        pte-&gt;pfn = new_pfn;\n    }\n    pte-&gt;writable = 1;\n    pte-&gt;cow_flag = 0;\n    invlpg(faulting_va); /* Invalidate single TLB entry */\n}</pre>\n</div>\n",
+      "summaryCheatSheetHtml": "\n<div class=\"space-y-3 text-slate-800 text-xs leading-relaxed\">\n  <div class=\"p-3 bg-indigo-50 border border-indigo-200 rounded-xl\">\n    <div class=\"font-extrabold text-indigo-950 mb-1\">📌 חוקי ברזל ונוסחאות חובה למבחן — תת-פרק 3.2</div>\n    <ul class=\"list-disc pr-4 space-y-1\">\n      <li><strong>פירוק כתובת:</strong> אם גודל הדף הוא $2^k$ בתים וכתובת וירטואלית היא בת $n$ ביטים $\\implies$ $k$ ביטים להיסט ($d$, לא משתנה בתרגום!) ו-$n-k$ ביטים למספר דף וירטואלי ($p$).</li>\n      <li><strong>מספר סיביות למסגרת פיזית (PFN):</strong> $\\log_2(\text{Physical RAM Size} / \text{Page Size})$.</li>\n      <li><strong>שדות ה-PTE:</strong> <span dir=\"ltr\" class=\"font-mono\">PFN | Present | Protection (R/W/X) | Modified (Dirty) | Referenced | Caching Disabled</span>.</li>\n      <li><strong>חסמי Page Faults:</strong> עבור $P$ גישות ל-$N$ דפים שונים ($M \\le N$ מסגרות): מינימום $N$ פסיקות, מקסימום $P$ פסיקות.</li>\n      <li><strong>מנגנון COW ב-fork():</strong> משכפל רק את טבלת הדפים, מסמן דפים כ-<span dir=\"ltr\" class=\"font-mono\">Read-Only</span> ומבצע <span dir=\"ltr\" class=\"font-mono\">TLB Flush</span>. בניסיון כתיבה מתרחשת פסיקה והקרנל משכפל <strong>רק את הדף הספציפי שנכתב אליו</strong>.</li>\n    </ul>\n  </div>\n</div>\n",
+      "subchapterId": "ch03_s2",
+      "icon": "grid",
+      "xpReward": 50,
+      "sourceRefs": [
+        "chapter_3.html (3.3.1–3.3.2, 3.5.5)",
+        "full_summary.html (3.2)"
+      ],
+      "interactiveSim": {
+        "id": "sim_3_2_mmu_and_cow",
+        "title": "סימולטור MMU 16-ביט + הדמיית fork() עם Copy-On-Write",
+        "background": "#ffffff"
+      },
+      "guidingQuestions": [
+        {
+          "q": "מי מדליק ומי מאפס את סיביות R (Referenced) ו-M (Dirty) ברשומת ה-PTE?",
+          "a": "חומרת ה-MMU מדליקה אוטומטית את R=1 בכל גישה ואת M=1 בכל כתיבה. מערכת ההפעלה (בתוכנה) היא זו שמאפסת את R=0 באופן מחזורי בפסיקות שעון, ומאפסת את M=0 רק לאחר כתיבת הדף המלוכלך לדיסק."
+        },
+        {
+          "q": "האם ב-Copy-On-Write (COW) תהליך האב ותהליך הבן חולקים את אותה טבלת דפים?",
+          "a": "לא! לכל תהליך יש טבלת דפים פרטית משלו. השיתוף הוא ברמת המסגרות הפיזיות ב-RAM: שתי הטבלאות מצביעות לאותם PFN-ים ומסומנות כ-Read-Only, ובעת כתיבה מוקצית מסגרת חדשה רק לדף שנכתב."
+        }
+      ],
+      "mcqs": [
+        {
+          "question": "במערכת דפדוף, גודל הזיכרון הפיזי הוא 1GB וגודל הדף והמסגרת הוא 64KB (אורך מילה 4 בתים). כמה סיביות דרושות להחזקת מספר המסגרת (PFN)?",
+          "options": [
+            "14 סיביות",
+            "15 סיביות",
+            "16 סיביות",
+            "17 סיביות"
+          ],
+          "correctIndex": 0,
+          "explanation": "מספר המסגרות הפיזיות ב-RAM הוא 1GB / 64KB = 2^30 / 2^16 = 2^14 מסגרות, ולכן דרושות 14 סיביות (אורך המילה 4 בתים אינו משנה את מספר המסגרות)."
+        },
+        {
+          "question": "תהליך מבצע סדרה של P גישות לזיכרון המכילה התייחסויות ל-N דפים שונים, כאשר לרשותו M מסגרות (M <= N). מהם החסמים על מספר ה-Page Faults האפשריים?",
+          "options": [
+            "לפחות M ולכל היותר N",
+            "לפחות N ולכל היותר P",
+            "לפחות 1 ולכל היותר M",
+            "לפחות P-N ולכל היותר P"
+          ],
+          "correctIndex": 1,
+          "explanation": "כל אחד מ-N הדפים השונים חייב להיטען לפחות פעם אחת (Cold Start), ולכן המינימום הוא N. במקרה הגרוע כל אחת מ-P הגישות גורמת להחטאה, ולכן המקסימום הוא P."
+        }
+      ],
+      "readingTime": {
+        "hebrewWords": 930,
+        "technicalEnglishTerms": 348,
+        "totalWords": 1278,
+        "codeLinesOrFormulas": 36,
+        "interactiveSimSteps": 9,
+        "readSeconds": 900,
+        "estimatedReadMinutes": 15,
+        "readingTimeBadge": "⏱️ זמן קריאה משוער: 15 דק' (1278 מילים + סימולציה אינטראקטיבית)",
+        "formulaUsed": "ceil(HebrewWords/3.0 + TechnicalEnglishTerms/1.8 + CodeLinesOrFormulas*8 + InteractiveSimSteps*12)"
+      },
+      "estimatedReadMinutes": 15,
+      "readingTimeBadge": "⏱️ זמן קריאה משוער: 15 דק' (1278 מילים + סימולציה אינטראקטיבית)"
+    },
+    {
+      "id": "3.3",
+      "unitNumber": "3.3",
+      "title": "מבני טבלאות דפים ומנגנוני האצה (TLB, רב-רמתיות והפוכות)",
+      "subtitle": "פתרון בעיית מהירות המיפוי באמצעות ה-TLB (Soft/Hard Miss ו-EAT) ופתרון בעיית גודל הטבלה באמצעות היררכיה וטבלאות הפוכות",
+      "interactiveSimSteps": 9,
+      "SimId": "sim_3_3_tlb_multilevel",
+      "topicsCovered": [
+        "שתי הבעיות הקריטיות בדפדוף: זמן מיפוי כפול וגודל עצום של טבלת הדפים ב-RAM",
+        "מאיץ החומרה TLB (Translation Lookaside Buffer): חיפוש אסוציאטיבי מקבילי, שדות השורה (VPN, PFN, Valid, Protection, Modified, ASID)",
+        "הבחנה מדויקת בין TLB Hit, Soft Miss (ב-RAM אך לא ב-TLB) ו-Hard Miss (Page Fault בדיסק)",
+        "ניהול TLB בחומרה (Page Table Walker ב-x86) מול ניהול בתוכנה (TLB Miss Trap ב-MIPS/RISC) וריקון TLB ב-Context Switch מול ASID",
+        "נוסחת זמן גישה אפקטיבי (EAT / EMAT) עם TLB, טבלאות מרובות רמות והסתברות לפסיקת דף",
+        "טבלאות דפים מרובות רמות (Multi-Level Page Tables): חלוקת 32-ביט (10+10+12), חלוקת 48/64-ביט, וחיסכון אדיר במרחבי כתובות דלילים (Sparse)",
+        "טבלאות דפים הפוכות (Inverted Page Tables - IPT): רשומה אחת לכל מסגרת פיזית ב-RAM, האצת החיפוש באמצעות טבלת גיבוב (Hash Anchor Table) והקושי בשיתוף דפים"
+      ],
+      "eyeLevelHtml": "\n<div class=\"space-y-4 text-slate-800 leading-relaxed text-[15px]\">\n  <p class=\"font-medium text-slate-900\">\n    על הנייר, דפדוף פתר לנו את כל הצרות. אבל כשבאים לבנות מעבד אמיתי, מתגלות שתי בעיות הנדסיות אימתניות שיכולות להפיל את המערכת לקרשים: <strong>1. בעיית המהירות</strong> — טבלת הדפים יושבת ב-RAM, ולכן כל גישה למשתנה דורשת עכשיו <em>שתי</em> גישות ל-RAM (אחת לטבלת הדפים ואחת לנתון עצמו), מה שמאט את המחשב בחצי! <strong>2. בעיית הגודל</strong> — במערכת של 32-ביט יש מיליון דפים (<span dir=\"ltr\" class=\"font-mono\">2^20</span>), כלומר כל תהליך בודד דורש טבלת דפים של <span dir=\"ltr\" class=\"font-mono\">4MB</span> (וב-64-ביט מדובר על מיליוני גיגה-בייטים לתהליך בודד!).\n  </p>\n\n  <h4 class=\"font-bold text-base text-indigo-900 mt-4\">פתרון בעיית המהירות: ה-TLB (Translation Lookaside Buffer)</h4>\n  <p>\n    כדי לא לגשת לטבלת הדפים ב-RAM בכל פקודה, הוסיפו בתוך ה-MMU זיכרון מטמון אסוציאטיבי קטן ומהיר בטירוף (בדרך כלל 64 עד 1024 שורות) שנקרא <strong>TLB</strong>. בזיכרון אסוציאטיבי, החומרה משווה את מספר הדף הווירטואלי המבוקש מול <strong>כל השורות בטבלה במקביל ובמחזור שעון אחד</strong>! כל שורה ב-TLB שומרת את מספר הדף (<span dir=\"ltr\" class=\"font-mono\">VPN</span>), מספר המסגרת (<span dir=\"ltr\" class=\"font-mono\">PFN</span>), ביט תקינות (<span dir=\"ltr\" class=\"font-mono\">Valid</span>), הרשאות, ביט <span dir=\"ltr\" class=\"font-mono\">Modified</span> ולעיתים גם מזהה תהליך (<span dir=\"ltr\" class=\"font-mono\">ASID</span>).\n  </p>\n\n  <ul class=\"list-disc pr-5 space-y-1.5 text-sm\">\n    <li><strong>פגיעה ב-TLB (TLB Hit):</strong> הדף נמצא ב-TLB! התרגום מתקבל מיד תוך ננו-שניות בודדות וניגשים ישר לנתון ב-RAM (אפס פניות לטבלת הדפים!). בזכות עקרון המקומיות, זה קורה ב-95%–99% מהמקרים.</li>\n    <li><strong>החטאה רכה (Soft Miss):</strong> התרגום לא נמצא ב-TLB, אבל הדף עצמו <strong>כן נמצא ב-RAM</strong>. החומרה (או מערכת ההפעלה ב-Software-Managed TLB) קוראת את הרשומה מטבלת הדפים ב-RAM, מעדכנת את ה-TLB וממשיכה — הפסדנו רק כמה עשרות ננו-שניות של קריאת הטבלה.</li>\n    <li><strong>החטאה קשה (Hard Miss / Page Fault):</strong> התרגום לא נמצא ב-TLB, וכשבדקנו בטבלת הדפים גילינו ש-<span dir=\"ltr\" class=\"font-mono\">Present=0</span>! הדף נמצא בדיסק הקשיח — זוהי פסיקת דף אמיתית שעולה מיליוני ננו-שניות.</li>\n  </ul>\n\n  <div class=\"bg-amber-50 border-r-4 border-amber-500 p-3.5 rounded-xl shadow-sm\">\n    <div class=\"font-bold text-amber-900 flex items-center gap-1.5 mb-1\">💡 אינטואיציה מהירה: מה קורה ל-TLB בהחלפת הקשר (Context Switch)?</div>\n    <p class=\"text-sm text-amber-900\">\n      דף וירטואלי 5 של דפדפן כרום ודף וירטואלי 5 של נגן המוזיקה ממופים למסגרות פיזיות שונות לגמרי! לכן, כשמחליפים תהליך במעבד, חייבים לבצע <strong>ניקוי מלא של ה-TLB (TLB Flush)</strong> — אחרת התהליך החדש יקרא את הזיכרון של התהליך הקודם. איך מונעים את המחיקה היקרה הזו? מוסיפים לכל שורה ב-TLB תג מזהה תהליך שנקרא <strong>ASID (Address Space Identifier)</strong>! כך ה-TLB יודע לאיזה תהליך שייכת כל שורה ואין צורך לרוקן אותו בהחלפת הקשר.\n    </p>\n  </div>\n\n  <h4 class=\"font-bold text-base text-indigo-900 mt-4\">פתרון 1 לבעיית הגודל: טבלאות דפים מרובות רמות (Multi-Level Page Tables)</h4>\n  <p>\n    תהליך רגיל משתמש בקצת זיכרון למטה (קוד ו-Heap) ובקצת זיכרון למעלה (מחסנית ה-Stack), וכל האמצע — יותר מ-99% ממרחב הכתובות — ריק לגמרי! אם נחזיק טבלת דפים שטוחה אחת, נבזבז <span dir=\"ltr\" class=\"font-mono\">4MB</span> רציפים ב-RAM על מאות אלפי שורות ריקות.\n  </p>\n\n  <p>\n    הפתרון הוא <strong>טבלת דפים דו-רמתית (או רב-רמתית)</strong>: ב-32-ביט אנחנו מפצלים את הכתובת ל-<span dir=\"ltr\" class=\"font-mono\">10 bits (PT1) | 10 bits (PT2) | 12 bits (Offset)</span>. הטבלה העליונה (<span dir=\"ltr\" class=\"font-mono\">PT1 / Page Directory</span>) מכילה 1,024 מצביעים לטבלאות משניות (<span dir=\"ltr\" class=\"font-mono\">PT2</span>). הסוד: <strong>עבור כל אזור זיכרון שלא נמצא בשימוש, אנחנו בכלל לא יוצרים את טבלת ה-PT2 שלו ב-RAM!</strong> כך תהליך שמשתמש בקוד, ערימה ומחסנית זקוק רק לטבלת שורש אחת ועוד 3 טבלאות משניות — סך הכל <span dir=\"ltr\" class=\"font-mono\">16KB</span> במקום <span dir=\"ltr\" class=\"font-mono\">4MB</span>!\n  </p>\n\n  <h4 class=\"font-bold text-base text-indigo-900 mt-4\">פתרון 2 לבעיית הגודל (עבור 64-ביט): טבלת דפים הפוכה (Inverted Page Table)</h4>\n  <p>\n    במחשבי 64-ביט מרחב הכתובות הווירטואלי הוא <span dir=\"ltr\" class=\"font-mono\">2^64</span> בתים (16 אקסה-בייט!). אפילו עץ של טבלאות נהיה עמוק ויקר מדי. <strong>טבלת דפים הפוכה (IPT)</strong> הופכת את החשיבה ב-180 מעלות: במקום לנהל טבלה לכל תהליך עם שורה לכל <em>דף וירטואלי</em>, מנהלים <strong>טבלה אחת בלבד לכל המחשב כולו</strong>, שבה יש שורה אחת לכל <strong>מסגרת פיזית (Frame) שקיימת ב-RAM</strong>!\n  </p>\n\n  <p>\n    אם יש במחשב <span dir=\"ltr\" class=\"font-mono\">640KB</span> זיכרון פיזי ודפים של <span dir=\"ltr\" class=\"font-mono\">4KB</span>, יש רק 160 מסגרות פיזיות — ולכן בטבלה ההפוכה יש בדיוק 160 שורות (עבור כל המערכת כולה!), שכל אחת אומרת: \"במסגרת <span dir=\"ltr\" class=\"font-mono\">i</span> נמצא כרגע דף <span dir=\"ltr\" class=\"font-mono\">VPN</span> של תהליך <span dir=\"ltr\" class=\"font-mono\">PID</span>\". ואיך מחפשים בטבלה ההפוכה בלי לסרוק את כולה בכל גישה? משתמשים ב-<strong>TLB</strong> וב<strong>טבלת גיבוב (Hash Table)</strong> שממפה מ-<span dir=\"ltr\" class=\"font-mono\">(PID, VPN)</span> ישירות למסגרת הפיזית ב-<span dir=\"ltr\" class=\"font-mono\">O(1)</span>!\n  </p>\n\n  <div class=\"bg-rose-50 border-r-4 border-rose-500 p-3.5 rounded-xl shadow-sm\">\n    <div class=\"font-bold text-rose-900 flex items-center gap-1.5 mb-1\">⚠️ מוקש נפוץ במבחן: גודל הכתובת הווירטואלית בטבלת דפים הפוכה!</div>\n    <p class=\"text-sm text-rose-900\">\n      במבחנים נותנים לכם: \"כתובת וירטואלית של 64 ביט, זיכרון פיזי של 1MB, גודל דף 4KB וגודל רשומה 4 בתים — מהו גודל טבלת הדפים ההפוכה?\" היזהרו: ה-64 ביט הוא <strong>נתון מסיח</strong>! מספר הכניסות בטבלה הפוכה תלוי <strong>אך ורק בזיכרון הפיזי</strong>: <span dir=\"ltr\" class=\"font-mono\">1MB / 4KB = 256</span> מסגרות פיזיות, כפול 4 בתים לשורה = <span dir=\"ltr\" class=\"font-mono\">1,024</span> בתים בלבד!\n    </p>\n  </div>\n\n  <!-- Interactive Micro-Simulation 3.3 (#ffffff background) -->\n  <div class=\"mt-4 bg-[#ffffff] border-2 border-indigo-200 rounded-2xl p-4 shadow-sm\" id=\"sim-container-3-3\">\n    <div class=\"flex items-center justify-between mb-2\">\n      <span class=\"text-xs font-extrabold uppercase tracking-wider bg-indigo-100 text-indigo-800 px-2.5 py-1 rounded-full\">סימולטור אינטראקטיבי 3.3</span>\n      <span class=\"text-xs font-semibold text-slate-500\">מחשבון EAT ופירוק כתובת 32-ביט דו-רמתית</span>\n    </div>\n    <div class=\"grid grid-cols-1 sm:grid-cols-3 gap-2 mb-3 text-xs\">\n      <label class=\"block\">יחס פגיעה ב-TLB ($\u0007lpha$ %):\n        <input id=\"sim33-alpha\" type=\"number\" value=\"90\" min=\"0\" max=\"100\" class=\"w-full mt-1 px-2 py-1 border border-slate-300 rounded-lg font-mono bg-[#ffffff]\" oninput=\"window.runSim33Eat()\" />\n      </label>\n      <label class=\"block\">זמן TLB ($c$ ns) ו-RAM ($m$ ns):\n        <div class=\"flex gap-1 mt-1\">\n          <input id=\"sim33-c\" type=\"number\" value=\"10\" class=\"w-1/2 px-2 py-1 border border-slate-300 rounded-lg font-mono bg-[#ffffff]\" oninput=\"window.runSim33Eat()\" />\n          <input id=\"sim33-m\" type=\"number\" value=\"100\" class=\"w-1/2 px-2 py-1 border border-slate-300 rounded-lg font-mono bg-[#ffffff]\" oninput=\"window.runSim33Eat()\" />\n        </div>\n      </label>\n      <label class=\"block\">מספר רמות טבלת דפים ($k$):\n        <select id=\"sim33-levels\" class=\"w-full mt-1 px-2 py-1 border border-slate-300 rounded-lg font-mono bg-[#ffffff]\" onchange=\"window.runSim33Eat()\">\n          <option value=\"1\">1 רמה (שטוחה)</option>\n          <option value=\"2\" selected>2 רמות (10+10+12)</option>\n          <option value=\"4\">4 רמות (x86-64 PML4)</option>\n        </select>\n      </label>\n    </div>\n    <div id=\"sim33-eat-result\" class=\"text-xs bg-indigo-50 border border-indigo-200 rounded-xl p-2.5 font-bold text-indigo-950 mb-2\"></div>\n    <div class=\"flex gap-2 items-center mt-2\">\n      <input id=\"sim33-va\" type=\"text\" value=\"0x00401A04\" dir=\"ltr\" class=\"px-2.5 py-1 border border-slate-300 rounded-lg font-mono text-xs w-36 bg-[#ffffff]\" />\n      <button type=\"button\" onclick=\"window.runSim33Split()\" class=\"px-3 py-1 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-lg transition\">פרק כתובת 32-ביט (10|10|12)</button>\n    </div>\n    <div id=\"sim33-split-result\" class=\"mt-2 text-xs bg-slate-50 border border-slate-200 rounded-xl p-2.5 font-mono text-slate-800\" dir=\"ltr\"></div>\n  </div>\n</div>\n",
+      "formalHtml": "\n<div class=\"space-y-4 text-slate-800 leading-relaxed text-[14.5px]\">\n  <h4 class=\"font-bold text-base text-slate-900 border-b border-slate-200 pb-1.5\">1. נוסחת זמן הגישה האפקטיבי (EAT / EMAT) עם TLB וטבלה בת $k$ רמות</h4>\n  <p>\n    יהי $t_{\text{TLB}} = c$ זמן החיפוש ב-TLB, $t_{\text{RAM}} = m$ זמן גישה בודדת ל-RAM, $\u0007lpha$ יחס הפגיעה ב-TLB (<span dir=\"ltr\" class=\"font-mono\">Hit Ratio</span>), ו-$k$ מספר רמות טבלת הדפים ב-RAM. בהנחה שכל הדפים ב-RAM (ללא Page Fault):\n  </p>\n  <div class=\"bg-slate-50 border border-slate-200 rounded-xl p-3 font-mono text-xs text-center\" dir=\"ltr\">\n    T_hit  = c + m &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(TLB lookup + 1 RAM access for data)<br/>\n    T_miss = c + (k + 1) * m &nbsp;&nbsp;(TLB lookup + k Page Table accesses + 1 RAM access)<br/>\n    EAT = α * (c + m) + (1 - α) * [c + (k + 1) * m] = c + (1 + k * (1 - α)) * m\n  </div>\n  <p class=\"text-xs text-slate-700\">\n    אם קיימת בנוסף הסתברות $p_{\text{pf}}$ לפסיקת חוסר דף (Hard Miss) שזמן הטיפול בה בדיסק הוא $T_{\text{disk}}$, אזי:\n    $$\text{EAT}_{\text{total}} = \text{EAT}_{\text{RAM}} + p_{\text{pf}} \\cdot T_{\text{disk}}$$\n  </p>\n\n  <h4 class=\"font-bold text-base text-slate-900 border-b border-slate-200 pb-1.5\">2. חישוב מספר רמות ההיררכיה הנדרשות בטבלה רב-רמתית (תרגיל ממבחן)</h4>\n  <p class=\"text-xs\">\n    <strong>הכלל המתמטי:</strong> כאשר נדרש שכל חלק (טבלה בודדת) של טבלת הדפים ייכנס בדיוק בתוך דף פיזי אחד בגודל $P = 2^d$ בתים, וגודל רשומת PTE הוא $e = 2^b$ בתים, מספר הכניסות המקסימלי בטבלה בודדת הוא:\n    $$N_{\text{entries}} = \frac{P}{e} = 2^{d-b} \\implies \text{Bits per Level} = d - b$$\n    לכן, עבור כתובת וירטואלית בת $n$ סיביות שבה $n - d$ סיביות מוקדשות למספר הדף הווירטואלי (VPN), מספר הרמות המינימלי $L$ הנדרש הוא:\n    $$L = \\left\\lceil \frac{n - d}{d - b} \right\rceil$$\n  </p>\n  <div class=\"bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs space-y-1\">\n    <div><strong>דוגמה 1 (מבחן — 64-ביט עם PTE של 4 בתים):</strong> $n=64$, גודל דף $P=4\text{KB}=2^{12}$ ($d=12$), גודל כניסה $e=4\text{B}=2^2$ ($b=2$). כל רמה ממפה $12 - 2 = 10$ ביטים ($2^{10}=1024$ כניסות). סיביות ה-VPN הן $64 - 12 = 52$. מספר הרמות המינימלי: $L = \\lceil 52 / 10 \rceil = \\lceil 5.2 \rceil = \\mathbf{6\text{ רמות}}$.</div>\n    <div><strong>דוגמה 2 (x86-64 PML4 — 48-ביט עם PTE של 8 בתים):</strong> $n=48, d=12, e=8\text{B}=2^3$ ($b=3$). כל רמה ממפה $12 - 3 = 9$ ביטים ($512$ כניסות). מספר הרמות: $L = (48 - 12) / 9 = 36 / 9 = \\mathbf{4\text{ רמות}}$ (<span dir=\"ltr\" class=\"font-mono\">9 + 9 + 9 + 9 + 12</span>).</div>\n  </div>\n\n  <h4 class=\"font-bold text-base text-slate-900 border-b border-slate-200 pb-1.5\">3. טבלת דפים הפוכה (Inverted Page Table - IPT) וטבלת גיבוב</h4>\n  <ul class=\"list-disc pr-5 space-y-1.5 text-xs\">\n    <li><strong>גודל הטבלה:</strong> קיימת טבלה אחת במערכת כולה. מספר הכניסות בה שווה בדיוק למספר המסגרות הפיזיות ב-RAM: $M = \frac{\text{Physical Memory Size}}{\text{Page Size}}$, וגודל הטבלה בבתים הוא $M \times \text{EntrySize}$.</li>\n    <li><strong>מבנה הרשומה והחיפוש:</strong> הכניסה ה-$i$ מייצגת את מסגרת פיזית $i$ ומכילה את <span dir=\"ltr\" class=\"font-mono\">(PID, VPN, Control Bits, Chain Pointer)</span>. בהחטאת TLB מחשבים פונקציית גיבוב $h(\text{PID}, \text{VPN})$ המצביעה לראש שרשרת ב-<strong>Hash Anchor Table</strong> כדי לאתר את המסגרת בזמן ממוצע $O(1)$ במקום סריקה ליניארית $O(M)$.</li>\n    <li><strong>חיסרון שיתוף הזיכרון ב-IPT:</strong> מכיוון שלכל מסגרת פיזית יש רשומה אחת בלבד שיכולה להחזיק זוג יחיד <span dir=\"ltr\" class=\"font-mono\">(PID, VPN)</span>, שיתוף דף נתונים או קוד בין שני תהליכים במקביל דורש מנגנוני עקיפה מורכבים.</li>\n  </ul>\n</div>\n",
+      "summaryCheatSheetHtml": "\n<div class=\"space-y-3 text-slate-800 text-xs leading-relaxed\">\n  <div class=\"p-3 bg-indigo-50 border border-indigo-200 rounded-xl\">\n    <div class=\"font-extrabold text-indigo-950 mb-1\">📌 חוקי ברזל ונוסחאות חובה למבחן — תת-פרק 3.3</div>\n    <ul class=\"list-disc pr-4 space-y-1\">\n      <li><strong>נוסחת EAT (טבלה בת $k$ רמות):</strong> $\text{EAT} = \u0007lpha(c + m) + (1 - \u0007lpha)(c + (k + 1)m)$.</li>\n      <li><strong>Soft Miss מול Hard Miss:</strong> ב-Soft Miss הדף ב-RAM (רק חסר ב-TLB); ב-Hard Miss הדף בדיסק (<span dir=\"ltr\" class=\"font-mono\">Present=0</span> $\\implies$ Page Fault).</li>\n      <li><strong>TLB ב-Context Switch:</strong> מחייב <span dir=\"ltr\" class=\"font-mono\">TLB Flush</span> מלא, אלא אם ה-TLB תומך בתג מזהה תהליך <strong>ASID</strong>.</li>\n      <li><strong>מספר רמות בטבלה היררכית:</strong> $L = \\left\\lceil \frac{\text{VA bits} - \\log_2(\text{PageSize})}{\\log_2(\text{PageSize} / \text{PTE Size})} \right\rceil$.</li>\n      <li><strong>גודל טבלת דפים הפוכה (IPT):</strong> $\text{IPT Size} = \\left(\frac{\text{Physical RAM}}{\text{Page Size}}\right) \times \text{PTE Size}$ (אינו תלוי בגודל הכתובת הווירטואלית!).</li>\n    </ul>\n  </div>\n</div>\n",
+      "subchapterId": "ch03_s3",
+      "icon": "cpu",
+      "xpReward": 50,
+      "sourceRefs": [
+        "chapter_3.html (3.3.3–3.3.4)",
+        "full_summary.html (3.3)",
+        "american_question.html"
+      ],
+      "interactiveSim": {
+        "id": "sim_3_3_tlb_multilevel",
+        "title": "מחשבון EAT בזמן אמת ומפרק כתובות 32-ביט דו-רמתי (10|10|12)",
+        "background": "#ffffff"
+      },
+      "guidingQuestions": [
+        {
+          "q": "מה ההבדל בין TLB Soft Miss ל-Hard Miss (Page Fault)?",
+          "a": "ב-Soft Miss התרגום חסר ב-TLB אך הדף כן נמצא ב-RAM (Present=1), ולכן משלמים רק גישות קריאה לטבלת הדפים ב-RAM. ב-Hard Miss מתגלה בטבלת הדפים שהדף לא ב-RAM (Present=0), מה שמחולל Page Fault וגישת דיסק איטית."
+        },
+        {
+          "q": "מדוע טבלת דפים הפוכה (IPT) מקשה על מימוש זיכרון משותף (Shared Memory)?",
+          "a": "בטבלה הפוכה יש כניסה אחת בלבד לכל מסגרת פיזית ב-RAM, ובה שמור זוג יחיד (PID, VPN). לכן מסגרת פיזית אחת אינה יכולה להחזיק ישירות שני מזהי תהליכים שונים בו-זמנית ללא מנגנוני עקיפה."
+        }
+      ],
+      "mcqs": [
+        {
+          "question": "נתון גודל דף 4KB, מרחב כתובות של 64 ביט, יחידת התייחסות 1 בית, וגודל רשומה בטבלה 4 בתים (כל טבלה מוגבלת לדף אחד). כמה רמות היררכיה דרושות?",
+          "options": [
+            "4 רמות",
+            "5 רמות",
+            "6 רמות",
+            "8 רמות"
+          ],
+          "correctIndex": 2,
+          "explanation": "4KB = 2^12 => 12 ביטים ל-Offset, ונותרו 52 ביטים ל-VPN. בדף אחד נכנסות 4KB/4B = 1024 = 2^10 רשומות (10 ביטים לרמה). לכן דרושות ceil(52/10) = 6 רמות."
+        },
+        {
+          "question": "דף בגודל 4KB, כתובת וירטואלית בת 20 ביט, זיכרון פיזי 640KB, גודל רשומת PTE הוא 16 בתים. מהו גודל טבלת הדפים ההפוכה (IPT)?",
+          "options": [
+            "2560 בתים",
+            "1024 בתים",
+            "4096 בתים",
+            "16384 בתים"
+          ],
+          "correctIndex": 0,
+          "explanation": "טבלה הפוכה תלויה רק בזיכרון הפיזי: 640KB / 4KB = 160 מסגרות פיזיות. 160 * 16 בתים = 2560 בתים."
+        }
+      ],
+      "readingTime": {
+        "hebrewWords": 822,
+        "technicalEnglishTerms": 346,
+        "totalWords": 1168,
+        "codeLinesOrFormulas": 19,
+        "interactiveSimSteps": 9,
+        "readSeconds": 727,
+        "estimatedReadMinutes": 12,
+        "readingTimeBadge": "⏱️ זמן קריאה משוער: 12 דק' (1168 מילים + סימולציה אינטראקטיבית)",
+        "formulaUsed": "ceil(HebrewWords/3.0 + TechnicalEnglishTerms/1.8 + CodeLinesOrFormulas*8 + InteractiveSimSteps*12)"
+      },
+      "estimatedReadMinutes": 12,
+      "readingTimeBadge": "⏱️ זמן קריאה משוער: 12 דק' (1168 מילים + סימולציה אינטראקטיבית)"
+    },
+    {
+      "id": "3.4",
+      "unitNumber": "3.4",
+      "title": "אלגוריתמים להחלפת דפים (Page Replacement Algorithms)",
+      "subtitle": "ניתוח מלא ומעמיק של כל 10 האלגוריתמים בקורס: OPT, NRU, FIFO ואנומליית בלאדי, Second Chance, Clock, LRU, NFU, Aging, Working Set ו-WSClock",
+      "interactiveSimSteps": 10,
+      "SimId": "sim_3_4_page_replacement",
+      "topicsCovered": [
+        "1. האלגוריתם האופטימלי (OPT / MIN): החלפת הדף שהשימוש הבא בו הוא הרחוק ביותר בעתיד (Benchmark תיאורטי)",
+        "2. אלגוריתם NRU (Not Recently Used): חלוקה ל-4 מחלקות (0 עד 3) לפי ביטי (R, M) ואיפוס מחזורי של R בפסיקת שעון",
+        "3. אלגוריתם FIFO (First-In, First-Out): תור כניסה, אנומליית בלאדי (Belady's Anomaly) והוכחת חסינות אלגוריתמי מחסנית (Stack Algorithms — תכונת ההכלה)",
+        "4. אלגוריתם הזדמנות שנייה (Second Chance): בדיקת R של הדף הוותיק ביותר; אם R=1 מאפסים ל-0 ומעבירים לסוף התור",
+        "5. אלגוריתם השעון (Clock): מימוש Second Chance ברשימה מעגלית עם מחוג ב-O(1) ללא הזזת צמתים",
+        "6. אלגוריתם LRU (Least Recently Used): פינוי הדף שלא נעשה בו שימוש הזמן הארוך ביותר, ושני מימושי חומרה (מונה 64-ביט ומטריצת n×n ביטים)",
+        "7. אלגוריתם NFU (Not Frequently Used / LFU): מונה תוכנה מצטבר ובעיית 'הפיל שלא שוכח' בעת החלפת פאזות ריצה",
+        "8. אלגוריתם ההזדקנות (Aging): סימולציית LRU בתוכנה באמצעות הזזה ימינה (>> 1) והוספת ביט R לביט השמאלי ביותר (MSB) בכל תקתוק שעון",
+        "9. מודל קבוצת העבודה (Working Set Model): עקרון המקומיות, W(k,t) / W(τ,t), זמן וירטואלי של תהליך ודפדוף מראש (Prepaging)",
+        "10. אלגוריתם WSClock: השילוב המנצח בין Clock ל-Working Set (בדיקת R, בדיקת גיל > τ ובדיקת M לכתיבה אסינכרונית לדיסק)"
+      ],
+      "eyeLevelHtml": "\n<div class=\"space-y-4 text-slate-800 leading-relaxed text-[15px]\">\n  <p class=\"font-medium text-slate-900\">\n    מתרחשת פסיקת חוסר דף (<span dir=\"ltr\" class=\"font-mono\">Page Fault</span>): התוכנית צריכה דף שנמצא בדיסק, אבל כל מסגרות ה-RAM הפיזיות מלאות עד אפס מקום! מערכת ההפעלה חייבת לבחור דף קורבן (<span dir=\"ltr\" class=\"font-mono\">Victim Page</span>) ולפנות אותו מה-RAM. אם נבחר בדף שהתוכנית תצטרך שוב בעוד שנייה, נחטוף מיד עוד פסיקת דף והמחשב יקפא. בואו נכיר את כל 10 האלגוריתמים בקורס לפי סדר האבולוציה ההנדסית שלהם:\n  </p>\n\n  <h4 class=\"font-bold text-base text-indigo-900 mt-3\">1. האלגוריתם האופטימלי (OPT) ו-2. אלגוריתם NRU</h4>\n  <p>\n    <strong>1. OPT (Optimal):</strong> אומר דבר פשוט — בואו נזרוק את הדף שהשימוש הבא בו יתרחש בעתיד הרחוק ביותר (או לעולם לא). הוא משיג את המינימום המוחלט של פסיקות דף, אבל הוא <strong>בלתי ניתן למימוש במציאות</strong> כי מערכת ההפעלה לא קוראת עתידות! לכן הוא משמש אך ורק כמדד השוואה תיאורטי (<span dir=\"ltr\" class=\"font-mono\">Benchmark</span>) מול הקלטות ריצה.\n  </p>\n  <p>\n    <strong>2. NRU (Not Recently Used):</strong> משתמש בשני הביטים שהחומרה מדליקה בכל PTE: ביט <span dir=\"ltr\" class=\"font-mono\">R</span> (נקרא/נכתב) וביט <span dir=\"ltr\" class=\"font-mono\">M</span> (שונה/מלוכלך). בכל פסיקת שעון מחזורית, מערכת ההפעלה <strong>מאפסת את כל ביטי ה-R ל-0</strong> (אבל לעולם לא מאפסת את <span dir=\"ltr\" class=\"font-mono\">M</span>!). כשיש פסיקת דף, הדפים מחולקים ל-4 מחלקות: <strong>מחלקה 0 (<span dir=\"ltr\" class=\"font-mono\">R=0, M=0</span>)</strong>, <strong>מחלקה 1 (<span dir=\"ltr\" class=\"font-mono\">R=0, M=1</span>)</strong>, <strong>מחלקה 2 (<span dir=\"ltr\" class=\"font-mono\">R=1, M=0</span>)</strong>, ו<strong>מחלקה 3 (<span dir=\"ltr\" class=\"font-mono\">R=1, M=1</span>)</strong>. NRU בוחר באקראי דף מהמחלקה הנמוכה ביותר שאינה ריקה.\n  </p>\n\n  <div class=\"bg-amber-50 border-r-4 border-amber-500 p-3.5 rounded-xl shadow-sm\">\n    <div class=\"font-bold text-amber-900 flex items-center gap-1.5 mb-1\">💡 אינטואיציה מהירה: איך ייתכן דף במחלקה 1 (R=0, M=1) ולמה מפנים אותו לפני מחלקה 2?</div>\n    <p class=\"text-sm text-amber-900\">\n      איך דף יכול להיות \"שונה\" (<span dir=\"ltr\" class=\"font-mono\">M=1</span>) אם \"לא ניגשו אליו\" (<span dir=\"ltr\" class=\"font-mono\">R=0</span>)? פשוט מאוד: כתבו לדף בעבר (אז גם R וגם M נדלקו ל-1), ואז הגיעה פסיקת השעון ואיפסה את <span dir=\"ltr\" class=\"font-mono\">R=0</span>! ולמה NRU מעדיף לפנות דף מלוכלך ממחלקה 1 (שדורש כתיבה לדיסק) על פני דף נקי ממחלקה 2 (<span dir=\"ltr\" class=\"font-mono\">R=1, M=0</span>)? כי דף עם <span dir=\"ltr\" class=\"font-mono\">R=1</span> נמצא בשימוש פעיל <em>עכשיו</em> — אם נזרוק אותו נחטוף פסיקת דף מיידית!\n    </p>\n  </div>\n\n  <h4 class=\"font-bold text-base text-indigo-900 mt-3\">3. FIFO ואנומליית בלאדי, 4. Second Chance ו-5. אלגוריתם השעון (Clock)</h4>\n  <p>\n    <strong>3. FIFO (First-In, First-Out):</strong> מנהל תור פשוט לפי מועד הכניסה ל-RAM ומפנה תמיד את הדף הוותיק ביותר, בלי לבדוק אם משתמשים בו כל שנייה! גרוע מכך, FIFO סובל מ<strong>אנומליית בלאדי (Belady's Anomaly)</strong>: מצב אבסורדי שבו הוספת מסגרות RAM לתהליך (למשל מעבר מ-3 ל-4 מסגרות עבור הסדרה <span dir=\"ltr\" class=\"font-mono\">0,1,2,3,0,1,4,0,1,2,3,4</span>) גורמת ל<strong>יותר</strong> פסיקות דף (10 במקום 9)!\n  </p>\n  <p>\n    <strong>4. הזדמנות שנייה (Second Chance):</strong> משפר את FIFO על ידי בדיקת ביט <span dir=\"ltr\" class=\"font-mono\">R</span> של הדף הוותיק ביותר בראש התור. אם <span dir=\"ltr\" class=\"font-mono\">R=0</span> — מפנים אותו מיד. אם <span dir=\"ltr\" class=\"font-mono\">R=1</span> — נותנים לו הזדמנות שנייה: מאפסים את <span dir=\"ltr\" class=\"font-mono\">R=0</span>, מעדכנים את זמן הכניסה שלו להווה ומעבירים אותו לסוף התור!\n    <br/><strong>5. אלגוריתם השעון (Clock):</strong> מבצע <em>בדיוק את אותה החלטה כמו Second Chance</em>, אבל במקום לנתק ולחבר צמתים ברשימה מקושרת, הוא מחזיק את הדפים במעגל ומזיז רק מצביע (\"מחוג שעון\") ב-<span dir=\"ltr\" class=\"font-mono\">O(1)</span>!\n  </p>\n\n  <h4 class=\"font-bold text-base text-indigo-900 mt-3\">6. LRU בחומרה, 7. NFU ו-8. אלגוריתם ההזדקנות (Aging) בתוכנה</h4>\n  <p>\n    <strong>6. LRU (Least Recently Used):</strong> מפנה את הדף שלא ניגשו אליו הזמן הארוך ביותר. הוא אלגוריתם מחסנית (<span dir=\"ltr\" class=\"font-mono\">Stack Algorithm</span>) המקיים את תכונת ההכלה ולכן <strong>חסין במאה אחוז מאנומליית בלאדי</strong>! אבל מימוש LRU מדויק דורש חומרה יקרה שמתעדכנת <em>בכל הוראת מכונה</em>: או מונה חומרה בן 64-ביט שמועתק ל-PTE בכל גישה, או מטריצת חומרה בגודל <span dir=\"ltr\" class=\"font-mono\">n × n</span> ביטים (שבה בגישה לדף <span dir=\"ltr\" class=\"font-mono\">k</span> מדליקים את כל שורה <span dir=\"ltr\" class=\"font-mono\">k</span> ל-1 ומאפסים את כל עמודה <span dir=\"ltr\" class=\"font-mono\">k</span> ל-0; הדף עם הערך הבינארי הקטן ביותר בשורה הוא ה-LRU).\n  </p>\n  <p>\n    <strong>7. NFU (Not Frequently Used / LFU):</strong> ניסיון לחקות LRU בתוכנה על ידי הוספת ביט <span dir=\"ltr\" class=\"font-mono\">R</span> למונה בכל פסיקת שעון (<span dir=\"ltr\" class=\"font-mono\">counter += R</span>). הבעיה הקטלנית שלו היא שהוא <strong>לעולם לא שוכח</strong>: דף שנטחן בשלב האתחול של התוכנית צובר מונה 10,000 ולעולם לא יפונה גם כשכבר לא צריך אותו!\n    <br/><strong>8. אלגוריתם ההזדקנות (Aging):</strong> הפתרון המבריק שמתקן את NFU! בכל פסיקת שעון, קודם כל <strong>מזיזים את המונה ביט אחד ימינה (<span dir=\"ltr\" class=\"font-mono\">counter &gt;&gt;= 1</span>)</strong>, ואז <strong>מזריקים את ביט ה-R לסיבית השמאלית ביותר (<span dir=\"ltr\" class=\"font-mono\">MSB</span>)</strong>! כך גישה שקרתה הרגע שווה חצי מהמשקל הכולל (<span dir=\"ltr\" class=\"font-mono\">10000000 = 128</span>), והיסטוריה ישנה דועכת מעריכית ונשכחת.\n  </p>\n\n  <h4 class=\"font-bold text-base text-indigo-900 mt-3\">9. מודל קבוצת העבודה (Working Set) ו-10. WSClock</h4>\n  <p>\n    <strong>9. Working Set:</strong> קבוצת העבודה <span dir=\"ltr\" class=\"font-mono\">W(k, t)</span> (או <span dir=\"ltr\" class=\"font-mono\">W(τ, t)</span>) היא אוסף הדפים שהתהליך השתמש בהם ב-<span dir=\"ltr\" class=\"font-mono\">τ</span> יחידות הזמן הווירטואליות האחרונות שלו. אנו שומרים את קבוצת העבודה ב-RAM (ואף טוענים אותה מראש ב-<strong>Prepaging</strong> כשהתהליך חוזר מהדיסק) ומפנים דף שגילו גדול מ-<span dir=\"ltr\" class=\"font-mono\">τ</span>.\n    <br/><strong>10. WSClock:</strong> היהלום שבכתר! משלב את גלגל ה-Clock המהיר עם Working Set: כשהמחוג עובר על דף עם <span dir=\"ltr\" class=\"font-mono\">R=1</span>, הוא מאפס <span dir=\"ltr\" class=\"font-mono\">R=0</span>, מעדכן זמן שימוש אחרון לזמן הנוכחי וממשיך. אם <span dir=\"ltr\" class=\"font-mono\">R=0</span> וגילו <span dir=\"ltr\" class=\"font-mono\">Age &gt; τ</span>: אם הדף נקי (<span dir=\"ltr\" class=\"font-mono\">M=0</span>) — הוא מפונה מיד! ואם הוא מלוכלך (<span dir=\"ltr\" class=\"font-mono\">M=1</span>) — מתזמנים לו כתיבה אסינכרונית לדיסק ברקע וממשיכים הלאה במחוג כדי למצוא דף נקי בלי להמתין לדיסק!\n  </p>\n\n  <div class=\"bg-rose-50 border-r-4 border-rose-500 p-3.5 rounded-xl shadow-sm\">\n    <div class=\"font-bold text-rose-900 flex items-center gap-1.5 mb-1\">⚠️ מוקש נפוץ במבחן: לאן נכנס ביט ה-R באלגוריתם ה-Aging?</div>\n    <p class=\"text-sm text-rose-900\">\n      במבחנים שואלים האם ביט ה-R מוכנס ל-LSB (הביט הימני) או ל-<strong>MSB (הביט השמאלי ביותר)</strong>. חובה לזכור: תמיד מבצעים <span dir=\"ltr\" class=\"font-mono\">Shift Right (&gt;&gt; 1)</span> ומכניסים את ה-R ל-<strong>MSB (השמאלי ביותר)</strong>, כדי שגישה טרייה תקבל משקל גדול יותר מכל הגישות הישנות יחד!\n    </p>\n  </div>\n\n  <!-- Interactive Micro-Simulation 3.4 (#ffffff background) -->\n  <div class=\"mt-4 bg-[#ffffff] border-2 border-indigo-200 rounded-2xl p-4 shadow-sm\" id=\"sim-container-3-4\">\n    <div class=\"flex items-center justify-between mb-2\">\n      <span class=\"text-xs font-extrabold uppercase tracking-wider bg-indigo-100 text-indigo-800 px-2.5 py-1 rounded-full\">סימולטור אינטראקטיבי 3.4</span>\n      <span class=\"text-xs font-semibold text-slate-500\">מעבדת השוואת אלגוריתמים ואנומליית בלאדי</span>\n    </div>\n    <p class=\"text-xs text-slate-600 mb-2\">\n      הריצו השוואה חיה של <span dir=\"ltr\" class=\"font-mono\">FIFO</span>, <span dir=\"ltr\" class=\"font-mono\">LRU</span>, <span dir=\"ltr\" class=\"font-mono\">OPT</span> ו-<span dir=\"ltr\" class=\"font-mono\">Clock</span> על סדרת בלאדי הקלאסית (<span dir=\"ltr\" class=\"font-mono\">0,1,2,3,0,1,4,0,1,2,3,4</span>) עם 3 או 4 מסגרות:\n    </p>\n    <div class=\"flex flex-wrap gap-2 items-center mb-3\">\n      <select id=\"sim34-algo\" class=\"px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs font-bold bg-[#ffffff]\" onchange=\"window.runSim34()\">\n        <option value=\"FIFO\">FIFO (מדגים אנומליית בלאדי!)</option>\n        <option value=\"LRU\">LRU (אלגוריתם מחסנית — חסין)</option>\n        <option value=\"OPT\">OPT (אופטימלי תיאורטי — חסין)</option>\n        <option value=\"CLOCK\">Clock / Second Chance</option>\n      </select>\n      <select id=\"sim34-frames\" class=\"px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs font-bold bg-[#ffffff]\" onchange=\"window.runSim34()\">\n        <option value=\"3\">3 מסגרות פיזיות</option>\n        <option value=\"4\">4 מסגרות פיזיות</option>\n      </select>\n      <button type=\"button\" onclick=\"window.runSim34()\" class=\"px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-lg transition\">חשב טבלת מעקב מלאה</button>\n    </div>\n    <div id=\"sim34-output\" class=\"text-xs bg-slate-50 border border-slate-200 rounded-xl p-2.5 overflow-x-auto\"></div>\n  </div>\n</div>\n",
+      "formalHtml": "\n<div class=\"space-y-4 text-slate-800 leading-relaxed text-[14.5px]\">\n  <h4 class=\"font-bold text-base text-slate-900 border-b border-slate-200 pb-1.5\">1. הגדרה פורמלית של אלגוריתמי מחסנית (Stack Algorithms) ותכונת ההכלה</h4>\n  <p class=\"text-xs\">\n    אלגוריתם החלפת דפים נקרא <strong>אלגוריתם מחסנית</strong> אם עבור כל מחרוזת התייחסויות ובכל נקודת זמן $t$, קבוצת הדפים השוהה בזיכרון עם $m$ מסגרות, $B(t, m)$, מקיימת את <strong>תכונת ההכלה (Inclusion Property)</strong>:\n    $$B(t, m) \\subseteq B(t, m + 1) \\quad \forall m \\ge 1$$\n    אלגוריתמים המקיימים תכונה זו (כגון <strong>OPT</strong> ו-<strong>LRU</strong>) חסינים מתמטית מפני <strong>אנומליית בלאדי (Belady's Anomaly)</strong>. לעומתם, <strong>FIFO</strong> אינו מקיים את תכונת ההכלה (עבור <span dir=\"ltr\" class=\"font-mono\">0,1,2,3,0,1,4,0,1,2,3,4</span> מתקבלות 9 פסיקות ב-3 מסגרות ו-10 פסיקות ב-4 מסגרות).\n  </p>\n\n  <h4 class=\"font-bold text-base text-slate-900 border-b border-slate-200 pb-1.5\">2. מימושי LRU בחומרה (64-bit Counter &amp; Matrix) ואלגוריתם Aging בתוכנה</h4>\n  <ul class=\"list-disc pr-5 space-y-1.5 text-xs\">\n    <li><strong>מימוש מטריצת החומרה של LRU ($n \times n$ ביטים עבור $n$ מסגרות):</strong> בכל פנייה למסגרת $k$, החומרה מציבה $1$ בכל הביטים של שורה $k$, ומיד לאחר מכן מציבה $0$ בכל הביטים של עמודה $k$. בכל רגע נתון, השורה שערכה הבינארי הוא הקטן ביותר (מכילה הכי הרבה אפסים) היא המסגרת שלא נעשה בה שימוש הזמן הארוך ביותר (LRU).</li>\n    <li><strong>מימוש אלגוריתם ההזדקנות (Aging) ב-C בקרנל:</strong></li>\n  </ul>\n  <pre class=\"bg-slate-900 text-slate-100 p-3 rounded-xl text-xs font-mono overflow-x-auto\" style=\"direction: ltr !important; text-align: left !important;\">\n/* Executed periodically on every Clock Tick Interrupt */\nvoid aging_clock_tick(uint8_t age_reg[], pte_t page_table[], int num_frames) {\n    for (int f = 0; f &lt; num_frames; f++) {\n        /* 1. Shift history right by 1 bit (exponential decay by factor of 2) */\n        age_reg[f] &gt;&gt;= 1;\n        /* 2. Inject hardware R bit into the Most Significant Bit (MSB, bit 7) */\n        if (page_table[f].referenced) {\n            age_reg[f] |= 0x80; /* 10000000 in binary */\n            page_table[f].referenced = 0; /* Clear hardware R bit */\n        }\n    }\n}</pre>\n\n  <h4 class=\"font-bold text-base text-slate-900 border-b border-slate-200 pb-1.5\">3. השוואה אנכית מרוכזת של כל 10 אלגוריתמי החלפת הדפים בקורס</h4>\n  <div class=\"space-y-2 text-xs\">\n    <div class=\"p-2.5 bg-white border border-slate-200 rounded-xl\"><strong>1. OPT (Optimal):</strong> מפנה את הדף שהשימוש הבא בו הוא הרחוק ביותר בעתיד. חסין מאנומליית בלאדי (אלגוריתם מחסנית). לא ניתן למימוש מעשי — משמש כחסם תחתון (Benchmark).</div>\n    <div class=\"p-2.5 bg-white border border-slate-200 rounded-xl\"><strong>2. NRU (Not Recently Used):</strong> מסווג ל-4 מחלקות לפי $(R,M)$: $0:(0,0), 1:(0,1), 2:(1,0), 3:(1,1)$ ומפנה אקראית מהנמוכה ביותר. תקורה זניחה, קירוב גס.</div>\n    <div class=\"p-2.5 bg-white border border-slate-200 rounded-xl\"><strong>3. FIFO:</strong> מפנה את הדף הוותיק ביותר בתור הכניסה. מתעלם מתדירות שימוש וסובל מאנומליית בלאדי. (עבור מחרוזות מסוימות עשוי להניב אותו מספר פסיקות כמו LRU, אך בעל מדיניות שונה לחלוטין).</div>\n    <div class=\"p-2.5 bg-white border border-slate-200 rounded-xl\"><strong>4. Second Chance:</strong> בודק את הדף הוותיק ביותר: אם $R=0$ מפנהו; אם $R=1$ מאפס $R \\leftarrow 0$ ומעבירו לסוף התור. אם לכל הדפים $R=1$ מתנוון ל-FIFO.</div>\n    <div class=\"p-2.5 bg-white border border-slate-200 rounded-xl\"><strong>5. Clock (אלגוריתם השעון):</strong> שקול לוגית ל-Second Chance אך ממומש כרשימה מעגלית עם מחוג ב-$O(1)$ ללא שינוי מצביעי רשימה.</div>\n    <div class=\"p-2.5 bg-white border border-slate-200 rounded-xl\"><strong>6. LRU (Least Recently Used):</strong> מפנה את הדף שזמן השימוש האחרון בו הוא הרחוק ביותר בעבר. אלגוריתם מחסנית מצוין אך דורש חומרה יקרה (מונה 64-ביט או מטריצת $n \times n$).</div>\n    <div class=\"p-2.5 bg-white border border-slate-200 rounded-xl\"><strong>7. NFU (Not Frequently Used / LFU):</strong> מונה תוכנה $\text{count} \\mathrel{+}= R$. כושל בעת חילופי פאזות ריצה כי אינו שוכח היסטוריה ישנה.</div>\n    <div class=\"p-2.5 bg-white border border-slate-200 rounded-xl\"><strong>8. Aging (הזדקנות):</strong> מונה הזזה $\text{count} = (\text{count} \\gg 1) \\mid (R \\ll (b-1))$. קירוב תוכנתי מעולה ל-LRU; מוגבל לרזולוציית פסיקת השעון ולרוחב המונה.</div>\n    <div class=\"p-2.5 bg-white border border-slate-200 rounded-xl\"><strong>9. Working Set ($W(t,\tau)$):</strong> משאיר ב-RAM דפים שגילם הווירטואלי $t - \text{LastUse} \\le \tau$ ותומך ב-Prepaging. דורש סריקת כל טבלת הדפים בכל פסיקה.</div>\n    <div class=\"p-2.5 bg-white border border-slate-200 rounded-xl\"><strong>10. WSClock:</strong> משלב גלגל שעון עם גיל וירטואלי $\tau$ וסיבית $M$. עבור $R=0$ וגיל $> \tau$: אם $M=0$ מפנה מיד; אם $M=1$ מתזמן כתיבה אסינכרונית לדיסק וממשיך לחפש דף נקי.</div>\n  </div>\n</div>\n",
+      "summaryCheatSheetHtml": "\n<div class=\"space-y-3 text-slate-800 text-xs leading-relaxed\">\n  <div class=\"p-3 bg-indigo-50 border border-indigo-200 rounded-xl\">\n    <div class=\"font-extrabold text-indigo-950 mb-1\">📌 חוקי ברזל ונוסחאות חובה למבחן — תת-פרק 3.4</div>\n    <ul class=\"list-disc pr-4 space-y-1\">\n      <li><strong>4 מחלקות NRU:</strong> מחלקה 0 $(R=0,M=0)$ $\\leftarrow$ מחלקה 1 $(R=0,M=1)$ $\\leftarrow$ מחלקה 2 $(R=1,M=0)$ $\\leftarrow$ מחלקה 3 $(R=1,M=1)$.</li>\n      <li><strong>אנומליית בלאדי:</strong> קיימת ב-FIFO; בלתי אפשרית באלגוריתמי מחסנית (OPT, LRU) המקיימים $B(t,m) \\subseteq B(t,m+1)$.</li>\n      <li><strong>נוסחת Aging בכל תקתוק שעון:</strong> $\text{Reg}_i \\leftarrow (\text{Reg}_i \\gg 1) \\mid (R_i \\ll 7)$. מפנים את הדף עם הערך המספרי הקטן ביותר.</li>\n      <li><strong>כלל ההחלטה ב-WSClock:</strong> אם $R=1 \\implies R \\leftarrow 0, \text{LastUse} \\leftarrow T$. אם $R=0$ ו-$T - \text{LastUse} > \tau$: אם $M=0$ מפנים מיד; אם $M=1$ מתזמנים כתיבה לדיסק ומקדמים את המחוג.</li>\n    </ul>\n  </div>\n</div>\n",
+      "subchapterId": "ch03_s4",
+      "icon": "refresh-cw",
+      "xpReward": 60,
+      "sourceRefs": [
+        "chapter_3.html (3.4.1–3.4.10)",
+        "full_summary.html (3.4)"
+      ],
+      "interactiveSim": {
+        "id": "sim_3_4_page_replacement",
+        "title": "מעבדת השוואת אלגוריתמים ואנומליית בלאדי (FIFO vs LRU vs OPT vs Clock)",
+        "background": "#ffffff"
+      },
+      "guidingQuestions": [
+        {
+          "q": "מדוע אלגוריתמי מחסנית (כגון OPT ו-LRU) חסינים מתמטית מאנומליית בלאדי?",
+          "a": "כי הם מקיימים את תכונת ההכלה B(t, m) ⊆ B(t, m+1): כל דף שנמצא בזיכרון בהקצאה של m מסגרות נמצא בהכרח בזיכרון גם בהקצאה של m+1 מסגרות, ולכן תוספת מסגרות לעולם לא תגדיל את מספר הפסיקות."
+        },
+        {
+          "q": "מהי בעיית 'הפיל שלא שוכח' ב-NFU וכיצד אלגוריתם Aging פותר אותה?",
+          "a": "ב-NFU מונה הגישות רק עולה, כך שדף שהיה פעיל מאוד בתחילת הריצה שומר על מונה גבוה לנצח גם כשאינו בשימוש. Aging מסיט את המונה ימינה (>> 1) בכל פסיקת שעון ומזריק את R ל-MSB, כך שהעבר דועך מעריכית."
+        }
+      ],
+      "mcqs": [
+        {
+          "question": "באלגוריתם Aging עם אוגרים בני 8 סיביות, איזה דף מבין הבאים ייבחר לפינוי?",
+          "options": [
+            "11000000",
+            "10001111",
+            "01111111",
+            "00001100"
+          ],
+          "correctIndex": 3,
+          "explanation": "Aging מפנה את הדף בעל הערך המספרי הנמוך ביותר: 00001100 שווה ל-12 בלבד (לא שומש ב-4 פסיקות השעון האחרונות)."
+        },
+        {
+          "question": "באלגוריתם WSClock, אם המחוג מצביע על דף עם R=0, גילו גדול מ-τ וסיבית השינוי היא M=1, מה עושה האלגוריתם?",
+          "options": [
+            "מפנה את הדף מיד ודורס את תוכנו",
+            "מתזמן כתיבה אסינכרונית של הדף לדיסק ומקדם את המחוג בלי לחכות",
+            "עוצר את כל התהליכים עד סיום הכתיבה",
+            "מאפס את M ל-0 בלי לכתוב לדיסק"
+          ],
+          "correctIndex": 1,
+          "explanation": "ב-WSClock לא חוסמים את המעבד בהמתנה לכתיבה לדיסק: מתזמנים כתיבה אסינכרונית ברקע וממשיכים להזיז את המחוג בחיפוש אחר דף נקי."
+        }
+      ],
+      "readingTime": {
+        "hebrewWords": 987,
+        "technicalEnglishTerms": 349,
+        "totalWords": 1336,
+        "codeLinesOrFormulas": 27,
+        "interactiveSimSteps": 10,
+        "readSeconds": 859,
+        "estimatedReadMinutes": 14,
+        "readingTimeBadge": "⏱️ זמן קריאה משוער: 14 דק' (1336 מילים + סימולציה אינטראקטיבית)",
+        "formulaUsed": "ceil(HebrewWords/3.0 + TechnicalEnglishTerms/1.8 + CodeLinesOrFormulas*8 + InteractiveSimSteps*12)"
+      },
+      "estimatedReadMinutes": 14,
+      "readingTimeBadge": "⏱️ זמן קריאה משוער: 14 דק' (1336 מילים + סימולציה אינטראקטיבית)"
+    },
+    {
+      "id": "3.5",
+      "unitNumber": "3.5",
+      "title": "סוגיות עיצוב ומימוש במערכות דפדוף",
+      "subtitle": "מדיניות מקומית מול גלובלית, Thrashing ו-PFF, גודל דף אופטימלי, I/D-Space, ספריות משותפות, mmap, 12 שלבי Page Fault, שחזור הוראות ונעילת DMA",
+      "interactiveSimSteps": 12,
+      "SimId": "sim_3_5_page_size_and_pff",
+      "topicsCovered": [
+        "מדיניות הבאה: דפדוף לפי דרישה (Demand Paging) מול טעינה מראש (Prepaging)",
+        "מדיניות הקצאה מקומית (Local Allocation) מול הקצאה גלובלית (Global Allocation)",
+        "בקרת עומס (Load Control), השתוללות דפדוף (Thrashing) ואלגוריתם PFF (Page Fault Frequency)",
+        "בחירת גודל דף: שברור פנימי מול גודל טבלת הדפים, גזירת הנוסחה האופטימלית p = sqrt(2se) ודפי ענק (Huge Pages)",
+        "הפרדת מרחב הוראות ומרחב נתונים (Separate I-Space and D-Space)",
+        "דפים משותפים, ספריות משותפות (DLL / .so), קוד בלתי תלוי במיקום (PIC) וטבלת GOT",
+        "קבצים ממופים לזיכרון (Memory-Mapped Files - mmap, MAP_SHARED מול MAP_PRIVATE ו-SIGBUS)",
+        "מדיניות ניקוי (Cleaning Policy): תהליך הרקע Paging Daemon ואלגוריתם השעון הדו-ראשי (Two-Handed Clock)",
+        "4 צומתי מעורבות מערכת ההפעלה בדפדוף ו-12 השלבים המדויקים לטיפול ב-Page Fault",
+        "שחזור הוראות (Instruction Backup / Shadow Registers), נעילת דפים (Pinning) עבור באפרים של DMA ומניעת Double Fault בקרנל",
+        "ניהול מרחב ההחלפה (Backing Store: מחיצת Swap מול קובץ Swap), הפרדת מדיניות ממנגנון (Mach External Pager) ואבטחת זיכרון (NX, ASLR, KPTI)"
+      ],
+      "eyeLevelHtml": "\n<div class=\"space-y-4 text-slate-800 leading-relaxed text-[15px]\">\n  <p class=\"font-medium text-slate-900\">\n    אחרי שהבנו איך לבחור דף לפינוי, צריך לתכנן את האסטרטגיה של מערכת ההפעלה כולה. השאלה הראשונה היא: כשמתרחש Page Fault בתהליך A, האם מותר לפנות רק דפים ששייכים לתהליך A (<strong>הקצאה מקומית — Local Allocation</strong>) או שמותר לפנות את הדף הכי מיותר ב-RAM גם אם הוא שייך לתהליך B (<strong>הקצאה גלובלית — Global Allocation</strong>)?\n  </p>\n\n  <p>\n    הקצאה מקומית נותנת בידוד הוגן אבל גורמת לבזבוז: אם קבוצת העבודה של תהליך A גדלה, הוא ייחנק מפסיקות דף בזמן שתהליך B יושב על מסגרות ריקות. לכן רוב מערכות ההפעלה משתמשות ב<strong>הקצאה גלובלית דינמית</strong>, שמתאימה את מספר המסגרות של כל תהליך לצרכים שלו בזמן אמת (שימו לב: במודל קבוצת העבודה מספר המסגרות של כל תהליך משתנה לאורך ריצתו!).\n  </p>\n\n  <h4 class=\"font-bold text-base text-indigo-900 mt-3\">השתוללות דפדוף (Thrashing) ואלגוריתם PFF (Page Fault Frequency)</h4>\n  <p>\n    מה קורה אם סכום קבוצות העבודה של כל התהליכים הרצים גדול מסך כל מסגרות ה-RAM הפיזי (<span dir=\"ltr\" class=\"font-mono\">∑|W_i| &gt; Total Frames</span>)? המערכת נכנסת למצב קריסה קטסטרופלי שנקרא <strong>פרפור / השתוללות דפדוף (Thrashing)</strong>: כל תהליך גונב מסגרות מחברו, כולם ממתינים לדיסק ב-100% מהזמן, וניצולת המעבד צונחת לאפס! הפתרון היחיד ל-Thrashing הוא <strong>בקרת עומס (Load Control)</strong>: להשהות (<span dir=\"ltr\" class=\"font-mono\">Swap Out</span>) תהליך אחד או יותר לדיסק כדי לפנות את המסגרות שלו לשאר התהליכים.\n  </p>\n  <p>\n    איך מערכת ההפעלה יודעת בזמן אמת מתי להוסיף או לקחת מסגרות מתהליך? באמצעות אלגוריתם <strong>PFF (Page Fault Frequency)</strong>: מגדירים סף עליון <span dir=\"ltr\" class=\"font-mono\">A</span> וסף תחתון <span dir=\"ltr\" class=\"font-mono\">B</span> לקצב פסיקות הדף של תהליך. אם קצב הפסיקות חוצה את הסף העליון <span dir=\"ltr\" class=\"font-mono\">A</span> — התהליך נחנק ומוסיפים לו מסגרות; אם הקצב יורד מתחת לסף התחתון <span dir=\"ltr\" class=\"font-mono\">B</span> — יש לו עודף זיכרון ולוקחים ממנו מסגרות.\n  </p>\n\n  <h4 class=\"font-bold text-base text-indigo-900 mt-3\">מהו גודל הדף האופטימלי? נוסחת $p = \\sqrt{2se}$</h4>\n  <p>\n    האם עדיף דפים קטנים או דפים גדולים? דפים קטנים מקטינים את ה<strong>שברור הפנימי (Internal Fragmentation)</strong> בדף האחרון של התהליך (בממוצע חצי דף מתבזבז: <span dir=\"ltr\" class=\"font-mono\">p/2</span>), אבל מנפחים את טבלת הדפים! דפים גדולים מקטינים את טבלת הדפים, מאיצים העברות מהדיסק ומגדילים את כיסוי ה-TLB, אבל מגדילים את השברור הפנימי.\n  </p>\n  <p>\n    כדי למצוא את נקודת האיזון המתמטית המושלמת עבור תהליך בגודל ממוצע <span dir=\"ltr\" class=\"font-mono\">s</span> וגודל רשומת PTE של <span dir=\"ltr\" class=\"font-mono\">e</span> בתים, ממזערים את פונקציית הבזבוז הכולל <span dir=\"ltr\" class=\"font-mono\">Overhead(p) = (s·e)/p + p/2</span> ומקבלים את נוסחת הזהב: <strong><span dir=\"ltr\" class=\"font-mono\">p = √(2·s·e)</span></strong>!\n  </p>\n\n  <h4 class=\"font-bold text-base text-indigo-900 mt-3\">הפרדת I-Space/D-Space, ספריות משותפות (PIC/GOT) וקבצים ממופים (mmap)</h4>\n  <ul class=\"list-disc pr-5 space-y-1.5 text-sm\">\n    <li><strong>מרחבי הוראות ונתונים נפרדים (I-Space / D-Space):</strong> במחשבים עם מרחב כתובות מוגבל (כמו 16-ביט ב-PDP-11), מעניקים לכל תהליך שני מרחבי כתובות נפרדים שמתחילים מ-0: אחד לקוד (<span dir=\"ltr\" class=\"font-mono\">I-Space</span>) ואחד לנתונים (<span dir=\"ltr\" class=\"font-mono\">D-Space</span>), עם שתי טבלאות דפים נפרדות — וכך מכפילים פי 2 את הזיכרון הזמין ומקלים על שיתוף קוד!</li>\n    <li><strong>ספריות משותפות (DLLs / .so) וקוד PIC:</strong> כדי ש-100 תוכניות ישתמשו באותו עותק פיזי ב-RAM של <span dir=\"ltr\" class=\"font-mono\">libc.so</span> גם כשהספרייה ממופה לכתובות וירטואליות שונות בכל תהליך, מקמפלים אותה כ-<strong>Position-Independent Code (PIC)</strong> שמשתמש בקפיצות יחסיות ובטבלת היסטים גלובלית (<strong>GOT</strong>).</li>\n    <li><strong>קבצים ממופים לזיכרון (<span dir=\"ltr\" class=\"font-mono\">mmap</span>):</strong> ממפים קובץ מהדיסק ישירות למרחב הכתובות הווירטואלי, וכך ניגשים אליו במצביעים רגילים ללא תקורת קריאות מערכת <span dir=\"ltr\" class=\"font-mono\">read()/write()</span> וללא העתקה כפולה (<span dir=\"ltr\" class=\"font-mono\">Zero-Copy</span>).</li>\n    <li><strong>מדיניות ניקוי (Paging Daemon דו-ראשי):</strong> תהליך רקע שמסתובב עם שני מחוגים — המחוג הקדמי כותב דפים מלוכלכים לדיסק ומאפס להם <span dir=\"ltr\" class=\"font-mono\">M=0</span>, והמחוג האחורי מפנה דפים נקיים לתוך מאגר מסגרות פנויות (<span dir=\"ltr\" class=\"font-mono\">Page Buffering</span>).</li>\n  </ul>\n\n  <h4 class=\"font-bold text-base text-indigo-900 mt-3\">סוגיות מימוש קריטיות: שחזור הוראות, נעילת DMA, מרחב Swap והפרדת מדיניות ממנגנון</h4>\n  <ul class=\"list-disc pr-5 space-y-1.5 text-sm\">\n    <li><strong>שחזור הוראות (Instruction Backup):</strong> פקודה כמו <span dir=\"ltr\" class=\"font-mono\">MOV (R1)+, (R2)+</span> מקדמת את <span dir=\"ltr\" class=\"font-mono\">R1</span> <em>לפני</em> שהיא חוטפת Page Fault ב-<span dir=\"ltr\" class=\"font-mono\">R2</span>. כדי להריץ את הפקודה מחדש בלי באג, המעבד משתמש ב<strong>אוגרי צללים חומרתיים (Shadow Registers)</strong> ששומרים את ערכי האוגרים לפני תחילת הפקודה ומבצעים <span dir=\"ltr\" class=\"font-mono\">Rollback</span>.</li>\n    <li><strong>נעילת דפים בזיכרון (Page Pinning / Locking עבור DMA):</strong> כשבקר ה-<strong>DMA</strong> כותב מהדיסק ישירות לכתובת פיזית ב-RAM, <strong>חובה לנעול את המסגרת (<span dir=\"ltr\" class=\"font-mono\">Pinned=1</span>)</strong>! אחרת אלגוריתם הדפדוף עלול לפנות את הדף ולהקצות את המסגרת לתהליך אחר, וה-DMA ידרוס וישחית את זיכרון התהליך החדש! (אותו עקרון חל על נעילת קוד שגרת ה-Page Fault והמחסנית של הקרנל כדי למנוע <span dir=\"ltr\" class=\"font-mono\">Double Fault</span>).</li>\n    <li><strong>מרחב ההחלפה (Swap Area):</strong> מחיצת החלפה ייעודית (<span dir=\"ltr\" class=\"font-mono\">Swap Partition</span>) מהירה יותר כי אין לה תקורת מערכת קבצים; קובץ החלפה (<span dir=\"ltr\" class=\"font-mono\">Swap File</span>) גמיש לשינוי גודל. דפי קוד (<span dir=\"ltr\" class=\"font-mono\">Text Segment</span>) לעולם לא נכתבים ל-Swap כי הם כבר מגובים בקובץ ההרצה המקורי בדיסק!</li>\n    <li><strong>הפרדת מדיניות ממנגנון (Separation of Policy and Mechanism):</strong> בדומה למערכת <span dir=\"ltr\" class=\"font-mono\">Mach</span>, מפרידים בין המנגנון הנמוך בקרנל (MMU handler + Disk driver) לבין מדיניות החלפת הדפים שיכולה לרוץ כ-<strong>External Pager</strong> במרחב המשתמש.</li>\n  </ul>\n\n  <div class=\"bg-amber-50 border-r-4 border-amber-500 p-3.5 rounded-xl shadow-sm\">\n    <div class=\"font-bold text-amber-900 flex items-center gap-1.5 mb-1\">💡 אינטואיציה מהירה: מתי כדאי להשתמש בזיכרון משותף מול העברת הודעות?</div>\n    <p class=\"text-sm text-amber-900\">\n      הקמת אזור זיכרון משותף (<span dir=\"ltr\" class=\"font-mono\">Shared Memory</span>) דורשת קריאות מערכת יקרות ומיפוי טבלאות דפים. לכן, עבור <strong>העברת מידע חד-פעמית (יחידה)</strong> לא כדאי להקים זיכרון משותף! בנוסף, על מעבד יחיד, העברת נתון בין תהליכים שונים בזיכרון משותף עלולה לקחת יותר זמן מאשר בין <strong>תהליכונים (Threads)</strong> של אותו תהליך בגלל תקורת החלפת ההקשר וריקון ה-TLB.\n    </p>\n  </div>\n\n  <!-- Interactive Micro-Simulation 3.5 (#ffffff background) -->\n  <div class=\"mt-4 bg-[#ffffff] border-2 border-indigo-200 rounded-2xl p-4 shadow-sm\" id=\"sim-container-3-5\">\n    <div class=\"flex items-center justify-between mb-2\">\n      <span class=\"text-xs font-extrabold uppercase tracking-wider bg-indigo-100 text-indigo-800 px-2.5 py-1 rounded-full\">סימולטור אינטראקטיבי 3.5</span>\n      <span class=\"text-xs font-semibold text-slate-500\">מחשבון גודל דף אופטימלי ($p = \\sqrt{2se}$) ובקרת PFF</span>\n    </div>\n    <div class=\"grid grid-cols-1 sm:grid-cols-3 gap-2 mb-3 text-xs\">\n      <label class=\"block\">גודל תהליך ממוצע ($s$ ב-KB):\n        <input id=\"sim35-s\" type=\"number\" value=\"2048\" min=\"64\" max=\"65536\" class=\"w-full mt-1 px-2 py-1 border border-slate-300 rounded-lg font-mono bg-[#ffffff]\" oninput=\"window.runSim35()\" />\n      </label>\n      <label class=\"block\">גודל רשומת PTE ($e$ בתים):\n        <input id=\"sim35-e\" type=\"number\" value=\"4\" min=\"2\" max=\"16\" class=\"w-full mt-1 px-2 py-1 border border-slate-300 rounded-lg font-mono bg-[#ffffff]\" oninput=\"window.runSim35()\" />\n      </label>\n      <label class=\"block\">קצב פסיקות נוכחי (PFF):\n        <select id=\"sim35-pff\" class=\"w-full mt-1 px-2 py-1 border border-slate-300 rounded-lg font-bold bg-[#ffffff]\" onchange=\"window.runSim35()\">\n          <option value=\"high\">מעל סף עליון A (מצוקה!)</option>\n          <option value=\"mid\" selected>בין B ל-A (אזור יציב)</option>\n          <option value=\"low\">מתחת לסף תחתון B (עודף מסגרות)</option>\n        </select>\n      </label>\n    </div>\n    <div id=\"sim35-output\" class=\"text-xs bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-slate-800 font-medium space-y-1\"></div>\n  </div>\n\n  <!-- Interactive Micro-Simulation 3.5B: 12-Step Page Fault & DMA Pinning (#ffffff background) -->\n  <div class=\"mt-3 bg-[#ffffff] border-2 border-teal-200 rounded-2xl p-4 shadow-sm\" id=\"sim-container-3-5b\">\n    <div class=\"flex items-center justify-between mb-2\">\n      <span class=\"text-xs font-extrabold uppercase tracking-wider bg-teal-100 text-teal-800 px-2.5 py-1 rounded-full\">סימולטור קרנל 3.5B</span>\n      <span class=\"text-xs font-semibold text-slate-500\">ציר 12 שלבי Page Fault + ארגז חול DMA Pinning</span>\n    </div>\n    <div class=\"flex flex-wrap gap-2 items-center mb-2\">\n      <button type=\"button\" onclick=\"window.stepSim35PF(-1)\" class=\"px-2.5 py-1 bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold rounded-lg\">◄ שלב קודם</button>\n      <button type=\"button\" onclick=\"window.stepSim35PF(1)\" class=\"px-2.5 py-1 bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold rounded-lg\">שלב הבא (12 שלבים) ►</button>\n      <button type=\"button\" onclick=\"window.toggleSim35DmaPin()\" id=\"sim35-pin-btn\" class=\"px-2.5 py-1 bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold rounded-lg\">🔓 כעת DMA לא נעול — לחץ לנעול דף (Pin)</button>\n    </div>\n    <div id=\"sim35b-output\" class=\"text-xs bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-slate-800 font-medium\"></div>\n  </div>\n\n</div>",
+      "formalHtml": "\n<div class=\"space-y-4 text-slate-800 leading-relaxed text-[14.5px]\">\n  <h4 class=\"font-bold text-base text-slate-900 border-b border-slate-200 pb-1.5\">1. גזירה מתמטית מלאה של גודל הדף האופטימלי ($p = \\sqrt{2se}$)</h4>\n  <p class=\"text-xs\">\n    יהי $s$ גודל תהליך ממוצע בבתים, $p$ גודל דף בבתים ו-$e$ גודל רשומת PTE בבתים. מספר הדפים לתהליך הוא $s/p$, ולכן גודל טבלת הדפים הוא $\frac{s \\cdot e}{p}$. השברור הפנימי הממוצע בדף האחרון הוא $\frac{p}{2}$. פונקציית התקורה הכוללת לתהליך היא:\n    $$f(p) = \frac{s \\cdot e}{p} + \frac{p}{2}$$\n    גזירה לפי $p$ והשוואה ל-$0$:\n    $$\frac{df}{dp} = -\frac{s \\cdot e}{p^2} + \frac{1}{2} = 0 \\implies p^2 = 2se \\implies \\mathbf{p = \\sqrt{2se}}$$\n    <strong>דוגמה:</strong> עבור $s = 2\text{ MB} = 2,097,152\text{ B}$ ו-$e = 4\text{ B}$, נקבל $p = \\sqrt{2 \times 2,097,152 \times 4} = \\sqrt{16,777,216} = 4096\text{ B} = \\mathbf{4\text{ KB}}$.\n  </p>\n\n  <h4 class=\"font-bold text-base text-slate-900 border-b border-slate-200 pb-1.5\">2. 4 צומתי מעורבות מערכת ההפעלה ו-12 שלבי הטיפול ב-Page Fault</h4>\n  <p class=\"text-xs\">\n    <strong>4 צומתי המעורבות של ה-OS בדפדוף:</strong> (1) <em>יצירת תהליך</em> (קביעת גודל התוכנית, יצירת טבלת דפים והקצאת שטח Swap); (2) <em>זמן הרצה והחלפת הקשר</em> (איפוס MMU לטבלת התהליך החדש וריקון ה-TLB אם אין ASID); (3) <em>זמן פסיקת חוסר דף</em> (איתור הדף בדיסק, בחירת קורבן, טעינה ועדכון PTE); (4) <em>סיום תהליך</em> (שחרור טבלת הדפים, המסגרות ושטח ה-Swap).\n  </p>\n  <div class=\"bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs space-y-1\">\n    <div class=\"font-bold text-indigo-950 mb-1\">רצף 12 השלבים המדויקים בטיפול ב-Page Fault:</div>\n    <ol class=\"list-decimal pr-5 space-y-0.5\">\n      <li>החומרה לוכדת את הפסיקה (<span dir=\"ltr\" class=\"font-mono\">Trap to Kernel</span>) ושומרת את מונה התוכנית (<span dir=\"ltr\" class=\"font-mono\">PC</span>) ואוגר המצב (<span dir=\"ltr\" class=\"font-mono\">PSW</span>) במחסנית הקרנל.</li>\n      <li>שגרת אסמבלי שומרת את האוגרים הכלליים ומידע מכונה נדרש כדי למנוע דריסה.</li>\n      <li>מערכת ההפעלה מזהה שהתרחשה פסיקת חוסר דף ומזמנת את ה-<span dir=\"ltr\" class=\"font-mono\">Page Fault Handler</span>.</li>\n      <li>הקרנל מברר איזו כתובת וירטואלית גרמה לפסיקה (למשל מאוגר חומרה כגון <span dir=\"ltr\" class=\"font-mono\">CR2</span> ב-x86).</li>\n      <li>הקרנל בודק האם הכתובת חוקית וההרשאה תקינה; אם לא — שולח אות <span dir=\"ltr\" class=\"font-mono\">SIGSEGV</span> ומסיים את התהליך.</li>\n      <li>הקרנל מחפש מסגרת פיזית פנויה; אם אין כזו, מופעל אלגוריתם החלפת דפים לבחירת מסגרת קורבן.</li>\n      <li>אם מסגרת הקורבן מלוכלכת (<span dir=\"ltr\" class=\"font-mono\">M=1</span>), הקרנל מתזמן כתיבה שלה לדיסק, חוסם את התהליך ומבצע Context Switch.</li>\n      <li>כאשר המסגרת נקייה, הקרנל מתזמן קריאת דיסק להבאת הדף המבוקש לתוך המסגרת.</li>\n      <li>בזמן טעינת הדף מהדיסק, התהליך נמצא במצב <span dir=\"ltr\" class=\"font-mono\">Blocked</span> והמתזמן מריץ תהליך <span dir=\"ltr\" class=\"font-mono\">Ready</span> אחר.</li>\n      <li>מתקבלת פסיקת סיום קלט/פלט מהדיסק המעידה שהדף נטען במלואו למסגרת ב-RAM.</li>\n      <li>הקרנל מעדכן את טבלת הדפים (<span dir=\"ltr\" class=\"font-mono\">Present=1, PFN</span>) ומסמן את התהליך כ-<span dir=\"ltr\" class=\"font-mono\">Ready</span>.</li>\n      <li>כשהתהליך נבחר שוב לריצה, משוחזרים אוגריו (כולל <span dir=\"ltr\" class=\"font-mono\">Instruction Backup</span>) והפקודה שנפסקה מופעלת מחדש.</li>\n    </ol>\n  </div>\n\n  <h4 class=\"font-bold text-base text-slate-900 border-b border-slate-200 pb-1.5\">3. מנגנוני אבטחה מודרניים הנשענים על טבלת הדפים</h4>\n  <ul class=\"list-disc pr-5 space-y-1 text-xs\">\n    <li><strong>ביט NX / DEP (No-Execute):</strong> אוסר הרצת קוד מתוך דפי נתונים (Stack/Heap) ומונע מתקפות הזרקת קוד ב-Buffer Overflow. ומדיניות <strong>W^X</strong> אוכפת שדף לעולם לא יהיה גם Writable וגם Executable בו-זמנית.</li>\n    <li><strong>ASLR (Address Space Layout Randomization):</strong> מגריל את כתובות הבסיס הווירטואליות של הקוד, המחסנית, הערימה והספריות המשותפות כדי לסכל מתקפות <span dir=\"ltr\" class=\"font-mono\">ROP / Return-to-libc</span>.</li>\n    <li><strong>KPTI (Kernel Page Table Isolation):</strong> מפריד בין טבלת הדפים של המשתמש לטבלת הדפים של הקרנל כדי לחסום דליפת זיכרון קרנל בביצוע ספקולטיבי (מתקפת <span dir=\"ltr\" class=\"font-mono\">Meltdown</span>).</li>\n  </ul>\n</div>\n",
+      "summaryCheatSheetHtml": "\n<div class=\"space-y-3 text-slate-800 text-xs leading-relaxed\">\n  <div class=\"p-3 bg-indigo-50 border border-indigo-200 rounded-xl\">\n    <div class=\"font-extrabold text-indigo-950 mb-1\">📌 חוקי ברזל ונוסחאות חובה למבחן — תת-פרק 3.5</div>\n    <ul class=\"list-disc pr-4 space-y-1\">\n      <li><strong>גודל דף אופטימלי:</strong> $p = \\sqrt{2 \\cdot s \\cdot e}$ (מאזן בין גודל טבלת הדפים $\frac{se}{p}$ לשברור פנימי $\frac{p}{2}$).</li>\n      <li><strong>תנאי Thrashing:</strong> $\\sum |W_i(\tau, t)| > \text{Total Frames}$. נפתר ע\"י השהיית תהליכים לדיסק (Load Control) ובקרת PFF.</li>\n      <li><strong>Prepaging:</strong> מקטין את כמות פסיקות הדף בעת החזרת תהליך מהדיסק <em>בתנאי</em> שהדפים נבחרו לפי קבוצת העבודה (Working Set).</li>\n      <li><strong>נעילת דפים (Pinning):</strong> חובה לנעול מסגרות המשמשות כחוצצי <strong>DMA</strong> וכן את קוד ומחסנית הקרנל (למניעת Double Fault).</li>\n    </ul>\n  </div>\n</div>\n",
+      "subchapterId": "ch03_s5",
+      "icon": "sliders",
+      "xpReward": 60,
+      "sourceRefs": [
+        "chapter_3.html (3.5–3.6, 3.8)",
+        "full_summary.html (3.5)"
+      ],
+      "interactiveSim": {
+        "id": "sim_3_5_page_size_and_pff",
+        "title": "מחשבון גודל דף אופטימלי + ציר 12 שלבי Page Fault וארגז חול DMA Pinning",
+        "background": "#ffffff"
+      },
+      "guidingQuestions": [
+        {
+          "q": "מה עלול לקרות אם בקר DMA מבצע כתיבה לדף בזיכרון ללא Page Pinning (נעילת דף)?",
+          "a": "אלגוריתם החלפת הדפים עלול לפנות את המסגרת ולהקצות אותה לתהליך אחר. בקר ה-DMA שפועל ישירות מול כתובות פיזיות ימשיך לכתוב לאותה מסגרת וישחית את זיכרון התהליך החדש."
+        },
+        {
+          "q": "מדוע קוד הטיפול ב-Page Fault ומחסנית הקרנל חייבים להיות נעולים ב-RAM (Non-pageable)?",
+          "a": "כדי למנוע תרחיש Double Fault (או Triple Fault וקריסת מחשב), שבו טיפול ב-Page Fault מייצר בעצמו Page Fault חדש בעת גישה לשגרה או למחסנית."
+        }
+      ],
+      "mcqs": [
+        {
+          "question": "גודל תהליך ממוצע s = 2MB וגודל רשומת PTE הוא e = 4 בתים. מהו גודל הדף האופטימלי לפי p = sqrt(2se)?",
+          "options": [
+            "2KB",
+            "4KB",
+            "8KB",
+            "16KB"
+          ],
+          "correctIndex": 1,
+          "explanation": "p = sqrt(2 * 2,097,152 * 4) = sqrt(16,777,216) = 4096 בתים = 4KB."
+        },
+        {
+          "question": "מדוע דפי קוד (Text Segment) אינם נכתבים לשטח ה-Swap בדיסק בעת פינויים?",
+          "options": [
+            "כי אסור לכתוב קוד מכונה לדיסק",
+            "כי הם לקריאה בלבד וכבר שמורים בקובץ ההפעלה הבינארי המקורי בדיסק",
+            "כי הם תמיד נעולים ב-RAM",
+            "כי שטח ה-Swap מוגבל לנתוני רשת"
+          ],
+          "correctIndex": 1,
+          "explanation": "דפי קוד הם Read-Only ומגובים בקובץ ההרצה המקורי בדיסק, ולכן ניתן לדרוס אותם מיד ולטעון מחדש מהקובץ בעת הצורך."
+        }
+      ],
+      "readingTime": {
+        "hebrewWords": 1012,
+        "technicalEnglishTerms": 293,
+        "totalWords": 1305,
+        "codeLinesOrFormulas": 8,
+        "interactiveSimSteps": 12,
+        "readSeconds": 709,
+        "estimatedReadMinutes": 12,
+        "readingTimeBadge": "⏱️ זמן קריאה משוער: 12 דק' (1305 מילים + סימולציה אינטראקטיבית)",
+        "formulaUsed": "ceil(HebrewWords/3.0 + TechnicalEnglishTerms/1.8 + CodeLinesOrFormulas*8 + InteractiveSimSteps*12)"
+      },
+      "estimatedReadMinutes": 12,
+      "readingTimeBadge": "⏱️ זמן קריאה משוער: 12 דק' (1305 מילים + סימולציה אינטראקטיבית)"
+    },
+    {
+      "id": "3.6",
+      "unitNumber": "3.6",
+      "title": "סגמנטציה (Segmentation) ושילוב סגמנטציה עם דפדוף",
+      "subtitle": "מרחב כתובות חד-ממדי מול רב-ממדי, Checkerboarding, טבלת ההשוואה המלאה מול דפדוף, ומערכות MULTICS ו-Intel x86 (GDT/LDT)",
+      "interactiveSimSteps": 8,
+      "SimId": "sim_3_6_segmented_paging",
+      "topicsCovered": [
+        "הבעיה במרחב כתובות חד-ממדי (התנגשות טבלאות צומחות כגון טבלת סמלים, ערימה ומחסנית במהדר)",
+        "סגמנטציה טהורה (Pure Segmentation): מרחב כתובות דו-ממדי <s, d>, צמיחה עצמאית של כל סגמנט, הגנה (R/W/X) ושיתוף סגמנטים",
+        "שברור חיצוני בסגמנטציה טהורה (Checkerboarding) ודחיסת זיכרון (Compaction)",
+        "טבלת ההשוואה הקלאסית של טננבאום בין דפדוף (Paging) לסגמנטציה (Segmentation) ב-9 קריטריונים",
+        "שילוב סגמנטציה עם דפדוף (Segmented Paging): חלוקת כל סגמנט לדפים בגודל קבוע וכתובת משולשת <s, p, d>",
+        "מערכת MULTICS: כתובת של 34-ביט (18 ביטים לסגמנט + 16 ביטים להיסט) ודפדוף פנימי",
+        "ארכיטקטורת Intel x86 (IA-32): טבלאות LDT ו-GDT, מבנה ה-Selector (16 ביט: Index, TI, RPL), מבנה ה-Descriptor (8 בתים) וצנרת התרגום הדו-שלבית: Logical -> Linear -> Physical",
+        "מעבדי 64-ביט מודרניים (x86-64 Long Mode): מודל שטוח (Flat Model) ושמירת FS/GS עבור Thread-Local Storage (TLS) של תהליכונים"
+      ],
+      "eyeLevelHtml": "\n<div class=\"space-y-4 text-slate-800 leading-relaxed text-[15px]\">\n  <p class=\"font-medium text-slate-900\">\n    עד עכשיו התייחסנו למרחב הכתובות הווירטואלי כאל סרט מדידה אחד ארוך ורציף מכתובת <span dir=\"ltr\" class=\"font-mono\">0</span> ועד המקסימום (<strong>מרחב כתובות חד-ממדי</strong>). אבל מה קורה כשאנחנו כותבים תוכנה אמיתית, כמו קומפיילר (מהדר), שיש לה כמה טבלאות שונות שגדלות ומתכווצות במקביל ובאופן בלתי צפוי בזמן ריצה? למשל: טבלת סמלים (<span dir=\"ltr\" class=\"font-mono\">Symbol Table</span>), טבלת קבועים, עץ תחבירי, ערימה (<span dir=\"ltr\" class=\"font-mono\">Heap</span>) ומחסנית (<span dir=\"ltr\" class=\"font-mono\">Stack</span>). במרחב חד-ממדי, טבלה אחת שצומחת מהר מדי תתנגש בטבלה השכנה ותדרוס אותה!\n  </p>\n\n  <h4 class=\"font-bold text-base text-indigo-900 mt-3\">הפתרון הלוגי: סגמנטציה (Segmentation) — מרחב כתובות רב-ממדי</h4>\n  <p>\n    במקום סרט מדידה אחד, <strong>סגמנטציה</strong> נותנת לתהליך אוסף של מקטעים עצמאיים לחלוטין שנקראים <strong>סגמנטים (Segments)</strong>. כל סגמנט מתחיל מכתובת 0 משלו ויכול לגדול או לקטון באופן עצמאי בלי לדרוס אף סגמנט אחר! לכן כתובת בסגמנטציה היא <strong>דו-ממדית</strong> ומורכבת מזוג: <strong><span dir=\"ltr\" class=\"font-mono\">&lt;Segment Number (s), Offset (d)&gt;</span></strong>.\n  </p>\n\n  <ul class=\"list-disc pr-5 space-y-1.5 text-sm\">\n    <li><strong>הגנה לוגית מושלמת:</strong> מכיוון שכל סגמנט מכיל יחידה לוגית אחת (למשל סגמנט קוד בלבד או סגמנט מחסנית בלבד), קל מאוד לתת לסגמנט הקוד הרשאת <span dir=\"ltr\" class=\"font-mono\">Read/Execute</span> בלבד ולסגמנט הנתונים הרשאת <span dir=\"ltr\" class=\"font-mono\">Read/Write</span>.</li>\n    <li><strong>שיתוף קוד פשוט:</strong> שתי תוכניות שרוצות לחלוק ספרייה גרפית פשוט מצביעות בטבלת הסגמנטים שלהן לאותו סגמנט פיזי אחד!</li>\n    <li><strong>החיסרון של סגמנטציה טהורה — Checkerboarding:</strong> מכיוון שסגמנטים הם בגדלים משתנים, החלפתם ב-RAM יוצרת חורים מפוזרים כמו לוח שחמט (<strong>שברור חיצוני — External Fragmentation</strong>), שמחייב דחיסת זיכרון יקרה.</li>\n  </ul>\n\n  <div class=\"bg-amber-50 border-r-4 border-amber-500 p-3.5 rounded-xl shadow-sm\">\n    <div class=\"font-bold text-amber-900 flex items-center gap-1.5 mb-1\">💡 אינטואיציה מהירה: דפדוף מול סגמנטציה במשפט אחד</div>\n    <p class=\"text-sm text-amber-900\">\n      <strong>דפדוף (Paging)</strong> הוא מנגנון <em>פיזי ושקוף למתכנת</em> שחותך את הזיכרון לבלוקים קבועים כדי לקבל מרחב ליניארי גדול (וסובל מ<strong>שברור פנימי בלבד</strong>). <strong>סגמנטציה (Segmentation)</strong> היא מנגנון <em>לוגי וגלוי למתכנת/לקומפיילר</em> שמחלק את התוכנית למקטעים עצמאיים בגדלים משתנים לצורך מודולריות, צמיחה נפרדת והגנה (ובמימוש טהור סובל מ<strong>שברור חיצוני בלבד</strong>).\n    </p>\n  </div>\n\n  <h4 class=\"font-bold text-base text-indigo-900 mt-3\">השילוב המנצח: סגמנטציה עם דפדוף (MULTICS ו-Intel x86)</h4>\n  <p>\n    איך נהנים מהיתרונות הלוגיים של סגמנטציה בלי לסבול משברור חיצוני ב-RAM? <strong>מדפדפים את הסגמנטים עצמם (Paged Segmentation)</strong>! כל סגמנט לוגי מחולק פנימית לדפים בגודל קבוע (למשל <span dir=\"ltr\" class=\"font-mono\">4KB</span>).\n  </p>\n\n  <ul class=\"list-disc pr-5 space-y-1.5 text-sm\">\n    <li><strong>מערכת MULTICS:</strong> חלוצת השיטה! השתמשה בכתובת של 34-ביט: 18 ביטים למספר הסגמנט (עד 256,000 סגמנטים לתהליך!) ו-16 ביטים להיסט בתוך הסגמנט, שפוצל בעצמו למספר דף ולהיסט בתוך הדף: <span dir=\"ltr\" class=\"font-mono\">&lt;s, p, d&gt;</span>.</li>\n    <li><strong>ארכיטקטורת Intel x86 (IA-32):</strong> משתמשת בשתי טבלאות סגמנטים: <strong>LDT (Local Descriptor Table)</strong> הפרטית לכל תהליך, ו-<strong>GDT (Global Descriptor Table)</strong> המשותפת לכל המערכת ולקרנל. אוגר הסגמנט מחזיק <strong>Selector בן 16-ביט</strong> (13 ביטים לאינדקס, ביט 1 לבחירת LDT/GDT, ו-2 ביטים לרמת הרשאה <span dir=\"ltr\" class=\"font-mono\">RPL 0–3</span>) המצביע ל-<strong>Descriptor בן 8 בתים</strong> בטבלה.</li>\n    <li><strong>צנרת התרגום הדו-שלבית ב-x86:</strong>\n      <br/>שלב 1 (יחידת הסגמנטציה): לוקחת כתובת לוגית <span dir=\"ltr\" class=\"font-mono\">(Selector, Offset)</span>, מוודאת שאין חריגה מה-<span dir=\"ltr\" class=\"font-mono\">Limit</span>, ומוסיפה את ה-<span dir=\"ltr\" class=\"font-mono\">Base</span> של הסגמנט כדי לייצר <strong>כתובת ליניארית (Linear Address בת 32-ביט)</strong>.\n      <br/>שלב 2 (יחידת הדפדוף): לוקחת את הכתובת הליניארית, מפרקת אותה ל-<span dir=\"ltr\" class=\"font-mono\">Dir (10) | Page (10) | Offset (12)</span> ומתרגמת אותה ל<strong>כתובת פיזית ב-RAM</strong>!</li>\n    <li><strong>ומה קורה במעבדי 64-ביט מודרניים (x86-64 Long Mode)?</strong> מרחב הכתובות הליניארי כל כך עצום שסגמנטציה קלאסית בוטלה (הבסיס קובע חומרתית ל-0 — <span dir=\"ltr\" class=\"font-mono\">Flat Model</span>), ורק אוגרי הסגמנט <span dir=\"ltr\" class=\"font-mono\">FS</span> ו-<span dir=\"ltr\" class=\"font-mono\">GS</span> נשמרו כדי להצביע במהירות על הזיכרון המקומי של <strong>תהליכונים (Thread-Local Storage - TLS)</strong>!</li>\n  </ul>\n\n  <!-- Interactive Micro-Simulation 3.6 (#ffffff background) -->\n  <div class=\"mt-4 bg-[#ffffff] border-2 border-indigo-200 rounded-2xl p-4 shadow-sm\" id=\"sim-container-3-6\">\n    <div class=\"flex items-center justify-between mb-2\">\n      <span class=\"text-xs font-extrabold uppercase tracking-wider bg-indigo-100 text-indigo-800 px-2.5 py-1 rounded-full\">סימולטור אינטראקטיבי 3.6</span>\n      <span class=\"text-xs font-semibold text-slate-500\">צנרת תרגום Intel x86: סגמנטציה משולבת דפדוף</span>\n    </div>\n    <p class=\"text-xs text-slate-600 mb-3\">\n      בחרו סגמנט והיסט לוגי וראו כיצד יחידת הסגמנטציה בודקת את ה-<span dir=\"ltr\" class=\"font-mono\">Limit</span>, מחשבת כתובת ליניארית ומעבירה אותה ליחידת הדפדוף (<span dir=\"ltr\" class=\"font-mono\">4KB Pages</span>):\n    </p>\n    <div class=\"flex flex-wrap gap-2 items-center mb-3 text-xs\">\n      <select id=\"sim36-seg\" class=\"px-2.5 py-1.5 border border-slate-300 rounded-lg font-bold bg-[#ffffff]\" onchange=\"window.runSim36()\">\n        <option value=\"0\">סגמנט 0 (Code): Base=4096, Limit=8192 (R-X)</option>\n        <option value=\"1\" selected>סגמנט 1 (Data): Base=16384, Limit=12288 (RW-)</option>\n        <option value=\"2\">סגמנט 2 (Stack): Base=65536, Limit=4096 (RW-)</option>\n      </select>\n      <input id=\"sim36-offset\" type=\"number\" value=\"4150\" min=\"0\" max=\"20000\" class=\"px-2.5 py-1.5 border border-slate-300 rounded-lg font-mono w-28 bg-[#ffffff]\" oninput=\"window.runSim36()\" />\n      <button type=\"button\" onclick=\"window.runSim36()\" class=\"px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-lg transition\">תרגם כתובת</button>\n    </div>\n    <div id=\"sim36-output\" class=\"text-xs bg-slate-50 border border-slate-200 rounded-xl p-3 font-medium text-slate-800 space-y-1\"></div>\n  </div>\n</div>\n",
+      "formalHtml": "\n<div class=\"space-y-4 text-slate-800 leading-relaxed text-[14.5px]\">\n  <h4 class=\"font-bold text-base text-slate-900 border-b border-slate-200 pb-1.5\">1. טבלת ההשוואה המלאה בין דפדוף (Paging) לסגמנטציה (Segmentation)</h4>\n  <div class=\"space-y-2 text-xs\">\n    <div class=\"p-2.5 bg-slate-50 border border-slate-200 rounded-xl\"><strong>1. האם המתכנת צריך להיות מודע לשימוש בשיטה?</strong> דפדוף: <strong>לא</strong> (שקוף לחלוטין). | סגמנטציה: <strong>כן</strong> (גלוי למתכנת ולמהדר).</div>\n    <div class=\"p-2.5 bg-slate-50 border border-slate-200 rounded-xl\"><strong>2. כמה מרחבי כתובות ליניאריים קיימים לתהליך?</strong> דפדוף: <strong>1 בלבד</strong> (חד-ממדי). | סגמנטציה: <strong>רבים</strong> (דו-ממדי — כל סגמנט מתחיל מ-0).</div>\n    <div class=\"p-2.5 bg-slate-50 border border-slate-200 rounded-xl\"><strong>3. האם מרחב הכתובות הכולל יכול לחרוג מגודל ה-RAM הפיזי?</strong> דפדוף: <strong>כן</strong>. | סגמנטציה: <strong>כן</strong>.</div>\n    <div class=\"p-2.5 bg-slate-50 border border-slate-200 rounded-xl\"><strong>4. האם ניתן להבחין ולהגן בנפרד על פרוצדורות ונתונים?</strong> דפדוף: <strong>לא באופן טבעי</strong> (רק ברמת גבולות דף קבועים). | סגמנטציה: <strong>כן</strong> (כל יחידה לוגית בסגמנט נפרד עם הרשאות משלה).</div>\n    <div class=\"p-2.5 bg-slate-50 border border-slate-200 rounded-xl\"><strong>5. האם טבלאות שגודלן משתנה יכולות לצמוח בקלות ללא התנגשות?</strong> דפדוף: <strong>לא</strong> (עלולות להתנגש זו בזו במרחב החד-ממדי). | סגמנטציה: <strong>כן</strong> (כל טבלה בסגמנט נפרד).</div>\n    <div class=\"p-2.5 bg-slate-50 border border-slate-200 rounded-xl\"><strong>6. האם שיתוף פרוצדורות בין משתמשים מופשט ונוח?</strong> דפדוף: <strong>לא</strong> (דורש תיאום דפים ו-PIC). | סגמנטציה: <strong>כן</strong> (שיתוף מצביע הסגמנט).</div>\n    <div class=\"p-2.5 bg-slate-50 border border-slate-200 rounded-xl\"><strong>7. איזה סוג שברור (Fragmentation) נוצר?</strong> דפדוף: <strong>שברור פנימי בלבד</strong> (חצי דף בממוצע בסוף). | סגמנטציה טהורה: <strong>שברור חיצוני בלבד</strong> (Checkerboarding).</div>\n  </div>\n\n  <h4 class=\"font-bold text-base text-slate-900 border-b border-slate-200 pb-1.5\">2. חישובים בסגמנטציה משולבת דפדוף (תרגיל פתור ממבחן)</h4>\n  <p class=\"text-xs\">\n    <strong>נתון:</strong> מערכת עם כתובת וירטואלית בת $32\text{-bit}$ המחולקת ל-$4$ סגמנטים שווים בגודלם שאינם חופפים, גודל דף $4\text{ KB} = 2^{12}\text{ B}$, וגודל רשומת PTE הוא $4\text{ B}$.\n    <br/>1. <strong>גודל כל סגמנט:</strong> $2^{32} / 4 = 2^{30}\text{ B} = 1\text{ GB}$ (2 סיביות עליונות מציינות את מספר הסגמנט $s \\in \\{0,1,2,3\\}$).\n    <br/>2. <strong>מספר הדפים בכל סגמנט:</strong> $2^{30} / 2^{12} = 2^{18} = 262,144\text{ pages}$.\n    <br/>3. <strong>מספר רמות הדפדוף בתוך כל סגמנט (כך שכל טבלה תיכנס בדף אחד):</strong> כל דף של $4\text{ KB}$ מכיל $2^{12} / 2^2 = 2^{10} = 1024$ כניסות PTE (10 סיביות לרמה). כדי למפות $18$ סיביות של דפים בסגמנט נדרשות $\\lceil 18 / 10 \rceil = \\mathbf{2\text{ רמות דפדוף}}$ (רמת שורש בת $2^8=256$ כניסות ורמה שנייה בת $2^{10}=1024$ כניסות).\n  </p>\n\n  <h4 class=\"font-bold text-base text-slate-900 border-b border-slate-200 pb-1.5\">3. מבנה ה-Selector וה-Descriptor ב-Intel x86 (IA-32)</h4>\n  <div class=\"bg-slate-50 border border-slate-200 rounded-xl p-3 font-mono text-xs\" dir=\"ltr\">\n    Segment Selector (16 bits): [ Index (13 bits: 0..8191) | TI (1 bit: 0=GDT, 1=LDT) | RPL (2 bits: Ring 0..3) ]<br/>\n    Segment Descriptor (64 bits / 8 Bytes): Base (32b) | Limit (20b) | G (Granularity: 0=Bytes, 1=4KB Pages) | DPL (2b) | Type/Present<br/>\n    Translation Pipeline: Logical (Selector:Offset) --&gt; [GDT/LDT] --&gt; Linear (32-bit) --&gt; [Page Dir + Page Table + Offset] --&gt; Physical RAM\n  </div>\n</div>\n",
+      "summaryCheatSheetHtml": "\n<div class=\"space-y-3 text-slate-800 text-xs leading-relaxed\">\n  <div class=\"p-3 bg-indigo-50 border border-indigo-200 rounded-xl\">\n    <div class=\"font-extrabold text-indigo-950 mb-1\">📌 חוקי ברזל ונוסחאות חובה למבחן — תת-פרק 3.6</div>\n    <ul class=\"list-disc pr-4 space-y-1\">\n      <li><strong>הבחנת יסוד:</strong> דפדוף = חד-ממדי, שקוף למתכנת, גודל קבוע, <strong>שברור פנימי בלבד</strong>. סגמנטציה = דו-ממדית, גלויה למתכנת, גודל משתנה, <strong>שברור חיצוני בלבד</strong>.</li>\n      <li><strong>סגמנטציה משולבת דפדוף (MULTICS / x86):</strong> פותרת את השברור החיצוני ע\"י חלוקת כל סגמנט לדפים קבועים. כתובת לוגית מתורגמת לכתובת ליניארית ($\text{Base} + \text{Offset}$) ומשם דרך טבלת הדפים לכתובת פיזית.</li>\n      <li><strong>x86 Selector:</strong> 13 ביט אינדקס ($8192$ סגמנטים) + 1 ביט בחירת טבלה ($\text{GDT}=0, \text{LDT}=1$) + 2 ביט הרשאה ($\text{RPL}$).</li>\n    </ul>\n  </div>\n</div>\n",
+      "subchapterId": "ch03_s6",
+      "icon": "columns",
+      "xpReward": 50,
+      "sourceRefs": [
+        "chapter_3.html (3.7)",
+        "full_summary.html (3.6)"
+      ],
+      "interactiveSim": {
+        "id": "sim_3_6_segmented_paging",
+        "title": "סימולטור צנרת Intel x86: סגמנטציה משולבת דפדוף",
+        "background": "#ffffff"
+      },
+      "guidingQuestions": [
+        {
+          "q": "מהם ההבדלים המהותיים בין דפדוף לסגמנטציה מבחינת מודעות המתכנת וסוג השברור?",
+          "a": "דפדוף שקוף לחלוטין למתכנת, חד-ממדי, בגודל קבוע ומייצר שברור פנימי בלבד. סגמנטציה גלויה למתכנת/מהדר, דו-ממדית, בגודל משתנה ובמימוש טהור מייצרת שברור חיצוני בלבד (Checkerboarding)."
+        },
+        {
+          "q": "מה נשאר מסגמנטציה במעבדי 64-ביט מודרניים (x86-64 Long Mode)?",
+          "a": "כדי לפשט ולשפר ניידות, אוגרי CS/DS/ES/SS קובעו חומרתית לבסיס 0 ללא בדיקת Limit (Flat Model). רק אוגרי FS ו-GS נשמרו כדי להצביע לזיכרון מקומי של תהליכונים (Thread-Local Storage - TLS) ונתוני Per-CPU בקרנל."
+        }
+      ],
+      "mcqs": [
+        {
+          "question": "בארכיטקטורת Intel x86 (IA-32) עם סגמנטציה ודפדוף פעילים, מהו סדר התרגום?",
+          "options": [
+            "Logical -> Linear (ע\"י סגמנטציה) -> Physical (ע\"י דפדוף)",
+            "Logical -> Physical (ע\"י דפדוף) -> Linear (ע\"י סגמנטציה)",
+            "תרגום מקבילי ב-TLB ללא כתובת ליניארית",
+            "תרגום ישיר דרך LDT בלבד"
+          ],
+          "correctIndex": 0,
+          "explanation": "יחידת הסגמנטציה מתרגמת כתובת לוגית (Selector, Offset) לכתובת ליניארית (Base + Offset), ואז יחידת הדפדוף מתרגמת את הכתובת הליניארית לפיזית."
+        }
+      ],
+      "readingTime": {
+        "hebrewWords": 688,
+        "technicalEnglishTerms": 175,
+        "totalWords": 863,
+        "codeLinesOrFormulas": 6,
+        "interactiveSimSteps": 8,
+        "readSeconds": 471,
+        "estimatedReadMinutes": 8,
+        "readingTimeBadge": "⏱️ זמן קריאה משוער: 8 דק' (863 מילים + סימולציה אינטראקטיבית)",
+        "formulaUsed": "ceil(HebrewWords/3.0 + TechnicalEnglishTerms/1.8 + CodeLinesOrFormulas*8 + InteractiveSimSteps*12)"
+      },
+      "estimatedReadMinutes": 8,
+      "readingTimeBadge": "⏱️ זמן קריאה משוער: 8 דק' (863 מילים + סימולציה אינטראקטיבית)"
+    }
+  ],
+  "flashcards": [
+    {
+      "term": "מרחב כתובות (Address Space)",
+      "definition": "הפשטה המעניקה לכל תהליך אשליה של זיכרון פרטי רציף מכתובת 0, מוגן ומבודד בעזרת אוגרי Base ו-Limit (או טבלאות דפים)."
+    },
+    {
+      "term": "חוק ה-50% של קנות'",
+      "definition": "במחיצות משתנות במצב יציב, מספר החורים הפנויים הוא כמחצית ממספר המקטעים התפוסים (M ≈ N/2)."
+    },
+    {
+      "term": "דפדוף (Paging)",
+      "definition": "חלוקת המרחב הווירטואלי לדפים (Pages) והזיכרון הפיזי למסגרות (Frames) בגודל קבוע זהה. מייצר שברור פנימי בלבד."
+    },
+    {
+      "term": "Copy-On-Write (COW)",
+      "definition": "בעת fork(), משכפלים רק את טבלת הדפים ומסמנים דפים כ-Read-Only; שכפול פיזי מתבצע אך ורק לדף הספציפי שאליו מתבצעת כתיבה."
+    },
+    {
+      "term": "TLB (Translation Lookaside Buffer)",
+      "definition": "מטמון אסוציאטיבי מהיר בתוך ה-MMU השומר תרגומי VPN→PFN אחרונים. מתרוקן ב-Context Switch אלא אם קיים תג ASID."
+    },
+    {
+      "term": "טבלת דפים הפוכה (IPT)",
+      "definition": "טבלה מערכתית אחת עם רשומה אחת לכל מסגרת פיזית ב-RAM (ולא לכל דף וירטואלי). נעזרת ב-Hash Table לחיפוש מהיר ב-64-ביט."
+    },
+    {
+      "term": "אנומליית בלאדי (Belady's Anomaly)",
+      "definition": "תופעה באלגוריתם FIFO שבה הגדלת מספר מסגרות ה-RAM גורמת לעלייה במספר פסיקות הדף. אלגוריתמי מחסנית (OPT, LRU) חסינים מפניה."
+    },
+    {
+      "term": "אלגוריתם Aging",
+      "definition": "קירוב תוכנתי של LRU: בכל פסיקת שעון מזיזים את המונה ימינה (>> 1) ומכניסים את ביט R ל-MSB. מפנים את הערך הנמוך ביותר."
+    },
+    {
+      "term": "WSClock",
+      "definition": "שילוב של גלגל Clock עם קבוצת העבודה (Working Set): בודק R, גיל > τ וביט M לכתיבה אסינכרונית לדיסק בלי לחסום את המעבד."
+    },
+    {
+      "term": "פרפור (Thrashing) ו-PFF",
+      "definition": "קריסת ניצולת המעבד כשה-RAM קטן מסכום קבוצות העבודה. בקרת PFF מוסיפה/גורעת מסגרות לפי ספי תדירות פסיקות, ובמקרה קיצון משהה תהליכים לדיסק."
+    },
+    {
+      "term": "גודל דף אופטימלי",
+      "definition": "p = √(2se), האיזון בין תקורת טבלת הדפים (se/p) לשברור הפנימי הממוצע (p/2)."
+    },
+    {
+      "term": "נעילת דפים (Page Pinning)",
+      "definition": "החרגת מסגרת מאלגוריתמי החלפה בזמן פעולת DMA ישירה ל-RAM (וכן נעילת קוד ומחסנית הקרנל למניעת Double Fault)."
+    },
+    {
+      "term": "סגמנטציה משולבת דפדוף",
+      "definition": "חלוקת התוכנית למקטעים לוגיים עצמאיים (למניעת התנגשות טבלאות) ודפדוף פנימי של כל מקטע (למניעת Checkerboarding), כמו ב-MULTICS וב-x86."
+    }
+  ],
+  "finaleGame": {
+    "gameId": "F03",
+    "title": "F03: MMU Translator & Clock Hand Defender",
+    "subtitle": "סימולטור קרנל וחומרה ב-3 מערכות: צנרת ה-MMU הדו-רמתית, מעבדת ה-Aging ואנומליית בלאדי, וגלגל ה-WSClock",
+    "type": "InteractiveStateMachineSimulation",
+    "noMcqGuarantee": true,
+    "maxXp": 450,
+    "maxStars": 3,
+    "waves": [
+      {
+        "waveNumber": 1,
+        "waveId": "wave_1_mmu_pipeline",
+        "title": "Wave 1: The 32-Bit MMU Pipeline & COW Trap",
+        "description": "פרקו כתובות וירטואליות של 32-ביט לשדות PT1 (10b) | PT2 (10b) | Offset (12b), בדקו את ה-TLB האסוציאטיבי, נווטו בטבלת הדפים הדו-רמתית וחשבו את הכתובת הפיזית ואת ה-EAT!",
+        "scenarios": [
+          {
+            "id": "w1_s1",
+            "virtualAddressHex": "0x00401A04",
+            "operation": "READ",
+            "pt1Index": 1,
+            "pt2Index": 1,
+            "offsetDec": 2564,
+            "offsetHex": "0xA04",
+            "tlbStatus": "HIT",
+            "pfn": 7,
+            "physicalAddressDec": 31236,
+            "physicalAddressHex": "0x00007A04",
+            "tlbTimeNs": 10,
+            "ramTimeNs": 100,
+            "accessTimeNs": 110,
+            "kernelFeedback": "פגיעת TLB מושלמת! שלפנו את PFN=7 ישירות מהזיכרון האסוציאטיבי תוך 10ns וניגשנו לנתון ב-RAM בכתובת 0x00007A04 (סה\"כ 110ns ללא פנייה לטبלאות הדפים)."
+          },
+          {
+            "id": "w1_s2",
+            "virtualAddressHex": "0x00803050",
+            "operation": "READ",
+            "pt1Index": 2,
+            "pt2Index": 3,
+            "offsetDec": 80,
+            "offsetHex": "0x050",
+            "tlbStatus": "SOFT_MISS",
+            "pfn": 12,
+            "physicalAddressDec": 49232,
+            "physicalAddressHex": "0x0000C050",
+            "tlbTimeNs": 10,
+            "ramTimeNs": 100,
+            "accessTimeNs": 310,
+            "kernelFeedback": "TLB Soft Miss! ה-Page Table Walker ניגש ל-PT1[2] ב-RAM (100ns), משם ל-PT2[3] ב-RAM (100ns), מצא Present=1 עם PFN=12, עדכן את ה-TLB וניגש לנתון ב-0x0000C050 (סה\"כ 310ns)."
+          },
+          {
+            "id": "w1_s3",
+            "virtualAddressHex": "0x00402100",
+            "operation": "WRITE_COW",
+            "pt1Index": 1,
+            "pt2Index": 2,
+            "offsetDec": 256,
+            "offsetHex": "0x100",
+            "tlbStatus": "COW_TRAP",
+            "oldPfn": 5,
+            "pfn": 19,
+            "physicalAddressDec": 78080,
+            "physicalAddressHex": "0x00013100",
+            "tlbTimeNs": 10,
+            "ramTimeNs": 100,
+            "accessTimeNs": 1250,
+            "kernelFeedback": "לכידת COW Page Fault! התהליך ניסה לכתוב לדף משותף שסומן כ-Read-Only לאחר fork(). הקרנל הקצה מסגרת חדשה PFN=19, העתיק אליה רק את דף 2, שינה את ההרשאה ל-Read/Write וביצע Instruction Restart לכתובת 0x00013100!"
+          }
+        ]
+      },
+      {
+        "waveNumber": 2,
+        "waveId": "wave_2_aging_and_belady",
+        "title": "Wave 2: Aging Register & Belady Lab",
+        "description": "הפעילו את אלגוריתם ה-Aging על אוגרי 8-ביט של 4 דפים לאורך 5 תקתוקי שעון (Shift Right >> 1 והזרקת R ל-MSB), בחרו את הקורבן המדויק, והוכיחו בסימולטור את אנומליית בלאדי ב-FIFO מול חסינות LRU ו-OPT!",
+        "pages": [
+          "Page 0",
+          "Page 1",
+          "Page 2",
+          "Page 3"
+        ],
+        "ticksRBits": [
+          [
+            1,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ]
+        ],
+        "expectedFinalRegisters": [
+          {
+            "page": 0,
+            "binary": "01011000",
+            "decimal": 88
+          },
+          {
+            "page": 1,
+            "binary": "10100000",
+            "decimal": 160
+          },
+          {
+            "page": 2,
+            "binary": "00001000",
+            "decimal": 8
+          },
+          {
+            "page": 3,
+            "binary": "10111000",
+            "decimal": 184
+          }
+        ],
+        "victimPage": 2,
+        "beladyString": [
+          0,
+          1,
+          2,
+          3,
+          0,
+          1,
+          4,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "beladyResults": {
+          "FIFO_3": 9,
+          "FIFO_4": 10,
+          "LRU_3": 10,
+          "LRU_4": 8,
+          "OPT_3": 7,
+          "OPT_4": 6
+        }
+      },
+      {
+        "waveNumber": 3,
+        "waveId": "wave_3_wsclock_wheel",
+        "title": "Wave 3: The WSClock Wheel Master",
+        "description": "גלגל ה-WSClock מכיל 6 מסגרות דף. הזמן הווירטואלי הנוכחי הוא T = 2200 וגודל חלון קבוצת העבודה הוא τ = 400. התרחש Page Fault! סובבו את מחוג השעון ובצעו על כל מסגרת את פעולת הקרנל המדויקת עד למציאת המסגרת המפונה!",
+        "currentTime": 2200,
+        "tau": 400,
+        "initialFrames": [
+          {
+            "frame": 0,
+            "page": 14,
+            "R": 1,
+            "M": 0,
+            "lastUse": 2050,
+            "expectedAction": "CLEAR_R_AND_ADVANCE",
+            "reason": "R=1: הדף בשימוש פעיל! מאפסים R=0, מעדכנים LastUse=2200 ומקדמים את המחוג."
+          },
+          {
+            "frame": 1,
+            "page": 21,
+            "R": 0,
+            "M": 0,
+            "lastUse": 1950,
+            "expectedAction": "KEEP_IN_WS_AND_ADVANCE",
+            "reason": "R=0 אך גיל הדף הוא 2200 - 1950 = 250 <= 400 (τ). הדף עדיין בתוך קבוצת העבודה! לא מפנים ומקדמים מחוג."
+          },
+          {
+            "frame": 2,
+            "page": 8,
+            "R": 0,
+            "M": 1,
+            "lastUse": 1600,
+            "expectedAction": "SCHEDULE_WRITE_AND_ADVANCE",
+            "reason": "R=0 וגיל הדף הוא 2200 - 1600 = 600 > 400 (τ), אך M=1 (מלוכלך)! מתזמנים כתיבה אסינכרונית לדיסק ברקע ומקדמים מחוג בלי להמתין."
+          },
+          {
+            "frame": 3,
+            "page": 33,
+            "R": 1,
+            "M": 1,
+            "lastUse": 1700,
+            "expectedAction": "CLEAR_R_AND_ADVANCE",
+            "reason": "R=1: למרות ש-LastUse ישן, ביט R דלוק מהתקתוק הנוכחי! מאפסים R=0, מעדכנים LastUse=2200 ומקדמים מחוג."
+          },
+          {
+            "frame": 4,
+            "page": 19,
+            "R": 0,
+            "M": 0,
+            "lastUse": 1500,
+            "expectedAction": "EVICT_IMMEDIATELY",
+            "reason": "בינגו! R=0, גיל הדף הוא 2200 - 1500 = 700 > 400 (מחוץ לקבוצת העבודה) והוא נקי (M=0)! מפנים אותו מיד ומכניסים את הדף החדש!"
+          },
+          {
+            "frame": 5,
+            "page": 42,
+            "R": 0,
+            "M": 0,
+            "lastUse": 2100,
+            "expectedAction": "KEEP_IN_WS_AND_ADVANCE",
+            "reason": "R=0 וגיל הדף 100 <= 400."
+          }
+        ]
+      }
+    ],
+    "engineId": "F03_MMU_WSCLOCK_ENGINE",
+    "starThresholds": {
+      "1": 150,
+      "2": 300,
+      "3": 400
+    },
+    "stateMachineSpec": {
+      "initialState": "WAVE_1_MMU_PIPELINE",
+      "states": [
+        "WAVE_1_MMU_PIPELINE (PT1|PT2|Offset + TLB + COW)",
+        "WAVE_2_AGING_AND_BELADY (8-bit Shift Right + MSB + Belady 3 vs 4 Frames)",
+        "WAVE_3_WSCLOCK_WHEEL (T=2200, tau=400, R/M/Age Kernel Decisions)",
+        "VICTORY_3_STARS"
+      ],
+      "xpPerWave": 150
+    }
+  }
+}

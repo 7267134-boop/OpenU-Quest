@@ -1,0 +1,47 @@
+{
+  "name": "openu-quest-app",
+  "version": "1.0.0",
+  "description": "OpenU Quest — פלטפורמת לימוד ומשחקים חינמית (Offline-First PWA & Android App) לקורסי מדעי המחשב באוניברסיטה הפתוחה (קורס מערכות הפעלה 20594 ועוד)",
+  "type": "module",
+  "author": {
+    "name": "Yair Kurtzman",
+    "url": "https://github.com/7267134-boop"
+  },
+  "license": "MIT",
+  "homepage": "https://openu-quest.pages.dev",
+  "scripts": {
+    "prebuild": "python tools/html_to_quest_packager.py --verify-only || true",
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --port 4173",
+    "etl:pack-20594": "python tools/html_to_quest_packager.py --course 20594_os --input ../20594_summary --output public/courses/20594_os",
+    "etl:validate": "python tools/validate_course_schema.py --courses-dir public/courses",
+    "android:init": "npx cap add android",
+    "android:sync": "npm run build && npx cap sync android",
+    "android:open": "npx cap open android",
+    "android:apk-debug": "npm run android:sync && cd android && ./gradlew assembleDebug",
+    "android:apk-release": "npm run android:sync && cd android && ./gradlew assembleRelease",
+    "android:aab-release": "npm run android:sync && cd android && ./gradlew bundleRelease",
+    "twa:init": "bubblewrap init --manifest=https://openu-quest.pages.dev/manifest.webmanifest",
+    "twa:build": "bubblewrap build"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/app": "^6.0.1",
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/haptics": "^6.0.1",
+    "@capacitor/local-notifications": "^6.1.1",
+    "@capacitor/status-bar": "^6.0.1",
+    "@supabase/supabase-js": "^2.46.1",
+    "dexie": "^4.0.10",
+    "katex": "^0.16.11",
+    "lucide": "^0.460.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.15",
+    "vite": "^5.4.11"
+  }
+}

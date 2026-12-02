@@ -1,0 +1,365 @@
+{
+  "schemaVersion": "1.0.0",
+  "courseId": "20594_os",
+  "worldId": 2,
+  "chapterId": 2,
+  "questId": "ch02_processes",
+  "title": "עולם 2: מעבד, תהליכים, תהליכונים וסנכרון",
+  "subtitle": "דיאגרמת 5 המצבים, PCB, תהליכונים (ULT/KLT), מרוצי תהליכים, מנעולים ותזמון CPU",
+  "sourceHtmlFile": "chapter_2.html",
+  "sourceDriveUrl": "https://drive.google.com/file/d/1FXKwh4ibIu3CttTJSF_x_5lf46yTJM2H/view?usp=drivesdk",
+  "bossTitle": "אדון תנאי המרוץ (Lord of Race Conditions)",
+  "unlockRequires": "ch01_intro",
+  "subchapters": [
+    {
+      "subchapterId": "2.1",
+      "domTabId": "processes-intro",
+      "title": "מודל התהליכים, דיאגרמת 5 המצבים וטבלת ה-PCB",
+      "xpReward": 60,
+      "studyCards": [
+        {
+          "mode": "eyelevel",
+          "title": "בגובה העיניים: תוכנית על הדיסק מול תהליך חי בזיכרון",
+          "content": "תוכנית (Program) היא מתכון פסיבי ששמור כקובץ על הדיסק. ברגע שמריצים אותה, נוצר תהליך (Process) חי עם מרחב כתובות משלו, אוגרים ורשומה בטבלת התהליכים (PCB). התהליך עובר בין 5 מצבים: New, Ready (מוכן ורק מחכה לתורו ב-CPU), Running (רץ בפועל), Blocked (ישן ומחכה לאירוע חיצוני כמו קלט מהדיסק), ו-Terminated."
+        },
+        {
+          "mode": "formal",
+          "title": "הגדרה פורמלית: מעברי המצבים המותרים והאסורים של תהליך",
+          "content": "המעברים החוקיים בין מצבי הריצה: (1) Running -> Blocked: כאשר התהליך מבצע קריאת מערכת חוסמת (כגון קלט/פלט או down על סמפור 0); (2) Running -> Ready: כאשר תם קוונטום הזמן (Timer Interrupt) או נכנס תהליך בעל עדיפות גבוהה יותר (Preemption); (3) Ready -> Running: נבחר על ידי ה-Scheduler; (4) Blocked -> Ready: האירוע שהתהליך המתין לו הסתיים (פסיקת I/O). מעבר ישיר מ-Blocked ל-Running או מ-Ready ל-Blocked הוא בלתי אפשרי!"
+        },
+        {
+          "mode": "exam_tip",
+          "title": "מלכודת מבחן קלאסית: למה אין מעבר מ-Blocked ישירות ל-Running?",
+          "content": "גם כאשר הדיסק מסיים לקרוא את הנתונים עבוּר תהליך חסום ומרים פסיקה, התהליך החסום תמיד עובר קודם כל לתור ה-Ready! רק המתזמן (Scheduler) רשאי להעביר תהליך מ-Ready ל-Running."
+        }
+      ],
+      "games": [
+        {
+          "stageId": "2.1.g1",
+          "gameType": "G08_LayerStackSorter",
+          "title": "בורר מעברי המצבים ושדות ה-PCB",
+          "buckets": [
+            {
+              "id": "valid_transition",
+              "label": "מעבר מצבים חוקי במערכת הפעלה"
+            },
+            {
+              "id": "illegal_transition",
+              "label": "מעבר מצבים בלתי חוקי (לא קיים!)"
+            }
+          ],
+          "items": [
+            {
+              "text": "Running -> Blocked (התהליך ביקש קריאה מהדיסק או נחסם על Mutex)",
+              "bucket": "valid_transition",
+              "why": "התהליך הרץ הוא היחיד שיכול לבצע פעולה חוסמת ולהיכנס להמתנה."
+            },
+            {
+              "text": "Blocked -> Running (הדיסק החזיר תשובה והתהליך קופץ מיד למעבד)",
+              "bucket": "illegal_transition",
+              "why": "סיום I/O מעביר את התהליך ל-Ready בלבד; המתזמן יחליט מתי ירוץ."
+            },
+            {
+              "text": "Ready -> Blocked (תהליך שממתין בתור ל-CPU מחליט לבקש קובץ)",
+              "bucket": "illegal_transition",
+              "why": "תהליך ב-Ready אינו רץ על המעבד ולכן לא יכול לבצע שום פקודה חוסמת!"
+            },
+            {
+              "text": "Running -> Ready (פסיקת שעון סיימה את קוונטום הזמן של התהליך)",
+              "bucket": "valid_transition",
+              "why": "הפקעת מעבד (Preemption) מחזירה את התהליך לתור המוכנים."
+            }
+          ]
+        }
+      ],
+      "extractedSourceMetadata": {
+        "tabHeading": "מבוא לתהליכים (Processes)",
+        "extractedConceptsCount": 0,
+        "extractedThoughtsCount": 1,
+        "extractedTipsCount": 0,
+        "sampleExtractedSnippet": "כדי לאפשר למחשב בעל מעבד יחיד להריץ (לכאורה) עשרות תוכניות במקביל, מערכת ההפעלה משתמשת\n                        ב\"מקביליות מדומה\". היא מחליפה את התהליכים שרצים על המעבד במהירות עצומה, כך שנוצרת אשליה שכולם\n                        רצים יחד."
+      }
+    },
+    {
+      "subchapterId": "2.2",
+      "domTabId": "threads",
+      "title": "תהליכונים (Threads) — מרחב משתמש (ULT) מול גרעין (KLT) ומה משותף מול פרטי",
+      "xpReward": 65,
+      "studyCards": [
+        {
+          "mode": "eyelevel",
+          "title": "בגובה העיניים: שותפים לדירה (תהליך) עם חדרים פרטיים (תהליכונים)",
+          "content": "תהליכונים (Threads) בתוך אותו תהליך הם כמו שותפים באותה דירה: הם חולקים את אותו סלון ומטבח (קוד התוכנית, משתנים גלובליים, ערימת ה-Heap והקבצים הפתוחים), אבל לכל תהליכון יש חדר פרטי משלו שחייב להיות נפרד כדי שיוכל לרוץ עצמאית: מונה תוכנית (PC), אוגרים ומחסנית (Stack) משלו!"
+        },
+        {
+          "mode": "formal",
+          "title": "הגדרה פורמלית: תהליכוני משתמש (ULT) מול תהליכוני גרעין (KLT)",
+          "content": "בתהליכוני מרחב משתמש (User-Level Threads - ULT), הקרנל אינו מודע לקיומם ומכיר תהליך יחיד: החלפת הקשר בין תהליכונים מהירה מאוד (ללא Trap לקרנל), אך אם תהליכון אחד מבצע קריאת מערכת חוסמת (Blocking System Call) או חווה Page Fault, כל התהליך נחסם ולא ניתן לנצל מספר ליבות במקביל. ב-Kernel-Level Threads (KLT), הקרנל מנהל ומתזמן כל תהליכון בנפרד על פני מספר מעבדים."
+        },
+        {
+          "mode": "exam_tip",
+          "title": "מלכודת מבחן: האם תהליכון אחד יכול לקרוא ממחסנית של תהליכון אחר באותו תהליך?",
+          "content": "למרות שלכל תהליכון יש מחסנית (Stack) לוגית משלו, כל המחסניות יושבות בתוך אותו מרחב כתובות וירטואלי משותף של התהליך! לכן אין הגנת חומרה של ה-MMU בין תהליכונים של אותו תהליך."
+        }
+      ],
+      "games": [
+        {
+          "stageId": "2.2.g1",
+          "gameType": "G06_ConceptMatchMatrix",
+          "title": "מה משותף לתהליך ומה פרטי לכל תהליכון (Thread)?",
+          "timeLimitSec": 45,
+          "pairs": [
+            {
+              "term": "מחסנית קריאות (Stack) ואוגר SP",
+              "match": "פרטי לכל תהליכון (לכל תהליכון שרשרת קריאות פונקציה ומשתנים מקומיים משלו)"
+            },
+            {
+              "term": "מרחב כתובות ומשתנים גלובליים (Data & Heap)",
+              "match": "משותף לכל התהליכונים באותו תהליך"
+            },
+            {
+              "term": "טבלת קבצים פתוחים (Open File Descriptors)",
+              "match": "משותף לכל התהליכונים באותו תהליך"
+            },
+            {
+              "term": "מונה תוכנית (PC) ואוגרי מעבד",
+              "match": "פרטי לכל תהליכון (מייצג איזו שורת קוד התהליכון מבצע כרגע)"
+            },
+            {
+              "term": "ULT (User-Level Threads)",
+              "match": "החלפת הקשר מהירה ללא Trap, אך קריאת מערכת חוסמת עוצרת את כל התהליך"
+            },
+            {
+              "term": "KLT (Kernel-Level Threads)",
+              "match": "מנוהלים בקרנל, רצים במקביל אמיתי על מספר ליבות וממשיכים לרוץ כשחברם נחסם"
+            }
+          ]
+        }
+      ],
+      "extractedSourceMetadata": {
+        "tabHeading": "תהליכונים (Threads)",
+        "extractedConceptsCount": 1,
+        "extractedThoughtsCount": 1,
+        "extractedTipsCount": 0,
+        "sampleExtractedSnippet": "💡 שיתוף מרחב הכתובות במערכת מודרנית, תהליך אחד יכול להכיל מספר תהליכונים. כולם חולקים בדיוק את אותו מרחב\n                                זיכרון (הקוד, הנתונים הגלובליים והערמה - Heap) ואת אותם קבצים פתוחים."
+      }
+    },
+    {
+      "subchapterId": "2.3",
+      "domTabId": "ipc",
+      "title": "תנאי מרוץ (Race Conditions), קטע קריטי ו-4 הדרישות למניעה הדדית",
+      "xpReward": 70,
+      "studyCards": [
+        {
+          "mode": "eyelevel",
+          "title": "בגובה העיניים: איך שני תהליכונים מעלימים עדכון במשתנה משותף?",
+          "content": "הפקודה count++ ב-C נראית כמו שורה אחת, אבל בשפת מכונה היא 3 פקודות נפרדות: טען מהזיכרון לאוגר (LOAD), הוסף 1 לאוגר (ADD), ושמור חזרה לזיכרון (STORE). אם מתרחשת החלפת הקשר (Context Switch) אחרי ששני תהליכונים קראו את הערך 5, שניהם יכתבו 6 במקום 7 — זהו תנאי מרוץ (Race Condition)!"
+        },
+        {
+          "mode": "formal",
+          "title": "הגדרה פורמלית: 4 התנאים לפתרון תקין של בעיית הקטע הקריטי",
+          "content": "פתרון מלא למניעה הדדית חייב לקיים 4 דרישות הכרחיות: (1) מניעה הדדית (Mutual Exclusion) — לעולם לא יהיו שני תהליכים בקטע הקריטי בו-זמנית; (2) אי-הנחה על מהירות מעבדים או מספרם; (3) תהליך הנמצא מחוץ לקטע הקריטי (Remainder Section) אינו רשאי לחסום תהליך אחר מלהיכנס; (4) היעדר הרעבה (No Starvation / Bounded Waiting) — אף תהליך לא ימתין לנצח לכניסה לקטע הקריטי."
+        },
+        {
+          "mode": "exam_tip",
+          "title": "מלכודת מבחן: למה אלגוריתם חילופין קפדני (Strict Alternation) כושל?",
+          "content": "בחילופין קפדני (while (turn != my_id)), המניעה ההדדית אמנם נשמרת (תנאי 1 מתקיים!), אך תנאי 3 מופר: תהליך ששוהה מחוץ לקטע הקריטי מונע מהתהליך השני להיכנס פעמיים ברצף!"
+        }
+      ],
+      "games": [
+        {
+          "stageId": "2.3.g1",
+          "gameType": "G02_MaliciousInterleaver",
+          "title": "המתזמן הזדוני: שבור את המנעול הנאיבי (Lock Variable Race)",
+          "goal": "תזמן את שני התהליכונים (Thread A, Thread B) כך ששניהם ייכנסו לקטע הקריטי בו-זמנית!",
+          "threads": {
+            "A": [
+              "1: while (lock != 0);",
+              "2: lock = 1;",
+              "3: // CRITICAL SECTION!"
+            ],
+            "B": [
+              "1: while (lock != 0);",
+              "2: lock = 1;",
+              "3: // CRITICAL SECTION!"
+            ]
+          },
+          "winningSequence": [
+            "A:1",
+            "B:1",
+            "A:2",
+            "B:2"
+          ],
+          "explanation": "תזמנת Context Switch בדיוק אחרי ש-Thread A בדק ש-lock==0 ולפני שהספיק להציב lock=1! מכיוון שהבדיקה וההצבה אינן אטומיות, גם Thread B ראה lock==0 ושניהם נכנסו לקטע הקריטי יחד."
+        }
+      ],
+      "extractedSourceMetadata": {
+        "tabHeading": "תקשורת בין תהליכים (IPC)",
+        "extractedConceptsCount": 1,
+        "extractedThoughtsCount": 3,
+        "extractedTipsCount": 1,
+        "sampleExtractedSnippet": "✅ הקטע הלא-קריטי (Non-Critical) שאר הקוד של התוכנית (חישובים פנימיים,\n                                לוגיקה פרטית). תהליכים יכולים לשהות כאן במקביל ללא חשש."
+      }
+    },
+    {
+      "subchapterId": "2.4",
+      "domTabId": "classic-sync",
+      "title": "מנגנוני סנכרון — TSL/XCHG, פטרסון, Mutex, Futex, סמפורים ומוניטורים",
+      "xpReward": 75,
+      "studyCards": [
+        {
+          "mode": "eyelevel",
+          "title": "בגובה העיניים: מ-Busy Waiting (בזבוז CPU) לשינה חכמה עם סמפור ו-Futex",
+          "content": "במנעול TSL (Spinlock), תהליך שמחכה למנעול טוחן את המעבד בלולאה (Busy Waiting). סמפור של דייקסטרה פותר זאת: פעולת down() בודקת אטומית אם המונה חיובי; אם הוא 0, התהליך הולך לישון (Blocked) ולא צורך 0% מעבד עד שתהליך אחר יבצע up(). ומה הקסם של Futex בלינוקס? אם אין תחרות (Uncontended), נעילה מתבצעת ב-User Space בפקודה אטומית אחת ללא קריאת מערכת כלל!"
+        },
+        {
+          "mode": "formal",
+          "title": "הגדרה פורמלית: סמפורים בבעיית היצרן-צרכן (Producer-Consumer)",
+          "content": "בבעיית היצרן-צרכן עם חוצץ חסום בגודל N אנו משתמשים ב-3 סמפורים: mutex=1 (למניעה הדדית בגישה לחוצץ), empty=N (סופר מקומות פנויים), ו-full=0 (סופר פריטים מלאים). סדר הפעולות קריטי: היצרן מבצע קודם down(&empty) ורק אז down(&mutex); היפוך הסדר (down(&mutex) לפני down(&empty)) כאשר החוצץ מלא יוביל לקיפאון (Deadlock) מיידי!"
+        },
+        {
+          "mode": "exam_tip",
+          "title": "דגש למבחן: למה משלבים לולאת while סביב pthread_cond_wait במוניטור?",
+          "content": "בסמנטיקת Mesa (כמו ב-POSIX Pthreads), כאשר תהליכון מבצע signal על משתנה תנאי, התהליכון המתעורר רק עובר ל-Ready ותהליכון שלישי עלול להקדים אותו ולשנות את התנאי ( או Spurious Wakeup). לכן חובה לבדוק את התנאי בלולאת while ולא ב-if!"
+        }
+      ],
+      "games": [
+        {
+          "stageId": "2.4.g1",
+          "gameType": "G07_CodeBlockBuilder",
+          "title": "בנה יצרן (Producer) חסין-קיפאון עם סמפורים",
+          "prompt": "מקם את פעולות ה-down וה-up בסדר הנכון שמונע Deadlock כאשר החוצץ מלא:",
+          "codeTemplate": [
+            "void producer(Item item) {",
+            "    ___1___; // המתן למקום פנוי בחוצץ",
+            "    ___2___; // היכנס לקטע הקריטי",
+            "    insert_item(item);",
+            "    ___3___; // צא מהקטע הקריטי",
+            "    ___4___; // עדכן שיש פריט חדש לצרכן",
+            "}"
+          ],
+          "blanks": [
+            {
+              "slot": "___1___",
+              "answer": "down(&empty)",
+              "distractors": [
+                "down(&full)",
+                "up(&empty)"
+              ]
+            },
+            {
+              "slot": "___2___",
+              "answer": "down(&mutex)",
+              "distractors": [
+                "up(&mutex)",
+                "down(&full)"
+              ]
+            },
+            {
+              "slot": "___3___",
+              "answer": "up(&mutex)",
+              "distractors": [
+                "down(&mutex)",
+                "up(&empty)"
+              ]
+            },
+            {
+              "slot": "___4___",
+              "answer": "up(&full)",
+              "distractors": [
+                "down(&full)",
+                "up(&empty)"
+              ]
+            }
+          ]
+        }
+      ],
+      "extractedSourceMetadata": {
+        "tabHeading": "בעיות סנכרון קלאסיות",
+        "extractedConceptsCount": 0,
+        "extractedThoughtsCount": 0,
+        "extractedTipsCount": 1,
+        "sampleExtractedSnippet": "שתי הבעיות הללו – בעיית הפילוסופים הסועדים ו בעיית הקוראים\n                            והכותבים – הן אבני הבוחן הקלאסיות ביותר במערכות הפעלה. הן מודלים מופשטים שמייצגים\n                        בעיות אמיתיות במסדי נתונים."
+      }
+    },
+    {
+      "subchapterId": "2.5",
+      "domTabId": "scheduling",
+      "title": "אלגוריתמי תזמון מעבד (FCFS, SJF, SRTF, Round Robin)",
+      "xpReward": 85,
+      "studyCards": [
+        {
+          "mode": "eyelevel",
+          "title": "בגובה העיניים: איך בוחרים איזה תהליך ירוץ עכשיו?",
+          "content": "אלגוריתם FCFS (כל הקודם זוכה) סובל מ'אפקט השיירה' (תהליך ארוך תוקע תהליכים קצרים מאחוריו). SJF וגרסתו המקדימה SRTF נותנים זמן המתנה ממוצע מינימלי מתמטית על ידי הרצת העבודה הקצרה ביותר קודם, אך עלולים להרעיב תהליכים ארוכים. Round Robin מחלק קוונטום שווה $q$ לכל תהליך: אם $q$ קטן מדי — תקורת החלפות ההקשר חונקת את ה-CPU; אם $q$ גדול מדי — הוא מתנוון ל-FCFS."
+        },
+        {
+          "mode": "formal",
+          "title": "הגדרה פורמלית: זמן סבב (Turnaround Time) וזמן המתנה (Waiting Time)",
+          "content": "עבור כל תהליך $i$: זמן הסבב מוגדר כ-$T_{turnaround} = T_{completion} - T_{arrival}$. זמן ההמתנה בתור המוכנים הוא $T_{waiting} = T_{turnaround} - T_{burst}$. כאשר קוונטום הזמן הוא $q$ וזמן החלפת הקשר הוא $s$, נצילות המעבד השימושית היא $\\frac{q}{q+s}$."
+        },
+        {
+          "mode": "exam_tip",
+          "title": "טיפ זהב לחישובי תזמון במבחן",
+          "content": "ב-SRTF (Shortest Remaining Time First), בדוק מחדש את היתרה של התהליך הרץ רק בנקודות הזמן שבהן תהליך חדש מגיע לתור ה-Ready או שתהליך מסיים!"
+        }
+      ],
+      "games": [
+        {
+          "stageId": "2.5.g1",
+          "gameType": "G01_SchedulerTimeline",
+          "title": "מתזמן הציר (Gantt Chart): מזער את זמן הסבב הממוצע לפי SJF!",
+          "algorithm": "SJF (Shortest Job First)",
+          "processes": [
+            {
+              "pid": "P1",
+              "arrival": 0,
+              "burst": 8,
+              "color": "#ef4444"
+            },
+            {
+              "pid": "P2",
+              "arrival": 0,
+              "burst": 2,
+              "color": "#10b981"
+            },
+            {
+              "pid": "P3",
+              "arrival": 0,
+              "burst": 4,
+              "color": "#3b82f6"
+            },
+            {
+              "pid": "P4",
+              "arrival": 0,
+              "burst": 1,
+              "color": "#f59e0b"
+            }
+          ],
+          "optimalOrder": [
+            "P4",
+            "P2",
+            "P3",
+            "P1"
+          ],
+          "optimalAvgWait": 2.75
+        },
+        {
+          "stageId": "2.5.boss",
+          "gameType": "G10_BossRaidSimulator",
+          "title": "בוס עולם 2: אדון תנאי המרוץ (Lord of Race Conditions)",
+          "bossHp": 100,
+          "worldId": 2,
+          "questionCount": 5
+        }
+      ],
+      "extractedSourceMetadata": {
+        "tabHeading": "תזמון תהליכים (Process\n                        Scheduling)",
+        "extractedConceptsCount": 0,
+        "extractedThoughtsCount": 1,
+        "extractedTipsCount": 0,
+        "sampleExtractedSnippet": "הגענו אל \"מוח קבלת ההחלטות\" של מערכת ההפעלה. נבין כיצד מערכת ההפעלה מחליטה מי\n                        ירוץ, מתי, ולכמה זמן מתוך תור המוכנים (Ready)."
+      }
+    }
+  ]
+}
