@@ -35,10 +35,11 @@
 | **Waves 7–8 (v8.2)** | Nov 18–19, 2026 | Bottom-to-top climbing path, 5-character cumulative dialogue feed, 369 poses, 220 backgrounds, 60 videos \+ 10 MP4s | `02-Archive` |
 | **Wave 9 (v9.0)** | Nov 19–21, 2026 | 10-agent overhaul: 48 repaired exam MCQs, 5×5 speech bubbles, 91 unit characters, Auto-Ducking voice studio, 304 micro-videos, Settings Hub, 36-exam coach | `02-Archive` |
 | **Wave 10 (v10.0)** | Nov 20, 2026 | Lean Vite Lazy Chunks, FSRS-6, 65 Active Discovery prompts, 24 C/POSIX/xv6 Tap-to-Code labs, hardened Supabase, zero local AI weights | `02-Archive` (superseded by v10.1) |
-| **v10.1-FINAL** | Nov 23, 2026 | Fixed 91/91 node recursion crash (`isOpeningNode`), full-card click targets, League button wiring, baked 48 MCQ fixes, BiDi & responsive Dock polish | **Active in `01` (Offline HTML \+ Android)** |
-| **v10.2 & v10.3** | Nov 23, 2026 | v10.2/v10.3 Voice Studios, `v10_3_ULTIMATE_Web_Repo`, `w10_3` animation polish & real human voices bank | **v10.3 Active in `01` (v10.2 in `02`)** |
-| **v10.5 KINETIC** | Nov 24, 2026 | 40 Natural Voices (`1.0x`) Studio \+ 10 `Maayan_Kinetic_720p_Animations_v2` MP4s (supersedes v1 videos) | **Active in `01` (v1 videos in `02`)** |
-| **3-Folder Reorg** | Nov 30, 2026 | Eliminated root & folder-10 clutter, established 01/02/03 structure, bilingual deep docs, SVG diagrams & `PRODUCTION-MANIFEST.json` | **Completed (0 deletions)** |
+| **v10.1-FINAL** | Nov 23, 2026 | Fixed 91/91 node recursion crash (`isOpeningNode`), full-card click targets, League button wiring, baked 48 MCQ fixes, BiDi & responsive Dock polish | Superseded by v11.0 ➔ `02-Archive/Archive-v10.1-to-v10.5-Superseded-2026-12-02` |
+| **v10.2 & v10.3** | Nov 23, 2026 | v10.2/v10.3 Voice Studios, `v10_3_ULTIMATE_Web_Repo`, `w10_3` animation polish & real human voices bank | Polish module unified into v11.0; source files in `02-Archive` |
+| **v10.5 KINETIC** | Nov 24, 2026 | 40 Natural Voices (`1.0x`) Studio \+ 10 `Maayan_Kinetic_720p_Animations_v2` MP4s | Unified into v11.0; originals archived in `02-Archive/Archive-v10.1-to-v10.5-Superseded-2026-12-02` |
+| **3-Folder Reorg** | Nov 30, 2026 | Eliminated root & folder-10 clutter, established 01/02/03 structure, bilingual deep docs, SVG diagrams & `PRODUCTION-MANIFEST.json` | Completed (0 deletions) |
+| **v11.0-UNIFIED Android Studio** | Dec 2, 2026 | Unified v10.1 core + v10.3 polish + v10.5 40 Natural Voices + 10 Maayan 720p MP4s + full Wave 10 UI wiring (Active Discovery 65, Tap-to-Code, Opt-In Oral/AI Coach, FSRS-6 & Ghost Duels Dashboard); fixed 78 raw `<span` topic titles & exact Tanenbaum 10-chapter syllabus; built modern Android Studio project (Gradle 9.1.0, AGP 8.13.0, SDK 36, JBR 25, WebViewAssetLoader HTTPS Range, Native Hebrew TTS, Haptics, EdgeToEdge, Predictive Back); compiled APK (28.08 MB) & verified live on Android 16 Emulator (17/17 QA, 0 errors) | **Active & Canonical in `01-Production-Final-Release`** |
 
 ---
 

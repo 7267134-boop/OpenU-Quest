@@ -1,64 +1,64 @@
 {
   "project": "OpenU Quest — Operating Systems 20594 (אפליקציית מערכות הפעלה 20594)",
-  "finalizedAt": "2026-11-30T09:16:00+02:00",
-  "status": "FINALIZED_CANONICAL_3_FOLDER_RELEASE",
+  "version": "11.0.0-UNIFIED-ANDROID",
+  "finalizedAt": "2026-12-02T09:35:00+02:00",
+  "status": "FINALIZED_UNIFIED_ANDROID_STUDIO_RELEASE",
   "canonicalStructure": "3-Folder Governance Model (modeled after Project Magen)",
   "rootFolderId": "19IxyRujuvgQVQZVzlheq4JhBPjT8U0Z0",
-  "folders": {
-    "01_production": "1DohbPRaTGqAdJG8CJNxS5drjqIvpdYEi",
-    "02_archive": "1546cEjPme1bk4-eaBoterHlaqLLRWMpO",
-    "03_docs": "17zjMv_xQ1IXRZSzLNlr9eUw-GsXfeKZ8",
-    "03_docs_hebrew": "1MqEBHDyZ4T9fn0yt3ItbWR2Ft-GgDEs5",
-    "03_docs_english": "13QfefNujtzTbMS4ZSmMFUravAXBNGSYf",
-    "03_docs_historical_specs": "1rCqZtZVLn97OY7qtwI2qpDY9ae4CN0HQ"
+  "githubRepo": "https://github.com/7267134-boop/OpenU-Quest",
+  "androidToolchainVerified": {
+    "androidStudio": "2026.2.2 (AI-262.10968.63.2622.17032966)",
+    "jdk": "JBR OpenJDK 25.0.4.1",
+    "gradle": "9.1.0",
+    "agp": "8.13.0",
+    "compileSdk": 36,
+    "targetSdk": 36,
+    "minSdk": 24,
+    "emulatorVerified": "Medium_Phone_API_36.1 (Android 16)"
   },
-  "ironArchiveRule": "Whenever any file is modified, updated, or superseded across any Drive project, the previous file MUST NEVER remain in 01-Production-Final-Release and MUST NEVER be deleted. Always move it to 02-Archive-Previous-Versions-And-Sources/Archive-vX.Y-YYYY-MM-DD before promoting the new file.",
+  "ironArchiveRule": "Whenever any file is modified, updated, or superseded, the previous file MUST NEVER remain in 01-Production-Final-Release and MUST NEVER be deleted. Always move it to 02-Archive-Previous-Versions-And-Sources/Archive-vX.Y-YYYY-MM-DD before promoting the new release.",
   "canonicalActiveAssets": [
     {
-      "role": "PRIMARY_SINGLE_FILE_OFFLINE_APP",
-      "title": "OpenU_Quest_OS20594_v10_1_FINAL_Offline_App_HTML.zip",
-      "driveId": "1-3nieWQYk5RJRVa1gbDf62RFVjLZhsdv",
-      "version": "10.1.0-FINAL",
-      "modifiedTime": "2026-11-23T19:44:19Z",
-      "sizeBytes": 7039843,
-      "whySelected": "Most stable, QA-verified 100% OS 20594 single-file offline app (9.31MB HTML, 91/91 nodes pass, 0 crashes, 0 leaked spoilers, 48 repaired exam MCQs, music, 5 characters, speech, 61 simulations, 304 micro-videos, 24 code labs, FSRS-6)."
-    },
-    {
-      "role": "PRIMARY_ACTIVE_WEB_DEV_REPO",
-      "title": "OpenU_Quest_OS20594_v10_3_ULTIMATE_Web_Repo.zip",
-      "driveId": "173YbI82taIfLpEcxFhuX7YQWEIx4b120",
-      "version": "10.3.0-ULTIMATE",
-      "modifiedTime": "2026-11-23T20:14:59Z",
-      "sizeBytes": 6740344,
-      "whySelected": "Newest Vite / Cloudflare Pages / Supabase / Capacitor development repository (84 files, Lazy Chunks, Playwright E2E gate)."
-    },
-    {
       "role": "PRIMARY_ANDROID_STUDIO_PROJECT",
-      "title": "OpenU_Quest_OS20594_v10_1_FINAL_Android_Studio_Project.zip",
-      "driveId": "1Gonyh62UCiA4Eechf8jyktVmNy7tD3KL",
-      "version": "10.1.0-FINAL",
-      "modifiedTime": "2026-11-23T19:44:19Z",
-      "sizeBytes": 7096205,
-      "whySelected": "Ready-to-build Android Studio APK/AAB project embedding the QA-verified v10.1-FINAL app."
-    },
-    {
-      "role": "LATEST_VOICE_STUDIO_PREVIEW",
-      "title": "OpenU_Quest_v10_5_Natural_1x_Voice_Studio.html",
-      "driveId": "1KXVX9LgrbGNm_tNdrygakh5Ld2eShMwP",
-      "version": "10.5.0-KINETIC",
-      "modifiedTime": "2026-11-24T23:00:22Z",
-      "sizeBytes": 1086641,
-      "whySelected": "Newest 40 Natural Voices (1.0x) Studio preview, superseding v10.2 and v10.3 previews."
-    },
-    {
-      "role": "LATEST_720P_CHAPTER_ANIMATIONS",
-      "title": "Maayan_Kinetic_720p_Animations_v2_Ch01_to_Ch10",
-      "driveId": "1wnw5JUSK-2VqlbvZOzDA2H5AMKND3Y8P",
-      "version": "2.0-KINETIC",
-      "modifiedTime": "2026-11-24T22:59:44Z",
+      "title": "OpenU-Quest-Android-Studio",
       "type": "folder",
-      "itemCount": 10,
-      "whySelected": "10 newest kinetic 720p MP4 chapter explainer animations (Ch01–Ch10), superseding Maayan v1 videos."
+      "version": "11.0.0-UNIFIED-ANDROID",
+      "applicationId": "il.ac.openu.quest",
+      "versionCode": 1100,
+      "whySelected": "Complete, unzipped, Gradle-9.1.0 / AGP-8.13.0 / SDK-36 Android Studio project fusing v10.1 flagship core + v10.3 Ultra-Polish Animations & Game Juice + v10.5 40 Natural 1.0x Hebrew MP3 Voices + 10 Maayan Kinetic 720p MP4 Videos + WebViewAssetLoader HTTPS Range streaming + Native Android Hebrew TTS Bridge + Haptics + Edge-to-Edge Safe Insets + Predictive Back + Full Wave 10 UI wiring (Active Discovery 65, Tap-to-Code 24, Opt-In Oral/AI Coach, FSRS-6 10-Chapter Heatmap & Ghost Duels Dashboard)."
+    },
+    {
+      "role": "COMPILED_ANDROID_DEBUG_APK",
+      "title": "OpenU_Quest_OS20594_v11_0_UNIFIED_Debug.apk",
+      "version": "11.0.0-UNIFIED-ANDROID",
+      "sizeMb": 28.08,
+      "whySelected": "Gradle-compiled, Android 16 Emulator verified (0 crashes, 0 JS errors, 61 subchapters, 91 nodes, 10 embedded 720p MP4 videos, 40 natural 1.0x MP3 voices)."
+    },
+    {
+      "role": "STANDALONE_OFFLINE_HTML",
+      "title": "OpenU_Quest_OS20594_v11_0_UNIFIED_Offline_App.html",
+      "version": "11.0.0-UNIFIED-ANDROID",
+      "sizeMb": 9.93,
+      "whySelected": "Unified single-file offline web build (28 JS modules, 22 compressed bundles, 17/17 QA pass, 0px horizontal overflow, 0 raw <span leaks) for immediate desktop/mobile browser use."
     }
-  ]
+  ],
+  "qaSummary": {
+    "staticAndBundleSuite": "17/17 PASS",
+    "embeddedModulesCount": 28,
+    "compressedBundlesCount": 22,
+    "subchaptersCount": 61,
+    "mapNodesCount": 91,
+    "verifiedOsQuestionsCount": 258,
+    "examSessionsCount": 36,
+    "activeDiscoveryPromptsCount": 65,
+    "codingLabsCount": 24,
+    "naturalVoices1xCount": 40,
+    "kinetic720pVideosCount": 10,
+    "rawSpanTopicTitleFixes": 78,
+    "leakedSpoilersCount": 0,
+    "placeholderOptionsCount": 0,
+    "legacyGemini25Count": 0,
+    "horizontalOverflowPx390": 0,
+    "androidEmulatorErrors": 0
+  }
 }

@@ -1,7 +1,8 @@
 # OpenU Quest — Master Overview, 3-Folder Governance Map & Run Guide (Operating Systems 20594\)
 
-**Reorganization & Verification Date:** November 30, 2026  
+**Reorganization & Verification Date:** December 2, 2026 (**v11.0-UNIFIED Android Studio Release**)  
 **Google Drive Root Folder:** `OpenU Quest - ארכיטקטורת אפליקציית לימוד ומשחקים (אוניברסיטה פתוחה)` (`19IxyRujuvgQVQZVzlheq4JhBPjT8U0Z0`)  
+**GitHub Repository:** `https://github.com/7267134-boop/OpenU-Quest`  
 **Governance Model:** Strict 3-Folder Separation (modeled after **Project Magen** — `1ukFHwpE_30ffW4qGW7fFeHuxhzAy0LQ4`)
 
 ---
@@ -35,24 +36,20 @@ The project root contains **exclusively 3 canonical folders** — zero loose roo
 
 ---
 
-## 3\. Quick Start — Which File to Run?
+## 3\. Quick Start — v11.0-UNIFIED Production Assets
 
-| Goal / Platform | File in `01-Production-Final-Release` | How to Run |
+All `v10.1-FINAL`, `v10.3 Ultra-Polish`, `v10.5 40 Natural Voices (1.0x)`, `Maayan Kinetic 720p v2` videos, Wave 10 interactive modules, and modern Android Studio 2026.2.2 tooling are unified in `01-Production-Final-Release`:
+
+| Goal / Platform | Asset in `01-Production-Final-Release` | How to Run |
 | :---- | :---- | :---- |
-| **Instant Browser Run (Desktop / Mobile, 100% Offline)** | `OpenU_Quest_OS20594_v10_1_FINAL_Offline_App_HTML.zip` (7.04 MB ZIP / 9.31 MB HTML) | Extract and double-click the `.html` file in Chrome/Safari/Edge. Zero server or internet required. |
-| **Web Development & Cloudflare Pages Deploy** | `OpenU_Quest_OS20594_v10_3_ULTIMATE_Web_Repo.zip` (6.74 MB, 84 files) | Extract, run `npm install && npm run dev` (do not open `index.html` directly over `file://` due to browser CORS). |
-| **Android App Build (APK / AAB)** | `OpenU_Quest_OS20594_v10_1_FINAL_Android_Studio_Project.zip` (7.10 MB) | Extract, open `android/` in Android Studio, wait for Gradle Sync, and click **Run ▶**. |
-| **Natural 40-Voice Studio Preview (1.0x)** | `OpenU_Quest_v10_5_Natural_1x_Voice_Studio.html` (1.09 MB) | Double-click in browser to preview the latest v10.5 kinetic voices. |
-| **Maayan 720p Kinetic Chapter Videos (v2)** | `Maayan_Kinetic_720p_Animations_v2_Ch01_to_Ch10` (10 MP4s) | Play `ch01_kinetic_720p.mp4` through `ch10_kinetic_720p.mp4` (Nov 24, 2026). |
+| **Android Studio Build & Run (Recommended)** | `OpenU-Quest-Android-Studio/` (Gradle 9.1.0, AGP 8.13.0, SDK 36, JBR 25) | Open directly in Android Studio (`File -> Open`), wait for Gradle Sync, and click **Run ▶**. Includes `WebViewAssetLoader` HTTPS + Range MP4 streaming, Native Hebrew TTS Bridge, Haptics, `EdgeToEdge`, and Predictive Back. |
+| **Direct Android APK Install** | `OpenU_Quest_OS20594_v11_0_UNIFIED_Debug.apk` (28.08 MB) | Install via `adb install -r` or directly on Android 7.0+ (API 24–36). Live-verified on Android 16 Emulator (`Medium_Phone_API_36.1`) with 0 crashes and 0 JS errors. |
+| **Instant Browser Run (100% Offline)** | `OpenU_Quest_OS20594_v11_0_UNIFIED_Offline_App.html` (9.93 MB) | Double-click in Chrome/Edge/Safari. Includes all 28 modules, 22 bundles, 40 natural voices, 65 Active Discovery prompts, 24 code labs, and FSRS-6 League Dashboard. |
+| **Canonical Release Manifest** | `PRODUCTION-MANIFEST.json` | Machine-readable v11.0 release manifest and 17/17 QA verification report. |
 
 ---
 
-## 4\. Deliberation Matrix (Choosing One Single Active Dev Master)
+## 4\. v11.0-UNIFIED Consolidation Summary (Dec 2, 2026)
 
-To converge on **one single canonical active development file**, the following candidates are highlighted for final selection:
-
-1. **`v10.1-FINAL Offline HTML` vs. `v10.3-ULTIMATE Web Repo` vs. `v10.1-FINAL Web Repo`:**  
-   - **`v10.1 Offline HTML`** is the newest QA-verified complete single-file app (91/91 nodes pass, 0 crashes, 100% OS 20594), paired with `v10.1 Android Studio`.  
-   - **`v10.3 ULTIMATE Web Repo`** is 30 minutes newer with `w10_3` polish & voices, but has no compiled offline HTML/Android bundle yet and contains `other_courses_pack.json` (3.04 MB).  
-   - **`v10.1 Web Repo`** (archived in `02-Archive/Archive-v10.0-to-v10.3-Superseded-Files-2026-11-30`) is strictly 20594-only.  
-2. **Optional Unification (`v10.6-UNIFIED`):** Merge `v10.5 Voice Studio`, `Maayan Kinetic v2`, and `v10.3` animation polish into one single master Offline HTML \+ Lean 20594 Vite Repo.
+- Superseded `v10.1`, `v10.3`, `v10.5` archives and standalone videos were moved cleanly to `02-Archive-Previous-Versions-And-Sources/Archive-v10.1-to-v10.5-Superseded-2026-12-02/` (zero deletions).
+- Fixed 78 topic titles leaking raw `<span dir="ltr">` tags, aligned all 10 chapter titles to the official OpenU 20594 Tanenbaum syllabus order, and wired all Wave 10 modules end-to-end.

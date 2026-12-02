@@ -35,10 +35,11 @@
 | **גלים 7–8 (v8.2 Flagship)** | 18–19.11.2026 | מפת טיפוס מלמטה-למעלה, זרם שיחה מצטבר (5 דמויות), 369 פוזות, 220 רקעים, 60 סרטונים \+ 10 MP4 | הועבר ל-`02-Archive` |
 | **גל 9 (v9.0 — 10 סוכנים)** | 19–21.11.2026 | תיקון 48 שאלות בחינה, בועיות 5×5, 91 דמויות כפתור, אולפן קול עם Auto-Ducking, 304 מיקרו-סרטונים, מרכז הגדרות ומאמן 36 בחינות | הועבר ל-`02-Archive` |
 | **גל 10 (v10.0-FINAL)** | 20.11.2026 | מעבר ל-Vite Lean Chunks, FSRS-6, 65 גילוי אקטיבי, 24 מעבדות קוד C/POSIX/xv6, Supabase מוקשח, 0 מודלים מקומיים | הוחלף ע"י v10.1 ➔ ב-`02-Archive` |
-| **v10.1-FINAL** | 23.11.2026 | תיקון קריסת 91/91 שלבים (`isOpeningNode`), לחיצה על כל הכרטיס, תיקון כפתור ליגה, אפיית 48 שאלות בחינה, תיקון BiDi ו-Dock רספונסיבי | **פעיל ב-`01` (Offline HTML \+ Android Studio)** |
-| **v10.2 & v10.3** | 23.11.2026 | אולפני קול v10.2/v10.3, ריפו `v10_3_ULTIMATE_Web_Repo`, מודול ליטוש אנימציות `w10_3`, בנק קולות אנושיים `w10_3` | **v10.3 פעיל ב-`01` (v10.2 הועבר ל-`02`)** |
-| **v10.5 KINETIC** | 24.11.2026 | אולפן 40 הקולות הטבעיים (`1.0x`) \+ 10 סרטוני `Maayan_Kinetic_720p_Animations_v2` (מחליף סרטוני v1) | **פעיל ב-`01` (סרטוני v1 הועברו ל-`02`)** |
-| **ארגון מחדש ל-3 תיקיות** | 30.11.2026 | פירוק הבלגן בשורש ובתיקייה 10, הקמת 3 תיקיות קנוניות (01/02/03), תיעוד עומק עברית+אנגלית, דיאגרמות ו-`PRODUCTION-MANIFEST.json` | **הושלם ואומת (0 מחיקות)** |
+| **v10.1-FINAL** | 23.11.2026 | תיקון קריסת 91/91 שלבים (`isOpeningNode`), לחיצה על כל הכרטיס, תיקון כפתור ליגה, אפיית 48 שאלות בחינה, תיקון BiDi ו-Dock רספונסיבי | הוחלף ע"י v11.0 ➔ `02-Archive/Archive-v10.1-to-v10.5-Superseded-2026-12-02` |
+| **v10.2 & v10.3** | 23.11.2026 | אולפני קול v10.2/v10.3, ריפו `v10_3_ULTIMATE_Web_Repo`, מודול ליטוש אנימציות `w10_3`, בנק קולות אנושיים `w10_3` | מודול הליטוש אוחד ב-v11.0; קבצי המקור ב-`02-Archive` |
+| **v10.5 KINETIC** | 24.11.2026 | אולפן 40 הקולות הטבעיים (`1.0x`) \+ 10 סרטוני `Maayan_Kinetic_720p_Animations_v2` | אוחדו במלואם ב-v11.0; קבצי המקור הועברו ל-`02-Archive/Archive-v10.1-to-v10.5-Superseded-2026-12-02` |
+| **ארגון מחדש ל-3 תיקיות** | 30.11.2026 | פירוק הבלגן בשורש ובתיקייה 10, הקמת 3 תיקיות קנוניות (01/02/03), תיעוד עומק עברית+אנגלית, דיאגרמות ו-`PRODUCTION-MANIFEST.json` | הושלם ואומת (0 מחיקות) |
+| **v11.0-UNIFIED Android Studio** | 02.12.2026 | איחוד מלא של v10.1 + ליטוש v10.3 + 40 קולות טבעיים v10.5 + 10 סרטוני 720p MP4 + חיווט מלא של Active Discovery (65), Tap-to-Code, Opt-In Cloud AI ודשבורד FSRS-6/Ghost Duels; תיקון 78 כותרות `<span` וסדר 10 פרקי Tanenbaum; פרויקט Android Studio שלם (Gradle 9.1.0, AGP 8.13.0, SDK 36, JBR 25, WebViewAssetLoader HTTPS Range, Android Native Hebrew TTS, Haptics, EdgeToEdge, Predictive Back); בניית APK (28.08MB) ואימות חי על אמולטור Android 16 (17/17 QA, 0 שגיאות) | **פעיל וקנוני ב-`01-Production-Final-Release`** |
 
 ---
 
@@ -49,7 +50,9 @@
 | `OpenU_Quest_OS20594_v10_1_FINAL_Offline_App_HTML.zip` | `01-Production-Final-Release` | אפליקציית ההרצה האופליין המלאה והמאומתת ביותר (91/91 שלבים, 0 קריסות) |
 | `OpenU_Quest_OS20594_v10_1_FINAL_Android_Studio_Project.zip` | `01-Production-Final-Release` | פרויקט Android Studio העדכני ביותר |
 | `OpenU_Quest_OS20594_v10_3_ULTIMATE_Web_Repo.zip` | `01-Production-Final-Release` | ריפו הפיתוח העדכני ביותר (v10.3 ULTIMATE) — מסומן גם להכרעה מול v10.1 Web Repo |
-| `w10_3_ultra_polish_animations_and_games.module.js` \+ `w10_3_real_human_voices_bank.json` | `01-Production-Final-Release` | מודולי הליטוש והקולות העדכניים ביותר |
+| `w10_3_ultra_polish_animations_and_games.module.js` \+ `w10_3_real_human_voices_bank.json` | `02-Archive/.../Archive-v10.0-to-v10.3-Superseded-Files-2026-11-30` (ומודול הליטוש אוחד לתוך `v11.0`) | נשמר בארכיון ומוטמע כמודול #28 בתוך אפליקציית `v11.0-UNIFIED` |
+| כל קבצי `v10.1`, `v10.3`, `v10.5` ותיקיית `Maayan_Kinetic_720p_Animations_v2_Ch01_to_Ch10` | `02-Archive/.../Archive-v10.1-to-v10.5-Superseded-2026-12-02` | ארכוב אוטומטי מ-`01` ב-02.12.2026 לאחר איחוד מלא והרצה מאומתת של `v11.0-UNIFIED` (0 מחיקות) |
+| `OpenU-Quest-Android-Studio/` + `OpenU_Quest_OS20594_v11_0_UNIFIED_Debug.apk` + `OpenU_Quest_OS20594_v11_0_UNIFIED_Offline_App.html` | `01-Production-Final-Release` | גרסת הייצור המאוחדת היחידה והקנונית (v11.0-UNIFIED) ל-Android Studio 2026.2.2 ולדפדפן |
 | `OpenU_Quest_v10_5_Natural_1x_Voice_Studio.html` | `01-Production-Final-Release` | אולפן הקולות העדכני ביותר (24.11.2026), מחליף v10.2 ו-v10.3 |
 | `Maayan_Kinetic_720p_Animations_v2_Ch01_to_Ch10` | `01-Production-Final-Release` | 10 סרטוני ה-720p הקינטיים העדכניים (24.11.2026), מחליף את תיקיית v1 |
 | תיקיות `שלב 1`, `שלב 2`, `שלב 3`, `04`–`09` | `02-Archive-Previous-Versions-And-Sources` | שמירת כל ההיסטוריה והמקורות של שלבים 1–9 והאב v11 המושהה (0 מחיקות) |
