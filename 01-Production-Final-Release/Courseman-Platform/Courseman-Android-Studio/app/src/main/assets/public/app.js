@@ -10,11 +10,11 @@
     {
       course_id: '20594',
       title_he: 'מערכות הפעלה (20594)',
-      subtitle_he: '10 פרקים • 91 שלבים • 961 קולות סטודיו • 183 תרשימים • 10 משחקים',
+      subtitle_he: '10 פרקים • 71 יחידות • 961 קולות סטודיו • 10 מעבדות • מתכנן לימוד חכם • 36 מבחנים',
       icon_emoji: '🖥️',
       accent_color: '#2563EB',
-      latest_version: '17.0.0',
-      core_size_bytes: 9635630,
+      latest_version: '19.1.0',
+      core_size_bytes: 2367000,
       audio_size_bytes: 40756741,
       status: 'available',
     },
@@ -24,8 +24,8 @@
       subtitle_he: '8 פרקים • 49 יחידות • 8 מעבדות • 49 סימולציות • 147 תרשימים • 30 מבחנים',
       icon_emoji: '🛡️',
       accent_color: '#0D9488',
-      latest_version: '2.0.0',
-      core_size_bytes: 1945468,
+      latest_version: '3.1.0',
+      core_size_bytes: 2110000,
       audio_size_bytes: 0,
       status: 'available',
     },
@@ -109,6 +109,8 @@
     if (el) el.textContent = u ? u.displayName : 'התחבר / אורח';
     const logoutBtn = document.getElementById('cm-auth-logout-btn');
     if (logoutBtn) logoutBtn.hidden = !u;
+    const delBtn = document.getElementById('cm-auth-delete-btn');
+    if (delBtn) delBtn.hidden = !u;
   }
 
   async function refreshInstalled() {
@@ -228,9 +230,14 @@
     });
   }
 
-  function openInstalledCourse(courseId) {
+  async function openInstalledCourse(courseId) {
     haptic('light');
-    window.location.href = `./courses/${encodeURIComponent(courseId)}/index.html`;
+    if (window.CoursePackManager && typeof window.CoursePackManager.clearCaches === 'function') {
+      await window.CoursePackManager.clearCaches();
+    }
+    const inst = state.installedMap[courseId];
+    const ver = encodeURIComponent((inst && inst.version) || Date.now());
+    window.location.href = `./courses/${encodeURIComponent(courseId)}/index.html?v=${ver}`;
   }
 
   async function triggerDownload(course, includeAudio, isAudioUpgrade) {
@@ -417,6 +424,41 @@
     renderUserPill();
     authMsg.textContent = 'התנתקת מהחשבון.';
   });
+
+  let deleteArmed = false;
+  const delBtnEl = document.getElementById('cm-auth-delete-btn');
+  if (delBtnEl) {
+    delBtnEl.addEventListener('click', async () => {
+      if (!deleteArmed) {
+        deleteArmed = true;
+        authMsg.textContent = '⚠️ לחץ שוב על "מחק חשבון" לאישור מחיקה לצמיתות מהענן.';
+        setTimeout(() => { deleteArmed = false; }, 5000);
+        return;
+      }
+      deleteArmed = false;
+      const token = localStorage.getItem(TOKEN_STORAGE_KEY);
+      if (token && state.apiBase) {
+        try {
+          const r = await fetch(`${state.apiBase}/api/auth/me`, {
+            method: 'DELETE',
+            headers: { Authorization: `Bearer ${token}` },
+          });
+          if (!r.ok) {
+            authMsg.textContent = '⚠️ שגיאה במחיקת החשבון מהענן.';
+            return;
+          }
+        } catch (e) {
+          authMsg.textContent = '❌ שגיאת רשת: ' + e.message;
+          return;
+        }
+      }
+      localStorage.removeItem(TOKEN_STORAGE_KEY);
+      localStorage.removeItem(USER_STORAGE_KEY);
+      renderUserPill();
+      authMsg.textContent = '✅ החשבון וכל נתוני הענן נמחקו לצמיתות.';
+      setTimeout(() => { authModal.hidden = true; }, 900);
+    });
+  }
 
   async function doAuth(endpoint, payload) {
     if (!state.apiBase) {

@@ -1,0 +1,127 @@
+{
+  "project": "Courseman (קורסמן) — Modular 2-Course Interactive Learning Platform",
+  "version": "1.1.0-COURSEMAN-LEAN-OTA-2COURSES",
+  "coursesLive": [
+    "20594:17.0.0-STUDIO-FINAL (Operating Systems)",
+    "20940:2.0.0-PARITY-CORE (Introduction to Cybersecurity)"
+  ],
+  "finalizedAt": "2026-12-07T08:45:00+02:00",
+  "status": "PRODUCTION_VERIFIED_2COURSES_CLOUDFLARE_LIVE_AND_EMULATOR_QA_PASSED",
+  "canonicalStructure": "3-Folder Governance Model",
+  "rootFolderId": "19IxyRujuvgQVQZVzlheq4JhBPjT8U0Z0",
+  "productionFolderId": "1DohbPRaTGqAdJG8CJNxS5drjqIvpdYEi",
+  "archiveFolderId": "1546cEjPme1bk4-eaBoterHlaqLLRWMpO",
+  "docsFolderId": "17zjMv_xQ1IXRZSzLNlr9eUw-GsXfeKZ8",
+  "githubRepo": "https://github.com/7267134-boop/OpenU-Quest",
+  "supersedes": "Courseman v1.0.0 Lean APK + Cloudflare v1.1 + Cyber 20940 v1.0 MASTER (archived in 02-Archive-Previous-Versions-And-Sources/Archive-v1.0-to-v1.1-Superseded-2026-12-07)",
+  "brandingAndCopyrightCompliance": {
+    "appNameHe": "קורסמן",
+    "appNameEn": "Courseman",
+    "applicationId": "app.courseman.learn",
+    "versionCode": 2,
+    "versionName": "1.1.0",
+    "openUniversityReferencesCount": 0,
+    "logoCleaned": "Clean circular logo ('פלטפורמת למידה חכמה') across frontend and all Android mipmap densities"
+  },
+  "cloudflareLiveInfrastructure": {
+    "tier": "100% FREE TIER ($0/month)",
+    "workerApiUrl": "https://courseman-api.7267134.workers.dev",
+    "workerVersionId": "7e889fbb-1f4f-46d9-98e3-faabcf0065ae",
+    "healthEndpoint": "https://courseman-api.7267134.workers.dev/api/health",
+    "d1DatabaseName": "courseman-db",
+    "d1DatabaseId": "d0ce5958-1db9-4b3a-b8dd-1c768f7da7f4",
+    "d1Region": "WEUR",
+    "r2BucketName": "courseman-content",
+    "r2TotalStorageMb": 49.92,
+    "r2FreeTierUsagePct": 0.5,
+    "r2PublishedCourses": [
+      {
+        "courseId": "20594",
+        "titleHe": "מערכות הפעלה (20594)",
+        "version": "17.0.0",
+        "totalFiles": 41,
+        "coreSizeBytes": 9635630,
+        "audioSizeBytes": 40756741,
+        "manifestKey": "course-20594/course-manifest.json"
+      },
+      {
+        "courseId": "20940",
+        "titleHe": "מבוא לאבטחת המרחב המקוון (20940)",
+        "version": "2.0.0",
+        "totalFiles": 11,
+        "coreSizeBytes": 1945468,
+        "audioSizeBytes": 0,
+        "manifestKey": "course-20940/course-manifest.json"
+      }
+    ],
+    "jwtSecretConfiguredInVault": true
+  },
+  "androidToolchainVerified": {
+    "jdk": "JBR OpenJDK 25.0.4.1",
+    "gradle": "9.1.0",
+    "agp": "8.13.0",
+    "compileSdk": 36,
+    "targetSdk": 36,
+    "minSdk": 24,
+    "emulatorVerified": "Medium_Phone_API_36.1 (Android 16)",
+    "architecture": "Ultra-lean 6.74 MB Debug APK (~2.5-3 MB Release AAB) with 0 embedded courses; supports Full+Audio or Fast-Core download options per course via Cloudflare R2 SHA-256 Delta OTA, dual-course D1 leaderboard/progress sync (20594 + 20940), native Hebrew TTS fallback, and Edge-to-Edge safe insets."
+  },
+  "canonicalActiveAssets": [
+    {
+      "role": "COMPILED_LEAN_2COURSE_ANDROID_APK",
+      "title": "Courseman_v1_1_0_Lean_2Courses_Debug.apk",
+      "version": "1.1.0",
+      "applicationId": "app.courseman.learn",
+      "sizeBytes": 7064688,
+      "sizeMb": 6.74,
+      "sha256": "428d91a19453832a9fc7ee5a10a50c37552ba7c19ebe922278c2132fa687156d",
+      "whySelected": "Ready-to-install lean Android APK supporting both OS 20594 (Full+Audio 48.1 MB or Fast Core 9.2 MB) and Cyber 20940 (1.9 MB) live from Cloudflare R2 with 0 crashes and 0 JS errors on Android 16."
+    },
+    {
+      "role": "PRIMARY_ANDROID_STUDIO_PROJECT_ZIP",
+      "title": "Courseman_Android_Studio_v1.1.0_Lean_OTA.zip",
+      "version": "1.1.0",
+      "sizeBytes": 1143994,
+      "sizeMb": 1.09,
+      "sha256": "5c9786ae29e4cbd334a3233cf30c766cba1c60f4ea26ea382fc2c00e9ad40e54"
+    },
+    {
+      "role": "CLOUDFLARE_BACKEND_AND_FRONTEND_PLATFORM_ZIP",
+      "title": "Courseman_Platform_Cloudflare_v1.2_LIVE_CONNECTED.zip",
+      "version": "1.2.0",
+      "sizeBytes": 478160,
+      "sizeMb": 0.46,
+      "sha256": "976a8d186b5869abdc9238e252fbcb7743aecd8393b56f0b7f28080cd1a3d2ed"
+    },
+    {
+      "role": "COURSE_20940_V2_PARITY_CORE_ZIP",
+      "title": "Courseman_Cyber20940_v2_0_PARITY_Core_App_PWA.zip",
+      "version": "2.0.0-PARITY",
+      "sizeBytes": 1895246,
+      "sizeMb": 1.81,
+      "sha256": "f15c94b2955c888679a75d853af742dcc36e4606263219f30f2f95c9586546c3"
+    },
+    {
+      "role": "COURSE_20594_V17_CORE_SOURCE_ZIP",
+      "title": "Courseman_OpenU_OS20594_v17_0_Core_App_PWA.zip",
+      "version": "17.0.0-COURSEMAN-STUDIO-FINAL",
+      "sha256": "cd44b9d7f00400d5eed41f3401b97ff3b2e723cffad35bf86e830ce2feb74a45",
+      "driveFileId": "1QCdLfFJkkz68-XjYDiGgfowmTL2iKbyy"
+    },
+    {
+      "role": "COURSE_20594_V17_VOICE_SHARDS_FOLDER",
+      "title": "v17-Studio-Voice-Shards-Ch01-Ch10",
+      "version": "17.0.0-COURSEMAN-STUDIO-FINAL",
+      "driveFileId": "1KvASJikV6cs8PEe7q-EVy738CqQR8bnt"
+    }
+  ],
+  "qaSummary": {
+    "cloudflareHealthCheck": "200 OK (ok: true)",
+    "cloudflareD1CatalogCheck": "200 OK (2 available courses: 20594 + 20940, 3 coming_soon)",
+    "cloudflareR2Course20594": "200 OK (41 files, v17.0.0)",
+    "cloudflareR2Course20940": "200 OK (11 files, v2.0.0, SHA-256 verified)",
+    "androidEmulatorHubBootErrors": 0,
+    "androidEmulatorCourse20594LiveOta": "PASS (31 core files + optional 10 audio shards)",
+    "androidEmulatorCourse20940LiveOta": "PASS (11/11 files downloaded from R2, launched with 0 JS errors, safe insets verified, Back-to-Hub verified)"
+  }
+}

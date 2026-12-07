@@ -11,10 +11,22 @@
     return !!(global.CoursemanNative && typeof global.CoursemanNative.installOrUpdateCourse === 'function');
   }
 
-  function clearCourseRuntimeCache() {
+  async function clearCourseRuntimeCache() {
     try {
       if (typeof indexedDB !== 'undefined' && typeof indexedDB.deleteDatabase === 'function') {
         indexedDB.deleteDatabase('OpenUQuestV12Cache');
+      }
+    } catch (_) {}
+    try {
+      if (navigator.serviceWorker && typeof navigator.serviceWorker.getRegistrations === 'function') {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map((r) => r.unregister().catch(() => false)));
+      }
+    } catch (_) {}
+    try {
+      if (typeof caches !== 'undefined' && typeof caches.keys === 'function') {
+        const keys = await caches.keys();
+        await Promise.all(keys.map((k) => caches.delete(k).catch(() => false)));
       }
     } catch (_) {}
   }
@@ -107,12 +119,12 @@
         if (!p || String(p.courseId) !== String(courseId)) return;
         onProgress({ phase: p.phase || 'downloading', pct: Number(p.pct || 0), text: p.text || '' });
       };
-      global.__cmNativeDownloadDone = (res) => {
+      global.__cmNativeDownloadDone = async (res) => {
         if (!res || String(res.courseId) !== String(courseId)) return;
         global.__cmNativeDownloadProgress = null;
         global.__cmNativeDownloadDone = null;
         global.__cmNativeDownloadError = null;
-        clearCourseRuntimeCache();
+        await clearCourseRuntimeCache();
         resolve({
           updated: !!res.updated,
           version: res.version || '1.0.0',
@@ -203,6 +215,7 @@
 
   global.CoursePackManager = {
     isNative: hasNativeOta,
+    clearCaches: clearCourseRuntimeCache,
     listInstalledCourses,
     installOrUpdateCourse,
     cancelDownload,

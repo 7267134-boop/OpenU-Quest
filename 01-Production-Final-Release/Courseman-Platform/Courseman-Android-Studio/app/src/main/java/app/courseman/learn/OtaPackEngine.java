@@ -24,8 +24,10 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -272,8 +274,39 @@ public final class OtaPackEngine {
             throw new IOException("לא ניתן לשמור את מניפסט הקורס");
         }
 
+        // Prune obsolete files from previous course versions to reclaim device storage
+        Set<String> keepSet = new HashSet<>();
+        keepSet.add("course-manifest.json");
+        for (JSONObject wf : wantedFiles) {
+            String p = normalizeRelPath(wf.optString("path", ""));
+            if (p != null) keepSet.add(p);
+        }
+        pruneObsoleteFiles(courseDir, courseDir, keepSet);
+
         listener.onProgress(courseId, "done", 100, "הקורס הותקן בהצלחה (גרסה " + version + ")!");
         listener.onComplete(courseId, true, version, deltaFiles.size(), doneBytes);
+    }
+
+    private void pruneObsoleteFiles(@NonNull File root, @NonNull File current, @NonNull Set<String> keepSet) {
+        File[] list = current.listFiles();
+        if (list == null) return;
+        String rootPath = root.getAbsolutePath();
+        for (File item : list) {
+            if (item.isDirectory()) {
+                pruneObsoleteFiles(root, item, keepSet);
+                File[] rem = item.listFiles();
+                if (rem != null && rem.length == 0) {
+                    //noinspection ResultOfMethodCallIgnored
+                    item.delete();
+                }
+            } else {
+                String rel = item.getAbsolutePath().substring(rootPath.length() + 1).replace('\\', '/');
+                if (!keepSet.contains(rel)) {
+                    //noinspection ResultOfMethodCallIgnored
+                    item.delete();
+                }
+            }
+        }
     }
 
     /**

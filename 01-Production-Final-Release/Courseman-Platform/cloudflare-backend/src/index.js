@@ -20,7 +20,7 @@ const enc = new TextEncoder();
 function corsHeaders(origin = '*') {
   return {
     'Access-Control-Allow-Origin': origin,
-    'Access-Control-Allow-Methods': 'GET, POST, PUT, OPTIONS',
+    'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type, Authorization',
     'Access-Control-Max-Age': '86400',
   };
@@ -112,6 +112,28 @@ export default {
       // 1. Health Check
       if (path === '/api/health') {
         return jsonResponse({ ok: true, service: 'courseman-api', timestamp: now }, 200, origin);
+      }
+
+      // 1b. Google Play Mandatory Privacy Policy Page (GET /privacy)
+      if (path === '/privacy' && request.method === 'GET') {
+        const html = `<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>מדיניות פרטיות — קורסמן (Courseman)</title><style>body{font-family:system-ui,Arial,sans-serif;max-width:740px;margin:28px auto;padding:0 18px;line-height:1.7;color:#0f172a;background:#f8fafc}h1,h2{color:#1e3a8a}.card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:22px}</style></head><body><div class="card"><h1>מדיניות פרטיות — קורסמן (Courseman)</h1><p>עדכון אחרון: דצמבר 2026 | מזהה אפליקציה: <code>app.courseman.learn</code></p><h2>1. איזה מידע נאסף</h2><ul><li><strong>חשבון אופציונלי:</strong> שם תצוגה, שם משתמש וסיסמה מוצפנת (PBKDF2-SHA256) או מזהה אורח אקראי.</li><li><strong>התקדמות למידה:</strong> נקודות XP, רצף ימים, שלבים שהושלמו ומצב תרגול — נשמרים לסנכרון בין מכשירים ולטבלת המובילים.</li><li><strong>ללא איסוף פולשני:</strong> האפליקציה אינה אוספת מיקום, אנשי קשר, תמונות, מיקרופון או מזהי פרסום.</li></ul><h2>2. אחסון ואבטחה</h2><p>הנתונים מאוחסנים ב-Cloudflare D1 (אזור מערב אירופה) ומועברים בהצפנת HTTPS/TLS בלבד. חומרי הקורסים נשמרים מקומית במכשיר לעבודה באופליין.</p><h2>3. מחיקת חשבון ונתונים</h2><p>ניתן למחוק את החשבון וכל נתוני ההתקדמות לצמיתות בכל עת מתוך האפליקציה (לחיצה על כפתור הפרופיל → <strong>מחק חשבון</strong>), או דרך דף <a href="/delete-account">מחיקת החשבון באתר</a>.</p><hr><div dir="ltr"><h2>Privacy Policy (English Summary)</h2><p>Courseman (<code>app.courseman.learn</code>) stores only optional account credentials (hashed via PBKDF2-SHA256) and learning progress (XP, streak, completed lessons) to power cloud sync and leaderboards. No ads, location, contacts, or tracking SDKs are used. Users may permanently delete their account and all data in-app (Profile → Delete Account) or at <a href="/delete-account">/delete-account</a>.</p></div></div></body></html>`;
+        return new Response(html, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+      }
+
+      // 1c. Google Play Mandatory Web Account Deletion Page (GET /delete-account)
+      if (path === '/delete-account' && request.method === 'GET') {
+        const html = `<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>מחיקת חשבון — קורסמן</title><style>body{font-family:system-ui,Arial,sans-serif;max-width:520px;margin:28px auto;padding:0 18px;line-height:1.65;color:#0f172a;background:#f8fafc}.card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:22px}input,button{width:100%;padding:11px;margin-top:10px;border-radius:10px;font-size:15px;box-sizing:border-box}input{border:1px solid #cbd5e1}button{background:#dc2626;color:#fff;border:none;font-weight:800;cursor:pointer}</style></head><body><div class="card"><h1>מחיקת חשבון ונתונים — קורסמן</h1><p>פעולה זו מוחקת לצמיתות את פרטי החשבון, היסטוריית ההתקדמות וניקוד ה-XP ממסד הנתונים.</p><input id="u" placeholder="שם משתמש" dir="ltr"><input id="p" type="password" placeholder="סיסמה" dir="ltr"><button id="btn">מחק חשבון לצמיתות</button><p id="msg"></p></div><script>document.getElementById('btn').onclick=async()=>{const msg=document.getElementById('msg');msg.textContent='מאמת ומוחק...';try{const l=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u.value.trim(),password:p.value})});const ld=await l.json();if(!l.ok){msg.textContent='שגיאה: '+(ld.error||'פרטים שגויים');return;}const d=await fetch('/api/auth/me',{method:'DELETE',headers:{'Authorization':'Bearer '+ld.token}});const dd=await d.json();msg.textContent=d.ok?'✅ החשבון וכל הנתונים נמחקו לצמיתות.':'שגיאה: '+(dd.error||d.status);}catch(e){msg.textContent='שגיאת רשת: '+e.message;}};</script></body></html>`;
+        return new Response(html, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+      }
+
+      // 1d. Authenticated Account & Data Deletion (DELETE /api/auth/me)
+      if (path === '/api/auth/me' && request.method === 'DELETE') {
+        const auth = await getAuthUser(request, env);
+        if (!auth) return jsonResponse({ error: 'נדרשת התחברות' }, 401, origin);
+        await env.DB.prepare(`DELETE FROM xp_events WHERE user_id = ?`).bind(auth.sub).run();
+        await env.DB.prepare(`DELETE FROM user_course_progress WHERE user_id = ?`).bind(auth.sub).run();
+        await env.DB.prepare(`DELETE FROM users WHERE id = ?`).bind(auth.sub).run();
+        return jsonResponse({ ok: true, deleted: true }, 200, origin);
       }
 
       // 2. Auth: Guest Instant Account

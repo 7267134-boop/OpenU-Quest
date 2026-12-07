@@ -14,13 +14,14 @@ import { execFileSync } from 'node:child_process';
 
 function parseArgs() {
   const args = process.argv.slice(2);
-  const out = { bucket: 'courseman-content', dryRun: false };
+  const out = { bucket: 'courseman-content', dryRun: false, skipAudioUpload: false };
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--course') out.course = args[++i];
     else if (args[i] === '--version') out.version = args[++i];
     else if (args[i] === '--dir') out.dir = args[++i];
     else if (args[i] === '--bucket') out.bucket = args[++i];
     else if (args[i] === '--dry-run') out.dryRun = true;
+    else if (args[i] === '--skip-audio-upload') out.skipAudioUpload = true;
   }
   if (!out.course || !out.version || !out.dir) {
     console.error('Usage: node publish_course_to_r2.mjs --course <id> --version <semver> --dir <folder> [--bucket courseman-content] [--dry-run]');
@@ -86,7 +87,11 @@ if (cfg.dryRun) {
   process.exit(0);
 }
 
-for (const f of [...files.map((x) => x.path), 'course-manifest.json']) {
+const uploadList = [
+  ...files.filter((x) => !(cfg.skipAudioUpload && x.tier === 'audio_ondemand')).map((x) => x.path),
+  'course-manifest.json',
+];
+for (const f of uploadList) {
   const r2Key = `${cfg.bucket}/course-${cfg.course}/${f}`;
   const localPath = path.join(absDir, f);
   console.log(`Uploading -> ${r2Key}`);

@@ -33,7 +33,7 @@
     <section id="tab-courses" class="cm-panel active">
       <div class="cm-hero">
         <h1>ברוכים הבאים לקורסמן!</h1>
-        <p>בחרו את הקורס שברצונכם ללמוד. כל קורס יורד בנפרד לפי בחירתכם, פועל במלואו גם ללא אינטרנט, ומתעדכן אוטומטית מהענן.</p>
+        <p>בחרו את הקורס שברצונכם ללמוד. כל קורס יורד לפי בחירתכם — כולל הקולות האולפניים, הסימולציות, המבחנים ומתכנן הלימוד החכם — לפעולה מלאה גם ללא אינטרנט.</p>
       </div>
       <div id="cm-course-grid" class="cm-course-grid"></div>
     </section>
@@ -73,6 +73,9 @@
       <div class="cm-card">
         <h2>☁️ מצב חיבור לענן ועדכונים</h2>
         <div id="cm-api-health" class="cm-muted" style="margin-bottom:10px;">בודק חיבור לשרת...</div>
+        <div style="margin-bottom:10px;">
+          <a href="https://courseman-api.7267134.workers.dev/privacy" target="_blank" rel="noopener" style="font-size:13px;font-weight:700;color:#2563eb;text-decoration:none;">🔒 מדיניות פרטיות וניהול נתונים</a>
+        </div>
         <details class="cm-adv-details">
           <summary>הגדרות שרת מתקדמות</summary>
           <div class="cm-input-row">
@@ -111,6 +114,7 @@
         <button type="button" id="cm-auth-reg-btn" class="cm-btn success">הרשמה חדשה</button>
         <button type="button" id="cm-auth-guest-btn" class="cm-btn">המשך כאורח</button>
         <button type="button" id="cm-auth-logout-btn" class="cm-btn" hidden>התנתק</button>
+        <button type="button" id="cm-auth-delete-btn" class="cm-btn danger" hidden>🗑️ מחק חשבון</button>
         <button type="button" id="cm-auth-close-btn" class="cm-btn">סגור</button>
       </div>
     </div>

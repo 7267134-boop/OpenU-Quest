@@ -271,6 +271,9 @@ public class MainActivity extends AppCompatActivity {
     @Nullable
     private WebResourceResponse resolveHostRequest(@NonNull Uri uri) {
         String path = uri.getPath();
+        if ("/favicon.ico".equals(path)) {
+            return assetLoader.shouldInterceptRequest(Uri.parse("https://" + APP_HOST + "/assets/public/icons/courseman-192.png"));
+        }
         if (path != null && path.startsWith(COURSES_PATH_PREFIX)) {
             String rest = path.substring(COURSES_PATH_PREFIX.length());
             int slash = rest.indexOf('/');
@@ -311,35 +314,37 @@ public class MainActivity extends AppCompatActivity {
                 + "  b.onclick=function(){if(window.CoursemanNative&&window.CoursemanNative.goHome){window.CoursemanNative.goHome();}else{window.location.href='../../index.html';}};"
                 + "  document.body.appendChild(b);"
                 + "},450);"
-                + "var STORE=(cid==='20940')?'courseman_20940_progress_v2':'openu_quest_v12_unified_progress';"
-                + "var TOTAL_NODES=(cid==='20940')?57:91;"
+                + "var STORE_V3='courseman_'+cid+'_progress_v3';"
+                + "var LEGACY_STORE=(cid==='20940')?'courseman_20940_progress_v2':'openu_quest_v12_unified_progress';"
+                + "function activeStore(){return localStorage.getItem(STORE_V3)!=null?STORE_V3:(localStorage.getItem(LEGACY_STORE)!=null?LEGACY_STORE:STORE_V3);}"
+                + "function getTotalNodes(){try{var c=window.__COURSEMAN__&&window.__COURSEMAN__.course;if(c&&Array.isArray(c.chapters)){return c.chapters.reduce(function(a,ch){return a+(ch.subchapters?ch.subchapters.length:0)+1;},0);}}catch(_){}return (cid==='20940')?57:71;}"
                 + "var lastSyncedXp=0;"
-                + "try{var initRaw=localStorage.getItem(STORE);if(initRaw){lastSyncedXp=Number((JSON.parse(initRaw)||{}).xp)||0;}}catch(_){}"
+                + "try{var initRaw=localStorage.getItem(activeStore());if(initRaw){lastSyncedXp=Number((JSON.parse(initRaw)||{}).xp)||0;}}catch(_){}"
                 + "var syncTimer=null;"
                 + "function syncToCloud(){"
                 + "  try{"
                 + "    var token=localStorage.getItem('courseman_jwt_token');"
                 + "    var api=(localStorage.getItem('courseman_api_base')||'" + DEFAULT_API_BASE + "').replace(/\\/+$/,'');"
                 + "    if(!token||!api)return;"
-                + "    var raw=localStorage.getItem(STORE);if(!raw)return;"
+                + "    var raw=localStorage.getItem(activeStore());if(!raw)return;"
                 + "    var stObj=JSON.parse(raw)||{};"
                 + "    var xp=Math.max(0,Math.round(Number(stObj.xp)||0));"
                 + "    var deltaXp=Math.max(0,xp-lastSyncedXp);"
                 + "    lastSyncedXp=Math.max(lastSyncedXp,xp);"
                 + "    var streakDays=Math.max(1,Math.round(Number(stObj.streak)||1));"
-                + "    var nodeMap=stObj.completedTopics||stObj.completedNodes||{};"
+                + "    var nodeMap=stObj.completedNodes||stObj.completedTopics||{};"
                 + "    var topics=(nodeMap&&typeof nodeMap==='object')?Object.keys(nodeMap).filter(function(k){return nodeMap[k];}):[];"
                 + "    fetch(api+'/api/progress/'+encodeURIComponent(cid),{"
                 + "      method:'PUT',"
                 + "      headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},"
-                + "      body:JSON.stringify({xp:xp,deltaXp:deltaXp,streakDays:streakDays,nodesCompleted:topics.length,totalNodes:TOTAL_NODES,accuracyPct:0,stateJson:raw})"
+                + "      body:JSON.stringify({xp:xp,deltaXp:deltaXp,streakDays:streakDays,nodesCompleted:topics.length,totalNodes:getTotalNodes(),accuracyPct:0,stateJson:raw})"
                 + "    }).catch(function(){});"
                 + "  }catch(_){}"
                 + "}"
                 + "var origSet=Storage.prototype.setItem;"
                 + "Storage.prototype.setItem=function(k,v){"
                 + "  origSet.apply(this,arguments);"
-                + "  if(k===STORE){clearTimeout(syncTimer);syncTimer=setTimeout(syncToCloud,1800);}"
+                + "  if(k===STORE_V3||k===LEGACY_STORE){clearTimeout(syncTimer);syncTimer=setTimeout(syncToCloud,1800);}"
                 + "};"
                 + "setTimeout(function(){"
                 + "  try{"
@@ -351,9 +356,10 @@ public class MainActivity extends AppCompatActivity {
                 + "      .then(function(d){"
                 + "        if(!d||!d.progress||!d.progress.state_json)return;"
                 + "        var remote=JSON.parse(d.progress.state_json||'{}');"
-                + "        var local=JSON.parse(localStorage.getItem(STORE)||'{}');"
+                + "        var key=activeStore();"
+                + "        var local=JSON.parse(localStorage.getItem(key)||'{}');"
                 + "        if((Number(remote.xp)||0)>(Number(local.xp)||0)){"
-                + "          origSet.call(localStorage,STORE,JSON.stringify(remote));"
+                + "          origSet.call(localStorage,key,JSON.stringify(remote));"
                 + "          lastSyncedXp=Number(remote.xp)||0;"
                 + "        }"
                 + "      }).catch(function(){});"
@@ -522,6 +528,9 @@ public class MainActivity extends AppCompatActivity {
 
                 @Override
                 public void onComplete(String cid, boolean updated, String version, int downloadedCount, long downloadedBytes) {
+                    runOnUiThread(() -> {
+                        if (webView != null) webView.clearCache(true);
+                    });
                     try {
                         JSONObject o = new JSONObject();
                         o.put("courseId", cid);
@@ -554,6 +563,9 @@ public class MainActivity extends AppCompatActivity {
 
         @JavascriptInterface
         public boolean removeCourse(String courseId) {
+            runOnUiThread(() -> {
+                if (webView != null) webView.clearCache(true);
+            });
             return otaEngine.removeCourse(courseId);
         }
 
