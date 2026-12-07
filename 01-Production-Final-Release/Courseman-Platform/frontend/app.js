@@ -10,23 +10,23 @@
     {
       course_id: '20594',
       title_he: 'מערכות הפעלה (20594)',
-      subtitle_he: '10 פרקים • 71 יחידות • 961 קולות סטודיו • 10 מעבדות • מתכנן לימוד חכם • 36 מבחנים',
+      subtitle_he: '10 פרקים • 71 יחידות • 961 קולות סטודיו (5.4 שעות) • 10 מעבדות • מתכנן לימוד חכם • 36 מבחנים',
       icon_emoji: '🖥️',
       accent_color: '#2563EB',
-      latest_version: '19.1.0',
-      core_size_bytes: 2367000,
-      audio_size_bytes: 40756741,
+      latest_version: '19.2.0',
+      core_size_bytes: 2368431,
+      audio_size_bytes: 36599325,
       status: 'available',
     },
     {
       course_id: '20940',
       title_he: 'מבוא לאבטחת המרחב המקוון (20940)',
-      subtitle_he: '8 פרקים • 49 יחידות • 8 מעבדות • 49 סימולציות • 147 תרשימים • 30 מבחנים',
+      subtitle_he: '8 פרקים • 57 יחידות • 799 קולות סטודיו (4.6 שעות, 5 דמויות) • 8 מעבדות • 49 סימולציות • 30 מבחנים',
       icon_emoji: '🛡️',
       accent_color: '#0D9488',
-      latest_version: '3.1.0',
-      core_size_bytes: 2110000,
-      audio_size_bytes: 0,
+      latest_version: '3.2.0',
+      core_size_bytes: 2097539,
+      audio_size_bytes: 31253711,
       status: 'available',
     },
     {
@@ -76,11 +76,33 @@
     apiBase: (localStorage.getItem(API_STORAGE_KEY) || DEFAULT_API_BASE).replace(/\/+$/, ''),
     catalog: FALLBACK_CATALOG,
     installedMap: Object.create(null),
+    courseContentIndex: Object.create(null),
     lbCourse: '20594',
     lbPeriod: 'weekly',
     lbMetric: 'xp',
     isDownloading: false,
   };
+
+  function readLocalCourseProgress(courseId) {
+    try {
+      const raw = localStorage.getItem(`courseman_${courseId}_progress_v3`);
+      if (!raw) return null;
+      const p = JSON.parse(raw);
+      const doneCount = p && p.completedNodes ? Object.keys(p.completedNodes).filter((k) => p.completedNodes[k]).length : 0;
+      const totalApprox = courseId === '20940' ? 57 : (courseId === '20594' ? 71 : 50);
+      const pct = Math.min(100, Math.round((doneCount / Math.max(1, totalApprox)) * 100));
+      return {
+        xp: Number(p.xp || 0),
+        streak: Number(p.streak || 1),
+        doneCount,
+        totalApprox,
+        pct,
+        lastStudyDate: p.lastStudyDate || '',
+      };
+    } catch (_) {
+      return null;
+    }
+  }
 
   function syncNativeApiBase() {
     if (window.CoursemanNative && typeof window.CoursemanNative.setApiBase === 'function') {
@@ -117,8 +139,48 @@
     const list = await window.CoursePackManager.listInstalledCourses();
     state.installedMap = Object.create(null);
     list.forEach((m) => { state.installedMap[m.courseId] = m; });
+    renderResumeBanner();
     renderCourses();
     renderInstalledTab(list);
+  }
+
+  function renderResumeBanner() {
+    const box = document.getElementById('cm-resume-banner');
+    if (!box) return;
+    const installedCourses = state.catalog.filter((c) => state.installedMap[c.course_id]);
+    if (!installedCourses.length) {
+      box.hidden = true;
+      return;
+    }
+    // Pick the course with highest recent activity / XP
+    let best = installedCourses[0];
+    const defaultTotal = best.course_id === '20940' ? 57 : 71;
+    let bestProg = readLocalCourseProgress(best.course_id) || { xp: 0, streak: 1, doneCount: 0, totalApprox: defaultTotal, pct: 0, lastStudyDate: '' };
+    installedCourses.forEach((c) => {
+      const p = readLocalCourseProgress(c.course_id);
+      if (p && (p.lastStudyDate > bestProg.lastStudyDate || (p.lastStudyDate === bestProg.lastStudyDate && p.xp > bestProg.xp))) {
+        best = c;
+        bestProg = p;
+      }
+    });
+    box.hidden = false;
+    box.innerHTML = `
+      <div class="cm-resume-info">
+        <div class="cm-resume-kicker">▶ המשך מאיפה שעצרת</div>
+        <div class="cm-resume-title">${best.icon_emoji || '📘'} ${best.title_he}</div>
+        <div class="cm-resume-stats">
+          <span class="cm-stat-chip">📈 ${bestProg.pct}% (${bestProg.doneCount}/${bestProg.totalApprox})</span>
+          <span class="cm-stat-chip">⚡ ${bestProg.xp} XP</span>
+          <span class="cm-stat-chip">🔥 רצף ${bestProg.streak} ימים</span>
+        </div>
+      </div>
+      <div class="cm-btn-row" style="margin-top:0;">
+        <button type="button" class="cm-btn success" id="cm-resume-next-btn">▶ המשך לשיעור הבא</button>
+        <button type="button" class="cm-btn primary" id="cm-resume-pod-btn">🎧 פודקאסט</button>
+      </div>
+    `;
+    document.getElementById('cm-resume-next-btn').onclick = () => openInstalledCourse(best.course_id, { node: 'next' });
+    document.getElementById('cm-resume-pod-btn').onclick = () => openInstalledCourse(best.course_id, { podcast: true });
   }
 
   async function checkCloudHealth() {
@@ -141,7 +203,7 @@
   }
 
   async function fetchCatalog() {
-    if (!state.apiBase) { renderCourses(); return; }
+    if (!state.apiBase) { renderResumeBanner(); renderCourses(); return; }
     try {
       const r = await fetch(`${state.apiBase}/api/catalog`);
       if (r.ok) {
@@ -149,6 +211,7 @@
         if (Array.isArray(data.courses) && data.courses.length) state.catalog = data.courses;
       }
     } catch (_) {}
+    renderResumeBanner();
     renderCourses();
   }
 
@@ -161,6 +224,8 @@
       const inst = state.installedMap[c.course_id];
       const isAvail = c.status === 'available';
       const hasUpdate = inst && c.latest_version && inst.version !== c.latest_version;
+      const totalBytes = (c.core_size_bytes || 0) + (c.audio_size_bytes || 0);
+      const prog = inst ? readLocalCourseProgress(c.course_id) : null;
 
       const card = document.createElement('article');
       card.className = 'cm-course-card';
@@ -173,7 +238,16 @@
         </div>
         <h3 class="cm-course-title">${c.title_he}</h3>
         <p class="cm-course-sub">${c.subtitle_he}</p>
-        ${isAvail ? `<div class="cm-course-meta">${c.audio_size_bytes > 0 ? `ליבה: ${fmtMb(c.core_size_bytes)} • כולל קולות סטודיו: ${fmtMb((c.core_size_bytes || 0) + (c.audio_size_bytes || 0))}` : `חבילת קורס מלאה: ${fmtMb(c.core_size_bytes)}`}</div>` : ''}
+        ${prog ? `
+          <div class="cm-course-prog">
+            <div class="cm-course-prog-row">
+              <span>📈 ${prog.pct}% (${prog.doneCount}/${prog.totalApprox})</span>
+              <span>⚡ ${prog.xp} XP • 🔥 ${prog.streak}</span>
+            </div>
+            <div class="cm-course-prog-bar"><div class="cm-course-prog-fill" style="width:${prog.pct}%;"></div></div>
+          </div>
+        ` : ''}
+        ${isAvail ? `<div class="cm-course-meta">חבילת קורס מלאה (תוכן + קולות אולפן באופליין): ${fmtMb(totalBytes)}</div>` : ''}
         <div class="cm-btn-row"></div>
       `;
 
@@ -185,44 +259,29 @@
         b.textContent = 'יתווסף בקרוב';
         row.appendChild(b);
       } else if (!inst) {
-        if (c.audio_size_bytes > 0) {
-          const dlFull = document.createElement('button');
-          dlFull.className = 'cm-btn primary';
-          dlFull.textContent = `⬇️ הורד קורס מלא + שמע (${fmtMb((c.core_size_bytes || 0) + (c.audio_size_bytes || 0))})`;
-          dlFull.onclick = () => triggerDownload(c, true, false);
-          row.appendChild(dlFull);
-
-          const dlCore = document.createElement('button');
-          dlCore.className = 'cm-btn';
-          dlCore.textContent = `⚡ ליבה מהירה (${fmtMb(c.core_size_bytes)})`;
-          dlCore.onclick = () => triggerDownload(c, false, false);
-          row.appendChild(dlCore);
-        } else {
-          const dlCourse = document.createElement('button');
-          dlCourse.className = 'cm-btn primary';
-          dlCourse.textContent = `⬇️ הורד והתחל (${fmtMb(c.core_size_bytes)})`;
-          dlCourse.onclick = () => triggerDownload(c, false, false);
-          row.appendChild(dlCourse);
-        }
+        const dlFull = document.createElement('button');
+        dlFull.className = 'cm-btn primary';
+        dlFull.textContent = `⬇️ הורד קורס מלא (${fmtMb(totalBytes)})`;
+        dlFull.onclick = () => triggerDownload(c, true, false);
+        row.appendChild(dlFull);
       } else {
         const openBtn = document.createElement('button');
         openBtn.className = 'cm-btn success';
-        openBtn.textContent = '▶ פתח קורס';
+        openBtn.textContent = prog && prog.doneCount > 0 ? '▶ המשך קורס' : '▶ פתח קורס';
         openBtn.onclick = () => openInstalledCourse(c.course_id);
         row.appendChild(openBtn);
 
-        if (!inst.includeAudio && c.audio_size_bytes > 0) {
-          const dlAud = document.createElement('button');
-          dlAud.className = 'cm-btn';
-          dlAud.textContent = `🎙️ הוסף שמע לאופליין (${fmtMb(c.audio_size_bytes)})`;
-          dlAud.onclick = () => triggerDownload(c, true, true);
-          row.appendChild(dlAud);
-        }
-        if (hasUpdate) {
+        const podBtn = document.createElement('button');
+        podBtn.className = 'cm-btn';
+        podBtn.textContent = '🎧 פודקאסט';
+        podBtn.onclick = () => openInstalledCourse(c.course_id, { podcast: true });
+        row.appendChild(podBtn);
+
+        if (hasUpdate || !inst.includeAudio) {
           const upBtn = document.createElement('button');
           upBtn.className = 'cm-btn primary';
-          upBtn.textContent = '🔄 עדכן גרסה';
-          upBtn.onclick = () => triggerDownload(c, !!inst.includeAudio, false);
+          upBtn.textContent = hasUpdate ? '🔄 עדכן גרסה' : '🔄 השלם קבצי קורס';
+          upBtn.onclick = () => triggerDownload(c, true, false);
           row.appendChild(upBtn);
         }
       }
@@ -230,14 +289,131 @@
     });
   }
 
-  async function openInstalledCourse(courseId) {
+  async function openInstalledCourse(courseId, opts) {
     haptic('light');
     if (window.CoursePackManager && typeof window.CoursePackManager.clearCaches === 'function') {
       await window.CoursePackManager.clearCaches();
     }
     const inst = state.installedMap[courseId];
     const ver = encodeURIComponent((inst && inst.version) || Date.now());
-    window.location.href = `./courses/${encodeURIComponent(courseId)}/index.html?v=${ver}`;
+    let qs = `?v=${ver}`;
+    if (opts && opts.podcast) qs += '&podcast=1';
+    if (opts && opts.node) qs += `&node=${encodeURIComponent(opts.node)}`;
+    window.location.href = `./courses/${encodeURIComponent(courseId)}/index.html${qs}`;
+  }
+
+  async function loadInstalledCourseIndex(courseId) {
+    if (state.courseContentIndex[courseId]) return state.courseContentIndex[courseId];
+    try {
+      const resp = await fetch(`./courses/${encodeURIComponent(courseId)}/bundles/courseContent.json.gz`);
+      if (!resp.ok) return null;
+      const ds = new DecompressionStream('gzip');
+      const txt = await new Response(resp.body.pipeThrough(ds)).text();
+      const parsed = JSON.parse(txt);
+      state.courseContentIndex[courseId] = parsed;
+      return parsed;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  async function runGlobalSearch(rawQuery) {
+    const box = document.getElementById('cm-global-search-results');
+    const clearBtn = document.getElementById('cm-global-search-clear');
+    if (!box) return;
+    const q = String(rawQuery || '').trim().toLowerCase();
+    if (clearBtn) clearBtn.hidden = !q;
+    if (q.length < 2) {
+      box.hidden = true;
+      box.innerHTML = '';
+      return;
+    }
+
+    const hits = [];
+    // 1. Catalog matches
+    state.catalog.forEach((c) => {
+      if ((c.title_he + ' ' + c.subtitle_he + ' ' + c.course_id).toLowerCase().includes(q)) {
+        hits.push({
+          kind: 'course',
+          courseId: c.course_id,
+          badge: `${c.icon_emoji || '📘'} קורס ${c.course_id}`,
+          title: c.title_he,
+          sub: state.installedMap[c.course_id] ? 'מותקן במכשיר — לחץ לפתיחה' : (c.status === 'available' ? 'זמין להורדה מלאה' : 'בקרוב'),
+          installed: !!state.installedMap[c.course_id],
+          courseObj: c,
+        });
+      }
+    });
+
+    // 2. Deep search across ALL installed courses' content
+    const installedIds = Object.keys(state.installedMap);
+    const loaded = await Promise.all(installedIds.map(async (cid) => ({ cid, data: await loadInstalledCourseIndex(cid) })));
+    for (const { cid, data } of loaded) {
+      if (!data || !Array.isArray(data.chapters)) continue;
+      const cMeta = state.catalog.find((x) => x.course_id === cid);
+      const cLabel = cMeta ? `${cMeta.icon_emoji || '📘'} ${cMeta.title_he}` : `קורס ${cid}`;
+      for (const ch of data.chapters) {
+        for (const sub of (ch.subchapters || [])) {
+          const titleHit = (sub.title || '').toLowerCase().includes(q) || (sub.nodeId || '').toLowerCase().includes(q);
+          let snippet = '';
+          let topicTitle = '';
+          for (const t of (sub.topics || [])) {
+            if ((t.title || '').toLowerCase().includes(q)) { topicTitle = t.title; break; }
+            for (const tr of (t.dialogue || [])) {
+              if ((tr.text || '').toLowerCase().includes(q)) {
+                const idx = tr.text.toLowerCase().indexOf(q);
+                const start = Math.max(0, idx - 22);
+                snippet = (start > 0 ? '...' : '') + tr.text.slice(start, start + 90) + '...';
+                topicTitle = t.title || '';
+                break;
+              }
+            }
+            if (snippet) break;
+          }
+          if (titleHit || topicTitle || snippet) {
+            hits.push({
+              kind: 'lesson',
+              courseId: cid,
+              nodeId: sub.nodeId,
+              badge: cLabel,
+              title: `${sub.nodeId} • ${sub.title}`,
+              sub: snippet || topicTitle || `פרק ${ch.chapterNumber}`,
+              installed: true,
+            });
+          }
+          if (hits.length >= 25) break;
+        }
+        if (hits.length >= 25) break;
+      }
+    }
+
+    box.hidden = false;
+    if (!hits.length) {
+      box.innerHTML = `<div class="cm-muted" style="text-align:center;padding:10px;">לא נמצאו תוצאות עבור "${rawQuery}". ${installedIds.length ? '' : 'הורד קורס כדי לחפש גם בתוך השיעורים והמושגים.'}</div>`;
+      return;
+    }
+
+    box.innerHTML = '';
+    hits.forEach((h) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cm-srch-hit';
+      btn.innerHTML = `
+        <div class="cm-srch-hit-top"><span>${h.badge}</span><span>${h.kind === 'lesson' ? '📘 קפוץ לשיעור ←' : (h.installed ? '▶ פתח קורס' : '⬇️ הורד קורס')}</span></div>
+        <div class="cm-srch-hit-title">${h.title}</div>
+        <div class="cm-srch-hit-sub">${h.sub}</div>
+      `;
+      btn.onclick = () => {
+        if (h.kind === 'lesson') {
+          openInstalledCourse(h.courseId, { node: h.nodeId });
+        } else if (h.installed) {
+          openInstalledCourse(h.courseId);
+        } else if (h.courseObj && h.courseObj.status === 'available') {
+          triggerDownload(h.courseObj, true, false);
+        }
+      };
+      box.appendChild(btn);
+    });
   }
 
   async function triggerDownload(course, includeAudio, isAudioUpgrade) {
@@ -295,7 +471,7 @@
       row.innerHTML = `
         <div>
           <strong>קורס ${m.courseId}</strong> • גרסה <code>${m.version}</code>
-          <div class="cm-muted">${(m.files || []).length} קבצים • ${m.includeAudio ? 'כולל שמע מלא באופליין' : 'ליבה בלבד (שמע נטען לפי דרישה)'}</div>
+          <div class="cm-muted">${(m.files || []).length} קבצים • חבילת קורס מלאה באופליין כולל שמע</div>
         </div>
         <button type="button" class="cm-btn">🗑️ הסר מהמכשיר</button>
       `;
@@ -504,6 +680,25 @@
       password: document.getElementById('cm-auth-pass').value,
     });
   });
+
+  // Global Search across catalog & all installed courses
+  const gSearchInput = document.getElementById('cm-global-search-input');
+  const gSearchClear = document.getElementById('cm-global-search-clear');
+  let gSearchTimer = null;
+  if (gSearchInput) {
+    gSearchInput.addEventListener('input', (e) => {
+      clearTimeout(gSearchTimer);
+      const val = e.target.value;
+      gSearchTimer = setTimeout(() => { runGlobalSearch(val); }, 120);
+    });
+  }
+  if (gSearchClear && gSearchInput) {
+    gSearchClear.addEventListener('click', () => {
+      gSearchInput.value = '';
+      runGlobalSearch('');
+      gSearchInput.focus();
+    });
+  }
 
   syncNativeApiBase();
   renderUserPill();

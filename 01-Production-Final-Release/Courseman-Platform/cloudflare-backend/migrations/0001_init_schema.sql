@@ -75,8 +75,8 @@ CREATE INDEX IF NOT EXISTS idx_users_last_seen ON users(last_seen_at DESC);
 -- 6. Seed Initial Courses (OS 20594 + Cyber 20940 Live + Extensible Future Slots)
 INSERT OR IGNORE INTO courses (course_id, title_he, subtitle_he, icon_emoji, accent_color, latest_version, manifest_key, core_size_bytes, audio_size_bytes, status, sort_order, updated_at)
 VALUES
-  ('20594', 'מערכות הפעלה (20594)', '10 פרקים • 71 יחידות • 961 קולות סטודיו • 10 מעבדות • מתכנן לימוד חכם • 36 מבחנים', '🖥️', '#2563EB', '19.1.0', 'course-20594/course-manifest.json', 2369960, 40756741, 'available', 1, strftime('%s','now')),
-  ('20940', 'מבוא לאבטחת המרחב המקוון (20940)', '8 פרקים • 49 יחידות • 8 מעבדות • 49 סימולציות • 147 תרשימים • 30 מבחנים', '🛡️', '#0D9488', '3.1.0', 'course-20940/course-manifest.json', 2093106, 0, 'available', 2, strftime('%s','now')),
+  ('20594', 'מערכות הפעלה (20594)', '10 פרקים • 71 יחידות • 961 קולות סטודיו (5.4 שעות) • 10 מעבדות • מתכנן לימוד חכם • 36 מבחנים', '🖥️', '#2563EB', '19.2.0', 'course-20594/course-manifest.json', 2368431, 36599325, 'available', 1, strftime('%s','now')),
+  ('20940', 'מבוא לאבטחת המרחב המקוון (20940)', '8 פרקים • 57 יחידות • 799 קולות סטודיו (4.6 שעות, 5 דמויות) • 8 מעבדות • 49 סימולציות • 30 מבחנים', '🛡️', '#0D9488', '3.2.0', 'course-20940/course-manifest.json', 2097539, 31253711, 'available', 2, strftime('%s','now')),
   ('20109', 'אלגברה לינארית 1 (20109)', 'מרחבים וקטוריים, מטריצות, דטרמיננטות וערכים עצמיים', '📐', '#7C3AED', '0.0.0', 'course-20109/course-manifest.json', 0, 0, 'coming_soon', 3, strftime('%s','now')),
   ('20407', 'מבני נתונים ומבוא לאלגוריתמים (20407)', 'עצים, גרפים, תכנות דינמי וניתוח סיבוכיות', '🌳', '#059669', '0.0.0', 'course-20407/course-manifest.json', 0, 0, 'coming_soon', 4, strftime('%s','now')),
   ('20471', 'ארגון המחשב (20471)', 'שפת סף, ארכיטקטורת מעבד, צנרת וזיכרון מטמון', '⚡', '#D97706', '0.0.0', 'course-20471/course-manifest.json', 0, 0, 'coming_soon', 5, strftime('%s','now'));

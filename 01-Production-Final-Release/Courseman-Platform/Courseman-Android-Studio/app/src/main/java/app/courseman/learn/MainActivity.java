@@ -1,8 +1,10 @@
 package app.courseman.learn;
 
+import android.Manifest;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
@@ -10,6 +12,7 @@ import android.os.Bundle;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.os.VibratorManager;
+import android.provider.CalendarContract;
 import android.speech.tts.TextToSpeech;
 import android.speech.tts.UtteranceProgressListener;
 import android.util.Log;
@@ -33,6 +36,8 @@ import androidx.activity.SystemBarStyle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.splashscreen.SplashScreen;
 import androidx.core.view.ViewCompat;
@@ -55,6 +60,7 @@ public class MainActivity extends AppCompatActivity {
     private static final String COURSES_PATH_PREFIX = "/assets/public/courses/";
     private static final String APP_START_URL = "https://" + APP_HOST + "/assets/public/index.html";
     private static final String DEFAULT_API_BASE = "https://courseman-api.7267134.workers.dev";
+    private static final int REQ_POST_NOTIFICATIONS = 9001;
 
     private FrameLayout rootContainer;
     private WebView webView;
@@ -332,12 +338,14 @@ public class MainActivity extends AppCompatActivity {
                 + "    var deltaXp=Math.max(0,xp-lastSyncedXp);"
                 + "    lastSyncedXp=Math.max(lastSyncedXp,xp);"
                 + "    var streakDays=Math.max(1,Math.round(Number(stObj.streak)||1));"
+                + "    var totAtt=Number(stObj.totalAttempts)||0;"
+                + "    var accPct=totAtt>0?Math.round((Number(stObj.correctCount)||0)/totAtt*1000)/10:0;"
                 + "    var nodeMap=stObj.completedNodes||stObj.completedTopics||{};"
                 + "    var topics=(nodeMap&&typeof nodeMap==='object')?Object.keys(nodeMap).filter(function(k){return nodeMap[k];}):[];"
                 + "    fetch(api+'/api/progress/'+encodeURIComponent(cid),{"
                 + "      method:'PUT',"
                 + "      headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},"
-                + "      body:JSON.stringify({xp:xp,deltaXp:deltaXp,streakDays:streakDays,nodesCompleted:topics.length,totalNodes:getTotalNodes(),accuracyPct:0,stateJson:raw})"
+                + "      body:JSON.stringify({xp:xp,deltaXp:deltaXp,streakDays:streakDays,nodesCompleted:topics.length,totalNodes:getTotalNodes(),accuracyPct:accPct,stateJson:raw})"
                 + "    }).catch(function(){});"
                 + "  }catch(_){}"
                 + "}"
@@ -577,8 +585,58 @@ public class MainActivity extends AppCompatActivity {
         }
 
         @JavascriptInterface
+        public void exitCourse() {
+            goHome();
+        }
+
+        @JavascriptInterface
         public void haptic(String style) {
             runOnUiThread(() -> performHaptic(style));
+        }
+
+        @JavascriptInterface
+        public void scheduleDailyReminder(String courseId, String courseTitle, int hour, int minute, boolean enabled) {
+            runOnUiThread(() -> {
+                if (enabled && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    if (ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.POST_NOTIFICATIONS)
+                            != PackageManager.PERMISSION_GRANTED) {
+                        ActivityCompat.requestPermissions(
+                                MainActivity.this,
+                                new String[]{Manifest.permission.POST_NOTIFICATIONS},
+                                REQ_POST_NOTIFICATIONS
+                        );
+                    }
+                }
+                StudyReminderReceiver.scheduleOrCancel(MainActivity.this, courseId, courseTitle, hour, minute, enabled);
+                String msg = enabled
+                        ? String.format(Locale.US, "🔔 תזכורת יומית הופעלה לשעה %02d:%02d", hour, minute)
+                        : "🔕 התזכורת היומית בוטלה";
+                Toast.makeText(MainActivity.this, msg, Toast.LENGTH_SHORT).show();
+            });
+        }
+
+        @JavascriptInterface
+        public void openCalendarReminder(String title, String description, int hour, int minute, int durationMin, int daysCount) {
+            runOnUiThread(() -> {
+                try {
+                    java.util.Calendar cal = java.util.Calendar.getInstance();
+                    cal.set(java.util.Calendar.HOUR_OF_DAY, Math.max(0, Math.min(23, hour)));
+                    cal.set(java.util.Calendar.MINUTE, Math.max(0, Math.min(59, minute)));
+                    cal.set(java.util.Calendar.SECOND, 0);
+                    long startMs = cal.getTimeInMillis();
+                    long endMs = startMs + Math.max(10, durationMin) * 60_000L;
+                    Intent intent = new Intent(Intent.ACTION_INSERT)
+                            .setData(CalendarContract.Events.CONTENT_URI)
+                            .putExtra(CalendarContract.Events.TITLE, title != null ? title : "קורסמן — זמן למידה יומי")
+                            .putExtra(CalendarContract.Events.DESCRIPTION, description != null ? description : "")
+                            .putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, startMs)
+                            .putExtra(CalendarContract.EXTRA_EVENT_END_TIME, endMs)
+                            .putExtra(CalendarContract.Events.RRULE, "FREQ=DAILY;COUNT=" + Math.max(1, daysCount));
+                    startActivity(intent);
+                } catch (Exception e) {
+                    Toast.makeText(MainActivity.this, "לא נמצאה אפליקציית יומן במכשיר", Toast.LENGTH_SHORT).show();
+                }
+            });
         }
 
         @JavascriptInterface
@@ -634,6 +692,51 @@ public class MainActivity extends AppCompatActivity {
         @JavascriptInterface
         public void haptic(String style) {
             runOnUiThread(() -> performHaptic(style));
+        }
+
+        @JavascriptInterface
+        public void scheduleDailyReminder(String courseId, String courseTitle, int hour, int minute, boolean enabled) {
+            runOnUiThread(() -> {
+                if (enabled && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    if (ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.POST_NOTIFICATIONS)
+                            != PackageManager.PERMISSION_GRANTED) {
+                        ActivityCompat.requestPermissions(
+                                MainActivity.this,
+                                new String[]{Manifest.permission.POST_NOTIFICATIONS},
+                                REQ_POST_NOTIFICATIONS
+                        );
+                    }
+                }
+                StudyReminderReceiver.scheduleOrCancel(MainActivity.this, courseId, courseTitle, hour, minute, enabled);
+                String msg = enabled
+                        ? String.format(Locale.US, "🔔 תזכורת יומית הופעלה לשעה %02d:%02d", hour, minute)
+                        : "🔕 התזכורת היומית בוטלה";
+                Toast.makeText(MainActivity.this, msg, Toast.LENGTH_SHORT).show();
+            });
+        }
+
+        @JavascriptInterface
+        public void openCalendarReminder(String title, String description, int hour, int minute, int durationMin, int daysCount) {
+            runOnUiThread(() -> {
+                try {
+                    java.util.Calendar cal = java.util.Calendar.getInstance();
+                    cal.set(java.util.Calendar.HOUR_OF_DAY, Math.max(0, Math.min(23, hour)));
+                    cal.set(java.util.Calendar.MINUTE, Math.max(0, Math.min(59, minute)));
+                    cal.set(java.util.Calendar.SECOND, 0);
+                    long startMs = cal.getTimeInMillis();
+                    long endMs = startMs + Math.max(10, durationMin) * 60_000L;
+                    Intent intent = new Intent(Intent.ACTION_INSERT)
+                            .setData(CalendarContract.Events.CONTENT_URI)
+                            .putExtra(CalendarContract.Events.TITLE, title != null ? title : "קורסמן — זמן למידה יומי")
+                            .putExtra(CalendarContract.Events.DESCRIPTION, description != null ? description : "")
+                            .putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, startMs)
+                            .putExtra(CalendarContract.EXTRA_EVENT_END_TIME, endMs)
+                            .putExtra(CalendarContract.Events.RRULE, "FREQ=DAILY;COUNT=" + Math.max(1, daysCount));
+                    startActivity(intent);
+                } catch (Exception e) {
+                    Toast.makeText(MainActivity.this, "לא נמצאה אפליקציית יומן במכשיר", Toast.LENGTH_SHORT).show();
+                }
+            });
         }
 
         @JavascriptInterface

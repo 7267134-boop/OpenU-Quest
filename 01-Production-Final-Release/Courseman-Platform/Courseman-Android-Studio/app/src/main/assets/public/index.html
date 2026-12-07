@@ -33,7 +33,16 @@
     <section id="tab-courses" class="cm-panel active">
       <div class="cm-hero">
         <h1>ברוכים הבאים לקורסמן!</h1>
-        <p>בחרו את הקורס שברצונכם ללמוד. כל קורס יורד לפי בחירתכם — כולל הקולות האולפניים, הסימולציות, המבחנים ומתכנן הלימוד החכם — לפעולה מלאה גם ללא אינטרנט.</p>
+        <p>בחרו את הקורס שברצונכם ללמוד. כל קורס יורד כיחידה אחת שלמה — כולל כל הקולות האולפניים, מצב פודקאסט רציף, סימולציות, מבחנים ומתכנן לימוד חכם — לפעולה מלאה גם ללא אינטרנט.</p>
+      </div>
+      <div id="cm-resume-banner" class="cm-resume-banner" hidden></div>
+      <div class="cm-search-box">
+        <div class="cm-search-row">
+          <span class="cm-search-ic">🔍</span>
+          <input type="search" id="cm-global-search-input" class="cm-search-input" placeholder="חיפוש מהיר בכל הקורסים (למשל: Deadlock, RSA, Stuxnet, סמפור...)" autocomplete="off" />
+          <button type="button" id="cm-global-search-clear" class="cm-search-clear" hidden>✕</button>
+        </div>
+        <div id="cm-global-search-results" class="cm-search-results" hidden></div>
       </div>
       <div id="cm-course-grid" class="cm-course-grid"></div>
     </section>

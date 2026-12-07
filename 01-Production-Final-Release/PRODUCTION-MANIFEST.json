@@ -1,123 +1,80 @@
-{
-  "project": "Courseman (קורסמן) — Unified 2-Course Interactive Learning Platform",
-  "version": "1.2.0-COURSEMAN-LEAN-OTA-UNIFIED-2COURSES",
-  "coursesLive": [
-    "20594:19.1.0-FINAL (Operating Systems — Unified Engine + 961 Studio Voices)",
-    "20940:3.1.0-FINAL (Introduction to Cybersecurity — Unified Engine + Native Hebrew TTS Fallback)"
-  ],
-  "finalizedAt": "2026-12-07T11:02:00+02:00",
-  "status": "PRODUCTION_VERIFIED_V1_2_0_UNIFIED_CLOUDFLARE_V1_3_AND_EMULATOR_QA_PASSED",
-  "canonicalStructure": "3-Folder Governance Model",
-  "rootFolderId": "19IxyRujuvgQVQZVzlheq4JhBPjT8U0Z0",
-  "productionFolderId": "1DohbPRaTGqAdJG8CJNxS5drjqIvpdYEi",
-  "archiveFolderId": "1546cEjPme1bk4-eaBoterHlaqLLRWMpO",
-  "docsFolderId": "17zjMv_xQ1IXRZSzLNlr9eUw-GsXfeKZ8",
-  "githubRepo": "https://github.com/7267134-boop/OpenU-Quest",
-  "supersedes": "Courseman v1.1.0 APK + Cloudflare v1.2 + OS 20594 v17.0/v19.0 + Cyber 20940 v2.0/v3.0 (archived in Archive-v1.1-to-v1.2-Superseded-2026-12-07)",
-  "proactiveFixesIncluded": [
-    "Fixed white-on-white invisible hero text contrast bug in v1.3 refined frontend CSS",
-    "Fixed stale ServiceWorker & CacheStorage interception across major OTA course upgrades (v17 -> v19.1)",
-    "Added automatic stale-file pruning in OtaPackEngine.java after verified OTA updates (reclaims ~9 MB on v17 -> v19.1 upgrade)",
-    "Upgraded MainActivity D1 progress & leaderboard sync bridge to support Unified Engine courseman_<id>_progress_v3 dynamically",
-    "Fixed /favicon.ico 404 WebView error in MainActivity.java",
-    "Added Google Play mandatory /privacy, /delete-account, DELETE /api/auth/me endpoints and in-app Delete Account + Privacy Policy link",
-    "Unified Engine Android 16 Edge-to-Edge safe insets, inline Home Hub button, CoursemanCourseBack handler, and Native Hebrew TTS fallback applied to both 20594 v19.1 and 20940 v3.1"
-  ],
-  "brandingAndCopyrightCompliance": {
-    "appNameHe": "קורסמן",
-    "appNameEn": "Courseman",
-    "applicationId": "app.courseman.learn",
-    "versionCode": 3,
-    "versionName": "1.2.0",
-    "openUniversityReferencesCount": 0
-  },
-  "cloudflareLiveInfrastructure": {
-    "tier": "100% FREE TIER ($0/month)",
-    "workerApiUrl": "https://courseman-api.7267134.workers.dev",
-    "workerVersionId": "3290ba1b-b640-43ec-aba3-d8324b96ee68",
-    "healthEndpoint": "https://courseman-api.7267134.workers.dev/api/health",
-    "privacyPolicyUrl": "https://courseman-api.7267134.workers.dev/privacy",
-    "deleteAccountUrl": "https://courseman-api.7267134.workers.dev/delete-account",
-    "d1DatabaseName": "courseman-db",
-    "d1DatabaseId": "d0ce5958-1db9-4b3a-b8dd-1c768f7da7f4",
-    "d1Region": "WEUR",
-    "r2BucketName": "courseman-content",
-    "r2TotalStorageMb": 43.13,
-    "r2FreeTierUsagePct": 0.43,
-    "r2PublishedCourses": [
-      {
-        "courseId": "20594",
-        "titleHe": "מערכות הפעלה (20594)",
-        "version": "19.1.0",
-        "totalFiles": 21,
-        "coreSizeBytes": 2369960,
-        "audioSizeBytes": 40756741,
-        "manifestKey": "course-20594/course-manifest.json"
-      },
-      {
-        "courseId": "20940",
-        "titleHe": "מבוא לאבטחת המרחב המקוון (20940)",
-        "version": "3.1.0",
-        "totalFiles": 11,
-        "coreSizeBytes": 2093106,
-        "audioSizeBytes": 0,
-        "manifestKey": "course-20940/course-manifest.json"
-      }
-    ],
-    "jwtSecretConfiguredInVault": true
-  },
-  "canonicalActiveAssets": [
-    {
-      "role": "COMPILED_LEAN_2COURSE_ANDROID_APK",
-      "title": "Courseman_v1_2_0_Lean_2Courses_Debug.apk",
-      "version": "1.2.0",
-      "applicationId": "app.courseman.learn",
-      "sizeBytes": 7069044,
-      "sizeMb": 6.74,
-      "sha256": "e7f7b80f3c5d7eeaddfabe8607eb11743257a78df21e884b7759270d94fd53aa"
-    },
-    {
-      "role": "PRIMARY_ANDROID_STUDIO_PROJECT_ZIP",
-      "title": "Courseman_Android_Studio_v1.2.0_Lean_OTA.zip",
-      "version": "1.2.0",
-      "sizeBytes": 1145530,
-      "sizeMb": 1.09,
-      "sha256": "0fbfebc4e6d587983b38229ee93ed25724ab00a4505749b306ffbe90d927d3c5"
-    },
-    {
-      "role": "CLOUDFLARE_BACKEND_AND_FRONTEND_PLATFORM_ZIP",
-      "title": "Courseman_Platform_Cloudflare_v1.3_LIVE_CONNECTED.zip",
-      "version": "1.3.0",
-      "sizeBytes": 480125,
-      "sizeMb": 0.46,
-      "sha256": "d660bcacf7ff1c37327f6e8787dc48fefb053a6c9811f1f51ef537f6be4c9ca5"
-    },
-    {
-      "role": "COURSE_20594_V19_1_UNIFIED_CORE_ZIP",
-      "title": "Courseman_OS20594_v19_1_FINAL_Core_App_PWA.zip",
-      "version": "19.1.0-FINAL",
-      "sizeBytes": 2295591,
-      "sizeMb": 2.19,
-      "sha256": "2695ce927861aa1f2c1ac620b59c92917c4d0be99807dbb667460f9e1252b807"
-    },
-    {
-      "role": "COURSE_20940_V3_1_UNIFIED_CORE_ZIP",
-      "title": "Courseman_Cyber20940_v3_1_FINAL_Core_App_PWA.zip",
-      "version": "3.1.0-FINAL",
-      "sizeBytes": 2023227,
-      "sizeMb": 1.93,
-      "sha256": "22f4d04ceb707f0a3a7cf91f087cddeb2928e977b11949dbdc1d92212c88e86c"
-    },
-    {
-      "role": "COURSE_20594_STUDIO_VOICE_SHARDS_FOLDER",
-      "title": "v17-Studio-Voice-Shards-Ch01-Ch10",
-      "driveFileId": "1KvASJikV6cs8PEe7q-EVy738CqQR8bnt"
-    }
-  ],
-  "qaSummary": {
-    "cloudflareEndpoints": "200 OK (/api/health, /api/catalog, /privacy, /delete-account, R2 manifests 20594 v19.1.0 + 20940 v3.1.0)",
-    "androidEmulatorHubBootErrors": 0,
-    "androidEmulatorLiveOtaUpgrade17to19_1": "PASS (stale files pruned + stale v17 ServiceWorker purged automatically)",
-    "androidEmulatorUnifiedOs19_1Launch": "PASS (0 JS errors, 0 favicon 404s, Back-to-Hub verified)"
-  }
+﻿{
+    "platform":  "Courseman",
+    "appPackageId":  "app.courseman.learn",
+    "releaseVersion":  "1.3.0",
+    "versionCode":  4,
+    "updatedAt":  "2026-12-07T12:01:19.0486124+02:00",
+    "cloudflare":  {
+                       "apiBase":  "https://courseman-api.7267134.workers.dev",
+                       "privacyUrl":  "https://courseman-api.7267134.workers.dev/privacy",
+                       "deleteAccountUrl":  "https://courseman-api.7267134.workers.dev/delete-account",
+                       "r2Bucket":  "courseman-content",
+                       "d1Database":  "courseman-db",
+                       "freeTierCostUsd":  0,
+                       "totalR2StorageMb":  69.02
+                   },
+    "courses":  [
+                    {
+                        "courseId":  "20594",
+                        "title":  "מערכות הפעלה",
+                        "version":  "19.2.0",
+                        "coreBytes":  2395999,
+                        "audioBytes":  36599325,
+                        "voiceClips":  961,
+                        "voiceShards":  10,
+                        "voiceCoveragePct":  100,
+                        "r2Files":  21
+                    },
+                    {
+                        "courseId":  "20940",
+                        "title":  "מבוא לאבטחת המרחב המקוון",
+                        "version":  "3.2.0",
+                        "coreBytes":  2125107,
+                        "audioBytes":  31253711,
+                        "voiceClips":  799,
+                        "voiceShards":  8,
+                        "voiceCoveragePct":  100,
+                        "r2Files":  19
+                    }
+                ],
+    "highlights":  [
+                       "Continuous cross-chapter Podcast Mode (text + studio audio only, 1760 clips, ~10 hours)",
+                       "Full-course-only downloads (no core-only split)",
+                       "Real date-based Streak + Daily XP Goal pill + real accuracyPct synced to Cloudflare D1",
+                       "Native Android local daily reminders (AlarmManager + NotificationChannel) \u0026 Calendar Intent",
+                       "Upgraded Hub with live progress bars, Resume Where You Left Off banner, and Global Search across all courses",
+                       "In-course Quick Search (lessons, dialogues, exam bank) + deep-linking"
+                   ],
+    "deliverables":  [
+                         {
+                             "file":  "Courseman_v1_3_0_Lean_2Courses_Debug.apk",
+                             "bytes":  7084564,
+                             "mb":  6.76,
+                             "sha256":  "521ccd617c029aa6811aacc0879e766a7a9f16438a1c4163aa7be8deb8f95fd8"
+                         },
+                         {
+                             "file":  "Courseman_Android_Studio_v1.3.0_Lean_OTA.zip",
+                             "bytes":  1149517,
+                             "mb":  1.1,
+                             "sha256":  "230f50b1c0e8fae9b3331c4bed23934a7b4786a8ae02a304b3e4b3a2aedd2aff"
+                         },
+                         {
+                             "file":  "Courseman_Platform_Cloudflare_v1.4_LIVE_CONNECTED.zip",
+                             "bytes":  480434,
+                             "mb":  0.46,
+                             "sha256":  "1342fd08c06e209e4987e14c51816d27ad98d830b65ceb8745747c08b66cfc56"
+                         },
+                         {
+                             "file":  "Courseman_OS20594_v19_2_MASTER_Core_App_PWA.zip",
+                             "bytes":  2301481,
+                             "mb":  2.19,
+                             "sha256":  "6cbc1c46113dd57247b7c81ae8db74a05211b343403a9370c280b8b65f25a14b"
+                         },
+                         {
+                             "file":  "Courseman_Cyber20940_v3_2_MASTER_Core_App_PWA.zip",
+                             "bytes":  2035228,
+                             "mb":  1.94,
+                             "sha256":  "324c9f45c3841777a75a5105ab60e6a7613424c601f0fa66935b0abe85347114"
+                         }
+                     ]
 }
