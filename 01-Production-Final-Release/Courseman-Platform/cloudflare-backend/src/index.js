@@ -17,6 +17,14 @@
 
 const enc = new TextEncoder();
 
+const APP_LATEST = {
+  versionName: '1.4.0',
+  versionCode: 5,
+  minSupportedCode: 1,
+  releaseNotesHe: 'עיצוב דגל חדש למסך הבית, מעבר מהיר בין קורסים מתוך תפריט "עוד" ובדיקת עדכונים אוטומטית לאפליקציה ולקורסים.',
+  downloadUrl: 'https://play.google.com/store/apps/details?id=app.courseman.learn',
+};
+
 function corsHeaders(origin = '*') {
   return {
     'Access-Control-Allow-Origin': origin,
@@ -26,11 +34,10 @@ function corsHeaders(origin = '*') {
   };
 }
 
-function jsonResponse(data, status = 200, origin = '*') {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: { 'Content-Type': 'application/json; charset=utf-8', ...corsHeaders(origin) },
-  });
+function jsonResponse(data, status = 200, origin = '*', cacheControl = null) {
+  const headers = { 'Content-Type': 'application/json; charset=utf-8', ...corsHeaders(origin) };
+  if (cacheControl) headers['Cache-Control'] = cacheControl;
+  return new Response(JSON.stringify(data), { status, headers });
 }
 
 function b64url(bytes) {
@@ -109,9 +116,12 @@ export default {
     const secret = env.JWT_SECRET || 'dev-insecure-secret-change-in-prod';
 
     try {
-      // 1. Health Check
+      // 1. Health Check & Lightweight App Version Check (0 D1/R2 reads)
       if (path === '/api/health') {
-        return jsonResponse({ ok: true, service: 'courseman-api', timestamp: now }, 200, origin);
+        return jsonResponse({ ok: true, service: 'courseman-api', appLatest: APP_LATEST, timestamp: now }, 200, origin);
+      }
+      if (path === '/api/version' && request.method === 'GET') {
+        return jsonResponse({ ok: true, appLatest: APP_LATEST, timestamp: now }, 200, origin, 'public, max-age=300');
       }
 
       // 1b. Google Play Mandatory Privacy Policy Page (GET /privacy)
@@ -206,13 +216,13 @@ export default {
         return jsonResponse({ token, user: { id: user.id, username: user.username, displayName: user.display_name, avatarId: user.avatar_id, isGuest: false } }, 200, origin);
       }
 
-      // 5. Multi-Course Catalog
+      // 5. Multi-Course Catalog + App Latest Version (1 single request on app launch!)
       if (path === '/api/catalog' && request.method === 'GET') {
         const { results } = await env.DB.prepare(
           `SELECT course_id, title_he, subtitle_he, icon_emoji, accent_color, latest_version, manifest_key, core_size_bytes, audio_size_bytes, status, updated_at
            FROM courses ORDER BY sort_order ASC`
         ).all();
-        return jsonResponse({ courses: results || [] }, 200, origin);
+        return jsonResponse({ appLatest: APP_LATEST, courses: results || [] }, 200, origin, 'public, max-age=180');
       }
 
       // 6. Course OTA Manifest (from R2)
@@ -241,7 +251,8 @@ export default {
         if (!obj) return jsonResponse({ error: 'Asset not found' }, 404, origin);
 
         const headers = new Headers(corsHeaders(origin));
-        headers.set('Cache-Control', 'public, max-age=31536000, immutable');
+        const hasVersionParam = url.searchParams.has('v') || url.searchParams.has('sha');
+        headers.set('Cache-Control', hasVersionParam ? 'public, max-age=31536000, immutable' : 'public, max-age=300');
         headers.set('ETag', obj.httpEtag);
         if (filePath.endsWith('.json.gz')) headers.set('Content-Type', 'application/gzip');
         else if (filePath.endsWith('.js')) headers.set('Content-Type', 'application/javascript; charset=utf-8');
@@ -384,7 +395,7 @@ export default {
         }
 
         const ranked = rows.map((r, i) => ({ rank: i + 1, ...r }));
-        return jsonResponse({ courseId, period, metric, entries: ranked }, 200, origin);
+        return jsonResponse({ courseId, period, metric, entries: ranked }, 200, origin, 'public, max-age=60');
       }
 
       return jsonResponse({ error: 'Not Found' }, 404, origin);

@@ -1,24 +1,23 @@
 ﻿{
     "platform":  "Courseman",
     "appPackageId":  "app.courseman.learn",
-    "releaseVersion":  "1.3.0",
-    "versionCode":  4,
-    "updatedAt":  "2026-12-07T12:01:19.0486124+02:00",
+    "releaseVersion":  "1.4.0",
+    "versionCode":  5,
+    "updatedAt":  "2026-12-07T12:41:48.7258079+02:00",
     "cloudflare":  {
                        "apiBase":  "https://courseman-api.7267134.workers.dev",
-                       "privacyUrl":  "https://courseman-api.7267134.workers.dev/privacy",
-                       "deleteAccountUrl":  "https://courseman-api.7267134.workers.dev/delete-account",
+                       "workerVersionId":  "8e7cffaa-1eac-4b75-ab62-71f5a619c8b6",
                        "r2Bucket":  "courseman-content",
                        "d1Database":  "courseman-db",
                        "freeTierCostUsd":  0,
-                       "totalR2StorageMb":  69.02
+                       "totalR2StorageMb":  69.03
                    },
     "courses":  [
                     {
                         "courseId":  "20594",
                         "title":  "מערכות הפעלה",
-                        "version":  "19.2.0",
-                        "coreBytes":  2395999,
+                        "version":  "19.2.1",
+                        "coreBytes":  2401459,
                         "audioBytes":  36599325,
                         "voiceClips":  961,
                         "voiceShards":  10,
@@ -28,8 +27,8 @@
                     {
                         "courseId":  "20940",
                         "title":  "מבוא לאבטחת המרחב המקוון",
-                        "version":  "3.2.0",
-                        "coreBytes":  2125107,
+                        "version":  "3.2.1",
+                        "coreBytes":  2130567,
                         "audioBytes":  31253711,
                         "voiceClips":  799,
                         "voiceShards":  8,
@@ -37,44 +36,36 @@
                         "r2Files":  19
                     }
                 ],
-    "highlights":  [
-                       "Continuous cross-chapter Podcast Mode (text + studio audio only, 1760 clips, ~10 hours)",
-                       "Full-course-only downloads (no core-only split)",
-                       "Real date-based Streak + Daily XP Goal pill + real accuracyPct synced to Cloudflare D1",
-                       "Native Android local daily reminders (AlarmManager + NotificationChannel) \u0026 Calendar Intent",
-                       "Upgraded Hub with live progress bars, Resume Where You Left Off banner, and Global Search across all courses",
-                       "In-course Quick Search (lessons, dialogues, exam bank) + deep-linking"
-                   ],
     "deliverables":  [
                          {
-                             "file":  "Courseman_v1_3_0_Lean_2Courses_Debug.apk",
-                             "bytes":  7084564,
-                             "mb":  6.76,
-                             "sha256":  "521ccd617c029aa6811aacc0879e766a7a9f16438a1c4163aa7be8deb8f95fd8"
+                             "file":  "Courseman_v1_4_0_Lean_2Courses_Debug.apk",
+                             "bytes":  7080364,
+                             "mb":  6.75,
+                             "sha256":  "d43e03d324b164bdc44762d8e934b3dbd1913ebc99e9797f274a439a33de84cb"
                          },
                          {
-                             "file":  "Courseman_Android_Studio_v1.3.0_Lean_OTA.zip",
-                             "bytes":  1149517,
+                             "file":  "Courseman_Android_Studio_v1.4.0_Lean_OTA.zip",
+                             "bytes":  1153445,
                              "mb":  1.1,
-                             "sha256":  "230f50b1c0e8fae9b3331c4bed23934a7b4786a8ae02a304b3e4b3a2aedd2aff"
+                             "sha256":  "215895617201e271b66fc1d43bc7d13da128ae14c6301e155955a41317e30080"
                          },
                          {
-                             "file":  "Courseman_Platform_Cloudflare_v1.4_LIVE_CONNECTED.zip",
-                             "bytes":  480434,
+                             "file":  "Courseman_Platform_Cloudflare_v1.5_LIVE_CONNECTED.zip",
+                             "bytes":  484748,
                              "mb":  0.46,
-                             "sha256":  "1342fd08c06e209e4987e14c51816d27ad98d830b65ceb8745747c08b66cfc56"
+                             "sha256":  "b7c919731fa3e5bebe68b24dc82b5293b5d447f9625108d103a21ee2e47dfe31"
                          },
                          {
                              "file":  "Courseman_OS20594_v19_2_MASTER_Core_App_PWA.zip",
-                             "bytes":  2301481,
-                             "mb":  2.19,
-                             "sha256":  "6cbc1c46113dd57247b7c81ae8db74a05211b343403a9370c280b8b65f25a14b"
+                             "bytes":  2302988,
+                             "mb":  2.2,
+                             "sha256":  "c8de7660826b6a41815fd3b216bb460abb8631846649d540ff23c441f8582d38"
                          },
                          {
                              "file":  "Courseman_Cyber20940_v3_2_MASTER_Core_App_PWA.zip",
-                             "bytes":  2035228,
+                             "bytes":  2036733,
                              "mb":  1.94,
-                             "sha256":  "324c9f45c3841777a75a5105ab60e6a7613424c601f0fa66935b0abe85347114"
+                             "sha256":  "6ddfbc762bd4f86fcc097c89e6549c4d4f3339dfa19e9f7f254be40a231565c4"
                          }
                      ]
 }

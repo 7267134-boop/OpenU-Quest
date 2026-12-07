@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#1D4ED8" />
+  <meta name="theme-color" content="#0F172A" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/png" href="./icons/courseman-192.png" />
   <link rel="apple-touch-icon" href="./icons/courseman-512.png" />
@@ -13,48 +13,97 @@
 <body>
   <header class="cm-header">
     <div class="cm-brand">
-      <img src="./icons/courseman-192.png" alt="קורסמן" class="cm-logo" />
+      <div class="cm-logo-ring">
+        <img src="./icons/courseman-192.png" alt="קורסמן" class="cm-logo" />
+      </div>
       <div>
         <div class="cm-brand-title">קורסמן</div>
-        <div class="cm-brand-sub">פלטפורמת למידה אינטראקטיבית לקורסים אקדמיים</div>
+        <div class="cm-brand-sub">אקדמיה אינטראקטיבית בכיס שלך</div>
       </div>
     </div>
     <button type="button" id="cm-profile-btn" class="cm-profile-pill">👤 <span id="cm-user-name">התחבר / אורח</span></button>
   </header>
 
   <main class="cm-main">
-    <nav class="cm-tabs" role="tablist">
-      <button type="button" class="cm-tab active" data-tab="courses" role="tab" aria-selected="true">📚 הקורסים שלי</button>
-      <button type="button" class="cm-tab" data-tab="leaderboard" role="tab" aria-selected="false">🏆 טבלת מובילים</button>
-      <button type="button" class="cm-tab" data-tab="storage" role="tab" aria-selected="false">☁️ חבילות ואחסון</button>
-    </nav>
+    <!-- AUTOMATIC APP & COURSE UPDATE ALERTS (shown only when a newer version exists) -->
+    <div id="cm-update-alerts" class="cm-update-alerts" hidden></div>
 
-    <!-- TAB 1: MULTI-COURSE WELCOME & TILES -->
+    <!-- TAB 1: MULTI-COURSE FLAGSHIP HOME -->
     <section id="tab-courses" class="cm-panel active">
+      <!-- FLAGSHIP GRADIENT HERO + GLOBAL STATS -->
       <div class="cm-hero">
-        <h1>ברוכים הבאים לקורסמן!</h1>
-        <p>בחרו את הקורס שברצונכם ללמוד. כל קורס יורד כיחידה אחת שלמה — כולל כל הקולות האולפניים, מצב פודקאסט רציף, סימולציות, מבחנים ומתכנן לימוד חכם — לפעולה מלאה גם ללא אינטרנט.</p>
+        <div class="cm-hero-orb cm-hero-orb-1"></div>
+        <div class="cm-hero-orb cm-hero-orb-2"></div>
+        <div class="cm-hero-top">
+          <span class="cm-hero-kicker">✨ פלטפורמת למידה חכמה • אופליין מלא</span>
+          <span id="cm-app-ver-pill" class="cm-hero-ver">v1.4.0</span>
+        </div>
+        <h1>לומדים חכם יותר, בכל מקום.</h1>
+        <p>קורסים שלמים עם קריינות אולפן, מצב פודקאסט רציף, סימולציות אינטראקטיביות ובנקי מבחנים — הכל מותקן לפי בחירתך.</p>
+        <div class="cm-hero-stats" id="cm-hero-stats">
+          <div class="cm-hero-stat">
+            <span class="cm-hero-stat-val" id="cm-stat-installed">0</span>
+            <span class="cm-hero-stat-lbl">קורסים פעילים</span>
+          </div>
+          <div class="cm-hero-stat">
+            <span class="cm-hero-stat-val" id="cm-stat-xp">0</span>
+            <span class="cm-hero-stat-lbl">⚡ סה״כ XP</span>
+          </div>
+          <div class="cm-hero-stat">
+            <span class="cm-hero-stat-val" id="cm-stat-streak">1</span>
+            <span class="cm-hero-stat-lbl">🔥 שיא רצף</span>
+          </div>
+        </div>
       </div>
+
+      <!-- CONTINUE WHERE YOU LEFT OFF -->
       <div id="cm-resume-banner" class="cm-resume-banner" hidden></div>
+
+      <!-- ACTIVE COURSES HORIZONTAL SHELF (scales cleanly to 20+ courses) -->
+      <div id="cm-active-shelf-wrap" class="cm-section-block" hidden>
+        <div class="cm-section-head">
+          <h2>⚡ הקורסים הפעילים שלי</h2>
+          <span id="cm-active-count-badge" class="cm-sec-pill">0</span>
+        </div>
+        <div id="cm-active-shelf" class="cm-active-shelf"></div>
+      </div>
+
+      <!-- GLOBAL SEARCH BAR -->
       <div class="cm-search-box">
         <div class="cm-search-row">
           <span class="cm-search-ic">🔍</span>
-          <input type="search" id="cm-global-search-input" class="cm-search-input" placeholder="חיפוש מהיר בכל הקורסים (למשל: Deadlock, RSA, Stuxnet, סמפור...)" autocomplete="off" />
+          <input type="search" id="cm-global-search-input" class="cm-search-input" placeholder="חיפוש מהיר בכל הקורסים (Deadlock, RSA, Stuxnet, סמפור...)" autocomplete="off" />
           <button type="button" id="cm-global-search-clear" class="cm-search-clear" hidden>✕</button>
         </div>
         <div id="cm-global-search-results" class="cm-search-results" hidden></div>
       </div>
+
+      <!-- SCALABLE COURSE CATALOG HEADER + FILTER CHIPS -->
+      <div class="cm-section-head">
+        <h2>📚 קטלוג הקורסים</h2>
+        <span id="cm-catalog-count" class="cm-sec-pill"></span>
+      </div>
+      <div class="cm-cat-filters" id="cm-cat-filters">
+        <button type="button" class="cm-cat-chip active" data-cat-filter="all">הכל</button>
+        <button type="button" class="cm-cat-chip" data-cat-filter="installed">✅ מותקנים</button>
+        <button type="button" class="cm-cat-chip" data-cat-filter="available">⬇️ זמינים</button>
+        <button type="button" class="cm-cat-chip" data-cat-filter="coming_soon">⏳ בקרוב</button>
+      </div>
+
       <div id="cm-course-grid" class="cm-course-grid"></div>
     </section>
 
     <!-- TAB 2: MULTI-SCOPE, MULTI-PERIOD, MULTI-RULE LEADERBOARD -->
     <section id="tab-leaderboard" class="cm-panel">
+      <div class="cm-section-head" style="margin-top:0;">
+        <h2>🏆 טבלת מובילים</h2>
+      </div>
       <div class="cm-lb-controls">
-        <div class="cm-filter-row">
+        <div class="cm-filter-row" id="cm-lb-course-filters">
           <span class="cm-filter-lbl">קורס:</span>
           <button type="button" class="cm-chip active" data-lb-course="20594">מערכות הפעלה 20594</button>
           <button type="button" class="cm-chip" data-lb-course="20940">אבטחת סייבר 20940</button>
-          <button type="button" class="cm-chip" data-lb-course="all">דירוג כללי (כל הקורסים)</button>
+          <button type="button" class="cm-chip" data-lb-course="all">דירוג כללי</button>
         </div>
         <div class="cm-filter-row">
           <span class="cm-filter-lbl">תקופה:</span>
@@ -73,15 +122,19 @@
       <div id="cm-lb-list" class="cm-lb-list"></div>
     </section>
 
-    <!-- TAB 3: INSTALLED PACKS & CLOUD SYNC -->
+    <!-- TAB 3: INSTALLED PACKS, UPDATES & CLOUD SYNC -->
     <section id="tab-storage" class="cm-panel">
       <div class="cm-card">
-        <h2>📦 קורסים מותקנים במכשיר</h2>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+          <h2 style="margin:0;">📦 קורסים מותקנים במכשיר</h2>
+          <button type="button" id="cm-check-updates-now" class="cm-btn" style="padding:6px 11px;font-size:12px;">🔄 בדוק עדכונים</button>
+        </div>
         <div id="cm-installed-packs"></div>
       </div>
       <div class="cm-card">
         <h2>☁️ מצב חיבור לענן ועדכונים</h2>
         <div id="cm-api-health" class="cm-muted" style="margin-bottom:10px;">בודק חיבור לשרת...</div>
+        <div id="cm-version-summary" class="cm-muted" style="margin-bottom:10px;"></div>
         <div style="margin-bottom:10px;">
           <a href="https://courseman-api.7267134.workers.dev/privacy" target="_blank" rel="noopener" style="font-size:13px;font-weight:700;color:#2563eb;text-decoration:none;">🔒 מדיניות פרטיות וניהול נתונים</a>
         </div>
@@ -95,6 +148,24 @@
       </div>
     </section>
   </main>
+
+  <!-- SIGNATURE FLOATING 3D BOTTOM DOCK (mirrors in-course quick dock) -->
+  <div class="cm-bottom-dock-wrap">
+    <nav class="cm-bottom-dock" role="tablist">
+      <button type="button" class="cm-tab active" data-tab="courses" role="tab" aria-selected="true">
+        <span class="cm-tab-ic">📚</span>
+        <span>קורסים</span>
+      </button>
+      <button type="button" class="cm-tab" data-tab="leaderboard" role="tab" aria-selected="false">
+        <span class="cm-tab-ic">🏆</span>
+        <span>מובילים</span>
+      </button>
+      <button type="button" class="cm-tab" data-tab="storage" role="tab" aria-selected="false">
+        <span class="cm-tab-ic">☁️</span>
+        <span>אחסון ועדכונים</span>
+      </button>
+    </nav>
+  </div>
 
   <!-- DOWNLOAD PROGRESS MODAL -->
   <div id="cm-dl-modal" class="cm-modal" hidden>

@@ -1,0 +1,80 @@
+﻿{
+    "platform":  "Courseman",
+    "appPackageId":  "app.courseman.learn",
+    "releaseVersion":  "1.3.0",
+    "versionCode":  4,
+    "updatedAt":  "2026-12-07T12:01:19.0486124+02:00",
+    "cloudflare":  {
+                       "apiBase":  "https://courseman-api.7267134.workers.dev",
+                       "privacyUrl":  "https://courseman-api.7267134.workers.dev/privacy",
+                       "deleteAccountUrl":  "https://courseman-api.7267134.workers.dev/delete-account",
+                       "r2Bucket":  "courseman-content",
+                       "d1Database":  "courseman-db",
+                       "freeTierCostUsd":  0,
+                       "totalR2StorageMb":  69.02
+                   },
+    "courses":  [
+                    {
+                        "courseId":  "20594",
+                        "title":  "מערכות הפעלה",
+                        "version":  "19.2.0",
+                        "coreBytes":  2395999,
+                        "audioBytes":  36599325,
+                        "voiceClips":  961,
+                        "voiceShards":  10,
+                        "voiceCoveragePct":  100,
+                        "r2Files":  21
+                    },
+                    {
+                        "courseId":  "20940",
+                        "title":  "מבוא לאבטחת המרחב המקוון",
+                        "version":  "3.2.0",
+                        "coreBytes":  2125107,
+                        "audioBytes":  31253711,
+                        "voiceClips":  799,
+                        "voiceShards":  8,
+                        "voiceCoveragePct":  100,
+                        "r2Files":  19
+                    }
+                ],
+    "highlights":  [
+                       "Continuous cross-chapter Podcast Mode (text + studio audio only, 1760 clips, ~10 hours)",
+                       "Full-course-only downloads (no core-only split)",
+                       "Real date-based Streak + Daily XP Goal pill + real accuracyPct synced to Cloudflare D1",
+                       "Native Android local daily reminders (AlarmManager + NotificationChannel) \u0026 Calendar Intent",
+                       "Upgraded Hub with live progress bars, Resume Where You Left Off banner, and Global Search across all courses",
+                       "In-course Quick Search (lessons, dialogues, exam bank) + deep-linking"
+                   ],
+    "deliverables":  [
+                         {
+                             "file":  "Courseman_v1_3_0_Lean_2Courses_Debug.apk",
+                             "bytes":  7084564,
+                             "mb":  6.76,
+                             "sha256":  "521ccd617c029aa6811aacc0879e766a7a9f16438a1c4163aa7be8deb8f95fd8"
+                         },
+                         {
+                             "file":  "Courseman_Android_Studio_v1.3.0_Lean_OTA.zip",
+                             "bytes":  1149517,
+                             "mb":  1.1,
+                             "sha256":  "230f50b1c0e8fae9b3331c4bed23934a7b4786a8ae02a304b3e4b3a2aedd2aff"
+                         },
+                         {
+                             "file":  "Courseman_Platform_Cloudflare_v1.4_LIVE_CONNECTED.zip",
+                             "bytes":  480434,
+                             "mb":  0.46,
+                             "sha256":  "1342fd08c06e209e4987e14c51816d27ad98d830b65ceb8745747c08b66cfc56"
+                         },
+                         {
+                             "file":  "Courseman_OS20594_v19_2_MASTER_Core_App_PWA.zip",
+                             "bytes":  2301481,
+                             "mb":  2.19,
+                             "sha256":  "6cbc1c46113dd57247b7c81ae8db74a05211b343403a9370c280b8b65f25a14b"
+                         },
+                         {
+                             "file":  "Courseman_Cyber20940_v3_2_MASTER_Core_App_PWA.zip",
+                             "bytes":  2035228,
+                             "mb":  1.94,
+                             "sha256":  "324c9f45c3841777a75a5105ab60e6a7613424c601f0fa66935b0abe85347114"
+                         }
+                     ]
+}

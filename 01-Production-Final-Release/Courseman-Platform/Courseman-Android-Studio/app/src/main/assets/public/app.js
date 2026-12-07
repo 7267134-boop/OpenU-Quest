@@ -75,13 +75,45 @@
   const state = {
     apiBase: (localStorage.getItem(API_STORAGE_KEY) || DEFAULT_API_BASE).replace(/\/+$/, ''),
     catalog: FALLBACK_CATALOG,
+    appLatest: null,
+    appInfo: { versionName: '1.4.0', versionCode: 5 },
     installedMap: Object.create(null),
     courseContentIndex: Object.create(null),
+    catFilter: 'all',
+    lastCatalogFetchMs: 0,
     lbCourse: '20594',
     lbPeriod: 'weekly',
     lbMetric: 'xp',
     isDownloading: false,
   };
+
+  function loadNativeAppInfo() {
+    try {
+      if (window.CoursemanNative && typeof window.CoursemanNative.getAppInfo === 'function') {
+        const parsed = JSON.parse(window.CoursemanNative.getAppInfo() || '{}');
+        if (parsed.versionName) state.appInfo.versionName = parsed.versionName;
+        if (parsed.versionCode) state.appInfo.versionCode = Number(parsed.versionCode);
+      }
+    } catch (_) {}
+    const pill = document.getElementById('cm-app-ver-pill');
+    if (pill) pill.textContent = 'v' + state.appInfo.versionName;
+  }
+
+  function persistInstalledCoursesMeta() {
+    try {
+      const list = state.catalog
+        .filter((c) => state.installedMap[c.course_id])
+        .map((c) => ({
+          courseId: c.course_id,
+          title: c.title_he,
+          emoji: c.icon_emoji || '📘',
+          accent: c.accent_color || '#2563EB',
+          version: state.installedMap[c.course_id].version || c.latest_version,
+          latestVersion: c.latest_version || '',
+        }));
+      localStorage.setItem('courseman_installed_courses_meta', JSON.stringify(list));
+    } catch (_) {}
+  }
 
   function readLocalCourseProgress(courseId) {
     try {
@@ -139,9 +171,128 @@
     const list = await window.CoursePackManager.listInstalledCourses();
     state.installedMap = Object.create(null);
     list.forEach((m) => { state.installedMap[m.courseId] = m; });
-    renderResumeBanner();
-    renderCourses();
+    persistInstalledCoursesMeta();
+    renderAllCourseViews();
     renderInstalledTab(list);
+  }
+
+  function renderAllCourseViews() {
+    renderHeroStats();
+    renderUpdateAlerts();
+    renderResumeBanner();
+    renderActiveShelf();
+    renderCourses();
+  }
+
+  function renderHeroStats() {
+    const installedIds = Object.keys(state.installedMap);
+    let totalXp = 0;
+    let maxStreak = 0;
+    installedIds.forEach((cid) => {
+      const p = readLocalCourseProgress(cid);
+      if (p) {
+        totalXp += p.xp;
+        if (p.streak > maxStreak) maxStreak = p.streak;
+      }
+    });
+    const elInst = document.getElementById('cm-stat-installed');
+    const elXp = document.getElementById('cm-stat-xp');
+    const elStr = document.getElementById('cm-stat-streak');
+    if (elInst) elInst.textContent = String(installedIds.length);
+    if (elXp) elXp.textContent = String(totalXp);
+    if (elStr) elStr.textContent = String(maxStreak || (installedIds.length ? 1 : 0));
+  }
+
+  function renderUpdateAlerts() {
+    const box = document.getElementById('cm-update-alerts');
+    const verSum = document.getElementById('cm-version-summary');
+    if (!box) return;
+    const cards = [];
+
+    const hasAppUp = state.appLatest && Number(state.appLatest.versionCode || 0) > Number(state.appInfo.versionCode || 0);
+    if (hasAppUp) {
+      cards.push(`
+        <div class="cm-alert-card app-up">
+          <div>
+            <div class="cm-alert-title">🚀 גרסה חדשה לקורסמן (v${state.appLatest.versionName}) זמינה!</div>
+            <div class="cm-alert-sub">${state.appLatest.releaseNotesHe || 'שיפורי ביצועים ותכונות חדשות.'}</div>
+          </div>
+          <a href="${state.appLatest.downloadUrl || '#'}" target="_blank" rel="noopener" class="cm-btn white" style="text-decoration:none;">⬇️ עדכן אפליקציה</a>
+        </div>
+      `);
+    }
+
+    const outdatedCourses = state.catalog.filter((c) => {
+      const inst = state.installedMap[c.course_id];
+      return inst && c.status === 'available' && ((c.latest_version && inst.version !== c.latest_version) || !inst.includeAudio);
+    });
+    if (outdatedCourses.length) {
+      const names = outdatedCourses.map((c) => c.title_he).join(', ');
+      cards.push(`
+        <div class="cm-alert-card course-up">
+          <div>
+            <div class="cm-alert-title">🔄 קיים עדכון חדש (${outdatedCourses.length === 1 ? 'קורס אחד' : outdatedCourses.length + ' קורסים'})</div>
+            <div class="cm-alert-sub">${names}</div>
+          </div>
+          <button type="button" class="cm-btn primary" id="cm-quick-update-course-btn">עדכן עכשיו</button>
+        </div>
+      `);
+    }
+
+    if (verSum) {
+      verSum.textContent = `גרסת אפליקציה מותקנת: v${state.appInfo.versionName} (build ${state.appInfo.versionCode})` +
+        (state.appLatest ? ` • גרסה עדכנית בשרת: v${state.appLatest.versionName}` : '');
+    }
+
+    if (!cards.length) {
+      box.hidden = true;
+      box.innerHTML = '';
+      return;
+    }
+    box.hidden = false;
+    box.innerHTML = cards.join('');
+    const qBtn = document.getElementById('cm-quick-update-course-btn');
+    if (qBtn && outdatedCourses[0]) {
+      qBtn.onclick = () => triggerDownload(outdatedCourses[0], true, false);
+    }
+  }
+
+  function renderActiveShelf() {
+    const wrap = document.getElementById('cm-active-shelf-wrap');
+    const shelf = document.getElementById('cm-active-shelf');
+    const badge = document.getElementById('cm-active-count-badge');
+    if (!wrap || !shelf) return;
+    const active = state.catalog.filter((c) => state.installedMap[c.course_id]);
+    if (active.length < 2) {
+      wrap.hidden = true;
+      return;
+    }
+    wrap.hidden = false;
+    if (badge) badge.textContent = String(active.length);
+    shelf.innerHTML = '';
+    active.forEach((c) => {
+      const prog = readLocalCourseProgress(c.course_id) || { xp: 0, streak: 1, doneCount: 0, totalApprox: c.course_id === '20940' ? 57 : 71, pct: 0 };
+      const card = document.createElement('div');
+      card.className = 'cm-shelf-card';
+      card.innerHTML = `
+        <div class="cm-shelf-stripe" style="background:${c.accent_color || '#2563EB'};"></div>
+        <div class="cm-shelf-body">
+          <div class="cm-shelf-top">
+            <span style="font-size:20px;">${c.icon_emoji || '📘'}</span>
+            <span class="cm-sec-pill">${prog.pct}%</span>
+          </div>
+          <div class="cm-shelf-title">${c.title_he}</div>
+          <div class="cm-course-prog-bar"><div class="cm-course-prog-fill" style="width:${prog.pct}%;"></div></div>
+          <div class="cm-shelf-actions">
+            <button type="button" class="cm-btn success cm-sh-open">▶ המשך</button>
+            <button type="button" class="cm-btn cm-sh-pod">🎧</button>
+          </div>
+        </div>
+      `;
+      card.querySelector('.cm-sh-open').onclick = () => openInstalledCourse(c.course_id);
+      card.querySelector('.cm-sh-pod').onclick = () => openInstalledCourse(c.course_id, { podcast: true });
+      shelf.appendChild(card);
+    });
   }
 
   function renderResumeBanner() {
@@ -202,17 +353,28 @@
     return false;
   }
 
-  async function fetchCatalog() {
-    if (!state.apiBase) { renderResumeBanner(); renderCourses(); return; }
+  async function fetchCatalog(force) {
+    if (!state.apiBase) { renderAllCourseViews(); return; }
+    const nowMs = Date.now();
+    if (!force && state.lastCatalogFetchMs && (nowMs - state.lastCatalogFetchMs) < 120000) {
+      return;
+    }
+    state.lastCatalogFetchMs = nowMs;
     try {
       const r = await fetch(`${state.apiBase}/api/catalog`);
       if (r.ok) {
         const data = await r.json();
         if (Array.isArray(data.courses) && data.courses.length) state.catalog = data.courses;
+        if (data.appLatest) state.appLatest = data.appLatest;
+        const hEl = document.getElementById('cm-api-health');
+        if (hEl) hEl.textContent = '✅ מחובר לענן קורסמן — בדיקת עדכונים וסנכרון פעילים ($0 Free Tier)';
       }
-    } catch (_) {}
-    renderResumeBanner();
-    renderCourses();
+    } catch (_) {
+      const hEl = document.getElementById('cm-api-health');
+      if (hEl) hEl.textContent = '📡 אין חיבור אינטרנט כרגע (קורסים שהורדת ממשיכים לעבוד באופליין)';
+    }
+    persistInstalledCoursesMeta();
+    renderAllCourseViews();
   }
 
   function renderCourses() {
@@ -220,35 +382,57 @@
     if (!grid) return;
     grid.innerHTML = '';
 
-    state.catalog.forEach((c) => {
+    const filtered = state.catalog.filter((c) => {
+      const inst = !!state.installedMap[c.course_id];
+      if (state.catFilter === 'installed') return inst;
+      if (state.catFilter === 'available') return c.status === 'available';
+      if (state.catFilter === 'coming_soon') return c.status !== 'available';
+      return true;
+    });
+
+    const cntEl = document.getElementById('cm-catalog-count');
+    if (cntEl) cntEl.textContent = `${filtered.length} קורסים`;
+
+    if (!filtered.length) {
+      grid.innerHTML = '<div class="cm-card" style="grid-column:1/-1;text-align:center;"><p class="cm-muted">אין קורסים בקטגוריה זו כרגע.</p></div>';
+      return;
+    }
+
+    filtered.forEach((c) => {
       const inst = state.installedMap[c.course_id];
       const isAvail = c.status === 'available';
       const hasUpdate = inst && c.latest_version && inst.version !== c.latest_version;
       const totalBytes = (c.core_size_bytes || 0) + (c.audio_size_bytes || 0);
       const prog = inst ? readLocalCourseProgress(c.course_id) : null;
+      const accent = c.accent_color || '#2563EB';
 
       const card = document.createElement('article');
-      card.className = 'cm-course-card';
+      card.className = 'cm-course-card' + (isAvail ? '' : ' is-soon');
       card.innerHTML = `
-        <div class="cm-course-top">
-          <div class="cm-course-icon" style="background:${c.accent_color}18;">${c.icon_emoji || '📘'}</div>
-          <span class="cm-badge ${inst ? 'installed' : (isAvail ? 'ready' : 'soon')}">
-            ${inst ? (hasUpdate ? `עדכון זמין (${c.latest_version})` : `מותקן • v${inst.version}`) : (isAvail ? 'זמין להורדה' : 'בקרוב')}
+        <div class="cm-course-banner" style="background:linear-gradient(135deg, ${accent}24 0%, ${accent}0c 100%);border-bottom:1px solid ${accent}28;">
+          <div class="cm-course-banner-right">
+            <div class="cm-course-icon">${c.icon_emoji || '📘'}</div>
+            <span class="cm-code-pill">${c.course_id}</span>
+          </div>
+          <span class="cm-badge ${inst ? (hasUpdate ? 'update' : 'installed') : (isAvail ? 'ready' : 'soon')}">
+            ${inst ? (hasUpdate ? `🔄 עדכון (${c.latest_version})` : `✓ מותקן • v${inst.version}`) : (isAvail ? 'זמין להורדה' : 'בקרוב')}
           </span>
         </div>
-        <h3 class="cm-course-title">${c.title_he}</h3>
-        <p class="cm-course-sub">${c.subtitle_he}</p>
-        ${prog ? `
-          <div class="cm-course-prog">
-            <div class="cm-course-prog-row">
-              <span>📈 ${prog.pct}% (${prog.doneCount}/${prog.totalApprox})</span>
-              <span>⚡ ${prog.xp} XP • 🔥 ${prog.streak}</span>
+        <div class="cm-course-body">
+          <h3 class="cm-course-title">${c.title_he}</h3>
+          <p class="cm-course-sub">${c.subtitle_he}</p>
+          ${prog ? `
+            <div class="cm-course-prog">
+              <div class="cm-course-prog-row">
+                <span>📈 ${prog.pct}% (${prog.doneCount}/${prog.totalApprox})</span>
+                <span>⚡ ${prog.xp} XP • 🔥 ${prog.streak}</span>
+              </div>
+              <div class="cm-course-prog-bar"><div class="cm-course-prog-fill" style="width:${prog.pct}%;"></div></div>
             </div>
-            <div class="cm-course-prog-bar"><div class="cm-course-prog-fill" style="width:${prog.pct}%;"></div></div>
-          </div>
-        ` : ''}
-        ${isAvail ? `<div class="cm-course-meta">חבילת קורס מלאה (תוכן + קולות אולפן באופליין): ${fmtMb(totalBytes)}</div>` : ''}
-        <div class="cm-btn-row"></div>
+          ` : ''}
+          ${isAvail ? `<div class="cm-course-meta">📦 חבילת קורס מלאה כולל שמע אולפני: <strong>${fmtMb(totalBytes)}</strong></div>` : ''}
+          <div class="cm-btn-row"></div>
+        </div>
       `;
 
       const row = card.querySelector('.cm-btn-row');
@@ -261,12 +445,14 @@
       } else if (!inst) {
         const dlFull = document.createElement('button');
         dlFull.className = 'cm-btn primary';
+        dlFull.style.flex = '1';
         dlFull.textContent = `⬇️ הורד קורס מלא (${fmtMb(totalBytes)})`;
         dlFull.onclick = () => triggerDownload(c, true, false);
         row.appendChild(dlFull);
       } else {
         const openBtn = document.createElement('button');
         openBtn.className = 'cm-btn success';
+        openBtn.style.flex = '1';
         openBtn.textContent = prog && prog.doneCount > 0 ? '▶ המשך קורס' : '▶ פתח קורס';
         openBtn.onclick = () => openInstalledCourse(c.course_id);
         row.appendChild(openBtn);
@@ -280,7 +466,8 @@
         if (hasUpdate || !inst.includeAudio) {
           const upBtn = document.createElement('button');
           upBtn.className = 'cm-btn primary';
-          upBtn.textContent = hasUpdate ? '🔄 עדכן גרסה' : '🔄 השלם קבצי קורס';
+          upBtn.style.width = '100%';
+          upBtn.textContent = hasUpdate ? `🔄 עדכן לגרסה ${c.latest_version}` : '🔄 השלם קבצי קורס';
           upBtn.onclick = () => triggerDownload(c, true, false);
           row.appendChild(upBtn);
         }
@@ -700,9 +887,36 @@
     });
   }
 
+  // Catalog Filter Chips (scales cleanly to 20+ courses)
+  document.querySelectorAll('#cm-cat-filters .cm-cat-chip').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.catFilter = btn.dataset.catFilter || 'all';
+      document.querySelectorAll('#cm-cat-filters .cm-cat-chip').forEach((b) => b.classList.toggle('active', b === btn));
+      renderCourses();
+    });
+  });
+
+  // Manual "Check for Updates" button in Storage tab
+  const checkUpBtn = document.getElementById('cm-check-updates-now');
+  if (checkUpBtn) {
+    checkUpBtn.addEventListener('click', async () => {
+      checkUpBtn.textContent = '⏳ בודק...';
+      await fetchCatalog(true);
+      checkUpBtn.textContent = '✓ מעודכן';
+      setTimeout(() => { checkUpBtn.textContent = '🔄 בדוק עדכונים'; }, 1500);
+    });
+  }
+
+  // Auto-check for App & Course updates when returning to app from background (>2 min throttle)
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+      fetchCatalog(false);
+    }
+  });
+
   syncNativeApiBase();
+  loadNativeAppInfo();
   renderUserPill();
   refreshInstalled();
-  fetchCatalog();
-  checkCloudHealth();
+  fetchCatalog(true);
 })();

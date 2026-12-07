@@ -33,6 +33,8 @@
     searchQuery: '',
     podcast: { idx: 0, playing: false, chFilter: 0 },
     podcastPlaylist: null,
+    courseUpdateVer: null,
+    appUpdateVer: null,
     settings: { audioEnabled: true, playbackRate: 1.0, fontScale: 1.0, nightMode: false, autoPlayNext: false, showAllUpfront: false, dailyXpGoal: 100, examDays: 21, dailyMinutes: 30, pace: 'balanced', reminderEnabled: false, reminderTime: '20:00', popupQuestions: true },
     progress: { xp: 0, streak: 1, lastStudyDate: '', dailyXp: 0, dailyXpDate: '', correctCount: 0, totalAttempts: 0, podcastIdx: 0, completedNodes: {}, answeredQs: {} }
   };
@@ -364,7 +366,7 @@
         <button class="dock-btn primary" id="dockResumeBtn">▶ המשך</button>
         <button class="dock-btn ${STATE.view === 'exams' ? 'active-tab' : ''}" id="dockExamsBtn">📝 מבחנים</button>
         <button class="dock-btn" id="dockSettingsBtn">⚙️ הגדרות</button>
-        <button class="dock-btn" id="dockMoreBtn">⋯ עוד</button>
+        <button class="dock-btn" id="dockMoreBtn">⋯ עוד${(STATE.courseUpdateVer || STATE.appUpdateVer) ? ' 🔴' : ''}</button>
       </div>
     `;
     document.getElementById('dockResumeBtn').onclick = () => openNodeItem(getNextUncompletedNode());
@@ -1408,16 +1410,37 @@
         <button class="btn-3d btn-blue" id="closeModalBtn" style="width:100%;">סגור</button>
       `;
     } else if (STATE.modal === 'more') {
+      const otherCourses = getOtherInstalledCourses();
+      const switcherHtml = otherCourses.length ? `
+        <div class="card" style="padding:10px 12px;margin-bottom:4px;border-color:#BFDBFE;background:#F8FAFC;">
+          <div style="font-weight:800;font-size:12.5px;color:#1E3A8A;margin-bottom:7px;">🔀 מעבר מהיר לקורסים שהתחלת:</div>
+          <div style="display:grid;gap:6px;">
+            ${otherCourses.map(oc => `
+              <button class="btn-3d btn-ghost switch-course-btn" data-cid="${esc(oc.courseId)}" data-ver="${esc(oc.version)}" style="justify-content:space-between;display:flex;align-items:center;padding:8px 11px;">
+                <span>${esc(oc.emoji)} ${esc(oc.title)}</span>
+                <span style="font-size:11.5px;color:#1D4ED8;font-weight:800;">${oc.pct}% ←</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      ` : '';
+      const updateBannerHtml = (STATE.courseUpdateVer || STATE.appUpdateVer) ? `
+        <button class="btn-3d btn-green" id="moreUpdateNowBtn" style="background:#0284C7;border-color:#0369A1;">
+          ${STATE.courseUpdateVer ? `🔄 עדכון זמין לקורס (${esc(STATE.courseUpdateVer)}) — עבור לעדכון` : `🚀 גרסה חדשה לקורסמן (v${esc(STATE.appUpdateVer)}) זמינה`}
+        </button>
+      ` : '';
       inner = `
         <h3 style="margin:0 0 12px;font-size:17px;">⋯ עוד בקורסמן ${esc(STATE.course.courseId)}</h3>
         <div style="display:grid;gap:8px;">
+          ${updateBannerHtml}
+          ${switcherHtml}
           <button class="btn-3d btn-green" id="morePodcastBtn">🎧 מצב פודקאסט — האזנה רציפה לכל הפרקים</button>
           <button class="btn-3d btn-blue" id="moreSearchBtn">🔍 חיפוש מהיר בנושאים, מושגים ומבחנים</button>
           <button class="btn-3d btn-blue" id="moreCoachBtn">🤖 מתכנן לימוד חכם AI ותזכורות</button>
           <button class="btn-3d btn-ghost" id="morePopupQBtn">⚡ הקפץ שאלת בזק עכשיו</button>
           <button class="btn-3d btn-ghost" id="moreFsrsBtn">🧠 חזרה מרווחת FSRS</button>
           <button class="btn-3d btn-ghost" id="morePickerBtn">🧭 בחירת פרק מהירה</button>
-          <button class="btn-3d btn-ghost" id="moreAllCoursesBtn">📚 חזרה לכל הקורסים</button>
+          <button class="btn-3d btn-ghost" id="moreAllCoursesBtn">🏠 מסך הבית (כל הקורסים)</button>
           <button class="btn-3d btn-ghost" id="closeModalBtn">סגור</button>
         </div>
       `;
@@ -1545,19 +1568,30 @@
       document.getElementById('setShowAllToggle').onclick = () => { STATE.settings.showAllUpfront = !STATE.settings.showAllUpfront; saveSettings(); renderModal(); };
       document.getElementById('setResetProgBtn').onclick = () => { if (confirm('לאפס את ההתקדמות בקורס זה?')) { STATE.progress = { xp: 0, streak: 1, lastStudyDate: '', dailyXp: 0, dailyXpDate: todayIso(), correctCount: 0, totalAttempts: 0, podcastIdx: 0, completedNodes: {}, answeredQs: {} }; saveProgress(); STATE.modal = null; render(); } };
     } else if (STATE.modal === 'more') {
-      document.getElementById('morePodcastBtn').onclick = () => { saveMapScrollIfOnMap(); stopAudio(); STATE.modal = null; STATE.view = 'podcast'; render(); window.scrollTo({ top: 0 }); };
-      document.getElementById('moreSearchBtn').onclick = () => { STATE.modal = 'search'; renderModal(); };
-      document.getElementById('moreCoachBtn').onclick = () => { STATE.modal = 'coach'; renderModal(); };
-      document.getElementById('morePopupQBtn').onclick = () => { STATE.modal = 'popupQ'; renderModal(); };
-      document.getElementById('moreFsrsBtn').onclick = () => { STATE.modal = null; STATE.view = 'fsrs'; render(); window.scrollTo({ top: 0 }); };
-      document.getElementById('morePickerBtn').onclick = () => { STATE.modal = 'picker'; renderModal(); };
-      document.getElementById('moreAllCoursesBtn').onclick = () => {
+      const goHub = () => {
         stopAudio();
         if (window.parent && window.parent !== window) { window.parent.postMessage({ type: 'courseman:exitCourse' }, '*'); }
         else if (window.CoursemanNative && window.CoursemanNative.exitCourse) { window.CoursemanNative.exitCourse(); }
         else if (window.CoursemanNative && window.CoursemanNative.goHome) { window.CoursemanNative.goHome(); }
         else { window.location.href = '../../index.html'; }
       };
+      const upBtn = document.getElementById('moreUpdateNowBtn');
+      if (upBtn) upBtn.onclick = goHub;
+      host.querySelectorAll('.switch-course-btn').forEach(btn => {
+        btn.onclick = () => {
+          stopAudio();
+          const cid = btn.dataset.cid;
+          const ver = btn.dataset.ver || Date.now();
+          window.location.href = `../${encodeURIComponent(cid)}/index.html?v=${encodeURIComponent(ver)}`;
+        };
+      });
+      document.getElementById('morePodcastBtn').onclick = () => { saveMapScrollIfOnMap(); stopAudio(); STATE.modal = null; STATE.view = 'podcast'; render(); window.scrollTo({ top: 0 }); };
+      document.getElementById('moreSearchBtn').onclick = () => { STATE.modal = 'search'; renderModal(); };
+      document.getElementById('moreCoachBtn').onclick = () => { STATE.modal = 'coach'; renderModal(); };
+      document.getElementById('morePopupQBtn').onclick = () => { STATE.modal = 'popupQ'; renderModal(); };
+      document.getElementById('moreFsrsBtn').onclick = () => { STATE.modal = null; STATE.view = 'fsrs'; render(); window.scrollTo({ top: 0 }); };
+      document.getElementById('morePickerBtn').onclick = () => { STATE.modal = 'picker'; renderModal(); };
+      document.getElementById('moreAllCoursesBtn').onclick = goHub;
     } else if (STATE.modal === 'search') {
       const inp = document.getElementById('courseSearchInput');
       const bindHits = () => {
@@ -1677,6 +1711,81 @@
     }
   }
 
+  function getOtherInstalledCourses() {
+    const curId = String(STATE.course?.courseId || '');
+    const map = {};
+    try {
+      const meta = JSON.parse(localStorage.getItem('courseman_installed_courses_meta') || '[]');
+      if (Array.isArray(meta)) meta.forEach(m => { if (m && m.courseId) map[String(m.courseId)] = m; });
+    } catch (_) {}
+    try {
+      if (window.CoursemanNative && typeof window.CoursemanNative.listInstalledCourses === 'function') {
+        const nativeList = JSON.parse(window.CoursemanNative.listInstalledCourses() || '[]');
+        if (Array.isArray(nativeList)) {
+          nativeList.forEach(n => {
+            const cid = String(n.courseId || '');
+            if (!cid) return;
+            if (!map[cid]) {
+              map[cid] = {
+                courseId: cid,
+                title: cid === '20594' ? 'מערכות הפעלה (20594)' : (cid === '20940' ? 'מבוא לאבטחת המרחב המקוון (20940)' : `קורס ${cid}`),
+                emoji: cid === '20940' ? '🛡️' : '🖥️',
+                version: n.version || ''
+              };
+            } else if (n.version) {
+              map[cid].version = n.version;
+            }
+          });
+        }
+      }
+    } catch (_) {}
+    return Object.values(map)
+      .filter(c => c.courseId !== curId)
+      .map(c => {
+        let pct = 0;
+        try {
+          const p = JSON.parse(localStorage.getItem(`courseman_${c.courseId}_progress_v3`) || '{}');
+          const done = p.completedNodes ? Object.keys(p.completedNodes).filter(k => p.completedNodes[k]).length : 0;
+          const tot = c.courseId === '20940' ? 57 : 71;
+          pct = Math.min(100, Math.round((done / tot) * 100));
+        } catch (_) {}
+        return { ...c, pct };
+      });
+  }
+
+  function checkCourseUpdateInBackground() {
+    try {
+      const nowMs = Date.now();
+      const lastMs = Number(localStorage.getItem('courseman_last_upd_check_ms') || '0');
+      if (nowMs - lastMs < 600000) return; // Max 1 check per 10 minutes (zero free-tier waste)
+      localStorage.setItem('courseman_last_upd_check_ms', String(nowMs));
+      const apiBase = (localStorage.getItem('courseman_api_base') || 'https://courseman-api.7267134.workers.dev').replace(/\/+$/, '');
+      const curId = String(STATE.course?.courseId || '');
+      const urlVer = new URLSearchParams(window.location.search).get('v') || '';
+      fetch(`${apiBase}/api/catalog`)
+        .then(r => r.ok ? r.json() : null)
+        .then(data => {
+          if (!data) return;
+          let changed = false;
+          if (Array.isArray(data.courses)) {
+            const match = data.courses.find(c => String(c.course_id) === curId);
+            if (match && match.latest_version && urlVer && match.latest_version !== urlVer) {
+              STATE.courseUpdateVer = match.latest_version;
+              changed = true;
+            }
+          }
+          if (data.appLatest && window.CoursemanNative && typeof window.CoursemanNative.getAppInfo === 'function') {
+            const info = JSON.parse(window.CoursemanNative.getAppInfo() || '{}');
+            if (Number(data.appLatest.versionCode || 0) > Number(info.versionCode || 0)) {
+              STATE.appUpdateVer = data.appLatest.versionName;
+              changed = true;
+            }
+          }
+          if (changed) renderQuickDock();
+        }).catch(() => {});
+    } catch (_) {}
+  }
+
   function render() {
     applySettings();
     renderTopBar();
@@ -1747,6 +1856,7 @@
       }
     } catch (_) {}
     render();
+    setTimeout(checkCourseUpdateInBackground, 1500);
   }
 
   window.addEventListener('DOMContentLoaded', () => {

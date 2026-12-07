@@ -1,17 +1,17 @@
 {
   "schemaVersion": "1.0.0",
   "courseId": "20940",
-  "version": "3.2.0",
-  "publishedAt": "2026-12-07T09:52:56.779Z",
-  "coreSizeBytes": 2125107,
+  "version": "3.2.1",
+  "publishedAt": "2026-12-07T10:37:32.265Z",
+  "coreSizeBytes": 2130567,
   "audioSizeBytes": 31253711,
   "totalFiles": 19,
   "files": [
     {
       "path": "app/app.js",
       "tier": "core",
-      "sizeBytes": 98552,
-      "sha256": "a0c112ba08156514b4163493ec333645734b34f3f860c9ee919abcb1fb739761"
+      "sizeBytes": 104012,
+      "sha256": "96cb1f0849a58d7393415625254cbab8a8e3a89de141108d2f44f6fb54fa6e55"
     },
     {
       "path": "app/styles.css",
