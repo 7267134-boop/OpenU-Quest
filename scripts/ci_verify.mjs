@@ -1,0 +1,163 @@
+#!/usr/bin/env node
+/**
+ * Courseman (קורסמן) Automated CI & Free-Tier Guardrail Suite
+ * Runs in ~3-5 seconds with ZERO external npm dependencies ($0 on GitHub Actions).
+ */
+import fs from 'fs';
+import path from 'path';
+import zlib from 'zlib';
+import crypto from 'crypto';
+import { execFileSync } from 'child_process';
+
+const ROOT = process.cwd();
+const PLAT = path.join(ROOT, '01-Production-Final-Release', 'Courseman-Platform');
+const ANDROID = path.join(PLAT, 'Courseman-Android-Studio');
+const FRONTEND = path.join(PLAT, 'frontend');
+const ANDROID_PUBLIC = path.join(ANDROID, 'app', 'src', 'main', 'assets', 'public');
+const WORKER = path.join(PLAT, 'cloudflare-backend', 'src', 'index.js');
+
+let passed = 0;
+let failed = 0;
+
+function check(label, ok, detail = '') {
+  if (ok) {
+    passed++;
+    console.log(`  [PASS] ${label}${detail ? ' — ' + detail : ''}`);
+  } else {
+    failed++;
+    console.error(`  [FAIL] ${label}${detail ? ' — ' + detail : ''}`);
+  }
+}
+
+function sha256File(p) {
+  return crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+}
+
+function checkJsSyntax(relPath) {
+  const full = path.join(ROOT, relPath);
+  if (!fs.existsSync(full)) {
+    check(`JS syntax: ${relPath}`, false, 'File missing');
+    return;
+  }
+  try {
+    execFileSync(process.execPath, ['--check', full], { stdio: 'pipe' });
+    check(`JS syntax: ${relPath}`, true);
+  } catch (err) {
+    check(`JS syntax: ${relPath}`, false, String(err.stderr || err.message).trim());
+  }
+}
+
+console.log('\n=== 1. JavaScript Syntax Validity ===');
+for (const f of [
+  '01-Production-Final-Release/Courseman-Platform/cloudflare-backend/src/index.js',
+  '01-Production-Final-Release/Courseman-Platform/frontend/app.js',
+  '01-Production-Final-Release/Courseman-Platform/frontend/coursePackManager.js',
+  '01-Production-Final-Release/Courseman-Platform/Courseman-Android-Studio/app/src/main/assets/public/app.js',
+  '01-Production-Final-Release/Courseman-Platform/Courseman-Android-Studio/app/src/main/assets/public/coursePackManager.js',
+  '01-Production-Final-Release/Courseman-Platform/os_20594_v19_2_pwa/app/app.js',
+  '01-Production-Final-Release/Courseman-Platform/cyber_20940_v3_2_pwa/app/app.js',
+]) {
+  checkJsSyntax(f);
+}
+
+console.log('\n=== 2. Hub & Unified Course Engine Parity ===');
+for (const f of ['index.html', 'styles.css', 'app.js', 'coursePackManager.js']) {
+  const a = path.join(FRONTEND, f);
+  const b = path.join(ANDROID_PUBLIC, f);
+  check(`Hub parity (${f})`, fs.existsSync(a) && fs.existsSync(b) && sha256File(a) === sha256File(b));
+}
+for (const f of ['app/app.js', 'app/styles.css']) {
+  const a = path.join(PLAT, 'os_20594_v19_2_pwa', f);
+  const b = path.join(PLAT, 'cyber_20940_v3_2_pwa', f);
+  check(`Unified engine parity OS==Cyber (${f})`, fs.existsSync(a) && fs.existsSync(b) && sha256File(a) === sha256File(b));
+}
+
+console.log('\n=== 3. Course Content, 100% Studio Voice Coverage & R2 Free-Tier Size ===');
+const COURSES = [
+  { id: '20594', dir: path.join(PLAT, 'os_20594_v19_2_pwa'), minShards: 10 },
+  { id: '20940', dir: path.join(PLAT, 'cyber_20940_v3_2_pwa'), minShards: 8 },
+];
+
+let totalR2Bytes = 0;
+const FORBIDDEN_BRAND_RX = /האוניברסיטה הפתוחה|il\.ac\.openu|openu\.ac\.il/i;
+
+for (const c of COURSES) {
+  const bundlesDir = path.join(c.dir, 'bundles');
+  const ccPath = path.join(bundlesDir, 'courseContent.json.gz');
+  const ccRaw = zlib.gunzipSync(fs.readFileSync(ccPath)).toString('utf8');
+  const cc = JSON.parse(ccRaw);
+
+  check(`Course ${c.id} zero copyright strings in courseContent`, !FORBIDDEN_BRAND_RX.test(ccRaw));
+
+  // Walk total directory size (excluding manifest)
+  let courseBytes = 0;
+  for (const sub of ['', 'app', 'bundles']) {
+    const dp = path.join(c.dir, sub);
+    if (!fs.existsSync(dp)) continue;
+    for (const ent of fs.readdirSync(dp, { withFileTypes: true })) {
+      if (ent.isFile() && ent.name !== 'course-manifest.json') {
+        courseBytes += fs.statSync(path.join(dp, ent.name)).size;
+      }
+    }
+  }
+  totalR2Bytes += courseBytes;
+
+  // Load all voice shards
+  const voiceFiles = fs.readdirSync(bundlesDir).filter((f) => f.startsWith('voiceCh') && f.endsWith('.json.gz')).sort();
+  check(`Course ${c.id} voice shard count >= ${c.minShards}`, voiceFiles.length >= c.minShards, `found ${voiceFiles.length}`);
+
+  const voiceKeys = new Set();
+  let corruptClips = 0;
+  for (const vf of voiceFiles) {
+    const obj = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(bundlesDir, vf))).toString('utf8'));
+    for (const [k, v] of Object.entries(obj.clips || {})) {
+      voiceKeys.add(k);
+      if (!v || typeof v.dataUrl !== 'string' || !v.dataUrl.startsWith('data:audio/mpeg;base64,') || v.dataUrl.length < 500) {
+        corruptClips++;
+      }
+    }
+  }
+
+  let totalTurns = 0;
+  let matchedTurns = 0;
+  for (const ch of (cc.chapters || [])) {
+    for (const s of (ch.subchapters || [])) {
+      for (const t of (s.topics || [])) {
+        for (const tr of (t.dialogue || [])) {
+          totalTurns++;
+          if (tr.audioKey && voiceKeys.has(tr.audioKey)) matchedTurns++;
+        }
+      }
+    }
+  }
+  check(`Course ${c.id} 100% voice coverage`, totalTurns > 0 && matchedTurns === totalTurns, `${matchedTurns}/${totalTurns} turns matched`);
+  check(`Course ${c.id} zero corrupt audio clips`, corruptClips === 0, `corrupt=${corruptClips}`);
+}
+
+const totalR2Mb = totalR2Bytes / (1024 * 1024);
+check('Cloudflare R2 Free-Tier storage guardrail (< 8,000 MB / 10 GB)', totalR2Mb < 8000, `${totalR2Mb.toFixed(2)} MB (${(totalR2Mb / 100).toFixed(2)}% of 10 GB free)`);
+
+console.log('\n=== 4. Copyright, Policy, Full-Course-Only & Cloudflare Cost Guardrails ===');
+const workerSrc = fs.readFileSync(WORKER, 'utf8');
+const hubJs = fs.readFileSync(path.join(FRONTEND, 'app.js'), 'utf8');
+const hubHtml = fs.readFileSync(path.join(FRONTEND, 'index.html'), 'utf8');
+const manifestXml = fs.readFileSync(path.join(ANDROID, 'app', 'src', 'main', 'AndroidManifest.xml'), 'utf8');
+const stringsXml = fs.readFileSync(path.join(ANDROID, 'app', 'src', 'main', 'res', 'values', 'strings.xml'), 'utf8');
+const appGradle = fs.readFileSync(path.join(ANDROID, 'app', 'build.gradle'), 'utf8');
+
+check('Worker has ZERO R2 list() Class-A operations', !workerSrc.includes('CONTENT_BUCKET.list('));
+check('Worker serves Google Play mandatory /privacy & /delete-account & DELETE /api/auth/me',
+  workerSrc.includes("path === '/privacy'") && workerSrc.includes("path === '/delete-account'") && workerSrc.includes("path === '/api/auth/me'"));
+check('Worker embeds appLatest inside /api/catalog (1 single startup request)', workerSrc.includes('appLatest: APP_LATEST'));
+check('Worker enforces D1 stateJson size safety cap (<= 128 KB)', workerSrc.includes('131072'));
+check('Hub enforces full-course-only downloads (no "ליבה מהירה")', !hubJs.includes('ליבה מהירה'));
+check('Hub & Android UI have ZERO forbidden copyright strings',
+  !FORBIDDEN_BRAND_RX.test(hubHtml) && !FORBIDDEN_BRAND_RX.test(hubJs) && !FORBIDDEN_BRAND_RX.test(stringsXml));
+check('Android package ID is app.courseman.learn', appGradle.includes('applicationId "app.courseman.learn"'));
+check('AndroidManifest avoids Play-restricted SCHEDULE_EXACT_ALARM', !manifestXml.includes('SCHEDULE_EXACT_ALARM'));
+
+console.log(`\n========================================`);
+console.log(`CI SUMMARY: ${passed} passed, ${failed} failed`);
+console.log(`========================================\n`);
+
+if (failed > 0) process.exit(1);

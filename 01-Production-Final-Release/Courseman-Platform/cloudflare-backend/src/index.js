@@ -290,7 +290,8 @@ export default {
           const totalNodes = Math.max(1, Math.min(500, Math.round(Number(body.totalNodes || 91))));
           const accuracyPct = Math.max(0, Math.min(100, Number(body.accuracyPct || 0)));
           const packVer = String(body.installedPackVersion || '').slice(0, 32);
-          const stateJson = typeof body.stateJson === 'string' ? body.stateJson : JSON.stringify(body.state || {});
+          const rawStateJson = typeof body.stateJson === 'string' ? body.stateJson : JSON.stringify(body.state || {});
+          const stateJson = rawStateJson.length <= 131072 ? rawStateJson : '{}'; // 128 KB D1 Free-Tier safety cap
 
           await env.DB.prepare(
             `INSERT INTO user_course_progress (user_id, course_id, xp, streak_days, nodes_completed, total_nodes, accuracy_pct, installed_pack_version, state_json, updated_at)
