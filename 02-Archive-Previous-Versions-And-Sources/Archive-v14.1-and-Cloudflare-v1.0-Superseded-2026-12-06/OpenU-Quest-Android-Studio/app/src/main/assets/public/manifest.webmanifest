@@ -1,0 +1,12 @@
+{
+  "name": "OpenU Quest v14.1 FINAL VERIFIED — מערכות הפעלה 20594",
+  "short_name": "OpenU OS 20594",
+  "description": "אפליקציית לימוד אינטראקטיבית מהירה (60FPS) לקורס מערכות הפעלה 20594 באוניברסיטה הפתוחה",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0F172A",
+  "theme_color": "#0F172A",
+  "orientation": "portrait"
+}

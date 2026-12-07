@@ -1,0 +1,173 @@
+{
+  "version": "14.1.0-FINAL-VERIFIED",
+  "generatedAt": "2026-12-03",
+  "agent": "v14.0 Final Unified QA & Performance Optimizer",
+  "totals": {
+    "active_bundles": 18,
+    "tier0_count": 5,
+    "tier1_count": 13,
+    "total_raw_bytes": 13457827,
+    "total_gz_bytes": 5766819,
+    "tier0_gz_bytes": 348437,
+    "tier1_gz_bytes": 5418382
+  },
+  "integrity": {
+    "subchapters": 61,
+    "mcqs": 258,
+    "questions_total": 1124,
+    "exams": 36,
+    "active_discovery": 65,
+    "coding_labs": 24,
+    "natural_voices": 40,
+    "voice_engine": "Gemini 3.8 Flash TTS v11.4 (Zephyr Maayan, Sulafat Avital, Puck Yair, Orus Brisk Yossi, Achird Dino)",
+    "reels": 304,
+    "unit_buttons": 91,
+    "all_gz_verified": true
+  },
+  "bundles": [
+    {
+      "key": "bgAtlas",
+      "tier": 1,
+      "raw_bytes": 1405874,
+      "gz_bytes": 990523,
+      "b64_bytes": 1320700,
+      "sha256": "7cc8abd732a76f4b6a074e09b0edf5d91a7a349c83f66296faae6c14be567ee3"
+    },
+    {
+      "key": "castAtlas",
+      "tier": 1,
+      "raw_bytes": 3039632,
+      "gz_bytes": 2235543,
+      "b64_bytes": 2980724,
+      "sha256": "a0ddf889fc8bb67a17bfbb3b8b7739b0c8ded290781a49f2dced8f3baa2ae2a5"
+    },
+    {
+      "key": "clipsLib",
+      "tier": 1,
+      "raw_bytes": 359433,
+      "gz_bytes": 198004,
+      "b64_bytes": 264008,
+      "sha256": "fe9c0d3a6a01b188befe064559f1d95f6b49b56a11d467aa5deb3f1b7c5f05d0"
+    },
+    {
+      "key": "dialoguesCh1to5",
+      "tier": 1,
+      "raw_bytes": 2486036,
+      "gz_bytes": 338401,
+      "b64_bytes": 451204,
+      "sha256": "307ce57428f452e4e52e4061d408eb75bf67f07daae9326ead2ceb79d91ddc21"
+    },
+    {
+      "key": "dialoguesCh6to10",
+      "tier": 1,
+      "raw_bytes": 1199493,
+      "gz_bytes": 162734,
+      "b64_bytes": 216980,
+      "sha256": "5630f3f7ce4a1673aacc8870adc7df61c9989542c8e282ecb4c21b4d369422d2"
+    },
+    {
+      "key": "questions36",
+      "tier": 1,
+      "raw_bytes": 1350148,
+      "gz_bytes": 215749,
+      "b64_bytes": 287668,
+      "sha256": "0f34e89a8ecc5df026923d512361101d3d8ce332bed0535069c0e91f2dfb844c"
+    },
+    {
+      "key": "simGuides",
+      "tier": 1,
+      "raw_bytes": 245813,
+      "gz_bytes": 79157,
+      "b64_bytes": 105544,
+      "sha256": "4c217d8ec581471b97dbbd1d6996f00c04e877da7e4e559ec92fe2d5b3892091"
+    },
+    {
+      "key": "w10_03_audioV10",
+      "tier": 1,
+      "raw_bytes": 321270,
+      "gz_bytes": 232976,
+      "b64_bytes": 310636,
+      "sha256": "9a269b356e9b64e07408c834c359409921f66d4eb246bff01a2dc3878f519106"
+    },
+    {
+      "key": "w10_04_activeDiscovery65",
+      "tier": 1,
+      "raw_bytes": 80560,
+      "gz_bytes": 17984,
+      "b64_bytes": 23980,
+      "sha256": "197807a0032b670f7a77d78926fff1516d342fa5af7bb2ef81a94f36d9e9d53c"
+    },
+    {
+      "key": "w10_05_codingLabs24",
+      "tier": 1,
+      "raw_bytes": 45026,
+      "gz_bytes": 11501,
+      "b64_bytes": 15336,
+      "sha256": "49acac8e447e0108111e23a72b704d9906380dc5975916ac75ed405c44906f12"
+    },
+    {
+      "key": "w10_5_naturalVoices40",
+      "tier": 1,
+      "raw_bytes": 1128468,
+      "gz_bytes": 809276,
+      "b64_bytes": 1079036,
+      "sha256": "293ecd049e486b99a3ee417618cc0693dba2e0f06a426269487c25ef2977aa8e"
+    },
+    {
+      "key": "w9_02_patches",
+      "tier": 0,
+      "raw_bytes": 256546,
+      "gz_bytes": 43557,
+      "b64_bytes": 58076,
+      "sha256": "8b7f32f360b4942d7d40458135e235c31569df527f3efa4fb8e7ee1d504f3982"
+    },
+    {
+      "key": "w9_03_dialogues",
+      "tier": 0,
+      "raw_bytes": 10540,
+      "gz_bytes": 3782,
+      "b64_bytes": 5044,
+      "sha256": "1bb3550f9749edb29738b466539e0b2a91ce9f596b1a37689aea791fa4e30f07"
+    },
+    {
+      "key": "w9_04_cast91",
+      "tier": 0,
+      "raw_bytes": 495162,
+      "gz_bytes": 297419,
+      "b64_bytes": 396560,
+      "sha256": "d569d4e8e7b0e51bf384f27d8a052669d5173c650f12b2e8f79fccde752e18bd"
+    },
+    {
+      "key": "w9_05_audio",
+      "tier": 0,
+      "raw_bytes": 2890,
+      "gz_bytes": 1366,
+      "b64_bytes": 1824,
+      "sha256": "e34ed14deffae8cbf287d451a4ef944f7207a1d069cbd2678f30b35d3957ad11"
+    },
+    {
+      "key": "w9_06_settings",
+      "tier": 0,
+      "raw_bytes": 7796,
+      "gz_bytes": 2313,
+      "b64_bytes": 3084,
+      "sha256": "1af22e5de5744190d9d162e43f64184bea707e1cb22816f75cf65e1cb190ab9e"
+    },
+    {
+      "key": "w9_07_microvideos",
+      "tier": 1,
+      "raw_bytes": 986667,
+      "gz_bytes": 118587,
+      "b64_bytes": 158116,
+      "sha256": "e2ff0acb188a5e36ab17ae2bff3fc8ab348bf36d5d6de4554bbe96b088fb7763"
+    },
+    {
+      "key": "w9_09_coach",
+      "tier": 1,
+      "raw_bytes": 36473,
+      "gz_bytes": 7947,
+      "b64_bytes": 10596,
+      "sha256": "2fdac3baba3c7ff35cb10178db00162b149a749aaeefd30907edf43c76366d56"
+    }
+  ]
+}

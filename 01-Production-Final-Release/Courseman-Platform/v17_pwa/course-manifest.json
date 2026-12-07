@@ -1,0 +1,257 @@
+{
+  "schemaVersion": "1.0.0",
+  "courseId": "20594",
+  "version": "17.0.0",
+  "publishedAt": "2026-12-06T11:59:31.812Z",
+  "coreSizeBytes": 9635630,
+  "audioSizeBytes": 40756741,
+  "totalFiles": 41,
+  "files": [
+    {
+      "path": "app/all_modules_v17.js",
+      "tier": "core",
+      "sizeBytes": 2286587,
+      "sha256": "d7c7c646aca89305b3d74751891291b3db079736b049b5335c899eb09015e67f"
+    },
+    {
+      "path": "app/boot_v17.js",
+      "tier": "core",
+      "sizeBytes": 109412,
+      "sha256": "2133061ca736940c8036318cb1b5ba8e5e273339fab6f20e4634d62f636dbf63"
+    },
+    {
+      "path": "app/script_00.js",
+      "tier": "core",
+      "sizeBytes": 4478,
+      "sha256": "42e417021e6bc6d77c1ebd539e10833a007d6719b57bd738fc3a3ca35d790756"
+    },
+    {
+      "path": "app/styles_v17.css",
+      "tier": "core",
+      "sizeBytes": 78165,
+      "sha256": "daa5b8c818c381571e56a521ffdd2dbaa2a811560c6d6a113a5e752617578b56"
+    },
+    {
+      "path": "bundles/bgAtlas.json.gz",
+      "tier": "core",
+      "sizeBytes": 990523,
+      "sha256": "7cc8abd732a76f4b6a074e09b0edf5d91a7a349c83f66296faae6c14be567ee3"
+    },
+    {
+      "path": "bundles/bgSeamlessV17.json.gz",
+      "tier": "core",
+      "sizeBytes": 105054,
+      "sha256": "7b53717b279f85fd2baf85d0a1ee6cbbf6260fa87ff72345e69ac09846aaf94c"
+    },
+    {
+      "path": "bundles/bundle_manifest_v17.json",
+      "tier": "core",
+      "sizeBytes": 4714,
+      "sha256": "706810c57e106637c93385590c3c88f53610bf7d1eada126ef8810edbb83a502"
+    },
+    {
+      "path": "bundles/castAtlas.json.gz",
+      "tier": "core",
+      "sizeBytes": 2235543,
+      "sha256": "a0ddf889fc8bb67a17bfbb3b8b7739b0c8ded290781a49f2dced8f3baa2ae2a5"
+    },
+    {
+      "path": "bundles/clipsLib.json.gz",
+      "tier": "core",
+      "sizeBytes": 198004,
+      "sha256": "fe9c0d3a6a01b188befe064559f1d95f6b49b56a11d467aa5deb3f1b7c5f05d0"
+    },
+    {
+      "path": "bundles/dialoguesCh1to5.json.gz",
+      "tier": "core",
+      "sizeBytes": 549448,
+      "sha256": "23ad330ca3ed9587e6462ad0d5ba852cbf2a8ea954c38c49e9d0d4c54348056b"
+    },
+    {
+      "path": "bundles/dialoguesCh6to10.json.gz",
+      "tier": "core",
+      "sizeBytes": 199753,
+      "sha256": "2af3c7e3ad2b0f55dd2e16e98ca2d7376504f570873d3ed13d9ccce55899852a"
+    },
+    {
+      "path": "bundles/nodeBadgesV15.json.gz",
+      "tier": "core",
+      "sizeBytes": 515439,
+      "sha256": "2beeefb2f5b1d3f3a57c83acd5ea107b7fb28a3fd6477e3b7e38e50d40028972"
+    },
+    {
+      "path": "bundles/questions36.json.gz",
+      "tier": "core",
+      "sizeBytes": 215749,
+      "sha256": "0f34e89a8ecc5df026923d512361101d3d8ce332bed0535069c0e91f2dfb844c"
+    },
+    {
+      "path": "bundles/simGuides.json.gz",
+      "tier": "core",
+      "sizeBytes": 79157,
+      "sha256": "4c217d8ec581471b97dbbd1d6996f00c04e877da7e4e559ec92fe2d5b3892091"
+    },
+    {
+      "path": "bundles/topicDiagramsV17.json.gz",
+      "tier": "core",
+      "sizeBytes": 54499,
+      "sha256": "08e2a3d7c435e3d044d2cdd9d9d5bf13316908a27d97d86435c0696e1a5ab746"
+    },
+    {
+      "path": "bundles/voiceCh01.json.gz",
+      "tier": "audio_ondemand",
+      "sizeBytes": 3103214,
+      "sha256": "8b4f5e014e3aada9ada7e7d4747c95cf3306703ca6d23d98fa1416f806b44987"
+    },
+    {
+      "path": "bundles/voiceCh02.json.gz",
+      "tier": "audio_ondemand",
+      "sizeBytes": 4743676,
+      "sha256": "df82b61848b2bb537824bbddddb01421404153553c7ff74b28d27df2da3495e0"
+    },
+    {
+      "path": "bundles/voiceCh03.json.gz",
+      "tier": "audio_ondemand",
+      "sizeBytes": 7032639,
+      "sha256": "df2521ff3c563fb2d0cf92053ea16a5fcc30c0eddad140135898e005ffc8666a"
+    },
+    {
+      "path": "bundles/voiceCh04.json.gz",
+      "tier": "audio_ondemand",
+      "sizeBytes": 4746136,
+      "sha256": "1d488e27ecbde710365f02681bed379e4a5ad819f78a86fe16ad711f00d20cae"
+    },
+    {
+      "path": "bundles/voiceCh05.json.gz",
+      "tier": "audio_ondemand",
+      "sizeBytes": 3892093,
+      "sha256": "6018cd8934cd5bc77d3f929d92907cbb1e68d58c4a661d5dcb6afbefa34f9352"
+    },
+    {
+      "path": "bundles/voiceCh06.json.gz",
+      "tier": "audio_ondemand",
+      "sizeBytes": 4258934,
+      "sha256": "73c585e4e7e3afed06eea512c93506a3a65866539059319013e2b3f93706f1b5"
+    },
+    {
+      "path": "bundles/voiceCh07.json.gz",
+      "tier": "audio_ondemand",
+      "sizeBytes": 4526636,
+      "sha256": "7577d028f2d1ae5723715aeae444ecf118cfda356cb3994d8b838be609d60675"
+    },
+    {
+      "path": "bundles/voiceCh08.json.gz",
+      "tier": "audio_ondemand",
+      "sizeBytes": 1652269,
+      "sha256": "93b6467a8cb3b24d08b164f24d7534f61e64c4806686dc89e57e592e517dcfae"
+    },
+    {
+      "path": "bundles/voiceCh09.json.gz",
+      "tier": "audio_ondemand",
+      "sizeBytes": 905081,
+      "sha256": "b03e70685b01e646777da890c0a903aec7d0e92e454691ac2f5398d4d08cf131"
+    },
+    {
+      "path": "bundles/voiceCh10.json.gz",
+      "tier": "audio_ondemand",
+      "sizeBytes": 5896063,
+      "sha256": "77cafb363ac85d0e1d8681aadf4a1c25ada44b5f47ef58eb2413759021889f04"
+    },
+    {
+      "path": "bundles/w10_03_audioV10.json.gz",
+      "tier": "core",
+      "sizeBytes": 232976,
+      "sha256": "9a269b356e9b64e07408c834c359409921f66d4eb246bff01a2dc3878f519106"
+    },
+    {
+      "path": "bundles/w10_04_activeDiscovery65.json.gz",
+      "tier": "core",
+      "sizeBytes": 17984,
+      "sha256": "197807a0032b670f7a77d78926fff1516d342fa5af7bb2ef81a94f36d9e9d53c"
+    },
+    {
+      "path": "bundles/w10_05_codingLabs24.json.gz",
+      "tier": "core",
+      "sizeBytes": 11501,
+      "sha256": "49acac8e447e0108111e23a72b704d9906380dc5975916ac75ed405c44906f12"
+    },
+    {
+      "path": "bundles/w10_5_naturalVoices40.json.gz",
+      "tier": "core",
+      "sizeBytes": 809276,
+      "sha256": "293ecd049e486b99a3ee417618cc0693dba2e0f06a426269487c25ef2977aa8e"
+    },
+    {
+      "path": "bundles/w9_02_patches.json.gz",
+      "tier": "core",
+      "sizeBytes": 43557,
+      "sha256": "8b7f32f360b4942d7d40458135e235c31569df527f3efa4fb8e7ee1d504f3982"
+    },
+    {
+      "path": "bundles/w9_03_dialogues.json.gz",
+      "tier": "core",
+      "sizeBytes": 3782,
+      "sha256": "1bb3550f9749edb29738b466539e0b2a91ce9f596b1a37689aea791fa4e30f07"
+    },
+    {
+      "path": "bundles/w9_04_cast91.json.gz",
+      "tier": "core",
+      "sizeBytes": 297419,
+      "sha256": "d569d4e8e7b0e51bf384f27d8a052669d5173c650f12b2e8f79fccde752e18bd"
+    },
+    {
+      "path": "bundles/w9_05_audio.json.gz",
+      "tier": "core",
+      "sizeBytes": 1366,
+      "sha256": "e34ed14deffae8cbf287d451a4ef944f7207a1d069cbd2678f30b35d3957ad11"
+    },
+    {
+      "path": "bundles/w9_06_settings.json.gz",
+      "tier": "core",
+      "sizeBytes": 2313,
+      "sha256": "1af22e5de5744190d9d162e43f64184bea707e1cb22816f75cf65e1cb190ab9e"
+    },
+    {
+      "path": "bundles/w9_07_microvideos.json.gz",
+      "tier": "core",
+      "sizeBytes": 118587,
+      "sha256": "e2ff0acb188a5e36ab17ae2bff3fc8ab348bf36d5d6de4554bbe96b088fb7763"
+    },
+    {
+      "path": "bundles/w9_09_coach.json.gz",
+      "tier": "core",
+      "sizeBytes": 7947,
+      "sha256": "2fdac3baba3c7ff35cb10178db00162b149a749aaeefd30907edf43c76366d56"
+    },
+    {
+      "path": "icons/courseman-192.png",
+      "tier": "core",
+      "sizeBytes": 66505,
+      "sha256": "0fabd809f9b7361731f56094cc66b73425cb4ee267df6edff1f9dc845193f98a"
+    },
+    {
+      "path": "icons/courseman-512.png",
+      "tier": "core",
+      "sizeBytes": 378256,
+      "sha256": "e17ecaf6cb8d1aed927ec8385d48afe014a6439740a08b29109b227d0541fb83"
+    },
+    {
+      "path": "index.html",
+      "tier": "core",
+      "sizeBytes": 15699,
+      "sha256": "688659c29b0045e6f8bb158dfd3acba8a58b3fb2548879ea994492c384ec47c4"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "tier": "core",
+      "sizeBytes": 810,
+      "sha256": "479a40d73d97fd758274b3c6c2dd2925c56200870f00d24528ff0fe465d11ed1"
+    },
+    {
+      "path": "sw.js",
+      "tier": "core",
+      "sizeBytes": 1127,
+      "sha256": "3e471b692cf9528d275e01e7a8b11a4f51bf0706bf19656cfcff80757dc9296f"
+    }
+  ]
+}

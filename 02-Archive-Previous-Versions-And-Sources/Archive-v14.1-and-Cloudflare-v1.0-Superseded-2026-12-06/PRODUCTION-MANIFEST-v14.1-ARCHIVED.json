@@ -1,0 +1,78 @@
+{
+  "project": "OpenU Quest — Operating Systems 20594 (אפליקציית מערכות הפעלה 20594)",
+  "version": "14.1.0-FINAL-VERIFIED-ANDROID",
+  "finalizedAt": "2026-12-06T11:02:00+02:00",
+  "status": "FINALIZED_UNIFIED_ANDROID_STUDIO_RELEASE",
+  "canonicalStructure": "3-Folder Governance Model (modeled after Project Magen)",
+  "rootFolderId": "19IxyRujuvgQVQZVzlheq4JhBPjT8U0Z0",
+  "githubRepo": "https://github.com/7267134-boop/OpenU-Quest",
+  "supersedes": "11.0.0-UNIFIED-ANDROID (archived in 02-Archive-Previous-Versions-And-Sources/Archive-v11.0-Superseded-2026-12-06)",
+  "externalHelperVideosIncluded": false,
+  "externalHelperVideoPolicy": "All external MP4 helper videos (ch01..ch10_kinetic_720p.mp4, renderMaayanVideoPlayer, vid720 lesson pill, <video> tags) have been completely stripped (0 .mp4 files, 0 <video> tags). Only embedded lightweight Canvas 2D procedural micro-animations (304 reels) remain.",
+  "androidToolchainVerified": {
+    "androidStudio": "2026.2.2 (AI-262.10968.63.2622.17032966)",
+    "jdk": "JBR OpenJDK 25.0.4.1",
+    "gradle": "9.1.0",
+    "agp": "8.13.0",
+    "compileSdk": 36,
+    "targetSdk": 36,
+    "minSdk": 24,
+    "emulatorVerified": "Medium_Phone_API_36.1 (Android 16)"
+  },
+  "ironArchiveRule": "Whenever any file is modified, updated, or superseded, the previous file MUST NEVER remain in 01-Production-Final-Release and MUST NEVER be deleted. Always move it to 02-Archive-Previous-Versions-And-Sources/Archive-vX.Y-YYYY-MM-DD before promoting the new release.",
+  "canonicalActiveAssets": [
+    {
+      "role": "PRIMARY_ANDROID_STUDIO_PROJECT",
+      "title": "OpenU-Quest-Android-Studio",
+      "type": "folder",
+      "version": "14.1.0-FINAL-VERIFIED-ANDROID",
+      "applicationId": "il.ac.openu.quest",
+      "versionCode": 1410,
+      "versionName": "14.1.0-OS20594",
+      "sourceDriveFileId": "1qHv_onRwCMFXeDhMB7MXMExMgyBiQdMu",
+      "sourceDriveZipSha256": "f6703d421b7ad904b8d083fa4e6e79e0392db031e3c46b0ecca03860e99cea62",
+      "whySelected": "Complete Gradle 9.1.0 / AGP 8.13.0 / SDK 36 Android Studio project powered by v14.1 FINAL VERIFIED Modular Web PWA (18 tiered .json.gz bundles, 27 embedded JS modules, 61 subchapters, 91 map nodes, 258 verified MCQs, 36 exam sessions, 65 Active Discovery prompts, 24 C/POSIX/xv6 Code Labs, 40 Gemini 3.8 Flash TTS voices, 304 procedural micro-animations, 220 backgrounds, 369 poses). Includes Android WebViewAssetLoader + ServiceWorkerControllerCompat + transparent aapt2 .json.gz FastGzip bridge + Native Hebrew TTS + Haptics + Edge-to-Edge Safe Insets + Predictive Back."
+    },
+    {
+      "role": "COMPILED_ANDROID_DEBUG_APK",
+      "title": "OpenU_Quest_OS20594_v14_1_FINAL_VERIFIED_Debug.apk",
+      "version": "14.1.0-FINAL-VERIFIED-ANDROID",
+      "sizeBytes": 13214015,
+      "sizeMb": 12.6,
+      "sha256": "60ebaf9ea551c3a57d9239925d66ae20333d1e0cb9b27bf40a5e6b15d7432a94",
+      "whySelected": "Lean 12.60 MB Gradle-compiled Debug APK (55% smaller than v11.0), live-verified on Android 16 Emulator (Medium_Phone_API_36.1) with 0 crashes, 0 bootErrors, 0 JS errors, 0 HTTP 404s."
+    },
+    {
+      "role": "STANDALONE_OFFLINE_HTML",
+      "title": "OpenU_Quest_OS20594_v14_1_FINAL_VERIFIED_Offline_App.html",
+      "version": "14.1.0-FINAL-VERIFIED-NO-HELPER-VIDEOS",
+      "sizeBytes": 8837413,
+      "sizeMb": 8.43,
+      "sha256": "1754073daf1950825a1ed7b7ef2dbe6551ef174199e9abc66d84b34d72a3dbbe",
+      "sourceDriveFileId": "1dJIT5pFtc5dQaJGYk29ODueIUWPZc2QZ",
+      "whySelected": "Bit-exact Drive-verified single-file offline web build for immediate desktop/mobile browser use."
+    }
+  ],
+  "qaSummary": {
+    "automatedAndroidQaSuite": "22/22 PASS (scripts/run_v14_1_qa_suite.mjs --check-apk)",
+    "modularJsFilesCount": 4,
+    "embeddedModulesCount": 27,
+    "tieredGzBundlesCount": 18,
+    "subchaptersCount": 61,
+    "mapNodesCount": 91,
+    "verifiedOsQuestionsCount": 258,
+    "examSessionsCount": 36,
+    "activeDiscoveryPromptsCount": 65,
+    "codingLabsCount": 24,
+    "naturalVoicesGemini38Count": 40,
+    "proceduralMicroAnimationReelsCount": 304,
+    "visualBackgroundsCount": 220,
+    "characterPosesCount": 369,
+    "externalMp4FilesCount": 0,
+    "leakedSpoilersCount": 0,
+    "placeholderOptionsCount": 0,
+    "legacyGemini25Count": 0,
+    "androidEmulatorBootErrors": 0,
+    "androidEmulatorRuntimeErrors": 0
+  }
+}

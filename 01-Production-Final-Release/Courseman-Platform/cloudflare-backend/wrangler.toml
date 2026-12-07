@@ -1,0 +1,17 @@
+name = "courseman-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+APP_NAME = "Courseman"
+CORS_ORIGIN = "*"
+# Generate a strong secret via: npx wrangler secret put JWT_SECRET
+
+[[d1_databases]]
+binding = "DB"
+database_name = "courseman-db"
+database_id = "d0ce5958-1db9-4b3a-b8dd-1c768f7da7f4"
+
+[[r2_buckets]]
+binding = "CONTENT_BUCKET"
+bucket_name = "courseman-content"

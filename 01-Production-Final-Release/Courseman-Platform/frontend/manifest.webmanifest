@@ -1,0 +1,15 @@
+{
+  "name": "קורסמן — פלטפורמת למידה אינטראקטיבית",
+  "short_name": "קורסמן",
+  "description": "פלטפורמת למידה מודולרית מרובת קורסים עם הורדת קורסים לפי בחירה, עבודה באופליין וסנכרון התקדמות בענן.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "he",
+  "background_color": "#0F172A",
+  "theme_color": "#1D4ED8",
+  "icons": [
+    { "src": "./icons/courseman-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./icons/courseman-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

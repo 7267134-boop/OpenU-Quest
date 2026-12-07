@@ -1,0 +1,123 @@
+{
+  "project": "Courseman (קורסמן) — Modular Multi-Course Interactive Learning Platform",
+  "version": "1.0.0-COURSEMAN-LEAN-OTA-ANDROID",
+  "courseContentVersion": "20594:17.0.0-STUDIO-FINAL",
+  "finalizedAt": "2026-12-06T14:35:00+02:00",
+  "status": "PRODUCTION_VERIFIED_CLOUDFLARE_LIVE_AND_EMULATOR_QA_PASSED",
+  "canonicalStructure": "3-Folder Governance Model",
+  "rootFolderId": "19IxyRujuvgQVQZVzlheq4JhBPjT8U0Z0",
+  "productionFolderId": "1DohbPRaTGqAdJG8CJNxS5drjqIvpdYEi",
+  "archiveFolderId": "1546cEjPme1bk4-eaBoterHlaqLLRWMpO",
+  "docsFolderId": "17zjMv_xQ1IXRZSzLNlr9eUw-GsXfeKZ8",
+  "supersedes": "v14.1-FINAL-VERIFIED + Courseman_Platform_Cloudflare_v1.0.zip (archived in 02-Archive-Previous-Versions-And-Sources/Archive-v14.1-and-Cloudflare-v1.0-Superseded-2026-12-06, Drive ID: 1VRK5hOvTARSqMR6WrGn3t-QeZMQ0vmap)",
+  "brandingAndCopyrightCompliance": {
+    "appNameHe": "קורסמן",
+    "appNameEn": "Courseman",
+    "applicationId": "app.courseman.learn",
+    "openUniversityReferencesCount": 0,
+    "logoCleaned": "Replaced lower circular rim text with 'פלטפורמת למידה חכמה' across frontend icons and all Android mipmap densities"
+  },
+  "cloudflareLiveInfrastructure": {
+    "tier": "100% FREE TIER ($0/month)",
+    "workerApiUrl": "https://courseman-api.7267134.workers.dev",
+    "healthEndpoint": "https://courseman-api.7267134.workers.dev/api/health",
+    "d1DatabaseName": "courseman-db",
+    "d1DatabaseId": "d0ce5958-1db9-4b3a-b8dd-1c768f7da7f4",
+    "d1Region": "WEUR",
+    "d1SizeMb": 0.08,
+    "r2BucketName": "courseman-content",
+    "r2PublishedCourses": [
+      {
+        "courseId": "20594",
+        "version": "17.0.0",
+        "totalFiles": 41,
+        "coreSizeBytes": 9635630,
+        "audioSizeBytes": 40756741,
+        "totalSizeMb": 48.06,
+        "manifestKey": "course-20594/course-manifest.json"
+      }
+    ],
+    "jwtSecretConfiguredInVault": true
+  },
+  "androidToolchainVerified": {
+    "androidStudio": "2026.2.2",
+    "jdk": "JBR OpenJDK 25.0.4.1",
+    "gradle": "9.1.0",
+    "agp": "8.13.0",
+    "compileSdk": 36,
+    "targetSdk": 36,
+    "minSdk": 24,
+    "emulatorVerified": "Medium_Phone_API_36.1 (Android 16)",
+    "architecture": "Ultra-lean base shell (~6.79 MB Debug APK / ~2.5-3 MB Release AAB) with 0 embedded courses; courses download on-demand from Cloudflare R2 to internal storage with per-file SHA-256 verification and Delta OTA updates"
+  },
+  "ironArchiveRule": "Whenever any file is modified, updated, or superseded, the previous file MUST NEVER remain in 01-Production-Final-Release and MUST NEVER be deleted. Always move it to 02-Archive-Previous-Versions-And-Sources/Archive-vX.Y-YYYY-MM-DD before promoting the new release.",
+  "canonicalActiveAssets": [
+    {
+      "role": "COMPILED_LEAN_ANDROID_DEBUG_APK",
+      "title": "Courseman_v1_0_0_Lean_Debug.apk",
+      "version": "1.0.0",
+      "applicationId": "app.courseman.learn",
+      "sizeBytes": 7124198,
+      "sizeMb": 6.79,
+      "sha256": "7a893061d8b83fade677c548079e8fcd15ca281631caba12991ac8f246d54ecf",
+      "driveFileId": "1nrM0OkbHNoWfg8lEFBcst0nCtU1jbRpO",
+      "whySelected": "Verified ultra-lean Android APK with zero bundled courses, native R2 SHA-256 OTA downloader, offline internal-storage course server, D1 progress/leaderboard sync, copyright-free logo, and 0 boot/runtime errors on Android 16 Emulator."
+    },
+    {
+      "role": "PRIMARY_ANDROID_STUDIO_PROJECT_ZIP",
+      "title": "Courseman_Android_Studio_v1.0.0_Lean_OTA.zip",
+      "version": "1.0.0",
+      "sizeBytes": 1143608,
+      "sizeMb": 1.09,
+      "sha256": "f926017b4504b1d35066047fb7870f0c8918e68c97f0b33f0d0229dd3be1f613",
+      "driveFileId": "1j4EdkgCp3xb4-rvSxLQsOBo1DyiDQ5Lg",
+      "whySelected": "Portable Gradle 9.1 / AGP 8.13 / SDK 36 Android Studio project for app.courseman.learn (also extracted locally in 01-Production-Final-Release/Courseman-Platform/Courseman-Android-Studio)."
+    },
+    {
+      "role": "CLOUDFLARE_BACKEND_AND_FRONTEND_PLATFORM_ZIP",
+      "title": "Courseman_Platform_Cloudflare_v1.1_LIVE_CONNECTED.zip",
+      "version": "1.1.0",
+      "sizeBytes": 476565,
+      "sizeMb": 0.45,
+      "sha256": "d6770fb6fea0dd9ce01a5c818cc891b773bfc233d0489629a6d3e28358422eb7",
+      "driveFileId": "1072Fuu0OTvYCiMrtAszG_-MHC6Kqt__y",
+      "whySelected": "Live-connected Cloudflare Workers + D1 + R2 backend (wrangler.toml wired to courseman-db & courseman-content, MIME types fixed, Windows-safe R2 publisher) + copyright-cleaned frontend hub with native Android OTA bridge."
+    },
+    {
+      "role": "COURSE_20594_V17_CORE_SOURCE_ZIP",
+      "title": "Courseman_OpenU_OS20594_v17_0_Core_App_PWA.zip",
+      "version": "17.0.0-COURSEMAN-STUDIO-FINAL",
+      "sha256": "cd44b9d7f00400d5eed41f3401b97ff3b2e723cffad35bf86e830ce2feb74a45",
+      "driveFileId": "1QCdLfFJkkz68-XjYDiGgfowmTL2iKbyy",
+      "whySelected": "Source v17.0 core bundle for Course 20594 (published live to Cloudflare R2)."
+    },
+    {
+      "role": "COURSE_20594_V17_VOICE_SHARDS_FOLDER",
+      "title": "v17-Studio-Voice-Shards-Ch01-Ch10",
+      "version": "17.0.0-COURSEMAN-STUDIO-FINAL",
+      "voiceShardsCount": 10,
+      "voiceClipsTotal": 961,
+      "driveFileId": "1KvASJikV6cs8PEe7q-EVy738CqQR8bnt",
+      "whySelected": "10 chapter studio voice shards (published live to Cloudflare R2 for on-demand/offline download)."
+    },
+    {
+      "role": "HEBREW_ARCHITECTURE_AND_STATUS_DOC",
+      "title": "COURSEMAN_ARCHITECTURE_AND_STATUS_2026-12-06_HE.md",
+      "location": "03-Architecture-Docs-QA-And-Examples/01-Hebrew-Documentation-עברית/",
+      "driveFileId": "1Tz8Bqz5PxNP3B7INkysJiXosjpt-HBcE",
+      "whySelected": "Complete Hebrew handover document detailing live Cloudflare endpoints, free-tier verification, Android OTA architecture, and Google Play release checklist."
+    }
+  ],
+  "qaSummary": {
+    "cloudflareHealthCheck": "200 OK (ok: true)",
+    "cloudflareD1CatalogCheck": "200 OK (4 courses)",
+    "cloudflareR2ManifestCheck": "200 OK (41/41 SHA-256 verified)",
+    "cloudflareR2StreamCheck": "200 OK (index.html, courseman-192.png, voiceCh01.json.gz SHA-256 match)",
+    "androidEmulatorHubBootErrors": 0,
+    "androidEmulatorLiveR2OtaInstall": "PASS (31/31 core files verified on device filesystem)",
+    "androidEmulatorCourseLaunch": "PASS (91 nodes loaded in 0.6s)",
+    "androidEmulatorBackToHubNav": "PASS",
+    "androidEmulatorCoursePersistenceAcrossApkUpgrade": "PASS",
+    "externalMp4FilesCount": 0
+  }
+}

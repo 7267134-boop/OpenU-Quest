@@ -1,0 +1,40 @@
+{
+  "product": "קורסמן — מערכות הפעלה 20594 (OpenU Quest)",
+  "version": "17.0.0-COURSEMAN-STUDIO-FINAL",
+  "releaseDate": "2026-12-06",
+  "status": "PRODUCTION_VERIFIED",
+  "externalHelperVideosIncluded": false,
+  "externalMp4Count": 0,
+  "chatDirectFullPackages": {
+    "offlineSingleFileHtmlZip": {
+      "filename": "Courseman_OpenU_OS20594_v17_0_FINAL_Offline_App_HTML.zip",
+      "zipSizeBytes": 48715800,
+      "unzippedHtmlSizeBytes": 64477000,
+      "zipSha256": "b6b4b503b11d29367e7c3dddabcb07fab383dc23ea68cedbe294261437b5bc20",
+      "htmlSha256": "6e2042e6f2686c67c2ff160c301acee1dd999a98c9762be1ce148b0fce687fd5"
+    },
+    "modularWebPwaZip": {
+      "filename": "Courseman_OpenU_OS20594_v17_0_FINAL_Modular_Web_PWA.zip",
+      "zipSizeBytes": 48695000,
+      "zipSha256": "6028ac4497138dfe159077078b2678f2296429ea43b820a8d5b4d5dd231557cc"
+    }
+  },
+  "driveModularAssets": {
+    "coreAppPwaZip": "Courseman_OpenU_OS20594_v17_0_Core_App_PWA.zip",
+    "coreAppPwaSha256": "cd44b9d7f00400d5eed41f3401b97ff3b2e723cffad35bf86e830ce2feb74a45",
+    "voiceShardsFolderId": "1KvASJikV6cs8PEe7q-EVy738CqQR8bnt",
+    "voiceShardsCount": 10,
+    "voiceClipsTotal": 961,
+    "voiceDurationMinutes": 358.6
+  },
+  "v17UpgradesVerified": {
+    "studioVoicesSynthesized": "961/961 (5.98 hours, Gemini Studio TTS he-IL, -16 LUFS, 24kHz 20kbps MP3)",
+    "persistentReadingRateSettings": "0.75x..1.75x (localStorage + Settings Hub + lesson topbar + auto-advance)",
+    "coursemanAppIcon": "PWA 192px/512px + favicon + apple-touch-icon + Boot Splash emblem",
+    "cleanLinearLessonMode": "Removed spotlight/speed/summary/saved/topic-jump clutter buttons",
+    "nodePeekButtonsRemoved": true,
+    "endOfTopicDiagrams": "183/183 bespoke SVG diagrams across 10 visual archetypes with tap-to-zoom",
+    "seamlessVerticalChapterBackgrounds": "10/10 9:16 Monument Valley canvases (cover, no-repeat, zero seams)",
+    "chromiumLiveErrors": 0
+  }
+}

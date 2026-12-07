@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1D4ED8" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./icons/courseman-192.png" />
+  <link rel="apple-touch-icon" href="./icons/courseman-512.png" />
+  <title>קורסמן — פלטפורמת למידה אינטראקטיבית</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="cm-header">
+    <div class="cm-brand">
+      <img src="./icons/courseman-192.png" alt="קורסמן" class="cm-logo" />
+      <div>
+        <div class="cm-brand-title">קורסמן</div>
+        <div class="cm-brand-sub">פלטפורמת למידה אינטראקטיבית לקורסים אקדמיים</div>
+      </div>
+    </div>
+    <button type="button" id="cm-profile-btn" class="cm-profile-pill">👤 <span id="cm-user-name">התחבר / אורח</span></button>
+  </header>
+
+  <main class="cm-main">
+    <nav class="cm-tabs" role="tablist">
+      <button type="button" class="cm-tab active" data-tab="courses" role="tab" aria-selected="true">📚 הקורסים שלי</button>
+      <button type="button" class="cm-tab" data-tab="leaderboard" role="tab" aria-selected="false">🏆 טבלת מובילים</button>
+      <button type="button" class="cm-tab" data-tab="storage" role="tab" aria-selected="false">☁️ חבילות ואחסון</button>
+    </nav>
+
+    <!-- TAB 1: MULTI-COURSE WELCOME & TILES -->
+    <section id="tab-courses" class="cm-panel active">
+      <div class="cm-hero">
+        <h1>ברוכים הבאים לקורסמן!</h1>
+        <p>בחרו את הקורס שברצונכם ללמוד. כל קורס יורד בנפרד לפי בחירתכם, פועל במלואו גם ללא אינטרנט, ומתעדכן אוטומטית מהענן.</p>
+      </div>
+      <div id="cm-course-grid" class="cm-course-grid"></div>
+    </section>
+
+    <!-- TAB 2: MULTI-SCOPE, MULTI-PERIOD, MULTI-RULE LEADERBOARD -->
+    <section id="tab-leaderboard" class="cm-panel">
+      <div class="cm-lb-controls">
+        <div class="cm-filter-row">
+          <span class="cm-filter-lbl">קורס:</span>
+          <button type="button" class="cm-chip active" data-lb-course="20594">מערכות הפעלה 20594</button>
+          <button type="button" class="cm-chip" data-lb-course="20940">אבטחת סייבר 20940</button>
+          <button type="button" class="cm-chip" data-lb-course="all">דירוג כללי (כל הקורסים)</button>
+        </div>
+        <div class="cm-filter-row">
+          <span class="cm-filter-lbl">תקופה:</span>
+          <button type="button" class="cm-chip active" data-lb-period="weekly">שבועי</button>
+          <button type="button" class="cm-chip" data-lb-period="monthly">חודשי</button>
+          <button type="button" class="cm-chip" data-lb-period="all_time">כל הזמנים</button>
+        </div>
+        <div class="cm-filter-row">
+          <span class="cm-filter-lbl">דירוג לפי:</span>
+          <button type="button" class="cm-chip active" data-lb-metric="xp">⚡ נקודות XP</button>
+          <button type="button" class="cm-chip" data-lb-metric="streak">🔥 רצף ימים</button>
+          <button type="button" class="cm-chip" data-lb-metric="mastery">🎯 אחוז דיוק</button>
+        </div>
+      </div>
+      <div id="cm-lb-status" class="cm-lb-status"></div>
+      <div id="cm-lb-list" class="cm-lb-list"></div>
+    </section>
+
+    <!-- TAB 3: INSTALLED PACKS & CLOUD SYNC -->
+    <section id="tab-storage" class="cm-panel">
+      <div class="cm-card">
+        <h2>📦 קורסים מותקנים במכשיר</h2>
+        <div id="cm-installed-packs"></div>
+      </div>
+      <div class="cm-card">
+        <h2>☁️ מצב חיבור לענן ועדכונים</h2>
+        <div id="cm-api-health" class="cm-muted" style="margin-bottom:10px;">בודק חיבור לשרת...</div>
+        <details class="cm-adv-details">
+          <summary>הגדרות שרת מתקדמות</summary>
+          <div class="cm-input-row">
+            <input type="url" id="cm-api-url-input" placeholder="https://api.example.com" dir="ltr" />
+            <button type="button" id="cm-save-api-btn" class="cm-btn primary">שמור ובדוק</button>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- DOWNLOAD PROGRESS MODAL -->
+  <div id="cm-dl-modal" class="cm-modal" hidden>
+    <div class="cm-modal-box">
+      <h3 id="cm-dl-title">מוריד חבילת קורס...</h3>
+      <p id="cm-dl-sub" class="cm-muted">בודק קבצים חדשים מול הענן...</p>
+      <div class="cm-progress-track"><div id="cm-dl-fill" class="cm-progress-fill"></div></div>
+      <div id="cm-dl-stats" class="cm-dl-stats">0%</div>
+      <div class="cm-modal-actions">
+        <button type="button" id="cm-dl-cancel" class="cm-btn">ביטול / סגור</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTH / PROFILE MODAL -->
+  <div id="cm-auth-modal" class="cm-modal" hidden>
+    <div class="cm-modal-box">
+      <h3>👤 חשבון וסנכרון התקדמות</h3>
+      <p class="cm-muted">שמרו התקדמות בין מכשירים והצטרפו לטבלת המובילים.</p>
+      <input type="text" id="cm-auth-display" placeholder="שם לתצוגה בטבלת המובילים" class="cm-field" />
+      <input type="text" id="cm-auth-user" placeholder="שם משתמש (באנגלית)" class="cm-field" dir="ltr" />
+      <input type="password" id="cm-auth-pass" placeholder="סיסמה (6+ תווים)" class="cm-field" dir="ltr" />
+      <div id="cm-auth-msg" class="cm-muted" style="margin:6px 0;"></div>
+      <div class="cm-modal-actions">
+        <button type="button" id="cm-auth-login-btn" class="cm-btn primary">התחבר</button>
+        <button type="button" id="cm-auth-reg-btn" class="cm-btn success">הרשמה חדשה</button>
+        <button type="button" id="cm-auth-guest-btn" class="cm-btn">המשך כאורח</button>
+        <button type="button" id="cm-auth-logout-btn" class="cm-btn" hidden>התנתק</button>
+        <button type="button" id="cm-auth-close-btn" class="cm-btn">סגור</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./coursePackManager.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

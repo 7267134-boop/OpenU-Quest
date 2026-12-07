@@ -1,0 +1,6 @@
+.gradle/
+.idea/caches/
+local.properties
+node_modules/
+.wrangler/
+*.log

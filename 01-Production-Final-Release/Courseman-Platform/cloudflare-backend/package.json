@@ -1,0 +1,12 @@
+{
+  "name": "courseman-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:init": "wrangler d1 execute courseman-db --remote --file=./migrations/0001_init_schema.sql",
+    "publish:20594": "node scripts/publish_course_to_r2.mjs --course 20594 --version 17.0.0 --dir ../v17_pwa --bucket courseman-content"
+  }
+}

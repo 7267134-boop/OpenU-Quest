@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="cm_navy">#0F172A</color>
+    <color name="cm_slate">#1E293B</color>
+    <color name="cm_sky">#0EA5E9</color>
+    <color name="cm_blue">#2563EB</color>
+    <color name="cm_blue_dark">#1D4ED8</color>
+    <color name="cm_emerald">#059669</color>
+    <color name="cm_surface">#F1F5F9</color>
+</resources>

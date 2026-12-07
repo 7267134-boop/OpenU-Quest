@@ -1,0 +1,15 @@
+// Top-level build file for OpenU Quest OS 20594 v14.1 FINAL VERIFIED Android Studio Project
+plugins {
+    id 'com.android.application' version '8.13.0' apply false
+}
+
+// Keep Gradle's temporary build outputs outside Google Drive-synced Desktop folder
+// to prevent Windows file-lock IOExceptions ("Unable to delete directory") during builds.
+def localBuildBase = new File(
+        System.getenv('LOCALAPPDATA') ?: System.getProperty('java.io.tmpdir'),
+        'OpenUQuest-Build'
+)
+layout.buildDirectory.set(new File(localBuildBase, 'root'))
+subprojects {
+    layout.buildDirectory.set(new File(localBuildBase, project.name))
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.0.0",
+  "courseId": "20940",
+  "version": "2.0.0",
+  "publishedAt": "2026-12-07T06:32:28.678Z",
+  "coreSizeBytes": 1945468,
+  "audioSizeBytes": 0,
+  "totalFiles": 11,
+  "files": [
+    {
+      "path": "app/app.js",
+      "tier": "core",
+      "sizeBytes": 53312,
+      "sha256": "31991ead5592afaf011cf9395d067d8aa1900f64d04b099b3aaf0e3aa0efc8c3"
+    },
+    {
+      "path": "app/styles.css",
+      "tier": "core",
+      "sizeBytes": 16430,
+      "sha256": "391d94bf6fb86f29b0b50316aa54dafb7426b990dc0e82cfbbe41c8df03ed7bf"
+    },
+    {
+      "path": "bundles/chapterLabs20940.json.gz",
+      "tier": "core",
+      "sizeBytes": 39456,
+      "sha256": "5954462c8e34298e5cb281f69f51076d3079cc575f69286204906ec14679e77b"
+    },
+    {
+      "path": "bundles/courseContent20940.json.gz",
+      "tier": "core",
+      "sizeBytes": 228992,
+      "sha256": "1240493ce1d2fa622b85971fc23aea347fc930c37619a3e3724f4f40f0662ae3"
+    },
+    {
+      "path": "bundles/examsAndGlossary20940.json.gz",
+      "tier": "core",
+      "sizeBytes": 526902,
+      "sha256": "0c24acbc29d4791e0c85fb6c563d5fc0676c9443582a6d90da2b9a7ed65169b3"
+    },
+    {
+      "path": "bundles/microSims20940.json.gz",
+      "tier": "core",
+      "sizeBytes": 74244,
+      "sha256": "e63f48aed17af7df47a184e7b6b47c1a3df4219976ad3a317286a021d0ac5517"
+    },
+    {
+      "path": "bundles/visualAssets20940.json.gz",
+      "tier": "core",
+      "sizeBytes": 874595,
+      "sha256": "af715b196f7a53942201665916addc56fa8818cab51395586500f5847be01060"
+    },
+    {
+      "path": "bundles/visualSummaries20940.json.gz",
+      "tier": "core",
+      "sizeBytes": 130015,
+      "sha256": "c4c359616b5dab5b9700f45d738b2f8ac60717fd45bd88ccaed5c7e56849db84"
+    },
+    {
+      "path": "index.html",
+      "tier": "core",
+      "sizeBytes": 935,
+      "sha256": "1cffa9abab2491474a0176b40cbc9b69ef06c4f6d73125a6bf7f4e94d6fff32f"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "tier": "core",
+      "sizeBytes": 275,
+      "sha256": "5de08ddec9540b171b5ec773d6b1c7949626055ca64ef8d8df4021f12f36ace9"
+    },
+    {
+      "path": "sw.js",
+      "tier": "core",
+      "sizeBytes": 312,
+      "sha256": "6046abfc78fd97aaf7e39437f408b5a00b97461c4a4d2f0b2f53e0d6e999f456"
+    }
+  ]
+}

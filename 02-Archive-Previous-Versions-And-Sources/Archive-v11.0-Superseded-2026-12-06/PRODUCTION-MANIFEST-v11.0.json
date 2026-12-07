@@ -1,0 +1,64 @@
+{
+  "project": "OpenU Quest — Operating Systems 20594 (אפליקציית מערכות הפעלה 20594)",
+  "version": "11.0.0-UNIFIED-ANDROID",
+  "finalizedAt": "2026-12-02T09:35:00+02:00",
+  "status": "FINALIZED_UNIFIED_ANDROID_STUDIO_RELEASE",
+  "canonicalStructure": "3-Folder Governance Model (modeled after Project Magen)",
+  "rootFolderId": "19IxyRujuvgQVQZVzlheq4JhBPjT8U0Z0",
+  "githubRepo": "https://github.com/7267134-boop/OpenU-Quest",
+  "androidToolchainVerified": {
+    "androidStudio": "2026.2.2 (AI-262.10968.63.2622.17032966)",
+    "jdk": "JBR OpenJDK 25.0.4.1",
+    "gradle": "9.1.0",
+    "agp": "8.13.0",
+    "compileSdk": 36,
+    "targetSdk": 36,
+    "minSdk": 24,
+    "emulatorVerified": "Medium_Phone_API_36.1 (Android 16)"
+  },
+  "ironArchiveRule": "Whenever any file is modified, updated, or superseded, the previous file MUST NEVER remain in 01-Production-Final-Release and MUST NEVER be deleted. Always move it to 02-Archive-Previous-Versions-And-Sources/Archive-vX.Y-YYYY-MM-DD before promoting the new release.",
+  "canonicalActiveAssets": [
+    {
+      "role": "PRIMARY_ANDROID_STUDIO_PROJECT",
+      "title": "OpenU-Quest-Android-Studio",
+      "type": "folder",
+      "version": "11.0.0-UNIFIED-ANDROID",
+      "applicationId": "il.ac.openu.quest",
+      "versionCode": 1100,
+      "whySelected": "Complete, unzipped, Gradle-9.1.0 / AGP-8.13.0 / SDK-36 Android Studio project fusing v10.1 flagship core + v10.3 Ultra-Polish Animations & Game Juice + v10.5 40 Natural 1.0x Hebrew MP3 Voices + 10 Maayan Kinetic 720p MP4 Videos + WebViewAssetLoader HTTPS Range streaming + Native Android Hebrew TTS Bridge + Haptics + Edge-to-Edge Safe Insets + Predictive Back + Full Wave 10 UI wiring (Active Discovery 65, Tap-to-Code 24, Opt-In Oral/AI Coach, FSRS-6 10-Chapter Heatmap & Ghost Duels Dashboard)."
+    },
+    {
+      "role": "COMPILED_ANDROID_DEBUG_APK",
+      "title": "OpenU_Quest_OS20594_v11_0_UNIFIED_Debug.apk",
+      "version": "11.0.0-UNIFIED-ANDROID",
+      "sizeMb": 28.08,
+      "whySelected": "Gradle-compiled, Android 16 Emulator verified (0 crashes, 0 JS errors, 61 subchapters, 91 nodes, 10 embedded 720p MP4 videos, 40 natural 1.0x MP3 voices)."
+    },
+    {
+      "role": "STANDALONE_OFFLINE_HTML",
+      "title": "OpenU_Quest_OS20594_v11_0_UNIFIED_Offline_App.html",
+      "version": "11.0.0-UNIFIED-ANDROID",
+      "sizeMb": 9.93,
+      "whySelected": "Unified single-file offline web build (28 JS modules, 22 compressed bundles, 17/17 QA pass, 0px horizontal overflow, 0 raw <span leaks) for immediate desktop/mobile browser use."
+    }
+  ],
+  "qaSummary": {
+    "staticAndBundleSuite": "17/17 PASS",
+    "embeddedModulesCount": 28,
+    "compressedBundlesCount": 22,
+    "subchaptersCount": 61,
+    "mapNodesCount": 91,
+    "verifiedOsQuestionsCount": 258,
+    "examSessionsCount": 36,
+    "activeDiscoveryPromptsCount": 65,
+    "codingLabsCount": 24,
+    "naturalVoices1xCount": 40,
+    "kinetic720pVideosCount": 10,
+    "rawSpanTopicTitleFixes": 78,
+    "leakedSpoilersCount": 0,
+    "placeholderOptionsCount": 0,
+    "legacyGemini25Count": 0,
+    "horizontalOverflowPx390": 0,
+    "androidEmulatorErrors": 0
+  }
+}
