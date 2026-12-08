@@ -325,6 +325,8 @@
     if (!box) return;
     const cards = [];
 
+    const GITHUB_RELEASES_FALLBACK = 'https://github.com/7267134-boop/OpenU-Quest/tree/main/01-Production-Final-Release';
+    const appDownloadUrl = (state.appLatest && state.appLatest.downloadUrl) || GITHUB_RELEASES_FALLBACK;
     const hasAppUp = state.appLatest && Number(state.appLatest.versionCode || 0) > Number(state.appInfo.versionCode || 0);
     if (hasAppUp) {
       cards.push(`
@@ -333,7 +335,7 @@
             <div class="cm-alert-title">🚀 גרסה חדשה לקורסמן (v${state.appLatest.versionName}) זמינה!</div>
             <div class="cm-alert-sub">${state.appLatest.releaseNotesHe || 'שיפורי ביצועים ותכונות חדשות.'}</div>
           </div>
-          <a href="${state.appLatest.downloadUrl || '#'}" target="_blank" rel="noopener" class="cm-btn white" style="text-decoration:none;">⬇️ עדכן אפליקציה</a>
+          <a href="${appDownloadUrl}" target="_blank" rel="noopener" class="cm-btn white" style="text-decoration:none;">⬇️ עדכן מ-GitHub</a>
         </div>
       `);
     }
@@ -356,8 +358,9 @@
     }
 
     if (verSum) {
-      verSum.textContent = `גרסת אפליקציה מותקנת: v${state.appInfo.versionName} (build ${state.appInfo.versionCode})` +
-        (state.appLatest ? ` • גרסה עדכנית בשרת: v${state.appLatest.versionName}` : '');
+      verSum.innerHTML = `גרסת אפליקציה מותקנת: v${state.appInfo.versionName} (build ${state.appInfo.versionCode})` +
+        (state.appLatest ? ` • גרסה עדכנית בשרת: v${state.appLatest.versionName}` : '') +
+        ` • <a href="${appDownloadUrl}" target="_blank" rel="noopener" style="color:#2563eb;font-weight:700;text-decoration:none;">⬇️ הורדת APK מ-GitHub</a>`;
     }
 
     if (!cards.length) {

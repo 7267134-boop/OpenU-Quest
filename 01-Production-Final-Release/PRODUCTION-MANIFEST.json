@@ -1,15 +1,15 @@
 {
     "releaseVersion":  "3.0.0",
     "versionCode":  7,
-    "releasedAt":  "2026-12-08T09:34:04Z",
-    "appName":  "קורסמן (Courseman)",
+    "releasedAt":  "2026-12-08T09:43:10Z",
+    "appName":  "׳§׳•׳¨׳¡׳׳ (Courseman)",
     "packageId":  "app.courseman.learn",
     "apiBase":  "https://courseman-api.7267134.workers.dev",
     "freeTierGuarantee":  "$0/month (Cloudflare R2 191.30 MB / 10,000 MB = 1.91%, D1 0.09 MB / 5,000 MB, Workers Free, GitHub Actions Free)",
     "apk":  {
                 "filename":  "Courseman_v3_0_0_Lean_8Courses_Debug.apk",
-                "sizeBytes":  7082264,
-                "sha256":  "13733cc0f1045df9f499662524ff34cb4485645f26e8c69ec36f7a6627209cc3"
+                "sizeBytes":  7095299,
+                "sha256":  "2a405f7b6c312d8b4e0412d85d6cf883259c5cd0ab2de5a3e1ebe34ee057ac92"
             },
     "qaFixesIncluded":  [
                             "Unified all 8 courses onto ONE bit-identical Master Engine (app.js 114,407 B + styles.css 27,349 B)",
@@ -27,7 +27,7 @@
                         "pwaZip":  "Courseman_OS20594_v21_1_MASTER_Core_App_PWA.zip",
                         "chapters":  10,
                         "totalNodes":  71,
-                        "title":  "מערכות הפעלה (20594)",
+                        "title":  "׳׳¢׳¨׳›׳•׳× ׳”׳₪׳¢׳׳” (20594)",
                         "voiceClips":  961
                     },
                     {
@@ -36,7 +36,7 @@
                         "pwaZip":  "Courseman_Cyber20940_v5_1_MASTER_Core_App_PWA.zip",
                         "chapters":  8,
                         "totalNodes":  57,
-                        "title":  "מבוא לאבטחת המרחב המקוון (20940)",
+                        "title":  "׳׳‘׳•׳ ׳׳׳‘׳˜׳—׳× ׳”׳׳¨׳—׳‘ ׳”׳׳§׳•׳•׳ (20940)",
                         "voiceClips":  742
                     },
                     {
@@ -45,7 +45,7 @@
                         "pwaZip":  "Courseman_OOP20906_v2_1_MASTER_Core_App_PWA.zip",
                         "chapters":  9,
                         "totalNodes":  75,
-                        "title":  "תכנות מונחה עצמים (20906)",
+                        "title":  "׳×׳›׳ ׳•׳× ׳׳•׳ ׳—׳” ׳¢׳¦׳׳™׳ (20906)",
                         "voiceClips":  660
                     },
                     {
@@ -54,7 +54,7 @@
                         "pwaZip":  "Courseman_AI20551_v2_1_MASTER_Core_App_PWA.zip",
                         "chapters":  11,
                         "totalNodes":  58,
-                        "title":  "מבוא לבינה מלאכותית (20551)",
+                        "title":  "׳׳‘׳•׳ ׳׳‘׳™׳ ׳” ׳׳׳׳›׳•׳×׳™׳× (20551)",
                         "voiceClips":  846
                     },
                     {
@@ -63,7 +63,7 @@
                         "pwaZip":  "Courseman_Net20948_v2_1_MASTER_Core_App_PWA.zip",
                         "chapters":  7,
                         "totalNodes":  51,
-                        "title":  "רשתות תקשורת מחשבים (20948)",
+                        "title":  "׳¨׳©׳×׳•׳× ׳×׳§׳©׳•׳¨׳× ׳׳—׳©׳‘׳™׳ (20948)",
                         "voiceClips":  660
                     },
                     {
@@ -72,7 +72,7 @@
                         "pwaZip":  "Courseman_CompModels20604_v1_1_MASTER_Core_App_PWA.zip",
                         "chapters":  7,
                         "totalNodes":  34,
-                        "title":  "מודלים חישוביים (20604)",
+                        "title":  "׳׳•׳“׳׳™׳ ׳—׳™׳©׳•׳‘׳™׳™׳ (20604)",
                         "voiceClips":  405
                     },
                     {
@@ -81,7 +81,7 @@
                         "pwaZip":  "Courseman_LinAlg1_20109_v1_1_MASTER_Core_App_PWA.zip",
                         "chapters":  12,
                         "totalNodes":  60,
-                        "title":  "אלגברה לינארית 1 (20109)",
+                        "title":  "׳׳׳’׳‘׳¨׳” ׳׳™׳ ׳׳¨׳™׳× 1 (20109)",
                         "voiceClips":  720
                     },
                     {
@@ -90,7 +90,7 @@
                         "pwaZip":  "Courseman_PL20905_v1_1_MASTER_Core_App_PWA.zip",
                         "chapters":  8,
                         "totalNodes":  48,
-                        "title":  "שפות תכנות (20905)",
+                        "title":  "׳©׳₪׳•׳× ׳×׳›׳ ׳•׳× (20905)",
                         "voiceClips":  400
                     }
                 ]

@@ -22,7 +22,8 @@ const APP_LATEST = {
   versionCode: 7,
   minSupportedCode: 1,
   releaseNotesHe: '8 קורסים מלאים עם 5,451 קולות אולפן (מערכות הפעלה, סייבר, OOP, בינה מלאכותית, רשתות, מודלים חישוביים, אלגברה לינארית 1 ושפות תכנות), תצוגת אריחים קומפקטית + הקפאת קורסים, שיעורים ב-3 שלבים ותיקוני יציבות.',
-  downloadUrl: 'https://play.google.com/store/apps/details?id=app.courseman.learn',
+  downloadUrl: 'https://github.com/7267134-boop/OpenU-Quest/raw/main/01-Production-Final-Release/Courseman_v3_0_0_Lean_8Courses_Debug.apk',
+  repoUrl: 'https://github.com/7267134-boop/OpenU-Quest/tree/main/01-Production-Final-Release',
 };
 
 function corsHeaders(origin = '*') {
