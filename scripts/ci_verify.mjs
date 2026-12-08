@@ -48,35 +48,40 @@ function checkJsSyntax(relPath) {
 }
 
 console.log('\n=== 1. JavaScript Syntax Validity ===');
+const COURSE_DIRS = [
+  { id: '20594', dir: '01-Production-Final-Release/Courseman-Platform/courses_master/course_20594', minShards: 10 },
+  { id: '20940', dir: '01-Production-Final-Release/Courseman-Platform/courses_master/course_20940', minShards: 8 },
+  { id: '20906', dir: '01-Production-Final-Release/Courseman-Platform/courses_master/course_20906', minShards: 9 },
+  { id: '20551', dir: '01-Production-Final-Release/Courseman-Platform/courses_master/course_20551', minShards: 11 },
+  { id: '20948', dir: '01-Production-Final-Release/Courseman-Platform/courses_master/course_20948', minShards: 7 },
+];
+
 for (const f of [
   '01-Production-Final-Release/Courseman-Platform/cloudflare-backend/src/index.js',
   '01-Production-Final-Release/Courseman-Platform/frontend/app.js',
   '01-Production-Final-Release/Courseman-Platform/frontend/coursePackManager.js',
   '01-Production-Final-Release/Courseman-Platform/Courseman-Android-Studio/app/src/main/assets/public/app.js',
   '01-Production-Final-Release/Courseman-Platform/Courseman-Android-Studio/app/src/main/assets/public/coursePackManager.js',
-  '01-Production-Final-Release/Courseman-Platform/os_20594_v19_2_pwa/app/app.js',
-  '01-Production-Final-Release/Courseman-Platform/cyber_20940_v3_2_pwa/app/app.js',
+  ...COURSE_DIRS.map((c) => `${c.dir}/app/app.js`),
 ]) {
   checkJsSyntax(f);
 }
 
-console.log('\n=== 2. Hub & Unified Course Engine Parity ===');
+console.log('\n=== 2. Hub & Unified 5-Course Engine Parity ===');
 for (const f of ['index.html', 'styles.css', 'app.js', 'coursePackManager.js']) {
   const a = path.join(FRONTEND, f);
   const b = path.join(ANDROID_PUBLIC, f);
   check(`Hub parity (${f})`, fs.existsSync(a) && fs.existsSync(b) && sha256File(a) === sha256File(b));
 }
-for (const f of ['app/app.js', 'app/styles.css']) {
-  const a = path.join(PLAT, 'os_20594_v19_2_pwa', f);
-  const b = path.join(PLAT, 'cyber_20940_v3_2_pwa', f);
-  check(`Unified engine parity OS==Cyber (${f})`, fs.existsSync(a) && fs.existsSync(b) && sha256File(a) === sha256File(b));
+const baseAppSha = sha256File(path.join(ROOT, COURSE_DIRS[0].dir, 'app/app.js'));
+const baseCssSha = sha256File(path.join(ROOT, COURSE_DIRS[0].dir, 'app/styles.css'));
+for (const c of COURSE_DIRS.slice(1)) {
+  check(`Unified engine parity 20594==${c.id} (app.js)`, sha256File(path.join(ROOT, c.dir, 'app/app.js')) === baseAppSha);
+  check(`Unified engine parity 20594==${c.id} (styles.css)`, sha256File(path.join(ROOT, c.dir, 'app/styles.css')) === baseCssSha);
 }
 
-console.log('\n=== 3. Course Content, 100% Studio Voice Coverage & R2 Free-Tier Size ===');
-const COURSES = [
-  { id: '20594', dir: path.join(PLAT, 'os_20594_v19_2_pwa'), minShards: 10 },
-  { id: '20940', dir: path.join(PLAT, 'cyber_20940_v3_2_pwa'), minShards: 8 },
-];
+console.log('\n=== 3. All 5 Courses Content, 100% Studio Voice Coverage & R2 Free-Tier Size ===');
+const COURSES = COURSE_DIRS.map((c) => ({ id: c.id, dir: path.join(ROOT, c.dir), minShards: c.minShards }));
 
 let totalR2Bytes = 0;
 const FORBIDDEN_BRAND_RX = /האוניברסיטה הפתוחה|il\.ac\.openu|openu\.ac\.il/i;

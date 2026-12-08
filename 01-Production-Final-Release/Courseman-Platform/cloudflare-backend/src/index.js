@@ -18,10 +18,10 @@
 const enc = new TextEncoder();
 
 const APP_LATEST = {
-  versionName: '1.4.0',
-  versionCode: 5,
+  versionName: '2.0.0',
+  versionCode: 6,
   minSupportedCode: 1,
-  releaseNotesHe: 'עיצוב דגל חדש למסך הבית, מעבר מהיר בין קורסים מתוך תפריט "עוד" ובדיקת עדכונים אוטומטית לאפליקציה ולקורסים.',
+  releaseNotesHe: '5 קורסים מלאים עם 3,869 קולות אולפן (מערכות הפעלה, סייבר, OOP, בינה מלאכותית ורשתות תקשורת), מצב פודקאסט, מסך מלא לדיאגרמות ורישום קורסים דינמי.',
   downloadUrl: 'https://play.google.com/store/apps/details?id=app.courseman.learn',
 };
 
@@ -216,13 +216,60 @@ export default {
         return jsonResponse({ token, user: { id: user.id, username: user.username, displayName: user.display_name, avatarId: user.avatar_id, isGuest: false } }, 200, origin);
       }
 
-      // 5. Multi-Course Catalog + App Latest Version (1 single request on app launch!)
+      // 5. Multi-Course Catalog + App Latest Version + Catalog Hash (1 single request on app launch!)
       if (path === '/api/catalog' && request.method === 'GET') {
-        const { results } = await env.DB.prepare(
-          `SELECT course_id, title_he, subtitle_he, icon_emoji, accent_color, latest_version, manifest_key, core_size_bytes, audio_size_bytes, status, updated_at
-           FROM courses ORDER BY sort_order ASC`
-        ).all();
-        return jsonResponse({ appLatest: APP_LATEST, courses: results || [] }, 200, origin, 'public, max-age=180');
+        let rows = [];
+        try {
+          const { results } = await env.DB.prepare(
+            `SELECT course_id, title_he, subtitle_he, category_he, icon_emoji, accent_color, latest_version, manifest_key, core_size_bytes, audio_size_bytes, chapter_count, total_nodes, voice_clips, status, sort_order, created_at, updated_at
+             FROM courses WHERE status != 'hidden' ORDER BY sort_order ASC, course_id ASC`
+          ).all();
+          rows = results || [];
+        } catch (_) {
+          const { results } = await env.DB.prepare(
+            `SELECT course_id, title_he, subtitle_he, icon_emoji, accent_color, latest_version, manifest_key, core_size_bytes, audio_size_bytes, status, updated_at
+             FROM courses ORDER BY sort_order ASC`
+          ).all();
+          rows = results || [];
+        }
+        const catalogHash = rows.map((c) => `${c.course_id}@${c.latest_version}:${c.updated_at}`).join('|');
+        return jsonResponse({ appLatest: APP_LATEST, catalogHash, courseCount: rows.length, courses: rows }, 200, origin, 'public, max-age=180');
+      }
+
+      // 5b. Admin Dynamic Course Registration / OTA Update (POST /api/admin/courses)
+      if (path === '/api/admin/courses' && request.method === 'POST') {
+        const adminSecret = env.ADMIN_TOKEN || '';
+        const authHdr = request.headers.get('Authorization') || '';
+        if (!adminSecret || authHdr !== `Bearer ${adminSecret}`) {
+          return jsonResponse({ error: 'Unauthorized admin token' }, 401, origin);
+        }
+        const b = await request.json();
+        if (!b.course_id || !b.title_he || !b.latest_version) {
+          return jsonResponse({ error: 'Missing required fields: course_id, title_he, latest_version' }, 400, origin);
+        }
+        const manifestKey = b.manifest_key || `course-${b.course_id}/course-manifest.json`;
+        await env.DB.prepare(
+          `INSERT INTO courses (course_id, title_he, subtitle_he, category_he, icon_emoji, accent_color, latest_version, manifest_key, core_size_bytes, audio_size_bytes, chapter_count, total_nodes, voice_clips, status, sort_order, created_at, updated_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+           ON CONFLICT(course_id) DO UPDATE SET
+             title_he=excluded.title_he, subtitle_he=excluded.subtitle_he, category_he=excluded.category_he,
+             icon_emoji=excluded.icon_emoji, accent_color=excluded.accent_color, latest_version=excluded.latest_version,
+             manifest_key=excluded.manifest_key, core_size_bytes=excluded.core_size_bytes, audio_size_bytes=excluded.audio_size_bytes,
+             chapter_count=excluded.chapter_count, total_nodes=excluded.total_nodes, voice_clips=excluded.voice_clips,
+             status=excluded.status, sort_order=excluded.sort_order, updated_at=excluded.updated_at`
+        ).bind(
+          String(b.course_id), String(b.title_he), String(b.subtitle_he || ''),
+          String(b.category_he || 'מדעי המחשב'), String(b.icon_emoji || '📘'), String(b.accent_color || '#2563EB'),
+          String(b.latest_version), manifestKey, Number(b.core_size_bytes || 0), Number(b.audio_size_bytes || 0),
+          Number(b.chapter_count || 8), Number(b.total_nodes || 50), Number(b.voice_clips || 0),
+          String(b.status || 'available'), Number(b.sort_order || 50), now, now
+        ).run();
+        try {
+          await env.DB.prepare(
+            `INSERT INTO course_releases (course_id, version, core_size_bytes, audio_size_bytes, changelog_he, published_at) VALUES (?, ?, ?, ?, ?, ?)`
+          ).bind(String(b.course_id), String(b.latest_version), Number(b.core_size_bytes || 0), Number(b.audio_size_bytes || 0), String(b.changelog_he || ''), now).run();
+        } catch (_) {}
+        return jsonResponse({ ok: true, course_id: String(b.course_id), latest_version: String(b.latest_version) }, 200, origin);
       }
 
       // 6. Course OTA Manifest (from R2)

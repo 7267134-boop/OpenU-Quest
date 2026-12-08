@@ -4,3 +4,8 @@ local.properties
 node_modules/
 .wrangler/
 *.log
+
+# Raw multi-part staging packages kept locally / on Drive (canonical unified courses live in courses_master/)
+02-Archive-Previous-Versions-And-Sources/Courseman_OOP20906_v1_0_Isolated_Package/
+02-Archive-Previous-Versions-And-Sources/Staging-AI20551-Courseman-v1.0/
+02-Archive-Previous-Versions-And-Sources/Staging-Courseman-Net20948-v1.0/

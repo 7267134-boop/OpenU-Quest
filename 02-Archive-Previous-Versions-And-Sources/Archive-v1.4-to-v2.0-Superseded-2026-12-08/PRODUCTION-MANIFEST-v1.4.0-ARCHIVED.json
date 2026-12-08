@@ -1,0 +1,71 @@
+﻿{
+    "platform":  "Courseman",
+    "appPackageId":  "app.courseman.learn",
+    "releaseVersion":  "1.4.0",
+    "versionCode":  5,
+    "updatedAt":  "2026-12-07T12:41:48.7258079+02:00",
+    "cloudflare":  {
+                       "apiBase":  "https://courseman-api.7267134.workers.dev",
+                       "workerVersionId":  "8e7cffaa-1eac-4b75-ab62-71f5a619c8b6",
+                       "r2Bucket":  "courseman-content",
+                       "d1Database":  "courseman-db",
+                       "freeTierCostUsd":  0,
+                       "totalR2StorageMb":  69.03
+                   },
+    "courses":  [
+                    {
+                        "courseId":  "20594",
+                        "title":  "מערכות הפעלה",
+                        "version":  "19.2.1",
+                        "coreBytes":  2401459,
+                        "audioBytes":  36599325,
+                        "voiceClips":  961,
+                        "voiceShards":  10,
+                        "voiceCoveragePct":  100,
+                        "r2Files":  21
+                    },
+                    {
+                        "courseId":  "20940",
+                        "title":  "מבוא לאבטחת המרחב המקוון",
+                        "version":  "3.2.1",
+                        "coreBytes":  2130567,
+                        "audioBytes":  31253711,
+                        "voiceClips":  799,
+                        "voiceShards":  8,
+                        "voiceCoveragePct":  100,
+                        "r2Files":  19
+                    }
+                ],
+    "deliverables":  [
+                         {
+                             "file":  "Courseman_v1_4_0_Lean_2Courses_Debug.apk",
+                             "bytes":  7080364,
+                             "mb":  6.75,
+                             "sha256":  "d43e03d324b164bdc44762d8e934b3dbd1913ebc99e9797f274a439a33de84cb"
+                         },
+                         {
+                             "file":  "Courseman_Android_Studio_v1.4.0_Lean_OTA.zip",
+                             "bytes":  1153445,
+                             "mb":  1.1,
+                             "sha256":  "215895617201e271b66fc1d43bc7d13da128ae14c6301e155955a41317e30080"
+                         },
+                         {
+                             "file":  "Courseman_Platform_Cloudflare_v1.5_LIVE_CONNECTED.zip",
+                             "bytes":  484748,
+                             "mb":  0.46,
+                             "sha256":  "b7c919731fa3e5bebe68b24dc82b5293b5d447f9625108d103a21ee2e47dfe31"
+                         },
+                         {
+                             "file":  "Courseman_OS20594_v19_2_MASTER_Core_App_PWA.zip",
+                             "bytes":  2302988,
+                             "mb":  2.2,
+                             "sha256":  "c8de7660826b6a41815fd3b216bb460abb8631846649d540ff23c441f8582d38"
+                         },
+                         {
+                             "file":  "Courseman_Cyber20940_v3_2_MASTER_Core_App_PWA.zip",
+                             "bytes":  2036733,
+                             "mb":  1.94,
+                             "sha256":  "6ddfbc762bd4f86fcc097c89e6549c4d4f3339dfa19e9f7f254be40a231565c4"
+                         }
+                     ]
+}

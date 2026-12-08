@@ -410,3 +410,23 @@ body.night-mode .pod-turn-card.pod-active { background: #172554; border-color: #
   border-radius: 12px; padding: 10px 12px; cursor: pointer; font-family: inherit;
 }
 .srch-hit-card:active { transform: scale(0.99); }
+
+
+/* v20.0/v4.0 Fullscreen SVG Diagram Viewer & Multi-Line Speech Bubbles */
+.bubble-line { display: block; margin-bottom: 4px; }
+.bubble-bullet { display: block; padding-right: 12px; margin: 4px 0; position: relative; }
+.vsum-head-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.fs-expand-btn {
+  border: 1px solid #BAE6FD; background: #F0F9FF; color: #0369A1;
+  border-radius: 999px; padding: 3px 10px; font-size: 11px; font-weight: 800;
+  cursor: pointer; font-family: inherit; white-space: nowrap;
+}
+.fs-svg-overlay {
+  position: fixed; inset: 0; z-index: 120; background: #FFFFFF; color: #0F172A;
+  display: flex; flex-direction: column; padding: calc(12px + var(--cm-safe-top, 0px)) 12px calc(12px + var(--cm-safe-bottom, 0px)); overflow: auto;
+}
+.fs-svg-body {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  background: #FFFFFF; overflow: auto; padding: 8px;
+}
+.fs-svg-body svg { width: 100%; max-width: 900px; height: auto; }

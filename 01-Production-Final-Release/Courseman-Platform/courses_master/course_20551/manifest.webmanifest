@@ -1,0 +1,10 @@
+{
+  "name": "קורסמן — מבוא לבינה מלאכותית (20551)",
+  "short_name": "קורסמן 20551",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0F172A",
+  "theme_color": "#6366F1",
+  "dir": "rtl",
+  "lang": "he"
+}

@@ -1,24 +1,26 @@
 ﻿{
     "platform":  "Courseman",
     "appPackageId":  "app.courseman.learn",
-    "releaseVersion":  "1.4.0",
-    "versionCode":  5,
-    "updatedAt":  "2026-12-07T12:41:48.7258079+02:00",
+    "releaseVersion":  "2.0.0",
+    "versionCode":  6,
+    "updatedAt":  "2026-12-08T08:34:59.3408407+02:00",
     "cloudflare":  {
                        "apiBase":  "https://courseman-api.7267134.workers.dev",
-                       "workerVersionId":  "8e7cffaa-1eac-4b75-ab62-71f5a619c8b6",
+                       "workerVersionId":  "ac993adb-c5a0-4e19-bb3f-a6465f3071c1",
                        "r2Bucket":  "courseman-content",
                        "d1Database":  "courseman-db",
+                       "d1Migration":  "0002_modular_registry.sql",
                        "freeTierCostUsd":  0,
-                       "totalR2StorageMb":  69.03
+                       "totalR2StorageMb":  140.51,
+                       "totalVoiceClips":  3869
                    },
     "courses":  [
                     {
                         "courseId":  "20594",
                         "title":  "מערכות הפעלה",
-                        "version":  "19.2.1",
-                        "coreBytes":  2401459,
-                        "audioBytes":  36599325,
+                        "version":  "20.0.0",
+                        "chapters":  10,
+                        "totalNodes":  71,
                         "voiceClips":  961,
                         "voiceShards":  10,
                         "voiceCoveragePct":  100,
@@ -27,45 +29,96 @@
                     {
                         "courseId":  "20940",
                         "title":  "מבוא לאבטחת המרחב המקוון",
-                        "version":  "3.2.1",
-                        "coreBytes":  2130567,
-                        "audioBytes":  31253711,
-                        "voiceClips":  799,
+                        "version":  "4.0.0",
+                        "chapters":  8,
+                        "totalNodes":  57,
+                        "voiceClips":  742,
                         "voiceShards":  8,
                         "voiceCoveragePct":  100,
                         "r2Files":  19
+                    },
+                    {
+                        "courseId":  "20906",
+                        "title":  "תכנות מונחה עצמים",
+                        "version":  "1.1.0",
+                        "chapters":  9,
+                        "totalNodes":  75,
+                        "voiceClips":  660,
+                        "voiceShards":  9,
+                        "voiceCoveragePct":  100,
+                        "r2Files":  20
+                    },
+                    {
+                        "courseId":  "20551",
+                        "title":  "מבוא לבינה מלאכותית",
+                        "version":  "1.1.0",
+                        "chapters":  11,
+                        "totalNodes":  58,
+                        "voiceClips":  846,
+                        "voiceShards":  11,
+                        "voiceCoveragePct":  100,
+                        "r2Files":  22
+                    },
+                    {
+                        "courseId":  "20948",
+                        "title":  "רשתות תקשורת מחשבים",
+                        "version":  "1.1.0",
+                        "chapters":  7,
+                        "totalNodes":  51,
+                        "voiceClips":  660,
+                        "voiceShards":  7,
+                        "voiceCoveragePct":  100,
+                        "r2Files":  18
                     }
                 ],
     "deliverables":  [
                          {
-                             "file":  "Courseman_v1_4_0_Lean_2Courses_Debug.apk",
-                             "bytes":  7080364,
+                             "file":  "Courseman_v2_0_0_Lean_5Courses_Debug.apk",
+                             "bytes":  7080884,
                              "mb":  6.75,
-                             "sha256":  "d43e03d324b164bdc44762d8e934b3dbd1913ebc99e9797f274a439a33de84cb"
+                             "sha256":  "4cdfedd7331894b1a98b38a991998ad7fd6fa552e5967a3a5f48eb99a60beb39"
                          },
                          {
-                             "file":  "Courseman_Android_Studio_v1.4.0_Lean_OTA.zip",
-                             "bytes":  1153445,
+                             "file":  "Courseman_Android_Studio_v2.0.0_Lean_5Courses.zip",
+                             "bytes":  1153835,
                              "mb":  1.1,
-                             "sha256":  "215895617201e271b66fc1d43bc7d13da128ae14c6301e155955a41317e30080"
+                             "sha256":  "506a4d621ad08591a54cd6cbf272d22ee6b722729adb45318f6fa636b8aa7eae"
                          },
                          {
-                             "file":  "Courseman_Platform_Cloudflare_v1.5_LIVE_CONNECTED.zip",
-                             "bytes":  484748,
+                             "file":  "Courseman_Platform_Cloudflare_v2.0_LIVE_5COURSES.zip",
+                             "bytes":  486607,
                              "mb":  0.46,
-                             "sha256":  "b7c919731fa3e5bebe68b24dc82b5293b5d447f9625108d103a21ee2e47dfe31"
+                             "sha256":  "0d131af92594ebca30d6778a37470f91e13618a675929d9e1a069bc208d6fa48"
                          },
                          {
-                             "file":  "Courseman_OS20594_v19_2_MASTER_Core_App_PWA.zip",
-                             "bytes":  2302988,
+                             "file":  "Courseman_OS20594_v20_0_MASTER_Core_App_PWA.zip",
+                             "bytes":  2304134,
                              "mb":  2.2,
-                             "sha256":  "c8de7660826b6a41815fd3b216bb460abb8631846649d540ff23c441f8582d38"
+                             "sha256":  "69a7e6a817d2c82ef0ca272f75bf3350811d0bdd432434d959aad5f1cf9a4ecd"
                          },
                          {
-                             "file":  "Courseman_Cyber20940_v3_2_MASTER_Core_App_PWA.zip",
-                             "bytes":  2036733,
-                             "mb":  1.94,
-                             "sha256":  "6ddfbc762bd4f86fcc097c89e6549c4d4f3339dfa19e9f7f254be40a231565c4"
+                             "file":  "Courseman_Cyber20940_v4_0_MASTER_Core_App_PWA.zip",
+                             "bytes":  2045799,
+                             "mb":  1.95,
+                             "sha256":  "2b0e2f4ccf4fbf4875a1e3c6dfe8f35cd1adbc9d7ca2379fb778c9f51ff9ea4b"
+                         },
+                         {
+                             "file":  "Courseman_OOP20906_v1_1_MASTER_Core_App_PWA.zip",
+                             "bytes":  1816750,
+                             "mb":  1.73,
+                             "sha256":  "3781e38b06394ce4937ef956c585b74e8e820f936210b136ee6d84c630fdabab"
+                         },
+                         {
+                             "file":  "Courseman_AI20551_v1_1_MASTER_Core_App_PWA.zip",
+                             "bytes":  2484347,
+                             "mb":  2.37,
+                             "sha256":  "655e17f45902267174b5931e19dc11a0bc35053fd4d79aaa9730d9b8df53667b"
+                         },
+                         {
+                             "file":  "Courseman_Net20948_v1_1_MASTER_Core_App_PWA.zip",
+                             "bytes":  1308396,
+                             "mb":  1.25,
+                             "sha256":  "2c66afed381978ec9721d5efd1db12eef479e093927ef989c5d40b89cc7a6990"
                          }
                      ]
 }

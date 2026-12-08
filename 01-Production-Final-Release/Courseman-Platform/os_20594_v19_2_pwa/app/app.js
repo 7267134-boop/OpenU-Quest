@@ -31,6 +31,7 @@
     bankPicked: null,
     fsrsIdx: 0,
     searchQuery: '',
+    fullscreenHtml: null,
     podcast: { idx: 0, playing: false, chFilter: 0 },
     podcastPlaylist: null,
     courseUpdateVer: null,
@@ -257,6 +258,7 @@
       let h = esc(part);
       h = h.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
       h = h.replace(/`([^`]+)`/g, '<code class="ltr" style="background:#F1F5F9;color:#0F172A;padding:1px 5px;border-radius:5px;font-size:12px;">$1</code>');
+      h = h.replace(/\n+/g, '<br>');
       return h;
     }).join('');
   }
@@ -276,6 +278,22 @@
 
   function totalNodesCount() {
     return STATE.course.chapters.reduce((acc, c) => acc + c.subchapters.length + 1, 0);
+  }
+
+  function getOrderedAllNodes() {
+    const list = [];
+    for (const ch of (STATE.course?.chapters || [])) {
+      for (const s of (ch.subchapters || [])) list.push({ type: 'lesson', id: s.nodeId, title: s.title, chapterNum: ch.chapterNumber, sub: s });
+      const lid = ch.chapterNumber + '.F';
+      list.push({ type: 'lab', id: lid, title: STATE.chapterLabs[lid]?.title || ('מעבדה ' + lid), labId: lid, lab: STATE.chapterLabs[lid] });
+    }
+    return list;
+  }
+
+  function getNextNodeAfter(currentId) {
+    const all = getOrderedAllNodes();
+    const idx = all.findIndex(x => x.id === currentId);
+    return (idx >= 0 && idx + 1 < all.length) ? all[idx + 1] : null;
   }
 
   function getNextUncompletedNode() {
@@ -542,7 +560,7 @@
         blocks.push({ kind: 'turn', ti, di, tr, aKey: tr.audioKey });
       });
       const vsum = STATE.visualSummaries[t.topicKey];
-      if (vsum) blocks.push({ kind: 'vsum', ti, vsum, fallbackTitle: t.title });
+      if (vsum) blocks.push({ kind: 'vsum', ti, topicKey: t.topicKey, vsum, fallbackTitle: t.title });
       const tsim = STATE.topicSims[t.topicKey];
       if (tsim) blocks.push({ kind: 'topicSim', ti, topicKey: t.topicKey, sim: tsim });
       const tq = (sub.questions || [])[ti];
@@ -600,7 +618,13 @@
                 </div>
               `;
             }).join('')}
-            <button class="btn-3d btn-green" id="completeLessonBtn" style="width:100%;margin-top:12px;">סיום שלב ${esc(sub.nodeId)} וחזרה למפה ✓</button>
+            ${(() => {
+              const nxt = getNextNodeAfter(sub.nodeId);
+              return nxt
+                ? `<button class="btn-3d btn-green" id="completeAndNextBtn" style="width:100%;margin-top:12px;">✓ סיום והמשך לשלב הבא: ${esc(nxt.id)} ←</button>
+                   <button class="btn-3d btn-ghost" id="completeLessonBtn" style="width:100%;margin-top:8px;">סיום וחזרה למפה ✓</button>`
+                : `<button class="btn-3d btn-green" id="completeLessonBtn" style="width:100%;margin-top:12px;">סיום שלב ${esc(sub.nodeId)} וחזרה למפה ✓</button>`;
+            })()}
           </div>
         </div>
       `;
@@ -613,14 +637,21 @@
           renderLessonView(root);
         };
       });
-      document.getElementById('completeLessonBtn').onclick = () => {
+      const finishLesson = (goNext) => {
         const firstDone = !STATE.progress.completedNodes[sub.nodeId];
         STATE.progress.completedNodes[sub.nodeId] = true;
         awardXp(firstDone ? 50 : 10);
         triggerHaptic('success');
+        if (goNext) {
+          const nxt = getNextNodeAfter(sub.nodeId);
+          if (nxt) { openNodeItem(nxt); return; }
+        }
         STATE.activeLesson = null;
         render();
       };
+      const cnBtn = document.getElementById('completeAndNextBtn');
+      if (cnBtn) cnBtn.onclick = () => finishLesson(true);
+      document.getElementById('completeLessonBtn').onclick = () => finishLesson(false);
       return;
     }
 
@@ -673,7 +704,10 @@
           if (b.kind === 'vsum') {
             return `
               <div class="vsum-box">
-                <div style="font-size:12px;font-weight:800;color:#0369A1;margin-bottom:6px;">🎨 סיכום ויזואלי — ${esc(b.vsum.title || b.fallbackTitle)}</div>
+                <div class="vsum-head-bar">
+                  <span style="font-size:12px;font-weight:800;color:#0369A1;">🎨 סיכום ויזואלי — ${esc(b.vsum.title || b.fallbackTitle)}</span>
+                  <button class="fs-expand-btn" data-fskey="${esc(b.topicKey || b.vsum.topicKey || '')}">🔍 מסך מלא</button>
+                </div>
                 ${b.vsum.html}
               </div>
             `;
@@ -726,7 +760,8 @@
             <button class="btn-3d btn-ghost" id="revealAllBtn">הצג הכל</button>
           </div>
         ` : `
-          <button class="btn-3d btn-green" id="goToQuizBtn" style="width:100%;margin:14px 0 24px;font-size:15px;">עבור לשאלות על הנושא (${qs.length} שאלות) ←</button>
+          <button class="btn-3d btn-green" id="goToQuizBtn" style="width:100%;margin:14px 0 10px;font-size:15px;">עבור לשאלות על הנושא (${qs.length} שאלות) ←</button>
+          ${(() => { const nxt = getNextNodeAfter(sub.nodeId); return nxt ? `<button class="btn-3d btn-blue" id="directNextSubBtn" style="width:100%;margin:0 0 24px;font-size:14.5px;">המשך לשלב הבא: ${esc(nxt.id)} — ${esc(nxt.title)} ←</button>` : ''; })()}
         `}
       </div>
     `;
@@ -782,6 +817,12 @@
       };
     });
 
+    root.querySelectorAll('.fs-expand-btn').forEach(btn => {
+      btn.onclick = () => {
+        const vs = STATE.visualSummaries[btn.dataset.fskey];
+        if (vs) { STATE.fullscreenHtml = { title: vs.title || 'תרשים ויזואלי', html: vs.html }; renderModal(); }
+      };
+    });
     root.querySelectorAll('.topic-sim-mount').forEach(el => {
       const tsim = STATE.topicSims[el.dataset.tkey];
       if (tsim) mountInteractiveWidget(el, tsim.html, tsim.initJs, tsim.css);
@@ -807,6 +848,8 @@
     if (rAll) rAll.onclick = () => { STATE.activeLesson.revealCount = blocks.length; renderLessonView(root); };
     const qBtn = document.getElementById('goToQuizBtn');
     if (qBtn) qBtn.onclick = () => { stopAudio(); STATE.activeLesson.mode = 'quiz'; renderLessonView(root); window.scrollTo({ top: 0 }); };
+    const dnBtn = document.getElementById('directNextSubBtn');
+    if (dnBtn) dnBtn.onclick = () => { stopAudio(); const nxt = getNextNodeAfter(sub.nodeId); if (nxt) openNodeItem(nxt); };
   }
 
   let revealLock = false;
@@ -1369,6 +1412,19 @@
 
   function renderModal() {
     const host = document.getElementById('modalHost');
+    if (STATE.fullscreenHtml) {
+      host.innerHTML = `
+        <div class="fs-svg-overlay" id="fsSvgOverlay">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1px solid #E2E8F0;">
+            <strong style="font-size:14px;">🔍 ${esc(STATE.fullscreenHtml.title)}</strong>
+            <button class="back-dark-btn" id="closeFsSvgBtn">✕ סגור מסך מלא</button>
+          </div>
+          <div class="fs-svg-body">${STATE.fullscreenHtml.html}</div>
+        </div>
+      `;
+      document.getElementById('closeFsSvgBtn').onclick = () => { STATE.fullscreenHtml = null; renderModal(); };
+      return;
+    }
     if (!STATE.modal) { host.innerHTML = ''; return; }
     let inner = '';
     if (STATE.modal === 'settings') {
@@ -1713,6 +1769,13 @@
 
   function getOtherInstalledCourses() {
     const curId = String(STATE.course?.courseId || '');
+    const DEFAULTS = {
+      '20594': { title: 'מערכות הפעלה (20594)', emoji: '🖥️', tot: 71 },
+      '20940': { title: 'מבוא לאבטחת המרחב המקוון (20940)', emoji: '🛡️', tot: 57 },
+      '20906': { title: 'תכנות מונחה עצמים (20906)', emoji: '🧩', tot: 75 },
+      '20551': { title: 'מבוא לבינה מלאכותית (20551)', emoji: '🧠', tot: 58 },
+      '20948': { title: 'רשתות תקשורת מחשבים (20948)', emoji: '🌐', tot: 51 }
+    };
     const map = {};
     try {
       const meta = JSON.parse(localStorage.getItem('courseman_installed_courses_meta') || '[]');
@@ -1725,13 +1788,9 @@
           nativeList.forEach(n => {
             const cid = String(n.courseId || '');
             if (!cid) return;
+            const d = DEFAULTS[cid] || { title: `קורס ${cid}`, emoji: '📘', tot: 60 };
             if (!map[cid]) {
-              map[cid] = {
-                courseId: cid,
-                title: cid === '20594' ? 'מערכות הפעלה (20594)' : (cid === '20940' ? 'מבוא לאבטחת המרחב המקוון (20940)' : `קורס ${cid}`),
-                emoji: cid === '20940' ? '🛡️' : '🖥️',
-                version: n.version || ''
-              };
+              map[cid] = { courseId: cid, title: d.title, emoji: d.emoji, totalNodes: d.tot, version: n.version || '' };
             } else if (n.version) {
               map[cid].version = n.version;
             }
@@ -1746,7 +1805,7 @@
         try {
           const p = JSON.parse(localStorage.getItem(`courseman_${c.courseId}_progress_v3`) || '{}');
           const done = p.completedNodes ? Object.keys(p.completedNodes).filter(k => p.completedNodes[k]).length : 0;
-          const tot = c.courseId === '20940' ? 57 : 71;
+          const tot = Number(c.totalNodes) || (DEFAULTS[c.courseId]?.tot) || 60;
           pct = Math.min(100, Math.round((done / tot) * 100));
         } catch (_) {}
         return { ...c, pct };
@@ -1824,6 +1883,7 @@
     window.__COURSEMAN__ = STATE;
     window.__coursemanHasNativeHubBtn = true;
     window.CoursemanCourseBack = () => {
+      if (STATE.fullscreenHtml) { STATE.fullscreenHtml = null; renderModal(); return true; }
       if (STATE.modal) { STATE.modal = null; renderModal(); return true; }
       if (STATE.activeLesson || STATE.activeLab) {
         stopAudio(); STATE.activeLesson = null; STATE.activeLab = null; render(); return true;

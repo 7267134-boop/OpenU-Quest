@@ -10,57 +10,77 @@
     {
       course_id: '20594',
       title_he: 'מערכות הפעלה (20594)',
-      subtitle_he: '10 פרקים • 71 יחידות • 961 קולות סטודיו (5.4 שעות) • 10 מעבדות • מתכנן לימוד חכם • 36 מבחנים',
+      subtitle_he: '10 פרקים • 71 יחידות • 961 קולות סטודיו (5.4 שעות) • מצב פודקאסט • 10 מעבדות • 36 מבחנים',
+      category_he: 'מערכות ותשתית',
       icon_emoji: '🖥️',
       accent_color: '#2563EB',
-      latest_version: '19.2.0',
-      core_size_bytes: 2368431,
+      latest_version: '20.0.0',
+      core_size_bytes: 2406156,
       audio_size_bytes: 36599325,
+      chapter_count: 10,
+      total_nodes: 71,
+      voice_clips: 961,
       status: 'available',
     },
     {
       course_id: '20940',
       title_he: 'מבוא לאבטחת המרחב המקוון (20940)',
-      subtitle_he: '8 פרקים • 57 יחידות • 799 קולות סטודיו (4.6 שעות, 5 דמויות) • 8 מעבדות • 49 סימולציות • 30 מבחנים',
+      subtitle_he: '8 פרקים • 57 יחידות • 742 קולות סטודיו (5 דמויות) • מצב פודקאסט • 8 מעבדות • 30 מבחנים',
+      category_he: 'אבטחת מידע וסייבר',
       icon_emoji: '🛡️',
       accent_color: '#0D9488',
-      latest_version: '3.2.0',
-      core_size_bytes: 2097539,
+      latest_version: '4.0.0',
+      core_size_bytes: 2143189,
       audio_size_bytes: 31253711,
+      chapter_count: 8,
+      total_nodes: 57,
+      voice_clips: 742,
       status: 'available',
     },
     {
-      course_id: '20109',
-      title_he: 'אלגברה לינארית 1 (20109)',
-      subtitle_he: 'מרחבים וקטוריים, מטריצות, דטרמיננטות וערכים עצמיים',
-      icon_emoji: '📐',
+      course_id: '20906',
+      title_he: 'תכנות מונחה עצמים (20906)',
+      subtitle_he: '9 פרקים • 75 יחידות • 660 קולות סטודיו (5 דמויות) • מצב פודקאסט • 9 מעבדות • 36 מבחנים',
+      category_he: 'הנדסת תוכנה',
+      icon_emoji: '🧩',
       accent_color: '#7C3AED',
-      latest_version: '0.0.0',
-      core_size_bytes: 0,
-      audio_size_bytes: 0,
-      status: 'coming_soon',
+      latest_version: '1.1.0',
+      core_size_bytes: 1913505,
+      audio_size_bytes: 27764901,
+      chapter_count: 9,
+      total_nodes: 75,
+      voice_clips: 660,
+      status: 'available',
     },
     {
-      course_id: '20407',
-      title_he: 'מבני נתונים ומבוא לאלגוריתמים (20407)',
-      subtitle_he: 'עצים, גרפים, תכנות דינמי וניתוח סיבוכיות',
-      icon_emoji: '🌳',
-      accent_color: '#059669',
-      latest_version: '0.0.0',
-      core_size_bytes: 0,
-      audio_size_bytes: 0,
-      status: 'coming_soon',
+      course_id: '20551',
+      title_he: 'מבוא לבינה מלאכותית (20551)',
+      subtitle_he: '11 פרקים • 58 יחידות • 846 קולות סטודיו (5 דמויות) • מצב פודקאסט • 11 מעבדות • 73 מבחנים',
+      category_he: 'בינה מלאכותית',
+      icon_emoji: '🧠',
+      accent_color: '#EA580C',
+      latest_version: '1.1.0',
+      core_size_bytes: 2580438,
+      audio_size_bytes: 15648078,
+      chapter_count: 11,
+      total_nodes: 58,
+      voice_clips: 846,
+      status: 'available',
     },
     {
-      course_id: '20471',
-      title_he: 'ארגון המחשב (20471)',
-      subtitle_he: 'שפת סף, ארכיטקטורת מעבד, צנרת וזיכרון מטמון',
-      icon_emoji: '⚡',
-      accent_color: '#D97706',
-      latest_version: '0.0.0',
-      core_size_bytes: 0,
-      audio_size_bytes: 0,
-      status: 'coming_soon',
+      course_id: '20948',
+      title_he: 'רשתות תקשורת מחשבים (20948)',
+      subtitle_he: '7 פרקים • 51 יחידות • 660 קולות סטודיו (5 דמויות) • מצב פודקאסט • 7 מעבדות • 32 מבחנים',
+      category_he: 'מערכות ותשתית',
+      icon_emoji: '🌐',
+      accent_color: '#0284C7',
+      latest_version: '1.1.0',
+      core_size_bytes: 1406180,
+      audio_size_bytes: 25620665,
+      chapter_count: 7,
+      total_nodes: 51,
+      voice_clips: 660,
+      status: 'available',
     },
   ];
 
@@ -76,7 +96,7 @@
     apiBase: (localStorage.getItem(API_STORAGE_KEY) || DEFAULT_API_BASE).replace(/\/+$/, ''),
     catalog: FALLBACK_CATALOG,
     appLatest: null,
-    appInfo: { versionName: '1.4.0', versionCode: 5 },
+    appInfo: { versionName: '2.0.0', versionCode: 6 },
     installedMap: Object.create(null),
     courseContentIndex: Object.create(null),
     catFilter: 'all',
@@ -108,6 +128,7 @@
           title: c.title_he,
           emoji: c.icon_emoji || '📘',
           accent: c.accent_color || '#2563EB',
+          totalNodes: Number(c.total_nodes || 60),
           version: state.installedMap[c.course_id].version || c.latest_version,
           latestVersion: c.latest_version || '',
         }));
@@ -121,7 +142,9 @@
       if (!raw) return null;
       const p = JSON.parse(raw);
       const doneCount = p && p.completedNodes ? Object.keys(p.completedNodes).filter((k) => p.completedNodes[k]).length : 0;
-      const totalApprox = courseId === '20940' ? 57 : (courseId === '20594' ? 71 : 50);
+      const cMeta = state.catalog.find((x) => x.course_id === courseId);
+      const fallbackTotals = { '20594': 71, '20940': 57, '20906': 75, '20551': 58, '20948': 51 };
+      const totalApprox = Number((cMeta && cMeta.total_nodes) || fallbackTotals[courseId] || 60);
       const pct = Math.min(100, Math.round((doneCount / Math.max(1, totalApprox)) * 100));
       return {
         xp: Number(p.xp || 0),
@@ -182,6 +205,38 @@
     renderResumeBanner();
     renderActiveShelf();
     renderCourses();
+    renderDynamicLeaderboardFilters();
+  }
+
+  function renderDynamicLeaderboardFilters() {
+    const row = document.getElementById('cm-lb-course-filters');
+    if (!row) return;
+    const avail = state.catalog.filter((c) => c.status === 'available');
+    row.innerHTML = '<span class="cm-filter-lbl">קורס:</span>';
+    avail.forEach((c) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cm-chip' + (state.lbCourse === c.course_id ? ' active' : '');
+      btn.dataset.lbCourse = c.course_id;
+      btn.textContent = `${c.icon_emoji || '📘'} ${c.course_id}`;
+      btn.onclick = () => {
+        state.lbCourse = c.course_id;
+        renderDynamicLeaderboardFilters();
+        renderLeaderboard();
+      };
+      row.appendChild(btn);
+    });
+    const allBtn = document.createElement('button');
+    allBtn.type = 'button';
+    allBtn.className = 'cm-chip' + (state.lbCourse === 'all' ? ' active' : '');
+    allBtn.dataset.lbCourse = 'all';
+    allBtn.textContent = '🌍 דירוג כללי';
+    allBtn.onclick = () => {
+      state.lbCourse = 'all';
+      renderDynamicLeaderboardFilters();
+      renderLeaderboard();
+    };
+    row.appendChild(allBtn);
   }
 
   function renderHeroStats() {

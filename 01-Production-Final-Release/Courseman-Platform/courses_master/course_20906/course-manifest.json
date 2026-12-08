@@ -1,0 +1,131 @@
+{
+  "schemaVersion": "1.0.0",
+  "courseId": "20906",
+  "version": "1.1.0",
+  "publishedAt": "2026-12-08T06:18:42.645Z",
+  "coreSizeBytes": 1913505,
+  "audioSizeBytes": 27764901,
+  "totalFiles": 20,
+  "files": [
+    {
+      "path": "app/app.js",
+      "tier": "core",
+      "sizeBytes": 107689,
+      "sha256": "28b948acc59ef5b94a97308f24e63d2ebfd74c5e5df9ae85343e4d46297c3fdc"
+    },
+    {
+      "path": "app/styles.css",
+      "tier": "core",
+      "sizeBytes": 21125,
+      "sha256": "72d7ab60f44a06a217fbf91eefd4447069e53ebf74e2feea4f02b0c827419c66"
+    },
+    {
+      "path": "bundles/chapterLabs.json.gz",
+      "tier": "core",
+      "sizeBytes": 24711,
+      "sha256": "a9ab1eece435d7442cd837d2b91ee9b4a01947846520bb39c28a352b581665b6"
+    },
+    {
+      "path": "bundles/courseContent.json.gz",
+      "tier": "core",
+      "sizeBytes": 208494,
+      "sha256": "a53e53395889ab27cc59787374f846722642ca253a65f181d6983cbe833fbff3"
+    },
+    {
+      "path": "bundles/examsHub.json.gz",
+      "tier": "core",
+      "sizeBytes": 443100,
+      "sha256": "196fda64a699228e5a2d16eb2b1a97f73771ac75fdfc6392a0ecaa8988ab408c"
+    },
+    {
+      "path": "bundles/microSims.json.gz",
+      "tier": "core",
+      "sizeBytes": 31497,
+      "sha256": "bb7a1cc033c9e92674e5d457200ca1af8dc5086c3eacff15de46c5f6f4f570f0"
+    },
+    {
+      "path": "bundles/topicMicroSims.json.gz",
+      "tier": "core",
+      "sizeBytes": 50809,
+      "sha256": "dd47f44b1cd0053212ab3881b160585d02f71e5a41f946d5a9fb9f6d131ed68b"
+    },
+    {
+      "path": "bundles/visualAssets.json.gz",
+      "tier": "core",
+      "sizeBytes": 940640,
+      "sha256": "2f476702aa6ee7dff2f910074d8208317f38089001a8166c82f57aef9fe92742"
+    },
+    {
+      "path": "bundles/visualSummaries.json.gz",
+      "tier": "core",
+      "sizeBytes": 84483,
+      "sha256": "0d561657c8a3d8f3e5f3f42513a6a4445c2d7c5b5806c95a6aa7c95b8d72a563"
+    },
+    {
+      "path": "bundles/voiceCh01.json.gz",
+      "tier": "audio_ondemand",
+      "sizeBytes": 3411246,
+      "sha256": "ec38f0ec0d7278cd258c1240f3a1f9e5eab5375ef0d925daacf87e2ef9a19506"
+    },
+    {
+      "path": "bundles/voiceCh02.json.gz",
+      "tier": "audio_ondemand",
+      "sizeBytes": 2339234,
+      "sha256": "eab3e673744966061c335a3d584e6b1ad0483a873435592d0fe5f268b513e631"
+    },
+    {
+      "path": "bundles/voiceCh03.json.gz",
+      "tier": "audio_ondemand",
+      "sizeBytes": 3524429,
+      "sha256": "6c416e608fb26f1fb3df6e90f64c4024266c23e2533a8eb6ffd0d1f3ad622b5c"
+    },
+    {
+      "path": "bundles/voiceCh04.json.gz",
+      "tier": "audio_ondemand",
+      "sizeBytes": 3240007,
+      "sha256": "a2692f9b1e705211dcd16612606eb81ed37d34899db824990a1e4089e9802bcc"
+    },
+    {
+      "path": "bundles/voiceCh05.json.gz",
+      "tier": "audio_ondemand",
+      "sizeBytes": 3276970,
+      "sha256": "ffadc8758e51f9aa07bdac125e2f8e9840e2dda38bf7b584d755c6ba4ad6c5d8"
+    },
+    {
+      "path": "bundles/voiceCh06.json.gz",
+      "tier": "audio_ondemand",
+      "sizeBytes": 3070506,
+      "sha256": "307a22bc2a8f0b4465be124f40a27889c96dc5efbc3786eaebe5fb3b6e7fc2b8"
+    },
+    {
+      "path": "bundles/voiceCh07.json.gz",
+      "tier": "audio_ondemand",
+      "sizeBytes": 2868413,
+      "sha256": "55b5465510b5b8fb9f30d84af42c9d256c56ba73738bea48a2d3101ce90485e6"
+    },
+    {
+      "path": "bundles/voiceCh08.json.gz",
+      "tier": "audio_ondemand",
+      "sizeBytes": 3373894,
+      "sha256": "3965513a3b48ee67b1ffafc65e3bfac4e1eb61ee85fb058168aed1fbe128bc3a"
+    },
+    {
+      "path": "bundles/voiceCh09.json.gz",
+      "tier": "audio_ondemand",
+      "sizeBytes": 2660202,
+      "sha256": "310ddbb9512c81110388727e300ec1585126ceeaac83792c12c5c543aaf7a124"
+    },
+    {
+      "path": "index.html",
+      "tier": "core",
+      "sizeBytes": 695,
+      "sha256": "6e9f400017e36205bae509749141669201488ccef12cf3ae3e0008fb7daf8afc"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "tier": "core",
+      "sizeBytes": 262,
+      "sha256": "abd7e0e732568829bdb05e300f7942e2b35662573d8ba8b6cb6b7d3e3a25966e"
+    }
+  ]
+}
