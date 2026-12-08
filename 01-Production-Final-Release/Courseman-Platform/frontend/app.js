@@ -157,7 +157,7 @@
     apiBase: (localStorage.getItem(API_STORAGE_KEY) || DEFAULT_API_BASE).replace(/\/+$/, ''),
     catalog: FALLBACK_CATALOG,
     appLatest: null,
-    appInfo: { versionName: '3.0.0', versionCode: 7 },
+    appInfo: { versionName: '3.0.1', versionCode: 8, shellVersion: '3.0.1', shellBuild: 8, hasOtaShell: false, supportsShellOta: false },
     installedMap: Object.create(null),
     courseContentIndex: Object.create(null),
     catFilter: 'all',
@@ -174,10 +174,14 @@
         const parsed = JSON.parse(window.CoursemanNative.getAppInfo() || '{}');
         if (parsed.versionName) state.appInfo.versionName = parsed.versionName;
         if (parsed.versionCode) state.appInfo.versionCode = Number(parsed.versionCode);
+        state.appInfo.shellVersion = parsed.shellVersion || state.appInfo.versionName;
+        state.appInfo.shellBuild = Number(parsed.shellBuild || state.appInfo.versionCode);
+        state.appInfo.hasOtaShell = !!parsed.hasOtaShell;
+        state.appInfo.supportsShellOta = !!parsed.supportsShellOta;
       }
     } catch (_) {}
     const pill = document.getElementById('cm-app-ver-pill');
-    if (pill) pill.textContent = 'v' + state.appInfo.versionName;
+    if (pill) pill.textContent = 'v' + (state.appInfo.shellVersion || state.appInfo.versionName);
   }
 
   function persistInstalledCoursesMeta() {
@@ -327,8 +331,25 @@
 
     const GITHUB_RELEASES_FALLBACK = 'https://github.com/7267134-boop/OpenU-Quest/tree/main/01-Production-Final-Release';
     const appDownloadUrl = (state.appLatest && state.appLatest.downloadUrl) || GITHUB_RELEASES_FALLBACK;
-    const hasAppUp = state.appLatest && Number(state.appLatest.versionCode || 0) > Number(state.appInfo.versionCode || 0);
-    if (hasAppUp) {
+    const remoteShellBuild = Number((state.appLatest && (state.appLatest.shellBuild || state.appLatest.versionCode)) || 0);
+    const remoteShellVer = (state.appLatest && (state.appLatest.shellVersion || state.appLatest.versionName)) || '';
+    const localShellBuild = Number(state.appInfo.shellBuild || state.appInfo.versionCode || 0);
+    const localShellVer = state.appInfo.shellVersion || state.appInfo.versionName;
+    const needsNativeApk = state.appLatest && Number(state.appLatest.minSupportedCode || 1) > Number(state.appInfo.versionCode || 1);
+    const hasShellUp = !needsNativeApk && state.appLatest && (remoteShellBuild > localShellBuild || (remoteShellVer && remoteShellVer !== localShellVer));
+    const canInAppOta = !!(state.appInfo.supportsShellOta || (window.CoursePackManager && window.CoursePackManager.supportsShellOta()));
+
+    if (hasShellUp && canInAppOta) {
+      cards.push(`
+        <div class="cm-alert-card app-up">
+          <div>
+            <div class="cm-alert-title">✨ עדכון ממשק לקורסמן (v${remoteShellVer}) זמין!</div>
+            <div class="cm-alert-sub">${state.appLatest.releaseNotesHe || 'עדכון פנימי מהיר ללא הורדת אפליקציה מחדש.'}</div>
+          </div>
+          <button type="button" id="cm-update-shell-btn" class="cm-btn white">🔄 עדכן ממשק עכשיו</button>
+        </div>
+      `);
+    } else if (needsNativeApk || (hasShellUp && !canInAppOta)) {
       cards.push(`
         <div class="cm-alert-card app-up">
           <div>
@@ -358,9 +379,9 @@
     }
 
     if (verSum) {
-      verSum.innerHTML = `גרסת אפליקציה מותקנת: v${state.appInfo.versionName} (build ${state.appInfo.versionCode})` +
-        (state.appLatest ? ` • גרסה עדכנית בשרת: v${state.appLatest.versionName}` : '') +
-        ` • <a href="${appDownloadUrl}" target="_blank" rel="noopener" style="color:#2563eb;font-weight:700;text-decoration:none;">⬇️ הורדת APK מ-GitHub</a>`;
+      const otaTag = state.appInfo.hasOtaShell ? ' (OTA פנימי)' : '';
+      verSum.innerHTML = `גרסת ממשק פעילה: v${localShellVer}${otaTag} • מעטפת: build ${state.appInfo.versionCode}` +
+        (remoteShellVer ? ` • עדכני בענן: v${remoteShellVer}` : '');
     }
 
     if (!cards.length) {
@@ -370,9 +391,58 @@
     }
     box.hidden = false;
     box.innerHTML = cards.join('');
+    const shBtn = document.getElementById('cm-update-shell-btn');
+    if (shBtn) {
+      shBtn.onclick = () => triggerShellUpdate();
+    }
     const qBtn = document.getElementById('cm-quick-update-course-btn');
     if (qBtn && outdatedCourses[0]) {
       qBtn.onclick = () => triggerDownload(outdatedCourses[0], true, false);
+    }
+  }
+
+  async function triggerShellUpdate() {
+    if (state.isDownloading) return;
+    const modal = document.getElementById('cm-dl-modal');
+    const title = document.getElementById('cm-dl-title');
+    const sub = document.getElementById('cm-dl-sub');
+    const fill = document.getElementById('cm-dl-fill');
+    const stats = document.getElementById('cm-dl-stats');
+
+    title.textContent = '✨ מעדכן ממשק פנימי של קורסמן (OTA)';
+    sub.textContent = 'בודק קבצי ממשק חדשים בענן...';
+    fill.style.width = '6%';
+    stats.textContent = '6%';
+    modal.hidden = false;
+
+    if (!state.apiBase) {
+      sub.textContent = 'לא הוגדרה כתובת שרת.';
+      fill.style.width = '0%';
+      stats.textContent = 'שגיאה';
+      return;
+    }
+
+    state.isDownloading = true;
+    try {
+      const res = await window.CoursePackManager.installOrUpdateShell(state.apiBase, {
+        onProgress: (p) => {
+          sub.textContent = p.text || 'מעדכן קבצי ממשק...';
+          fill.style.width = `${p.pct || 50}%`;
+          stats.textContent = `${p.pct || 50}%`;
+        },
+      });
+      haptic('success');
+      fill.style.width = '100%';
+      stats.textContent = '100%';
+      sub.textContent = `הממשק עודכן לגרסה v${(res && res.version) || 'חדשה'}! מרענן את האפליקציה...`;
+      setTimeout(() => {
+        window.CoursePackManager.reloadApp();
+      }, 750);
+    } catch (err) {
+      haptic('error');
+      sub.textContent = `שגיאה: ${err.message}`;
+    } finally {
+      state.isDownloading = false;
     }
   }
 
@@ -1027,6 +1097,14 @@
       await fetchCatalog(true);
       checkUpBtn.textContent = '✓ מעודכן';
       setTimeout(() => { checkUpBtn.textContent = '🔄 בדוק עדכונים'; }, 1500);
+    });
+  }
+
+  // Manual In-App Shell/UI OTA Update button in Storage tab (zero APK re-download!)
+  const manualShellOtaBtn = document.getElementById('cm-manual-shell-ota-btn');
+  if (manualShellOtaBtn) {
+    manualShellOtaBtn.addEventListener('click', () => {
+      triggerShellUpdate();
     });
   }
 

@@ -50,12 +50,21 @@ public final class OtaPackEngine {
     }
 
     private final File packsRoot;
+    private final File shellDir;
+    private final File shellStagingDir;
+    private final File shellBackupDir;
+    private static final String[] REQUIRED_SHELL_FILES = {
+            "index.html", "app.js", "styles.css", "coursePackManager.js"
+    };
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private final AtomicBoolean cancelled = new AtomicBoolean(false);
     private final AtomicBoolean downloading = new AtomicBoolean(false);
 
     public OtaPackEngine(@NonNull Context context) {
         this.packsRoot = new File(context.getFilesDir(), "courseman_packs");
+        this.shellDir = new File(context.getFilesDir(), "courseman_shell");
+        this.shellStagingDir = new File(context.getFilesDir(), "courseman_shell_staging");
+        this.shellBackupDir = new File(context.getFilesDir(), "courseman_shell_backup");
         if (!packsRoot.exists()) {
             //noinspection ResultOfMethodCallIgnored
             packsRoot.mkdirs();
@@ -109,6 +118,205 @@ public final class OtaPackEngine {
         if (courseId.isEmpty()) return false;
         File dir = getCourseDir(courseId);
         return deleteRecursively(dir);
+    }
+
+    // ==================== IN-APP SHELL / UI OTA SELF-UPDATE ====================
+
+    @Nullable
+    public JSONObject getActiveShellMeta(int apkVersionCode) {
+        File manifestFile = new File(shellDir, "shell-manifest.json");
+        if (!manifestFile.isFile()) return null;
+        for (String req : REQUIRED_SHELL_FILES) {
+            File f = new File(shellDir, req);
+            if (!f.isFile() || f.length() == 0) return null;
+        }
+        try {
+            JSONObject m = new JSONObject(readTextFile(manifestFile));
+            int shellBuild = m.optInt("shellBuild", 0);
+            if (shellBuild < apkVersionCode) {
+                return null;
+            }
+            return m;
+        } catch (Exception e) {
+            Log.w(TAG, "Ignoring unreadable shell-manifest.json: " + e.getMessage());
+            return null;
+        }
+    }
+
+    public boolean resetShellUpdate() {
+        boolean a = deleteRecursively(shellDir);
+        boolean b = deleteRecursively(shellStagingDir);
+        boolean c = deleteRecursively(shellBackupDir);
+        return a && b && c;
+    }
+
+    @Nullable
+    public WebResourceResponse resolveShellFile(
+            @NonNull String rawRelPath,
+            int apkVersionCode,
+            @NonNull String appHost
+    ) {
+        if (getActiveShellMeta(apkVersionCode) == null) return null;
+        String clean = rawRelPath;
+        int q = clean.indexOf('?');
+        if (q >= 0) clean = clean.substring(0, q);
+        if (clean.isEmpty() || clean.endsWith("/")) clean = clean + "index.html";
+        String relPath = normalizeRelPath(clean);
+        if (relPath == null) return null;
+
+        File target = resolveSafeChild(shellDir, relPath);
+        if (target == null || !target.isFile()) return null;
+
+        try {
+            Map<String, String> headers = new HashMap<>();
+            headers.put("Access-Control-Allow-Origin", "https://" + appHost);
+            boolean dynamicUi = relPath.endsWith(".html") || relPath.endsWith(".js")
+                    || relPath.endsWith(".css") || relPath.endsWith(".webmanifest") || relPath.endsWith(".json");
+            headers.put("Cache-Control", dynamicUi ? "no-cache, no-store, must-revalidate" : "public, max-age=31536000");
+            headers.put("Content-Length", String.valueOf(target.length()));
+            String mime = guessMimeType(relPath);
+            String encoding = mime.startsWith("text/") || mime.contains("javascript") || mime.contains("json")
+                    ? "utf-8" : null;
+            return new WebResourceResponse(mime, encoding, 200, "OK", headers, new FileInputStream(target));
+        } catch (IOException e) {
+            Log.e(TAG, "Failed opening OTA shell asset " + target + ": " + e.getMessage());
+            return null;
+        }
+    }
+
+    public void installOrUpdateShell(
+            @NonNull final String apiBase,
+            @NonNull final DownloadListener listener
+    ) {
+        if (!downloading.compareAndSet(false, true)) {
+            listener.onError("__shell__", "הורדה אחרת כבר מתבצעת כרגע");
+            return;
+        }
+        cancelled.set(false);
+        executor.execute(() -> {
+            try {
+                runShellDownload(apiBase.replaceAll("/+$", ""), listener);
+            } catch (Exception e) {
+                deleteRecursively(shellStagingDir);
+                String msg = e.getMessage() != null ? e.getMessage() : "שגיאה בעדכון ממשק האפליקציה";
+                Log.e(TAG, "Shell OTA failed: " + msg, e);
+                listener.onError("__shell__", msg);
+            } finally {
+                downloading.set(false);
+            }
+        });
+    }
+
+    private void runShellDownload(
+            @NonNull String apiBase,
+            @NonNull DownloadListener listener
+    ) throws Exception {
+        listener.onProgress("__shell__", "manifest", 8, "בודק עדכון ממשק אפליקציה בענן...");
+
+        String manifestRaw = fetchText(apiBase + "/api/shell/manifest");
+        JSONObject remoteManifest = new JSONObject(manifestRaw);
+        String shellVersion = remoteManifest.optString("shellVersion", "1.0.0");
+        int shellBuild = remoteManifest.optInt("shellBuild", 1);
+        JSONArray remoteFiles = remoteManifest.optJSONArray("files");
+        if (remoteFiles == null || remoteFiles.length() == 0) {
+            throw new IOException("מניפסט ממשק האפליקציה ריק או לא תקין");
+        }
+
+        deleteRecursively(shellStagingDir);
+        if (!shellStagingDir.mkdirs()) {
+            throw new IOException("לא ניתן ליצור תיקיית עדכון זמנית");
+        }
+
+        int totalCount = remoteFiles.length();
+        int downloadedCount = 0;
+        long downloadedBytes = 0L;
+
+        for (int i = 0; i < totalCount; i++) {
+            if (cancelled.get()) {
+                throw new IOException("העדכון בוטל על ידי המשתמש");
+            }
+            JSONObject f = remoteFiles.getJSONObject(i);
+            String relPath = normalizeRelPath(f.optString("path", ""));
+            if (relPath == null) continue;
+            String expectedHash = f.optString("sha256", "");
+            long expectedSize = f.optLong("sizeBytes", -1L);
+            File stagedTarget = resolveSafeChild(shellStagingDir, relPath);
+            if (stagedTarget == null) {
+                throw new IOException("נתיב קובץ לא חוקי: " + relPath);
+            }
+
+            // Delta optimization: reuse already-valid file from existing shellDir
+            File existing = resolveSafeChild(shellDir, relPath);
+            boolean reused = false;
+            if (existing != null && existing.isFile() && (expectedSize < 0 || existing.length() == expectedSize)) {
+                if (!expectedHash.isEmpty() && expectedHash.equalsIgnoreCase(computeSha256(existing))) {
+                    copyFile(existing, stagedTarget);
+                    reused = true;
+                }
+            }
+
+            int pct = (int) Math.min(94, Math.round(15.0 + ((i + 1.0) * 78.0) / Math.max(1, totalCount)));
+            String shortName = relPath.contains("/") ? relPath.substring(relPath.lastIndexOf('/') + 1) : relPath;
+            if (!reused) {
+                listener.onProgress("__shell__", "downloading", pct,
+                        "מעדכן " + shortName + " (" + (i + 1) + "/" + totalCount + ")...");
+                String fileUrl = apiBase + "/api/shell/file/" + encodeUrlPath(relPath);
+                long written = downloadFileWithSha256(fileUrl, stagedTarget, expectedHash, null);
+                downloadedCount++;
+                downloadedBytes += written;
+            } else {
+                listener.onProgress("__shell__", "verifying", pct,
+                        "מאמת " + shortName + " (" + (i + 1) + "/" + totalCount + ")...");
+            }
+        }
+
+        // Strict integrity validation before atomic swap
+        for (String req : REQUIRED_SHELL_FILES) {
+            File f = new File(shellStagingDir, req);
+            if (!f.isFile() || f.length() == 0) {
+                throw new IOException("קובץ ממשק חיוני חסר בחבילת העדכון: " + req);
+            }
+        }
+
+        JSONObject localMeta = new JSONObject();
+        localMeta.put("shellVersion", shellVersion);
+        localMeta.put("shellBuild", shellBuild);
+        localMeta.put("installedAt", System.currentTimeMillis());
+        localMeta.put("files", remoteFiles);
+        try (FileOutputStream fos = new FileOutputStream(new File(shellStagingDir, "shell-manifest.json"))) {
+            fos.write(localMeta.toString(2).getBytes(StandardCharsets.UTF_8));
+        }
+
+        // Atomic swap with rollback protection
+        deleteRecursively(shellBackupDir);
+        boolean hadPrev = shellDir.exists();
+        if (hadPrev && !shellDir.renameTo(shellBackupDir)) {
+            throw new IOException("כשל בגיבוי הממשק הקודם");
+        }
+        if (!shellStagingDir.renameTo(shellDir)) {
+            if (hadPrev) {
+                //noinspection ResultOfMethodCallIgnored
+                shellBackupDir.renameTo(shellDir);
+            }
+            throw new IOException("כשל בהחלפת קבצי הממשק");
+        }
+        deleteRecursively(shellBackupDir);
+
+        listener.onProgress("__shell__", "done", 100, "הממשק עודכן בהצלחה לגרסה v" + shellVersion + "! מרענן...");
+        listener.onComplete("__shell__", true, shellVersion, downloadedCount, downloadedBytes);
+    }
+
+    private static void copyFile(@NonNull File src, @NonNull File dst) throws IOException {
+        File parent = dst.getParentFile();
+        if (parent != null && !parent.exists() && !parent.mkdirs()) {
+            throw new IOException("Failed to create dir: " + parent);
+        }
+        try (InputStream in = new BufferedInputStream(new FileInputStream(src), 32768);
+             FileOutputStream out = new FileOutputStream(dst)) {
+            byte[] buf = new byte[32768];
+            int n;
+            while ((n = in.read(buf)) != -1) out.write(buf, 0, n);
+        }
     }
 
     public void installOrUpdateCourse(

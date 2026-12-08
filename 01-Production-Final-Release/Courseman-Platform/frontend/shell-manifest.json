@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0.0",
+  "shellVersion": "3.0.1",
+  "shellBuild": 8,
+  "publishedAt": "2026-12-08T09:48:56.491Z",
+  "totalBytes": 536645,
+  "totalFiles": 7,
+  "files": [
+    {
+      "path": "app.js",
+      "sizeBytes": 46731,
+      "sha256": "4ef66d43e3e516cdbeafa63847b85eb426aa5f0f1d517cf73ab178a4c0200a42"
+    },
+    {
+      "path": "coursePackManager.js",
+      "sizeBytes": 10073,
+      "sha256": "82196673494344088c77a219dbe0c7a8075f9c950e2cd138ded283878c57f84b"
+    },
+    {
+      "path": "icons/courseman-192.png",
+      "sizeBytes": 67970,
+      "sha256": "872039c0c10a339099f07d572fe3d9c6661f0b4e5e79ebce6f1ba17411374824"
+    },
+    {
+      "path": "icons/courseman-512.png",
+      "sizeBytes": 380463,
+      "sha256": "d41f465254d3b8c422a8bf2a73753425572c486a0793cec4118d5fff46086698"
+    },
+    {
+      "path": "index.html",
+      "sizeBytes": 11051,
+      "sha256": "b880f880715faf4152a58c257a4d2222523fc9987b8d8a8aedf916f5d0601f05"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "sizeBytes": 715,
+      "sha256": "0e712ff4189570c1cbc47fed06440578d88eb00eb5fd1295690d94861ac92d3e"
+    },
+    {
+      "path": "styles.css",
+      "sizeBytes": 19642,
+      "sha256": "5b2049f2da04635121262693a09337e3927ec2bfc86b2b50d2d23c59d858d5e4"
+    }
+  ]
+}

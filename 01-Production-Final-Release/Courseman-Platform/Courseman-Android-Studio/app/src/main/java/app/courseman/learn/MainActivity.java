@@ -289,6 +289,13 @@ public class MainActivity extends AppCompatActivity {
                 return otaEngine.resolveCourseFile(courseId, relPath, activeApiBase, APP_HOST);
             }
         }
+        if (path != null && path.startsWith("/assets/public/")) {
+            String relPath = path.substring("/assets/public/".length());
+            WebResourceResponse shellResp = otaEngine.resolveShellFile(relPath, BuildConfig.VERSION_CODE, APP_HOST);
+            if (shellResp != null) {
+                return shellResp;
+            }
+        }
         return assetLoader.shouldInterceptRequest(uri);
     }
 
@@ -640,18 +647,85 @@ public class MainActivity extends AppCompatActivity {
         }
 
         @JavascriptInterface
+        public void installOrUpdateShell(String apiBase) {
+            String effectiveApi = (apiBase != null && !apiBase.trim().isEmpty()) ? apiBase.trim() : activeApiBase;
+            activeApiBase = effectiveApi.replaceAll("/+$", "");
+            otaEngine.installOrUpdateShell(activeApiBase, new OtaPackEngine.DownloadListener() {
+                @Override
+                public void onProgress(String id, String phase, int pct, String text) {
+                    try {
+                        JSONObject o = new JSONObject();
+                        o.put("phase", phase);
+                        o.put("pct", pct);
+                        o.put("text", text);
+                        emitToJs("__cmShellUpdateProgress", o);
+                    } catch (Exception ignored) {
+                    }
+                }
+
+                @Override
+                public void onComplete(String id, boolean updated, String version, int downloadedCount, long downloadedBytes) {
+                    runOnUiThread(() -> {
+                        if (webView != null) webView.clearCache(true);
+                    });
+                    try {
+                        JSONObject o = new JSONObject();
+                        o.put("updated", updated);
+                        o.put("version", version);
+                        o.put("downloadedCount", downloadedCount);
+                        o.put("downloadedBytes", downloadedBytes);
+                        emitToJs("__cmShellUpdateDone", o);
+                    } catch (Exception ignored) {
+                    }
+                }
+
+                @Override
+                public void onError(String id, String errorMessage) {
+                    try {
+                        JSONObject o = new JSONObject();
+                        o.put("error", errorMessage);
+                        emitToJs("__cmShellUpdateError", o);
+                    } catch (Exception ignored) {
+                    }
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void reloadApp() {
+            runOnUiThread(() -> {
+                if (webView != null) {
+                    webView.clearCache(true);
+                    webView.loadUrl(APP_START_URL + "?ota=" + System.currentTimeMillis());
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public boolean resetShellUpdate() {
+            boolean ok = otaEngine.resetShellUpdate();
+            reloadApp();
+            return ok;
+        }
+
+        @JavascriptInterface
         public String getAppInfo() {
             try {
                 JSONObject o = new JSONObject();
                 o.put("appId", BuildConfig.APPLICATION_ID);
                 o.put("versionName", BuildConfig.VERSION_NAME);
                 o.put("versionCode", BuildConfig.VERSION_CODE);
+                JSONObject shell = otaEngine.getActiveShellMeta(BuildConfig.VERSION_CODE);
+                o.put("shellVersion", shell != null ? shell.optString("shellVersion", BuildConfig.VERSION_NAME) : BuildConfig.VERSION_NAME);
+                o.put("shellBuild", shell != null ? shell.optInt("shellBuild", BuildConfig.VERSION_CODE) : BuildConfig.VERSION_CODE);
+                o.put("hasOtaShell", shell != null);
+                o.put("supportsShellOta", true);
                 o.put("sdkInt", Build.VERSION.SDK_INT);
                 o.put("isNativeAndroid", true);
-                o.put("otaEngine", "filesystem_v1");
+                o.put("otaEngine", "filesystem_v2_shell_ota");
                 return o.toString();
             } catch (Exception e) {
-                return "{\"isNativeAndroid\":true}";
+                return "{\"isNativeAndroid\":true,\"supportsShellOta\":true}";
             }
         }
     }

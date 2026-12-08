@@ -161,6 +161,8 @@ check('Worker has ZERO R2 list() Class-A operations', !workerSrc.includes('CONTE
 check('Worker serves Google Play mandatory /privacy & /delete-account & DELETE /api/auth/me',
   workerSrc.includes("path === '/privacy'") && workerSrc.includes("path === '/delete-account'") && workerSrc.includes("path === '/api/auth/me'"));
 check('Worker embeds appLatest inside /api/catalog (1 single startup request)', workerSrc.includes('appLatest: APP_LATEST'));
+check('Worker supports In-App Shell/UI OTA (/api/shell/manifest & /api/shell/file)',
+  workerSrc.includes("path === '/api/shell/manifest'") && workerSrc.includes('shellFileMatch'));
 check('Worker app update downloadUrl points to GitHub (zero Play Store links)', workerSrc.includes('github.com/7267134-boop/OpenU-Quest') && !workerSrc.includes('play.google.com'));
 check('Worker enforces D1 stateJson size safety cap (<= 128 KB)', workerSrc.includes('131072'));
 check('Hub enforces full-course-only downloads (no "ליבה מהירה")', !hubJs.includes('ליבה מהירה'));

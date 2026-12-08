@@ -213,8 +213,53 @@
     return { updated: true, version: remoteManifest.version, downloadedCount: deltaFiles.length, downloadedBytes: doneBytes };
   }
 
+  function supportsShellOta() {
+    return !!(global.CoursemanNative && typeof global.CoursemanNative.installOrUpdateShell === 'function');
+  }
+
+  function installOrUpdateShell(apiBase, opts) {
+    opts = opts || {};
+    const onProgress = typeof opts.onProgress === 'function' ? opts.onProgress : () => {};
+    if (!supportsShellOta()) {
+      return Promise.reject(new Error('עדכון ממשק פנימי (OTA) דורש גרסת אפליקציה 3.0.1 ומעלה'));
+    }
+    return new Promise((resolve, reject) => {
+      global.__cmShellUpdateProgress = (p) => {
+        if (p) onProgress(p);
+      };
+      global.__cmShellUpdateDone = (res) => {
+        global.__cmShellUpdateProgress = null;
+        global.__cmShellUpdateDone = null;
+        global.__cmShellUpdateError = null;
+        resolve(res || { updated: true });
+      };
+      global.__cmShellUpdateError = (err) => {
+        global.__cmShellUpdateProgress = null;
+        global.__cmShellUpdateDone = null;
+        global.__cmShellUpdateError = null;
+        reject(new Error((err && err.error) || 'שגיאה בעדכון ממשק האפליקציה'));
+      };
+      try {
+        global.CoursemanNative.installOrUpdateShell(String(apiBase || ''));
+      } catch (e) {
+        reject(e);
+      }
+    });
+  }
+
+  function reloadApp() {
+    if (global.CoursemanNative && typeof global.CoursemanNative.reloadApp === 'function') {
+      global.CoursemanNative.reloadApp();
+    } else {
+      global.location.reload();
+    }
+  }
+
   global.CoursePackManager = {
     isNative: hasNativeOta,
+    supportsShellOta,
+    installOrUpdateShell,
+    reloadApp,
     clearCaches: clearCourseRuntimeCache,
     listInstalledCourses,
     installOrUpdateCourse,

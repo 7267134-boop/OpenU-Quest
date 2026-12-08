@@ -18,11 +18,13 @@
 const enc = new TextEncoder();
 
 const APP_LATEST = {
-  versionName: '3.0.0',
-  versionCode: 7,
+  versionName: '3.0.1',
+  versionCode: 8,
+  shellVersion: '3.0.1',
+  shellBuild: 8,
   minSupportedCode: 1,
-  releaseNotesHe: '8 קורסים מלאים עם 5,451 קולות אולפן (מערכות הפעלה, סייבר, OOP, בינה מלאכותית, רשתות, מודלים חישוביים, אלגברה לינארית 1 ושפות תכנות), תצוגת אריחים קומפקטית + הקפאת קורסים, שיעורים ב-3 שלבים ותיקוני יציבות.',
-  downloadUrl: 'https://github.com/7267134-boop/OpenU-Quest/raw/main/01-Production-Final-Release/Courseman_v3_0_0_Lean_8Courses_Debug.apk',
+  releaseNotesHe: 'עדכון ממשק פנימי (OTA) בלחיצה אחת מתוך האפליקציה ללא הורדת APK מחדש + 8 קורסים מלאים (5,394 קולות אולפן) ותצוגת אריחים קומפקטית.',
+  downloadUrl: 'https://github.com/7267134-boop/OpenU-Quest/raw/main/01-Production-Final-Release/Courseman_v3_0_1_Lean_8Courses_Debug.apk',
   repoUrl: 'https://github.com/7267134-boop/OpenU-Quest/tree/main/01-Production-Final-Release',
 };
 
@@ -271,6 +273,44 @@ export default {
           ).bind(String(b.course_id), String(b.latest_version), Number(b.core_size_bytes || 0), Number(b.audio_size_bytes || 0), String(b.changelog_he || ''), now).run();
         } catch (_) {}
         return jsonResponse({ ok: true, course_id: String(b.course_id), latest_version: String(b.latest_version) }, 200, origin);
+      }
+
+      // 5c. In-App Shell/UI OTA Manifest (from R2 app-shell/shell-manifest.json — $0 egress, 0 R2.list)
+      if (path === '/api/shell/manifest' && request.method === 'GET') {
+        const obj = await env.CONTENT_BUCKET.get('app-shell/shell-manifest.json');
+        if (!obj) return jsonResponse({ error: 'App shell manifest not found in R2' }, 404, origin);
+        return new Response(obj.body, {
+          status: 200,
+          headers: {
+            'Content-Type': 'application/json; charset=utf-8',
+            'Cache-Control': 'public, max-age=180',
+            ...corsHeaders(origin),
+          },
+        });
+      }
+
+      // 5d. In-App Shell/UI OTA File Streaming (HTML/CSS/JS/Icons from R2 app-shell/*)
+      const shellFileMatch = path.match(/^\/api\/shell\/file\/(.+)$/);
+      if (shellFileMatch && request.method === 'GET') {
+        const rel = decodeURIComponent(shellFileMatch[1]).replace(/\.\./g, '').replace(/^\/+/, '');
+        if (!rel) return jsonResponse({ error: 'Invalid shell file path' }, 400, origin);
+        const obj = await env.CONTENT_BUCKET.get(`app-shell/${rel}`);
+        if (!obj) return jsonResponse({ error: 'Shell asset not found' }, 404, origin);
+        let ctype = 'application/octet-stream';
+        if (rel.endsWith('.html')) ctype = 'text/html; charset=utf-8';
+        else if (rel.endsWith('.js')) ctype = 'application/javascript; charset=utf-8';
+        else if (rel.endsWith('.css')) ctype = 'text/css; charset=utf-8';
+        else if (rel.endsWith('.json') || rel.endsWith('.webmanifest')) ctype = 'application/json; charset=utf-8';
+        else if (rel.endsWith('.png')) ctype = 'image/png';
+        else if (rel.endsWith('.svg')) ctype = 'image/svg+xml';
+        return new Response(obj.body, {
+          status: 200,
+          headers: {
+            'Content-Type': ctype,
+            'Cache-Control': 'public, max-age=300',
+            ...corsHeaders(origin),
+          },
+        });
       }
 
       // 6. Course OTA Manifest (from R2)

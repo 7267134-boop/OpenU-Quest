@@ -1,15 +1,15 @@
 {
-    "releaseVersion":  "3.0.0",
-    "versionCode":  7,
-    "releasedAt":  "2026-12-08T09:43:10Z",
-    "appName":  "׳§׳•׳¨׳¡׳׳ (Courseman)",
+    "releaseVersion":  "3.0.1",
+    "versionCode":  8,
+    "releasedAt":  "2026-12-08T09:53:42Z",
+    "appName":  "׳³ֲ§׳³ג€¢׳³ֲ¨׳³ֲ¡׳³ֲ׳³ֲ (Courseman)",
     "packageId":  "app.courseman.learn",
     "apiBase":  "https://courseman-api.7267134.workers.dev",
     "freeTierGuarantee":  "$0/month (Cloudflare R2 191.30 MB / 10,000 MB = 1.91%, D1 0.09 MB / 5,000 MB, Workers Free, GitHub Actions Free)",
     "apk":  {
-                "filename":  "Courseman_v3_0_0_Lean_8Courses_Debug.apk",
-                "sizeBytes":  7095299,
-                "sha256":  "2a405f7b6c312d8b4e0412d85d6cf883259c5cd0ab2de5a3e1ebe34ee057ac92"
+                "filename":  "Courseman_v3_0_1_Lean_8Courses_Debug.apk",
+                "sizeBytes":  7088032,
+                "sha256":  "32fb1311a3e0a2bdeba40b872174898f403a056326c76ac38eb2822bcd17a3d5"
             },
     "qaFixesIncluded":  [
                             "Unified all 8 courses onto ONE bit-identical Master Engine (app.js 114,407 B + styles.css 27,349 B)",
@@ -18,7 +18,8 @@
                             "Fixed unbalanced \u003c/svg\u003e closing tag in 20906 past exam (2026a moed a1 Q3)",
                             "Restructured 20604 flat R2 folder into canonical app/ + bundles/ + index.html + patched examsHub.json.gz",
                             "Upgraded Hub to Compact 2-Column Visual Tiles + Freeze/Unfreeze toggle + Podcast Mode strictly inside More menu",
-                            "Verified 5,394/5,394 studio voice dialogue turns (100.00% coverage, 0 corrupt clips) \u0026 0 copyright leaks"
+                            "Verified 5,394/5,394 studio voice dialogue turns (100.00% coverage, 0 corrupt clips) \u0026 0 copyright leaks",
+                            "Added In-App Shell/UI OTA Self-Update (/api/shell/manifest + /api/shell/file/* + OtaPackEngine atomic swap): future UI/UX updates apply inside the app in 1 tap without re-downloading APK"
                         ],
     "courses":  [
                     {
@@ -27,7 +28,7 @@
                         "pwaZip":  "Courseman_OS20594_v21_1_MASTER_Core_App_PWA.zip",
                         "chapters":  10,
                         "totalNodes":  71,
-                        "title":  "׳׳¢׳¨׳›׳•׳× ׳”׳₪׳¢׳׳” (20594)",
+                        "title":  "׳³ֲ׳³ֲ¢׳³ֲ¨׳³ג€÷׳³ג€¢׳³ֳ— ׳³ג€׳³ג‚×׳³ֲ¢׳³ֲ׳³ג€ (20594)",
                         "voiceClips":  961
                     },
                     {
@@ -36,7 +37,7 @@
                         "pwaZip":  "Courseman_Cyber20940_v5_1_MASTER_Core_App_PWA.zip",
                         "chapters":  8,
                         "totalNodes":  57,
-                        "title":  "׳׳‘׳•׳ ׳׳׳‘׳˜׳—׳× ׳”׳׳¨׳—׳‘ ׳”׳׳§׳•׳•׳ (20940)",
+                        "title":  "׳³ֲ׳³ג€˜׳³ג€¢׳³ֲ ׳³ֲ׳³ֲ׳³ג€˜׳³ֻ׳³ג€”׳³ֳ— ׳³ג€׳³ֲ׳³ֲ¨׳³ג€”׳³ג€˜ ׳³ג€׳³ֲ׳³ֲ§׳³ג€¢׳³ג€¢׳³ֲ (20940)",
                         "voiceClips":  742
                     },
                     {
@@ -45,7 +46,7 @@
                         "pwaZip":  "Courseman_OOP20906_v2_1_MASTER_Core_App_PWA.zip",
                         "chapters":  9,
                         "totalNodes":  75,
-                        "title":  "׳×׳›׳ ׳•׳× ׳׳•׳ ׳—׳” ׳¢׳¦׳׳™׳ (20906)",
+                        "title":  "׳³ֳ—׳³ג€÷׳³ֲ ׳³ג€¢׳³ֳ— ׳³ֲ׳³ג€¢׳³ֲ ׳³ג€”׳³ג€ ׳³ֲ¢׳³ֲ¦׳³ֲ׳³ג„¢׳³ֲ (20906)",
                         "voiceClips":  660
                     },
                     {
@@ -54,7 +55,7 @@
                         "pwaZip":  "Courseman_AI20551_v2_1_MASTER_Core_App_PWA.zip",
                         "chapters":  11,
                         "totalNodes":  58,
-                        "title":  "׳׳‘׳•׳ ׳׳‘׳™׳ ׳” ׳׳׳׳›׳•׳×׳™׳× (20551)",
+                        "title":  "׳³ֲ׳³ג€˜׳³ג€¢׳³ֲ ׳³ֲ׳³ג€˜׳³ג„¢׳³ֲ ׳³ג€ ׳³ֲ׳³ֲ׳³ֲ׳³ג€÷׳³ג€¢׳³ֳ—׳³ג„¢׳³ֳ— (20551)",
                         "voiceClips":  846
                     },
                     {
@@ -63,7 +64,7 @@
                         "pwaZip":  "Courseman_Net20948_v2_1_MASTER_Core_App_PWA.zip",
                         "chapters":  7,
                         "totalNodes":  51,
-                        "title":  "׳¨׳©׳×׳•׳× ׳×׳§׳©׳•׳¨׳× ׳׳—׳©׳‘׳™׳ (20948)",
+                        "title":  "׳³ֲ¨׳³ֲ©׳³ֳ—׳³ג€¢׳³ֳ— ׳³ֳ—׳³ֲ§׳³ֲ©׳³ג€¢׳³ֲ¨׳³ֳ— ׳³ֲ׳³ג€”׳³ֲ©׳³ג€˜׳³ג„¢׳³ֲ (20948)",
                         "voiceClips":  660
                     },
                     {
@@ -72,7 +73,7 @@
                         "pwaZip":  "Courseman_CompModels20604_v1_1_MASTER_Core_App_PWA.zip",
                         "chapters":  7,
                         "totalNodes":  34,
-                        "title":  "׳׳•׳“׳׳™׳ ׳—׳™׳©׳•׳‘׳™׳™׳ (20604)",
+                        "title":  "׳³ֲ׳³ג€¢׳³ג€׳³ֲ׳³ג„¢׳³ֲ ׳³ג€”׳³ג„¢׳³ֲ©׳³ג€¢׳³ג€˜׳³ג„¢׳³ג„¢׳³ֲ (20604)",
                         "voiceClips":  405
                     },
                     {
@@ -81,7 +82,7 @@
                         "pwaZip":  "Courseman_LinAlg1_20109_v1_1_MASTER_Core_App_PWA.zip",
                         "chapters":  12,
                         "totalNodes":  60,
-                        "title":  "׳׳׳’׳‘׳¨׳” ׳׳™׳ ׳׳¨׳™׳× 1 (20109)",
+                        "title":  "׳³ֲ׳³ֲ׳³ג€™׳³ג€˜׳³ֲ¨׳³ג€ ׳³ֲ׳³ג„¢׳³ֲ ׳³ֲ׳³ֲ¨׳³ג„¢׳³ֳ— 1 (20109)",
                         "voiceClips":  720
                     },
                     {
@@ -90,7 +91,7 @@
                         "pwaZip":  "Courseman_PL20905_v1_1_MASTER_Core_App_PWA.zip",
                         "chapters":  8,
                         "totalNodes":  48,
-                        "title":  "׳©׳₪׳•׳× ׳×׳›׳ ׳•׳× (20905)",
+                        "title":  "׳³ֲ©׳³ג‚×׳³ג€¢׳³ֳ— ׳³ֳ—׳³ג€÷׳³ֲ ׳³ג€¢׳³ֳ— (20905)",
                         "voiceClips":  400
                     }
                 ]
