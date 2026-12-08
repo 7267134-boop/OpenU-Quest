@@ -29,6 +29,7 @@
     bankIdx: 0,
     bankRevealed: false,
     bankPicked: null,
+    archivePicked: {},
     fsrsIdx: 0,
     searchQuery: '',
     fullscreenHtml: null,
@@ -37,7 +38,7 @@
     courseUpdateVer: null,
     appUpdateVer: null,
     settings: { audioEnabled: true, playbackRate: 1.0, fontScale: 1.0, nightMode: false, autoPlayNext: false, showAllUpfront: false, dailyXpGoal: 100, examDays: 21, dailyMinutes: 30, pace: 'balanced', reminderEnabled: false, reminderTime: '20:00', popupQuestions: true },
-    progress: { xp: 0, streak: 1, lastStudyDate: '', dailyXp: 0, dailyXpDate: '', correctCount: 0, totalAttempts: 0, podcastIdx: 0, completedNodes: {}, answeredQs: {} }
+    progress: { xp: 0, streak: 1, lastStudyDate: '', dailyXp: 0, dailyXpDate: '', correctCount: 0, totalAttempts: 0, podcastIdx: 0, completedNodes: {}, completedTopics: {}, answeredQs: {} }
   };
 
   function todayIso() {
@@ -167,8 +168,9 @@
       STATE.currentAudio = null;
     }
     try {
-      if (window.OpenUNative && typeof window.OpenUNative.stopSpeaking === 'function') {
-        window.OpenUNative.stopSpeaking();
+      const _natStop = window.CoursemanNative || window.OpenUNative;
+      if (_natStop && typeof _natStop.stopSpeaking === 'function') {
+        _natStop.stopSpeaking();
       }
     } catch (e) {}
     STATE.playingKey = null;
@@ -177,6 +179,12 @@
       el.classList.remove('playing');
       if (el.classList.contains('play-turn-btn')) el.textContent = '🔊 השמע';
     });
+  }
+
+  function playAudioKey(chNum, key, turnEl, onEnd) {
+    const btnEl = turnEl ? (turnEl.querySelector('.play-btn') || turnEl.querySelector('.play-turn-btn')) : null;
+    const avatarBtnEl = turnEl ? turnEl.querySelector('.avatar-btn') : null;
+    return playTurnAudio(chNum, key, btnEl, avatarBtnEl, onEnd);
   }
 
   async function playTurnAudio(chNum, key, btnEl, avatarBtnEl, onEnd) {
@@ -189,7 +197,8 @@
     if (!clip || !clip.dataUrl) {
       const turnEl = btnEl ? btnEl.closest('.dialogue-turn') : null;
       const txt = turnEl && turnEl.querySelector('.bubble-text') ? turnEl.querySelector('.bubble-text').textContent.trim() : '';
-      if (txt && window.OpenUNative && typeof window.OpenUNative.isTtsReady === 'function' && window.OpenUNative.isTtsReady()) {
+      const _natTts = window.CoursemanNative || window.OpenUNative;
+      if (txt && _natTts && typeof _natTts.isTtsReady === 'function' && _natTts.isTtsReady()) {
         const uid = 'cm_tts_' + Date.now();
         STATE.playingKey = key;
         if (btnEl) { btnEl.classList.add('playing'); btnEl.textContent = '⏹ עצור'; }
@@ -200,7 +209,7 @@
             if (evt === 'end' && onEnd) onEnd();
           }
         };
-        window.OpenUNative.speak(uid, txt, STATE.settings.playbackRate || 1.0, 1.0);
+        _natTts.speak(uid, txt, STATE.settings.playbackRate || 1.0, 1.0);
         return;
       }
       if (btnEl) btnEl.textContent = '🔇';
@@ -320,7 +329,7 @@
       STATE.activeLab = { labId: item.labId, lab: item.lab };
       STATE.activeLesson = null;
     } else {
-      STATE.activeLesson = { chapterNum: item.chapterNum, sub: item.sub, mode: 'read', revealCount: STATE.settings.showAllUpfront ? 999 : 3, quizState: {} };
+      STATE.activeLesson = { chapterNum: item.chapterNum, sub: item.sub, mode: 'read', topicIdx: 0, stage: 'learn', revealCount: STATE.settings.showAllUpfront ? 999 : 3, quizState: {} };
       STATE.activeLab = null;
     }
     render();
@@ -346,7 +355,7 @@
       </div>
       <div class="stats-pills">
         <button class="top-picker-btn" id="topSearchBtn" title="חיפוש בקורס" style="padding:4px 8px;font-size:13px;">🔍</button>
-        <button class="top-picker-btn ${STATE.view === 'podcast' ? 'active-pill' : ''}" id="topPodcastBtn" title="מצב פודקאסט" style="padding:4px 8px;font-size:13px;">🎧</button>
+        
         <button class="stat-pill goal ${goalMet ? 'goal-met' : ''}" id="topDailyGoalBtn" title="יעד XP יומי" style="border:none;cursor:pointer;">🎯 ${dXp}/${dGoal}</button>
         <span class="stat-pill streak">🔥 ${STATE.progress.streak || 0}</span>
       </div>
@@ -398,7 +407,8 @@
     if (STATE.view !== 'map' || STATE.activeLesson || STATE.activeLab) { el.style.display = 'none'; return; }
     el.style.display = 'flex';
     const nums = STATE.course.chapters.map(c => c.chapterNumber).sort((a, b) => b - a);
-    el.innerHTML = nums.map(n => `
+    const shortCourse = String((STATE.course && (STATE.course.shortTitle || STATE.course.title || STATE.course.courseId)) || '').replace(/\s*\(\d{4,6}\)\s*$/, '').trim();
+    el.innerHTML = `<span class="elev-course-tag" title="${esc(shortCourse)}">${esc(shortCourse)}</span>` + nums.map(n => `
       <button class="elev-dot ${STATE.activeChapter === n ? 'active' : ''}" data-jump="${n}">${n}</button>
     `).join('') + `<span class="elev-lbl">פרק</span>`;
     el.querySelectorAll('.elev-dot').forEach(b => {
@@ -436,6 +446,22 @@
     });
   }
 
+  function buildSegmentedRingSvg(totalSegs, doneFlags, isAllDone) {
+    const n = Math.max(1, Number(totalSegs) || 1);
+    const r = 42, cx = 46, cy = 46;
+    const circ = 2 * Math.PI * r;
+    const gap = n > 1 ? 5.5 : 0;
+    const segLen = Math.max(4, (circ / n) - gap);
+    let paths = '';
+    for (let i = 0; i < n; i++) {
+      const done = isAllDone || !!(doneFlags && doneFlags[i]);
+      const col = done ? '#22C55E' : '#EF4444';
+      const rot = -90 + (i * 360 / n);
+      paths += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${col}" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="${segLen.toFixed(2)} ${(circ - segLen).toFixed(2)}" transform="rotate(${rot.toFixed(1)} ${cx} ${cy})" />`;
+    }
+    return `<svg class="node-ring-svg" viewBox="0 0 92 92" aria-hidden="true">${paths}</svg>`;
+  }
+
   function renderMapView(root) {
     const bgs = STATE.assets.chapterBackgrounds || {};
     const badges = STATE.assets.nodeBadges || {};
@@ -467,12 +493,21 @@
                   const dx = offsets[idx % offsets.length];
                   const isDone = !!STATE.progress.completedNodes[n.id];
                   const bImg = badges[n.id] || '';
+                  const tCount = (!n.isLab && n.sub && Array.isArray(n.sub.topics) && n.sub.topics.length) ? n.sub.topics.length : 1;
+                  const ct = STATE.progress.completedTopics || {};
+                  const doneFlags = [];
+                  for (let ti = 0; ti < tCount; ti++) doneFlags.push(!!ct[n.id + '__t' + ti]);
+                  const doneSegs = isDone ? tCount : doneFlags.filter(Boolean).length;
+                  const ringSvg = buildSegmentedRingSvg(tCount, doneFlags, isDone);
                   return `
                     <div class="path-node-wrap" style="transform:translateX(${dx}px)">
-                      <button class="node-btn ${isDone ? 'done' : ''} ${n.isLab ? 'lab-node' : ''}" data-node="${esc(n.id)}" data-ch="${chNum}" data-lab="${n.isLab ? '1' : '0'}">
-                        ${bImg ? `<img src="${bImg}" alt="${esc(n.id)}">` : `<span>${esc(n.id)}</span>`}
-                        ${isDone ? `<span class="node-check">✓</span>` : ''}
-                      </button>
+                      <div class="node-ring-shell ${isDone ? 'is-done' : (doneSegs > 0 ? 'is-partial' : 'is-unstarted')}">
+                        ${ringSvg}
+                        <button class="node-btn ${isDone ? 'done' : ''} ${n.isLab ? 'lab-node' : ''}" data-node="${esc(n.id)}" data-ch="${chNum}" data-lab="${n.isLab ? '1' : '0'}">
+                          ${bImg ? `<img src="${bImg}" alt="${esc(n.id)}">` : `<span>${esc(n.id)}</span>`}
+                          ${isDone ? `<span class="node-check">✓</span>` : (doneSegs > 0 && tCount > 1 ? `<span class="node-frac">${doneSegs}/${tCount}</span>` : '')}
+                        </button>
+                      </div>
                       <div class="node-label">
                         <span class="node-id-chip">${n.isLab ? '🧪 ' + esc(n.id) : esc(n.id)}</span>
                         ${esc(n.title)}
@@ -544,8 +579,14 @@
     container.innerHTML = (extraCss ? `<style>${extraCss}</style>` : '') + (html || '<div style="padding:12px;color:#64748B;">אין תוכן סימולציה.</div>');
     if (initJs) {
       try {
-        const fn = new Function('container', 'rootEl', 'root', initJs);
-        fn(container, container, container);
+        const trimmed = String(initJs).trim().replace(/;+\s*$/, '');
+        if (/^\(?\s*(async\s*)?(\([^)]*\)\s*=>|function\s*\()/.test(trimmed)) {
+          const factory = new Function('container', 'rootEl', 'root', 'el', 'return (' + trimmed + ')')(container, container, container, container);
+          if (typeof factory === 'function') factory(container, container, container, container);
+        } else {
+          const fn = new Function('container', 'rootEl', 'root', 'el', trimmed);
+          fn(container, container, container, container);
+        }
       } catch (err) {
         container.innerHTML += `<div style="color:#B91C1C;font-size:12px;margin-top:8px;">שגיאת טעינת סימולציה: ${esc(err.message)}</div>`;
       }
@@ -655,197 +696,281 @@
       return;
     }
 
-    const blocks = buildLessonBlocks(sub);
-    const shown = Math.min(blocks.length, Math.max(3, revealCount));
-    const visibleBlocks = blocks.slice(0, shown);
-    const allShown = shown >= blocks.length;
+    const topics = sub.topics || [];
+    const totalTopics = Math.max(1, topics.length);
+    const tIdx = Math.min(totalTopics - 1, Math.max(0, Number(STATE.activeLesson.topicIdx || 0)));
+    const stage = STATE.activeLesson.stage || 'learn'; // 'learn' | 'topic_quiz' | 'sub_summary'
+    const curTopic = topics[tIdx] || { title: sub.title, dialogue: [] };
+    const ctMap = STATE.progress.completedTopics || {};
+    const resolveTopicKey = (t, ti) => {
+      const cands = [
+        t && t.topicKey ? t.topicKey : '',
+        t && t.topicId ? `${sub.nodeId}__${t.topicId}` : '',
+        t && t.id ? `${sub.nodeId}__${t.id}` : '',
+        `${sub.nodeId}_t${ti}`,
+        `${sub.nodeId}__t${ti}`,
+        (t && (t.topicId || t.id)) || ''
+      ].filter(Boolean);
+      for (const k of cands) { if (STATE.visualSummaries[k] || STATE.topicSims[k]) return k; }
+      return cands[0] || `${sub.nodeId}_t${ti}`;
+    };
+    const tKey = resolveTopicKey(curTopic, tIdx);
+    const vsum = STATE.visualSummaries[tKey] || STATE.visualSummaries[`${sub.nodeId}_t${tIdx}`] || null;
+    const tsim = STATE.topicSims[tKey] || STATE.topicSims[`${sub.nodeId}_t${tIdx}`] || null;
+    const tq = qs[tIdx] || null;
+    const subSim = STATE.microSims[sub.nodeId] || null;
+
+    // Top topic stepper pills
+    const stepperHtml = `
+      <div class="topic-stepper" role="tablist">
+        ${topics.map((t, i) => {
+          const isCur = stage !== 'sub_summary' && i === tIdx;
+          const isTDone = !!STATE.progress.completedNodes[sub.nodeId] || !!ctMap[sub.nodeId + '__t' + i];
+          return `<button class="topic-step-pill ${isCur ? 'active' : ''} ${isTDone ? 'done' : ''}" data-step-ti="${i}">${isTDone ? '✓ ' : ''}נושא ${i + 1}</button>`;
+        }).join('')}
+        <button class="topic-step-pill ${stage === 'sub_summary' ? 'active' : ''}" data-step-summary="1">🧪 סיכום</button>
+      </div>
+    `;
+
+    let stageBodyHtml = '';
+    if (stage === 'learn') {
+      const turns = curTopic.dialogue || [];
+      const shownTurns = STATE.settings.showAllUpfront ? turns.length : Math.min(turns.length, Math.max(3, revealCount));
+      const allTurnsShown = shownTurns >= turns.length;
+      stageBodyHtml = `
+        <div class="topic-banner">
+          <div>
+            <span class="badge-pill">נושא ${tIdx + 1} מתוך ${totalTopics}</span>
+            <div style="font-weight:800;font-size:15.5px;margin-top:3px;">${esc(curTopic.title || sub.title)}</div>
+          </div>
+          <button class="btn-3d btn-blue play-topic-btn" data-ti="${tIdx}" style="padding:7px 11px;font-size:12px;min-height:38px;">▶ השמע</button>
+        </div>
+        ${turns.slice(0, shownTurns).map((tr, di) => {
+          const c = cast[tr.speaker] || cast.avital || {};
+          const side = c.preferredSide === 'left' ? 'side-left' : 'side-right';
+          const poseSrc = pickPose(c, di, tr.text);
+          const aKey = tr.audioKey || `${sub.nodeId}__t${tIdx}__d${di}`;
+          return `
+            <div class="dialogue-turn ${side}" data-topic="${tIdx}">
+              <button class="avatar-btn" data-akey="${esc(aKey)}" title="לחץ להשמעה/עצירה">
+                ${poseSrc ? `<img class="avatar-img" src="${poseSrc}" alt="${esc(c.name || tr.speaker)}" style="border-color:${c.accentColor || '#1CB0F6'}">` : ''}
+              </button>
+              <div class="bubble" style="background:${c.bubbleTint || '#fff'};border-color:${c.accentColor || '#E2E8F0'}55;">
+                <div class="bubble-head">
+                  <span class="spk-name" style="color:${c.secondaryColor || '#1E293B'}">${esc(c.name || tr.speaker)}</span>
+                  <button class="play-turn-btn" data-akey="${esc(aKey)}">🔊 השמע</button>
+                </div>
+                <div class="bubble-text">${formatRichText(tr.text, !!tr.isHtml)}</div>
+              </div>
+            </div>
+          `;
+        }).join('')}
+        ${!allTurnsShown ? `
+          <div class="reveal-bar">
+            <button class="btn-3d btn-blue" id="revealMoreBtn" style="flex:1;">👇 המשך לבועה הבאה (${shownTurns}/${turns.length})</button>
+            <button class="btn-3d btn-ghost" id="revealAllBtn">הצג הכל</button>
+          </div>
+        ` : `
+          ${vsum ? `
+            <div class="vsum-box">
+              <div class="vsum-head-bar">
+                <span style="font-size:12px;font-weight:800;color:#0369A1;">🎨 סיכום ויזואלי ונוסחה מהירה — ${esc(vsum.title || curTopic.title)}</span>
+                <button class="fs-expand-btn" data-fskey="${esc(tKey)}">🔍 מסך מלא</button>
+              </div>
+              ${vsum.html}
+            </div>
+          ` : ''}
+          ${tsim ? `
+            <div class="topic-sim-card">
+              <div class="topic-sim-head">⚡ התנסות מהירה — ${esc(tsim.title || curTopic.title)}</div>
+              <div class="sim-surface topic-sim-mount" data-tkey="${esc(tKey)}"></div>
+            </div>
+          ` : ''}
+          <button class="btn-3d btn-green" id="toTopicQuizBtn" style="width:100%;margin:14px 0 24px;font-size:15px;">
+            ${tq ? `המשך לשאלת ההבנה (נושא ${tIdx + 1} מתוך ${totalTopics}) ←` : (tIdx + 1 < totalTopics ? `המשך לנושא הבא (${tIdx + 2} מתוך ${totalTopics}) ←` : 'המשך לסימולציה המסכמת ומבחן תת-הפרק ←')}
+          </button>
+        `}
+      `;
+    } else if (stage === 'topic_quiz' && tq) {
+      const picked = STATE.activeLesson.quizState['t_' + tIdx];
+      const ans = picked !== undefined;
+      stageBodyHtml = `
+        <div class="card" style="border-color:#C7D2FE;background:#FFFFFF;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+            <span class="badge-pill" style="background:#EEF2FF;color:#3730A3;">❓ שאלת הבנה — נושא ${tIdx + 1} מתוך ${totalTopics}</span>
+            <button class="btn-3d btn-ghost" id="backToTopicLearnBtn" style="padding:5px 10px;font-size:12px;min-height:32px;">→ חזרה לנושא</button>
+          </div>
+          <div style="font-weight:800;font-size:15px;margin:8px 0 12px;color:#0F172A;line-height:1.5;">${formatRichText(tq.question, !!tq.isHtml)}</div>
+          ${tq.options.map((opt, oi) => {
+            let cls = 'quiz-opt topic-q-opt';
+            if (ans) { if (oi === tq.correctIndex) cls += ' correct'; else if (oi === picked) cls += ' wrong'; }
+            return `<button class="${cls}" data-tqi="${tIdx}" data-oi="${oi}" ${ans ? 'disabled' : ''}>${HEB_LETTERS[oi] || (oi+1)}. ${formatRichText(opt, !!tq.isHtml)}</button>`;
+          }).join('')}
+          ${ans ? `
+            <div style="margin-top:12px;">
+              <div style="font-weight:800;font-size:14px;color:${picked === tq.correctIndex ? '#15803D' : '#B91C1C'};margin-bottom:6px;">
+                ${picked === tq.correctIndex ? '✅ תשובה מדויקת! (+10 XP)' : '❌ לא מדויק — הנה הפירוק המלא של כל האפשרויות:'}
+              </div>
+              ${(tq.optionExplanations || []).map((oe, oi) => `<div class="distractor-card ${oi === tq.correctIndex ? 'is-right' : 'is-wrong'}"><strong>${HEB_LETTERS[oi] || (oi+1)}׳:</strong> ${formatRichText(oe, !!tq.isHtml)}</div>`).join('')}
+              ${tq.mentalModel ? `<div class="exp-box" style="border-right-color:#8B5CF6;"><strong>🧠 מודל מנטלי:</strong> ${formatRichText(tq.mentalModel, !!tq.isHtml)}</div>` : ''}
+              ${tq.generalExplanation ? `<div class="exp-box"><strong>📖 הסבר מלא:</strong> ${formatRichText(tq.generalExplanation, !!tq.isHtml)}</div>` : ''}
+            </div>
+          ` : ''}
+          <button class="btn-3d ${ans ? 'btn-green' : 'btn-blue'}" id="advanceAfterTopicBtn" style="width:100%;margin-top:14px;font-size:15px;">
+            ${tIdx + 1 < totalTopics ? `המשך לנושא הבא (${tIdx + 2} מתוך ${totalTopics}): ${esc((topics[tIdx + 1] && topics[tIdx + 1].title) || '')} ←` : 'המשך לסימולציה המסכמת ומבחן תת-הפרק ←'}
+          </button>
+        </div>
+      `;
+    } else {
+      const nxt = getNextNodeAfter(sub.nodeId);
+      stageBodyHtml = `
+        <div class="card" style="background:linear-gradient(135deg,#F0FDF4,#EFF6FF);border-color:#BBF7D0;">
+          <span class="badge-pill" style="background:#DCFCE7;color:#15803D;">🏁 סיכום תת-פרק ${esc(sub.nodeId)}</span>
+          <div style="font-weight:800;font-size:16px;margin-top:5px;">סיימת את כל ${totalTopics} הנושאים של ${esc(sub.title)}!</div>
+        </div>
+        ${subSim ? `
+          <div class="micro-sim-card">
+            <div class="micro-sim-head">🧪 סימולציה מסכמת לתת-פרק ${esc(sub.nodeId)}: ${esc(subSim.title || subSim.titleHe || '')}</div>
+            <div class="sim-surface" id="microSimMount"></div>
+          </div>
+        ` : ''}
+        <button class="btn-3d btn-green" id="goToQuizBtn" style="width:100%;margin:14px 0 10px;font-size:15px;">עבור למבחן סוף תת-הפרק (${qs.length} שאלות) ←</button>
+        ${nxt ? `<button class="btn-3d btn-blue" id="directNextSubBtn" style="width:100%;margin:0 0 24px;font-size:14.5px;">המשך לשלב הבא: ${esc(nxt.id)} — ${esc(nxt.title)} ←</button>` : ''}
+      `;
+    }
 
     root.innerHTML = `
       <div class="stage-header">
         <button class="back-dark-btn" id="backToMapBtn">→ חזרה למפה</button>
         <div class="stage-title">${esc(sub.nodeId)} • ${esc(sub.title)}</div>
-        <div style="display:flex;align-items:center;gap:6px;">
-          <button class="top-picker-btn" id="lessonToPodcastBtn" title="האזן במצב פודקאסט" style="padding:4px 8px;font-size:13px;">🎧</button>
-          <span class="stat-pill xp">⚡ ${STATE.progress.xp}</span>
-        </div>
+        <span class="stat-pill xp">⚡ ${STATE.progress.xp}</span>
       </div>
       <div class="view-pad" id="linearLessonBody">
-        ${visibleBlocks.map((b, bi) => {
-          if (b.kind === 'topicHead') {
-            return `
-              <div class="topic-banner">
-                <div>
-                  <span class="badge-pill">נושא ${b.ti + 1} מתוך ${b.totalTopics}</span>
-                  <div style="font-weight:800;font-size:15.5px;margin-top:3px;">${esc(b.title)}</div>
-                </div>
-                <button class="btn-3d btn-blue play-topic-btn" data-ti="${b.ti}" style="padding:7px 11px;font-size:12px;min-height:38px;">▶ השמע</button>
-              </div>
-            `;
-          }
-          if (b.kind === 'turn') {
-            const c = cast[b.tr.speaker] || cast.avital || {};
-            const side = c.preferredSide === 'left' ? 'side-left' : 'side-right';
-            const poseSrc = pickPose(c, b.di, b.tr.text);
-            return `
-              <div class="dialogue-turn ${side}" data-topic="${b.ti}">
-                <button class="avatar-btn" data-akey="${esc(b.aKey)}" title="לחץ להשמעה/עצירה">
-                  ${poseSrc ? `<img class="avatar-img" src="${poseSrc}" alt="${esc(c.name || b.tr.speaker)}" style="border-color:${c.accentColor || '#1CB0F6'}">` : ''}
-                </button>
-                <div class="bubble" style="background:${c.bubbleTint || '#fff'};border-color:${c.accentColor || '#E2E8F0'}55;">
-                  <div class="bubble-head">
-                    <span class="spk-name" style="color:${c.secondaryColor || '#1E293B'}">${esc(c.name || b.tr.speaker)}</span>
-                    <button class="play-turn-btn" data-akey="${esc(b.aKey)}">🔊 השמע</button>
-                  </div>
-                  <div class="bubble-text">${formatRichText(b.tr.text, !!b.tr.isHtml)}</div>
-                </div>
-              </div>
-            `;
-          }
-          if (b.kind === 'vsum') {
-            return `
-              <div class="vsum-box">
-                <div class="vsum-head-bar">
-                  <span style="font-size:12px;font-weight:800;color:#0369A1;">🎨 סיכום ויזואלי — ${esc(b.vsum.title || b.fallbackTitle)}</span>
-                  <button class="fs-expand-btn" data-fskey="${esc(b.topicKey || b.vsum.topicKey || '')}">🔍 מסך מלא</button>
-                </div>
-                ${b.vsum.html}
-              </div>
-            `;
-          }
-          if (b.kind === 'topicSim') {
-            return `
-              <div class="topic-sim-card">
-                <div class="topic-sim-head">⚡ התנסות מהירה — ${esc(b.sim.title || '')}</div>
-                <div class="sim-surface topic-sim-mount" data-tkey="${esc(b.topicKey)}"></div>
-              </div>
-            `;
-          }
-          if (b.kind === 'topicQuiz') {
-            const q = b.q;
-            const picked = STATE.activeLesson.quizState['t_' + b.ti];
-            const ans = picked !== undefined;
-            return `
-              <div class="card" style="border-color:#C7D2FE;background:#FFFFFF;">
-                <span class="badge-pill" style="background:#EEF2FF;color:#3730A3;">❓ בדיקת הבנה מהירה — נושא ${b.ti + 1}</span>
-                <div style="font-weight:800;font-size:14px;margin:7px 0 9px;color:#0F172A;">${formatRichText(q.question, !!q.isHtml)}</div>
-                ${q.options.map((opt, oi) => {
-                  let cls = 'quiz-opt topic-q-opt';
-                  if (ans) { if (oi === q.correctIndex) cls += ' correct'; else if (oi === picked) cls += ' wrong'; }
-                  return `<button class="${cls}" data-tqi="${b.ti}" data-oi="${oi}" ${ans ? 'disabled' : ''}>${HEB_LETTERS[oi] || (oi+1)}. ${formatRichText(opt, !!q.isHtml)}</button>`;
-                }).join('')}
-                ${ans ? `
-                  <div style="margin-top:7px;">
-                    <div style="font-weight:800;font-size:13px;color:${picked === q.correctIndex ? '#15803D' : '#B91C1C'};">${picked === q.correctIndex ? '✅ מדויק! (+10 XP)' : '❌ כמעט — הנה ההסבר:'}</div>
-                    ${(q.optionExplanations || []).map((oe, oi) => `<div class="distractor-card ${oi === q.correctIndex ? 'is-right' : 'is-wrong'}"><strong>${HEB_LETTERS[oi] || (oi+1)}׳:</strong> ${formatRichText(oe, !!q.isHtml)}</div>`).join('')}
-                    ${q.mentalModel ? `<div class="exp-box" style="border-right-color:#8B5CF6;"><strong>🧠 מודל מנטלי:</strong> ${formatRichText(q.mentalModel, !!q.isHtml)}</div>` : ''}
-                  </div>
-                ` : ''}
-              </div>
-            `;
-          }
-          if (b.kind === 'sim') {
-            return `
-              <div class="micro-sim-card">
-                <div class="micro-sim-head">🧪 סימולציה מסכמת לתת-פרק ${esc(sub.nodeId)}: ${esc(b.sim.title || b.sim.titleHe || '')}</div>
-                <div class="sim-surface" id="microSimMount"></div>
-              </div>
-            `;
-          }
-          return '';
-        }).join('')}
-
-        ${!allShown ? `
-          <div class="reveal-bar">
-            <button class="btn-3d btn-blue" id="revealMoreBtn" style="flex:1;">👇 המשך לבועה הבאה (${shown}/${blocks.length})</button>
-            <button class="btn-3d btn-ghost" id="revealAllBtn">הצג הכל</button>
-          </div>
-        ` : `
-          <button class="btn-3d btn-green" id="goToQuizBtn" style="width:100%;margin:14px 0 10px;font-size:15px;">עבור לשאלות על הנושא (${qs.length} שאלות) ←</button>
-          ${(() => { const nxt = getNextNodeAfter(sub.nodeId); return nxt ? `<button class="btn-3d btn-blue" id="directNextSubBtn" style="width:100%;margin:0 0 24px;font-size:14.5px;">המשך לשלב הבא: ${esc(nxt.id)} — ${esc(nxt.title)} ←</button>` : ''; })()}
-        `}
+        ${stepperHtml}
+        ${stageBodyHtml}
       </div>
     `;
 
     document.getElementById('backToMapBtn').onclick = () => { stopAudio(); STATE.activeLesson = null; render(); };
-    const l2p = document.getElementById('lessonToPodcastBtn');
-    if (l2p) l2p.onclick = () => {
+
+    // Topic stepper clicks
+    root.querySelectorAll('[data-step-ti]').forEach(b => {
+      b.onclick = () => {
+        stopAudio();
+        STATE.activeLesson.topicIdx = Number(b.dataset.stepTi);
+        STATE.activeLesson.stage = 'learn';
+        STATE.activeLesson.revealCount = STATE.settings.showAllUpfront ? 999 : 3;
+        renderLessonView(root);
+        window.scrollTo({ top: 0 });
+      };
+    });
+    const sumTab = root.querySelector('[data-step-summary]');
+    if (sumTab) sumTab.onclick = () => {
       stopAudio();
-      const pl = buildPodcastPlaylist();
-      const startIdx = pl.findIndex(item => item.subId === sub.nodeId);
-      STATE.podcast.idx = startIdx >= 0 ? startIdx : 0;
-      STATE.podcast.chFilter = chapterNum;
-      STATE.progress.podcastIdx = STATE.podcast.idx;
-      saveProgress();
-      STATE.activeLesson = null;
-      STATE.view = 'podcast';
-      render();
+      STATE.activeLesson.stage = 'sub_summary';
+      renderLessonView(root);
       window.scrollTo({ top: 0 });
     };
 
     const allTurnEls = Array.from(root.querySelectorAll('.dialogue-turn'));
-    allTurnEls.forEach((turnEl, tIdx) => {
+    allTurnEls.forEach(turnEl => {
       const aBtn = turnEl.querySelector('.avatar-btn');
       const pBtn = turnEl.querySelector('.play-turn-btn');
-      const key = pBtn?.dataset.akey;
-      const playAt = (i) => {
-        const el = allTurnEls[i];
-        if (!el) return;
-        const pb = el.querySelector('.play-turn-btn');
-        const ab = el.querySelector('.avatar-btn');
-        const k = pb?.dataset.akey;
-        if (STATE.settings.autoPlayNext) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-        playTurnAudio(chapterNum, k, pb, ab, STATE.settings.autoPlayNext ? () => playAt(i + 1) : null);
+      const aKey = aBtn ? aBtn.dataset.akey : (pBtn ? pBtn.dataset.akey : '');
+      const togglePlay = () => {
+        if (STATE.playingKey === aKey) { stopAudio(); return; }
+        playAudioKey(chapterNum, aKey, turnEl, null);
       };
-      const handler = () => playAt(tIdx);
-      if (aBtn) aBtn.onclick = handler;
-      if (pBtn) pBtn.onclick = handler;
+      if (aBtn) aBtn.onclick = togglePlay;
+      if (pBtn) pBtn.onclick = togglePlay;
     });
 
     root.querySelectorAll('.play-topic-btn').forEach(btn => {
       btn.onclick = () => {
-        const ti = btn.dataset.ti;
-        const turns = Array.from(root.querySelectorAll(`.dialogue-turn[data-topic="${ti}"]`));
+        const ti = Number(btn.dataset.ti);
+        const topicTurns = allTurnEls.filter(el => Number(el.dataset.topic) === ti);
+        if (!topicTurns.length) return;
         let idx = 0;
-        function nextClip() {
-          if (idx >= turns.length) return;
-          const tEl = turns[idx++];
-          playTurnAudio(chapterNum, tEl.querySelector('.play-turn-btn').dataset.akey, tEl.querySelector('.play-turn-btn'), tEl.querySelector('.avatar-btn'), nextClip);
-        }
-        nextClip();
+        const playNext = () => {
+          if (idx >= topicTurns.length) { stopAudio(); return; }
+          const el = topicTurns[idx++];
+          const k = el.querySelector('.avatar-btn')?.dataset.akey || '';
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          playAudioKey(chapterNum, k, el, playNext);
+        };
+        playNext();
       };
     });
 
     root.querySelectorAll('.fs-expand-btn').forEach(btn => {
       btn.onclick = () => {
-        const vs = STATE.visualSummaries[btn.dataset.fskey];
-        if (vs) { STATE.fullscreenHtml = { title: vs.title || 'תרשים ויזואלי', html: vs.html }; renderModal(); }
+        const vsObj = STATE.visualSummaries[btn.dataset.fskey] || STATE.visualSummaries[`${sub.nodeId}_t${tIdx}`];
+        if (vsObj) { STATE.fullscreenHtml = { title: vsObj.title || 'תרשים ויזואלי', html: vsObj.html }; renderModal(); }
       };
     });
+
     root.querySelectorAll('.topic-sim-mount').forEach(el => {
-      const tsim = STATE.topicSims[el.dataset.tkey];
-      if (tsim) mountInteractiveWidget(el, tsim.html, tsim.initJs, tsim.css);
+      const tsObj = STATE.topicSims[el.dataset.tkey] || STATE.topicSims[`${sub.nodeId}_t${tIdx}`];
+      if (tsObj) mountInteractiveWidget(el, tsObj.html, tsObj.initJs, tsObj.css);
     });
+
+    const simMount = document.getElementById('microSimMount');
+    if (simMount && subSim) mountInteractiveWidget(simMount, subSim.html, subSim.initJs, subSim.css);
+
+    const markCurrentTopicDone = () => {
+      if (!STATE.progress.completedTopics) STATE.progress.completedTopics = {};
+      STATE.progress.completedTopics[sub.nodeId + '__t' + tIdx] = true;
+      saveProgress();
+    };
+
     root.querySelectorAll('.topic-q-opt').forEach(btn => {
       btn.onclick = () => {
         const ti = Number(btn.dataset.tqi), oi = Number(btn.dataset.oi);
         STATE.activeLesson.quizState['t_' + ti] = oi;
         const q = (sub.questions || [])[ti];
-        if (q) recordQuizAttempt(oi === q.correctIndex, q.id || (sub.nodeId + '_tq_' + ti), 10);
+        if (q && oi === q.correctIndex) { STATE.progress.xp += 10; }
+        markCurrentTopicDone();
         renderLessonView(root);
       };
     });
-    const simMount = document.getElementById('microSimMount');
-    if (simMount && STATE.microSims[sub.nodeId]) {
-      const ms = STATE.microSims[sub.nodeId];
-      mountInteractiveWidget(simMount, ms.html, ms.initJs, ms.css);
-    }
 
     const rMore = document.getElementById('revealMoreBtn');
     if (rMore) rMore.onclick = () => { STATE.activeLesson.revealCount += 3; renderLessonView(root); };
     const rAll = document.getElementById('revealAllBtn');
-    if (rAll) rAll.onclick = () => { STATE.activeLesson.revealCount = blocks.length; renderLessonView(root); };
+    if (rAll) rAll.onclick = () => { STATE.activeLesson.revealCount = 999; renderLessonView(root); };
+
+    const toTq = document.getElementById('toTopicQuizBtn');
+    if (toTq) toTq.onclick = () => {
+      stopAudio();
+      if (tq) {
+        STATE.activeLesson.stage = 'topic_quiz';
+      } else {
+        markCurrentTopicDone();
+        if (tIdx + 1 < totalTopics) { STATE.activeLesson.topicIdx = tIdx + 1; STATE.activeLesson.stage = 'learn'; STATE.activeLesson.revealCount = STATE.settings.showAllUpfront ? 999 : 3; }
+        else { STATE.activeLesson.stage = 'sub_summary'; }
+      }
+      renderLessonView(root);
+      window.scrollTo({ top: 0 });
+    };
+
+    const backLearn = document.getElementById('backToTopicLearnBtn');
+    if (backLearn) backLearn.onclick = () => { STATE.activeLesson.stage = 'learn'; STATE.activeLesson.revealCount = 999; renderLessonView(root); window.scrollTo({ top: 0 }); };
+
+    const advBtn = document.getElementById('advanceAfterTopicBtn');
+    if (advBtn) advBtn.onclick = () => {
+      stopAudio();
+      markCurrentTopicDone();
+      if (tIdx + 1 < totalTopics) {
+        STATE.activeLesson.topicIdx = tIdx + 1;
+        STATE.activeLesson.stage = 'learn';
+        STATE.activeLesson.revealCount = STATE.settings.showAllUpfront ? 999 : 3;
+      } else {
+        STATE.activeLesson.stage = 'sub_summary';
+      }
+      renderLessonView(root);
+      window.scrollTo({ top: 0 });
+    };
+
     const qBtn = document.getElementById('goToQuizBtn');
     if (qBtn) qBtn.onclick = () => { stopAudio(); STATE.activeLesson.mode = 'quiz'; renderLessonView(root); window.scrollTo({ top: 0 }); };
     const dnBtn = document.getElementById('directNextSubBtn');
@@ -854,12 +979,13 @@
 
   let revealLock = false;
   function checkScrollReveal() {
-    if (revealLock || !STATE.activeLesson || STATE.activeLesson.mode !== 'read') return;
-    const blocks = buildLessonBlocks(STATE.activeLesson.sub);
-    if (STATE.activeLesson.revealCount >= blocks.length) return;
+    if (revealLock || !STATE.activeLesson || STATE.activeLesson.mode !== 'read' || (STATE.activeLesson.stage && STATE.activeLesson.stage !== 'learn')) return;
+    const curT = (STATE.activeLesson.sub.topics || [])[STATE.activeLesson.topicIdx || 0];
+    const maxLen = (curT && curT.dialogue ? curT.dialogue.length : 0);
+    if (STATE.activeLesson.revealCount >= maxLen) return;
     if (document.documentElement.scrollHeight - (window.scrollY + window.innerHeight) < 300) {
       revealLock = true;
-      STATE.activeLesson.revealCount = Math.min(blocks.length, STATE.activeLesson.revealCount + 2);
+      STATE.activeLesson.revealCount = Math.min(maxLen, STATE.activeLesson.revealCount + 2);
       renderLessonView(document.getElementById('mainView'));
       setTimeout(() => { revealLock = false; }, 160);
     }
@@ -985,31 +1111,59 @@
         <input class="search-input" id="examSearch" placeholder="חפש מבחן לפי סמסטר, שנה או נושא..." value="${esc(STATE.examsQuery)}">
         ${filtered.map(ex => {
           const open = STATE.expandedExamId === ex.id;
+          const qList = ex.questions || [];
           return `
-            <div class="card">
+            <div class="card exam-archive-card">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer;" data-exid="${esc(ex.id)}" class="exam-toggle">
                 <div>
                   <span class="badge-pill">${esc(ex.semester || 'מבחן')}</span>
                   <div style="font-weight:800;font-size:15px;margin-top:4px;">${esc(ex.title)}</div>
-                  <div style="font-size:12px;color:var(--muted);">${ex.questionCount || (ex.questions || []).length} שאלות מקוריות 1-לאחד</div>
+                  <div style="font-size:12px;color:var(--muted);">${qList.length || ex.questionCount || 0} שאלות • מעוצב למובייל</div>
                 </div>
                 <span style="font-size:18px;font-weight:800;">${open ? '▲' : '▼'}</span>
               </div>
               ${open ? `
-                <div style="margin-top:12px;border-top:1px solid var(--border);padding-top:10px;">
-                  ${ex.htmlBody ? `<div class="exam-q-html">${ex.htmlBody}</div>` : (ex.questions || []).map((eq, idx) => {
+                <div class="exam-q-list">
+                  ${qList.map((eq, idx) => {
                     const pts = String(eq.points || '').replace(/נק['׳]/g, '').trim();
+                    const eqKey = `${ex.id}__q${idx}`;
+                    const opts = Array.isArray(eq.options) ? eq.options : [];
+                    const hasOpts = opts.length >= 2;
+                    let corrIdx = typeof eq.correctIndex === 'number' ? eq.correctIndex : opts.findIndex(o => o && typeof o === 'object' && o.isCorrect);
+                    const picked = STATE.archivePicked[eqKey];
+                    const answered = picked !== undefined;
+                    const solBody = eq.deepSolutionHtml || eq.solutionHtml || '';
                     return `
-                      <details style="margin-bottom:10px;border:1px solid var(--border);border-radius:12px;padding:11px;background:var(--surface-2);">
-                        <summary style="cursor:pointer;font-weight:800;font-size:13.5px;">
-                          שאלה ${esc(eq.num || (idx + 1))}${pts ? ` (${esc(pts)} נק׳)` : ''} — ${esc(eq.title || eq.topic || '')}
+                      <details class="exam-q-card" ${idx === 0 ? 'open' : ''}>
+                        <summary class="exam-q-summary">
+                          <span>שאלה ${esc(eq.num || (idx + 1))}${pts ? ` (${esc(pts)} נק׳)` : ''}${eq.title || eq.topic ? ` — ${esc(eq.title || eq.topic)}` : ''}</span>
+                          <span class="exam-q-chev">▾</span>
                         </summary>
-                        <div class="exam-q-html" style="margin-top:9px;background:var(--surface);padding:11px;border-radius:10px;border:1px solid var(--border);">
-                          ${formatRichText(eq.questionHtml || '', true)}
+                        <div class="exam-q-body">
+                          <div class="exam-q-html exam-stem-box">
+                            ${formatRichText(eq.questionHtml || '', true)}
+                          </div>
+                          ${hasOpts ? `
+                            <div class="exam-mcq-opts">
+                              ${opts.map((opt, oi) => {
+                                const optTxt = typeof opt === 'string' ? opt : (opt.text || opt.label || '');
+                                let cls = 'quiz-opt arch-opt-btn';
+                                if (answered) {
+                                  if (oi === corrIdx) cls += ' correct';
+                                  else if (oi === picked) cls += ' wrong';
+                                }
+                                return `<button class="${cls}" data-eqk="${esc(eqKey)}" data-oi="${oi}" ${answered ? 'disabled' : ''}>${formatRichText(optTxt, true)}</button>`;
+                              }).join('')}
+                              ${answered ? `<div class="arch-mcq-fb ${picked === corrIdx ? 'ok' : 'bad'}">${picked === corrIdx ? '✅ תשובה נכונה!' : '❌ לא מדויק — פתחו את הפתרון למטה להסבר המלא.'}</div>` : ''}
+                            </div>
+                          ` : ''}
+                          <div class="exam-acc-stack">
+                            ${eq.hintHtml ? `<details class="exam-acc acc-hint"><summary>💡 הצג רמז</summary><div class="exam-acc-body exam-q-html">${formatRichText(eq.hintHtml, true)}</div></details>` : ''}
+                            ${eq.mindsetBefore ? `<details class="exam-acc acc-mind"><summary>🧠 מודל מנטלי ודרך חשיבה</summary><div class="exam-acc-body exam-q-html">${formatRichText(eq.mindsetBefore, true)}</div></details>` : ''}
+                            ${eq.formalAnswerHtml ? `<details class="exam-acc acc-formal"><summary>✅ תשובה פורמלית למבחן</summary><div class="exam-acc-body exam-q-html">${formatRichText(eq.formalAnswerHtml, true)}</div></details>` : ''}
+                            ${solBody ? `<details class="exam-acc acc-deep"><summary>📐 פתרון מורחב ומלא</summary><div class="exam-acc-body exam-q-html">${formatRichText(solBody, true)}</div></details>` : ''}
+                          </div>
                         </div>
-                        ${eq.mindsetBefore ? `<div class="exp-box" style="border-right-color:#8B5CF6;"><strong>🧠 מודל מנטלי:</strong> ${formatRichText(eq.mindsetBefore, true)}</div>` : ''}
-                        ${eq.formalAnswerHtml ? `<div class="exp-box" style="border-right-color:#22C55E;"><strong>✅ תשובה פורמלית:</strong><div class="exam-q-html">${formatRichText(eq.formalAnswerHtml, true)}</div></div>` : ''}
-                        ${eq.deepSolutionHtml ? `<div class="exp-box" style="border-right-color:#1CB0F6;"><strong>📖 הרחבה עמוקה:</strong><div class="exam-q-html">${formatRichText(eq.deepSolutionHtml, true)}</div></div>` : ''}
                       </details>
                     `;
                   }).join('')}
@@ -1052,6 +1206,12 @@
     const srch = document.getElementById('examSearch') || document.getElementById('extraSearch') || document.getElementById('bankSearch');
     if (srch) srch.oninput = (e) => { STATE.examsQuery = e.target.value; STATE.bankIdx = 0; STATE.bankPicked = null; renderExamsView(root); };
     root.querySelectorAll('.exam-toggle').forEach(el => { el.onclick = () => { STATE.expandedExamId = STATE.expandedExamId === el.dataset.exid ? null : el.dataset.exid; renderExamsView(root); }; });
+    root.querySelectorAll('.arch-opt-btn').forEach(b => {
+      b.onclick = () => {
+        STATE.archivePicked[b.dataset.eqk] = Number(b.dataset.oi);
+        renderExamsView(root);
+      };
+    });
     root.querySelectorAll('.bank-opt-btn').forEach(b => {
       b.onclick = () => {
         const oi = Number(b.dataset.oi);
@@ -1622,7 +1782,7 @@
       host.querySelectorAll('[data-xpg]').forEach(b => { b.onclick = () => { STATE.settings.dailyXpGoal = Number(b.dataset.xpg); saveSettings(); renderTopBar(); renderModal(); }; });
       document.getElementById('setAutoPlayToggle').onclick = () => { STATE.settings.autoPlayNext = !STATE.settings.autoPlayNext; saveSettings(); renderModal(); };
       document.getElementById('setShowAllToggle').onclick = () => { STATE.settings.showAllUpfront = !STATE.settings.showAllUpfront; saveSettings(); renderModal(); };
-      document.getElementById('setResetProgBtn').onclick = () => { if (confirm('לאפס את ההתקדמות בקורס זה?')) { STATE.progress = { xp: 0, streak: 1, lastStudyDate: '', dailyXp: 0, dailyXpDate: todayIso(), correctCount: 0, totalAttempts: 0, podcastIdx: 0, completedNodes: {}, answeredQs: {} }; saveProgress(); STATE.modal = null; render(); } };
+      document.getElementById('setResetProgBtn').onclick = () => { if (confirm('לאפס את ההתקדמות בקורס זה?')) { STATE.progress = { xp: 0, streak: 1, lastStudyDate: '', dailyXp: 0, dailyXpDate: todayIso(), correctCount: 0, totalAttempts: 0, podcastIdx: 0, completedNodes: {}, completedTopics: {}, answeredQs: {} }; saveProgress(); STATE.modal = null; render(); } };
     } else if (STATE.modal === 'more') {
       const goHub = () => {
         stopAudio();
@@ -1774,7 +1934,10 @@
       '20940': { title: 'מבוא לאבטחת המרחב המקוון (20940)', emoji: '🛡️', tot: 57 },
       '20906': { title: 'תכנות מונחה עצמים (20906)', emoji: '🧩', tot: 75 },
       '20551': { title: 'מבוא לבינה מלאכותית (20551)', emoji: '🧠', tot: 58 },
-      '20948': { title: 'רשתות תקשורת מחשבים (20948)', emoji: '🌐', tot: 51 }
+      '20948': { title: 'רשתות תקשורת מחשבים (20948)', emoji: '🌐', tot: 51 },
+      '20604': { title: 'מודלים חישוביים (20604)', emoji: '⚙️', tot: 34 },
+      '20109': { title: 'אלגברה לינארית 1 (20109)', emoji: '📐', tot: 60 },
+      '20905': { title: 'שפות תכנות (20905)', emoji: 'λ', tot: 48 }
     };
     const map = {};
     try {

@@ -1,0 +1,125 @@
+{
+  "schemaVersion": "1.0.0",
+  "courseId": "20905",
+  "version": "1.1.0",
+  "publishedAt": "2026-12-08T09:28:17.193Z",
+  "coreSizeBytes": 1492634,
+  "audioSizeBytes": 14259656,
+  "totalFiles": 19,
+  "files": [
+    {
+      "path": "app/app.js",
+      "tier": "core",
+      "sizeBytes": 117566,
+      "sha256": "10a032916b6c1ff8c638e3e51d20e97c6b5af9a2ff87588f88960942c3182c3d"
+    },
+    {
+      "path": "app/styles.css",
+      "tier": "core",
+      "sizeBytes": 27349,
+      "sha256": "d2c65917e9c60818c2702fb2180ce55dd49adf5d2a9a5ce4eae40334f6febd85"
+    },
+    {
+      "path": "bundles/chapterLabs.json.gz",
+      "tier": "core",
+      "sizeBytes": 15139,
+      "sha256": "7717620896042f358ab8430b1045e8438e61fd3e45f327513fae1b01ba968b42"
+    },
+    {
+      "path": "bundles/courseContent.json.gz",
+      "tier": "core",
+      "sizeBytes": 112295,
+      "sha256": "4bdfad20fe2e27ba5c3fdf4b4d8b32e59632077d84c7e6a090695a568cfc9afa"
+    },
+    {
+      "path": "bundles/examsHub.json.gz",
+      "tier": "core",
+      "sizeBytes": 98495,
+      "sha256": "9a6677b2cb7f2095d6095917af010c6cbb3f0eab600357b8e32347a0687d378a"
+    },
+    {
+      "path": "bundles/microSims.json.gz",
+      "tier": "core",
+      "sizeBytes": 20582,
+      "sha256": "2edf1bd534c9572ff8ace067c23162ad98f326ea27e7b104b642c317537e61b6"
+    },
+    {
+      "path": "bundles/topicMicroSims.json.gz",
+      "tier": "core",
+      "sizeBytes": 29018,
+      "sha256": "996f6c6ae1bf90bf9b63359130cd7a1b53475ad8a68f79570235c1e492bc4605"
+    },
+    {
+      "path": "bundles/visualAssets.json.gz",
+      "tier": "core",
+      "sizeBytes": 1035169,
+      "sha256": "34a1e30176635c5c08db3c0ae246b5042a75e382704608864c16432386a8102b"
+    },
+    {
+      "path": "bundles/visualSummaries.json.gz",
+      "tier": "core",
+      "sizeBytes": 36090,
+      "sha256": "d79ec65499426c10ad490e565d6f201784e26a1cfefc2775b0620faeaffce470"
+    },
+    {
+      "path": "bundles/voiceCh01.json.gz",
+      "tier": "audio_ondemand",
+      "sizeBytes": 1170515,
+      "sha256": "068ccc8221c4ca834aba586d9985814148752d010ca61c41340161d63d2e0c46"
+    },
+    {
+      "path": "bundles/voiceCh02.json.gz",
+      "tier": "audio_ondemand",
+      "sizeBytes": 1237882,
+      "sha256": "638bf7271860bd962bdbc08a170a0fdbf80b16b13356400c14203c3012859dad"
+    },
+    {
+      "path": "bundles/voiceCh03.json.gz",
+      "tier": "audio_ondemand",
+      "sizeBytes": 2219618,
+      "sha256": "fdbf06273ec9a9a03de98f1de42c25af493637e07de334cdf5bec5921c960812"
+    },
+    {
+      "path": "bundles/voiceCh04.json.gz",
+      "tier": "audio_ondemand",
+      "sizeBytes": 2070665,
+      "sha256": "efd4defc1f1842e85bc56b70f7f162a43f3ee3c0d18aabec9ffd9c7cd26e5088"
+    },
+    {
+      "path": "bundles/voiceCh05.json.gz",
+      "tier": "audio_ondemand",
+      "sizeBytes": 1758622,
+      "sha256": "6c15419967e61eeaaa79268aa6386baa5551c28898fdb8804694090e36bf8c53"
+    },
+    {
+      "path": "bundles/voiceCh06.json.gz",
+      "tier": "audio_ondemand",
+      "sizeBytes": 1855757,
+      "sha256": "b013fc5a60907d5a71acde0c7a01d9848e776dbe155df19b74e00bb89e98406c"
+    },
+    {
+      "path": "bundles/voiceCh07.json.gz",
+      "tier": "audio_ondemand",
+      "sizeBytes": 2113293,
+      "sha256": "2d5b80dcf097af32d209948544c5cb1d4e743f512eb2c7b2a867da6b967de8ef"
+    },
+    {
+      "path": "bundles/voiceCh08.json.gz",
+      "tier": "audio_ondemand",
+      "sizeBytes": 1833304,
+      "sha256": "2bd7f90ef5f3da01e8b3e82f9a95a323915ebb2c35d851c71efc17a2a442f4a0"
+    },
+    {
+      "path": "index.html",
+      "tier": "core",
+      "sizeBytes": 682,
+      "sha256": "d4108117a08ad50de4de6155619b475e16fb7815035b0a51b50bd5450fa9fa5a"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "tier": "core",
+      "sizeBytes": 249,
+      "sha256": "0077c314726285c44675dc5f00d2bb11f637f7a264a5b250cd2843b23c73324a"
+    }
+  ]
+}

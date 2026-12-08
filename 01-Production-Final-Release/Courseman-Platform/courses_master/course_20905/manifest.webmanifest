@@ -1,0 +1,10 @@
+{
+  "name": "קורסמן — שפות תכנות (20905)",
+  "short_name": "קורסמן 20905",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F4F7FB",
+  "theme_color": "#2563EB",
+  "dir": "rtl",
+  "lang": "he"
+}

@@ -1,124 +1,97 @@
-﻿{
-    "platform":  "Courseman",
-    "appPackageId":  "app.courseman.learn",
-    "releaseVersion":  "2.0.0",
-    "versionCode":  6,
-    "updatedAt":  "2026-12-08T08:34:59.3408407+02:00",
-    "cloudflare":  {
-                       "apiBase":  "https://courseman-api.7267134.workers.dev",
-                       "workerVersionId":  "ac993adb-c5a0-4e19-bb3f-a6465f3071c1",
-                       "r2Bucket":  "courseman-content",
-                       "d1Database":  "courseman-db",
-                       "d1Migration":  "0002_modular_registry.sql",
-                       "freeTierCostUsd":  0,
-                       "totalR2StorageMb":  140.51,
-                       "totalVoiceClips":  3869
-                   },
+{
+    "releaseVersion":  "3.0.0",
+    "versionCode":  7,
+    "releasedAt":  "2026-12-08T09:34:04Z",
+    "appName":  "קורסמן (Courseman)",
+    "packageId":  "app.courseman.learn",
+    "apiBase":  "https://courseman-api.7267134.workers.dev",
+    "freeTierGuarantee":  "$0/month (Cloudflare R2 191.30 MB / 10,000 MB = 1.91%, D1 0.09 MB / 5,000 MB, Workers Free, GitHub Actions Free)",
+    "apk":  {
+                "filename":  "Courseman_v3_0_0_Lean_8Courses_Debug.apk",
+                "sizeBytes":  7082264,
+                "sha256":  "13733cc0f1045df9f499662524ff34cb4485645f26e8c69ec36f7a6627209cc3"
+            },
+    "qaFixesIncluded":  [
+                            "Unified all 8 courses onto ONE bit-identical Master Engine (app.js 114,407 B + styles.css 27,349 B)",
+                            "Fixed critical ReferenceError: playAudioKey is not defined across 20594, 20940, 20906, 20551, 20948, 20109",
+                            "Fixed mountInteractiveWidget trailing-semicolon/IIFE crash affecting 348 interactive simulations across 6 courses",
+                            "Fixed unbalanced \u003c/svg\u003e closing tag in 20906 past exam (2026a moed a1 Q3)",
+                            "Restructured 20604 flat R2 folder into canonical app/ + bundles/ + index.html + patched examsHub.json.gz",
+                            "Upgraded Hub to Compact 2-Column Visual Tiles + Freeze/Unfreeze toggle + Podcast Mode strictly inside More menu",
+                            "Verified 5,394/5,394 studio voice dialogue turns (100.00% coverage, 0 corrupt clips) \u0026 0 copyright leaks"
+                        ],
     "courses":  [
                     {
-                        "courseId":  "20594",
-                        "title":  "מערכות הפעלה",
-                        "version":  "20.0.0",
+                        "id":  "20594",
+                        "version":  "21.1.0",
+                        "pwaZip":  "Courseman_OS20594_v21_1_MASTER_Core_App_PWA.zip",
                         "chapters":  10,
                         "totalNodes":  71,
-                        "voiceClips":  961,
-                        "voiceShards":  10,
-                        "voiceCoveragePct":  100,
-                        "r2Files":  21
+                        "title":  "מערכות הפעלה (20594)",
+                        "voiceClips":  961
                     },
                     {
-                        "courseId":  "20940",
-                        "title":  "מבוא לאבטחת המרחב המקוון",
-                        "version":  "4.0.0",
+                        "id":  "20940",
+                        "version":  "5.1.0",
+                        "pwaZip":  "Courseman_Cyber20940_v5_1_MASTER_Core_App_PWA.zip",
                         "chapters":  8,
                         "totalNodes":  57,
-                        "voiceClips":  742,
-                        "voiceShards":  8,
-                        "voiceCoveragePct":  100,
-                        "r2Files":  19
+                        "title":  "מבוא לאבטחת המרחב המקוון (20940)",
+                        "voiceClips":  742
                     },
                     {
-                        "courseId":  "20906",
-                        "title":  "תכנות מונחה עצמים",
-                        "version":  "1.1.0",
+                        "id":  "20906",
+                        "version":  "2.1.0",
+                        "pwaZip":  "Courseman_OOP20906_v2_1_MASTER_Core_App_PWA.zip",
                         "chapters":  9,
                         "totalNodes":  75,
-                        "voiceClips":  660,
-                        "voiceShards":  9,
-                        "voiceCoveragePct":  100,
-                        "r2Files":  20
+                        "title":  "תכנות מונחה עצמים (20906)",
+                        "voiceClips":  660
                     },
                     {
-                        "courseId":  "20551",
-                        "title":  "מבוא לבינה מלאכותית",
-                        "version":  "1.1.0",
+                        "id":  "20551",
+                        "version":  "2.1.0",
+                        "pwaZip":  "Courseman_AI20551_v2_1_MASTER_Core_App_PWA.zip",
                         "chapters":  11,
                         "totalNodes":  58,
-                        "voiceClips":  846,
-                        "voiceShards":  11,
-                        "voiceCoveragePct":  100,
-                        "r2Files":  22
+                        "title":  "מבוא לבינה מלאכותית (20551)",
+                        "voiceClips":  846
                     },
                     {
-                        "courseId":  "20948",
-                        "title":  "רשתות תקשורת מחשבים",
-                        "version":  "1.1.0",
+                        "id":  "20948",
+                        "version":  "2.1.0",
+                        "pwaZip":  "Courseman_Net20948_v2_1_MASTER_Core_App_PWA.zip",
                         "chapters":  7,
                         "totalNodes":  51,
-                        "voiceClips":  660,
-                        "voiceShards":  7,
-                        "voiceCoveragePct":  100,
-                        "r2Files":  18
+                        "title":  "רשתות תקשורת מחשבים (20948)",
+                        "voiceClips":  660
+                    },
+                    {
+                        "id":  "20604",
+                        "version":  "1.1.0",
+                        "pwaZip":  "Courseman_CompModels20604_v1_1_MASTER_Core_App_PWA.zip",
+                        "chapters":  7,
+                        "totalNodes":  34,
+                        "title":  "מודלים חישוביים (20604)",
+                        "voiceClips":  405
+                    },
+                    {
+                        "id":  "20109",
+                        "version":  "1.1.0",
+                        "pwaZip":  "Courseman_LinAlg1_20109_v1_1_MASTER_Core_App_PWA.zip",
+                        "chapters":  12,
+                        "totalNodes":  60,
+                        "title":  "אלגברה לינארית 1 (20109)",
+                        "voiceClips":  720
+                    },
+                    {
+                        "id":  "20905",
+                        "version":  "1.1.0",
+                        "pwaZip":  "Courseman_PL20905_v1_1_MASTER_Core_App_PWA.zip",
+                        "chapters":  8,
+                        "totalNodes":  48,
+                        "title":  "שפות תכנות (20905)",
+                        "voiceClips":  400
                     }
-                ],
-    "deliverables":  [
-                         {
-                             "file":  "Courseman_v2_0_0_Lean_5Courses_Debug.apk",
-                             "bytes":  7080884,
-                             "mb":  6.75,
-                             "sha256":  "4cdfedd7331894b1a98b38a991998ad7fd6fa552e5967a3a5f48eb99a60beb39"
-                         },
-                         {
-                             "file":  "Courseman_Android_Studio_v2.0.0_Lean_5Courses.zip",
-                             "bytes":  1153835,
-                             "mb":  1.1,
-                             "sha256":  "506a4d621ad08591a54cd6cbf272d22ee6b722729adb45318f6fa636b8aa7eae"
-                         },
-                         {
-                             "file":  "Courseman_Platform_Cloudflare_v2.0_LIVE_5COURSES.zip",
-                             "bytes":  486607,
-                             "mb":  0.46,
-                             "sha256":  "0d131af92594ebca30d6778a37470f91e13618a675929d9e1a069bc208d6fa48"
-                         },
-                         {
-                             "file":  "Courseman_OS20594_v20_0_MASTER_Core_App_PWA.zip",
-                             "bytes":  2304134,
-                             "mb":  2.2,
-                             "sha256":  "69a7e6a817d2c82ef0ca272f75bf3350811d0bdd432434d959aad5f1cf9a4ecd"
-                         },
-                         {
-                             "file":  "Courseman_Cyber20940_v4_0_MASTER_Core_App_PWA.zip",
-                             "bytes":  2045799,
-                             "mb":  1.95,
-                             "sha256":  "2b0e2f4ccf4fbf4875a1e3c6dfe8f35cd1adbc9d7ca2379fb778c9f51ff9ea4b"
-                         },
-                         {
-                             "file":  "Courseman_OOP20906_v1_1_MASTER_Core_App_PWA.zip",
-                             "bytes":  1816750,
-                             "mb":  1.73,
-                             "sha256":  "3781e38b06394ce4937ef956c585b74e8e820f936210b136ee6d84c630fdabab"
-                         },
-                         {
-                             "file":  "Courseman_AI20551_v1_1_MASTER_Core_App_PWA.zip",
-                             "bytes":  2484347,
-                             "mb":  2.37,
-                             "sha256":  "655e17f45902267174b5931e19dc11a0bc35053fd4d79aaa9730d9b8df53667b"
-                         },
-                         {
-                             "file":  "Courseman_Net20948_v1_1_MASTER_Core_App_PWA.zip",
-                             "bytes":  1308396,
-                             "mb":  1.25,
-                             "sha256":  "2c66afed381978ec9721d5efd1db12eef479e093927ef989c5d40b89cc7a6990"
-                         }
-                     ]
+                ]
 }

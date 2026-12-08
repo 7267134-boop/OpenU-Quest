@@ -1,0 +1,10 @@
+{
+  "name": "קורסמן — מודלים חישוביים (20604)",
+  "short_name": "קורסמן 20604",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F4F7FB",
+  "theme_color": "#58CC02",
+  "dir": "rtl",
+  "lang": "he"
+}

@@ -54,6 +54,9 @@ const COURSE_DIRS = [
   { id: '20906', dir: '01-Production-Final-Release/Courseman-Platform/courses_master/course_20906', minShards: 9 },
   { id: '20551', dir: '01-Production-Final-Release/Courseman-Platform/courses_master/course_20551', minShards: 11 },
   { id: '20948', dir: '01-Production-Final-Release/Courseman-Platform/courses_master/course_20948', minShards: 7 },
+  { id: '20604', dir: '01-Production-Final-Release/Courseman-Platform/courses_master/course_20604', minShards: 7 },
+  { id: '20109', dir: '01-Production-Final-Release/Courseman-Platform/courses_master/course_20109', minShards: 12 },
+  { id: '20905', dir: '01-Production-Final-Release/Courseman-Platform/courses_master/course_20905', minShards: 8 },
 ];
 
 for (const f of [
@@ -67,20 +70,24 @@ for (const f of [
   checkJsSyntax(f);
 }
 
-console.log('\n=== 2. Hub & Unified 5-Course Engine Parity ===');
+console.log('\n=== 2. Hub & Unified 8-Course Engine Parity ===');
 for (const f of ['index.html', 'styles.css', 'app.js', 'coursePackManager.js']) {
   const a = path.join(FRONTEND, f);
   const b = path.join(ANDROID_PUBLIC, f);
   check(`Hub parity (${f})`, fs.existsSync(a) && fs.existsSync(b) && sha256File(a) === sha256File(b));
 }
-const baseAppSha = sha256File(path.join(ROOT, COURSE_DIRS[0].dir, 'app/app.js'));
+const baseAppPath = path.join(ROOT, COURSE_DIRS[0].dir, 'app/app.js');
+const baseAppSrc = fs.readFileSync(baseAppPath, 'utf8');
+const baseAppSha = sha256File(baseAppPath);
 const baseCssSha = sha256File(path.join(ROOT, COURSE_DIRS[0].dir, 'app/styles.css'));
+check('Master Engine defines playAudioKey() (3-stage lesson audio fix)', baseAppSrc.includes('function playAudioKey('));
+check('Master Engine includes mountInteractiveWidget trailing-semicolon/IIFE fix', baseAppSrc.includes("replace(/;+\\s*$/, '')"));
 for (const c of COURSE_DIRS.slice(1)) {
   check(`Unified engine parity 20594==${c.id} (app.js)`, sha256File(path.join(ROOT, c.dir, 'app/app.js')) === baseAppSha);
   check(`Unified engine parity 20594==${c.id} (styles.css)`, sha256File(path.join(ROOT, c.dir, 'app/styles.css')) === baseCssSha);
 }
 
-console.log('\n=== 3. All 5 Courses Content, 100% Studio Voice Coverage & R2 Free-Tier Size ===');
+console.log('\n=== 3. All 8 Courses Content, 100% Studio Voice Coverage & R2 Free-Tier Size ===');
 const COURSES = COURSE_DIRS.map((c) => ({ id: c.id, dir: path.join(ROOT, c.dir), minShards: c.minShards }));
 
 let totalR2Bytes = 0;

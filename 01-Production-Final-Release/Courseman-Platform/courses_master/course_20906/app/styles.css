@@ -430,3 +430,175 @@ body.night-mode .pod-turn-card.pod-active { background: #172554; border-color: #
   background: #FFFFFF; overflow: auto; padding: 8px;
 }
 .fs-svg-body svg { width: 100%; max-width: 900px; height: auto; }
+
+
+/* === v21.0 / v5.0 / v2.0 UNIFIED UPGRADES === */
+
+/* 1. Side Chapter Rail Course Name Tag */
+.elev-course-tag {
+  display: block;
+  max-width: 56px;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+  color: #0F172A;
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  border-radius: 8px;
+  padding: 3px 4px;
+  margin-bottom: 4px;
+  word-break: break-word;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* 2. Red-to-Green Segmented Progress Ring around Subchapter Circles */
+.node-ring-shell {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.node-ring-svg {
+  position: absolute;
+  inset: 0;
+  width: 92px;
+  height: 92px;
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.14));
+}
+.node-ring-shell .node-btn {
+  width: 74px !important;
+  height: 74px !important;
+  border-width: 2px !important;
+  border-color: #ffffff !important;
+  position: relative;
+  z-index: 1;
+}
+.node-frac {
+  position: absolute;
+  bottom: -4px;
+  left: -4px;
+  background: #0F172A;
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 2px solid #FFFFFF;
+  z-index: 3;
+}
+
+/* 3. Per-Topic Stepper Pills */
+.topic-stepper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+  padding: 6px;
+  background: #F1F5F9;
+  border-radius: 14px;
+  border: 1px solid #E2E8F0;
+}
+.topic-step-pill {
+  flex: 1;
+  min-width: 68px;
+  padding: 7px 8px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.topic-step-pill.done { color: #15803D; background: #DCFCE7; border-color: #86EFAC; }
+.topic-step-pill.active { background: #0F172A; color: #FFFFFF; box-shadow: 0 2px 8px rgba(15,23,42,0.18); }
+
+/* 4. Mobile-First Full-Exam Cards & Collapsible Accordions */
+.exam-q-list { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 10px; display: flex; flex-direction: column; gap: 10px; }
+.exam-q-card { border: 1.5px solid #CBD5E1; border-radius: 14px; background: #FFFFFF; overflow: hidden; }
+.exam-q-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 12px 14px;
+  font-weight: 800;
+  font-size: 14px;
+  color: #0F172A;
+  background: #F8FAFC;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.exam-q-summary::-webkit-details-marker { display: none; }
+.exam-q-body { padding: 12px; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #E2E8F0; }
+.exam-stem-box { background: #F8FAFC; padding: 12px; border-radius: 12px; border: 1px solid #E2E8F0; font-size: 14px; line-height: 1.65; color: #0F172A; }
+.exam-mcq-opts { display: flex; flex-direction: column; gap: 7px; }
+.arch-mcq-fb { font-size: 13px; font-weight: 800; padding: 8px 10px; border-radius: 10px; }
+.arch-mcq-fb.ok { background: #DCFCE7; color: #15803D; }
+.arch-mcq-fb.bad { background: #FEE2E2; color: #B91C1C; }
+.exam-acc-stack { display: flex; flex-direction: column; gap: 8px; }
+.exam-acc { border-radius: 12px; border: 1.5px solid #E2E8F0; overflow: hidden; background: #FFFFFF; }
+.exam-acc > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 10px 12px;
+  font-weight: 800;
+  font-size: 13.5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.exam-acc > summary::-webkit-details-marker { display: none; }
+.exam-acc-body { padding: 11px 12px; border-top: 1px solid rgba(15,23,42,0.08); font-size: 13.5px; line-height: 1.65; background: #FFFFFF; }
+.acc-hint { border-color: #FCD34D; }
+.acc-hint > summary { background: #FFFBEB; color: #92400E; }
+.acc-mind { border-color: #C4B5FD; }
+.acc-mind > summary { background: #F5F3FF; color: #5B21B6; }
+.acc-formal { border-color: #6EE7B7; }
+.acc-formal > summary { background: #ECFDF5; color: #065F46; }
+.acc-deep { border-color: #7DD3FC; }
+.acc-deep > summary { background: #F0F9FF; color: #075985; }
+
+/* 5. Responsive Table/Code Scroll Wrappers & Tailwind-Compat Utilities for Archive Exams */
+.table-scroll-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 8px 0;
+  border-radius: 10px;
+  border: 1px solid #E2E8F0;
+  background: #FFFFFF;
+}
+.exam-q-html table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 280px; }
+.exam-q-html th, .exam-q-html td { border: 1px solid #CBD5E1; padding: 6px 8px; text-align: right; vertical-align: top; }
+.exam-q-html th { background: #F1F5F9; font-weight: 800; color: #0F172A; }
+.exam-q-html pre { background: #0F172A; color: #F8FAFC; padding: 10px 12px; border-radius: 10px; overflow-x: auto; direction: ltr; text-align: left; font-size: 12px; line-height: 1.5; margin: 8px 0; }
+.exam-q-html code { background: #F1F5F9; color: #0F172A; padding: 1px 5px; border-radius: 5px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9em; }
+.exam-q-html pre code { background: transparent; color: inherit; padding: 0; }
+.exam-q-html ul, .exam-q-html ol { margin: 6px 0; padding-inline-start: 20px; }
+.exam-q-html li { margin-bottom: 4px; }
+.exam-q-html p { margin: 6px 0; }
+.exam-q-html .rounded-xl, .exam-q-html .rounded-lg { border-radius: 10px; }
+.exam-q-html .p-4, .exam-q-html .p-3\.5, .exam-q-html .p-3 { padding: 10px 12px; }
+.exam-q-html .border { border: 1px solid #E2E8F0; }
+.exam-q-html .bg-slate-50 { background: #F8FAFC; }
+.exam-q-html .bg-white { background: #FFFFFF; }
+.exam-q-html .bg-emerald-50 { background: #ECFDF5; }
+.exam-q-html .bg-blue-50, .exam-q-html .bg-sky-50 { background: #F0F9FF; }
+.exam-q-html .bg-amber-50 { background: #FFFBEB; }
+.exam-q-html .font-bold, .exam-q-html .font-extrabold, .exam-q-html .font-semibold { font-weight: 800; }
+.exam-q-html .space-y-2 > * + *, .exam-q-html .space-y-2\.5 > * + *, .exam-q-html .space-y-3 > * + * { margin-top: 8px; }
+.exam-q-html .flex { display: flex; flex-wrap: wrap; gap: 6px; }
+.exam-q-html .grid { display: grid; gap: 8px; }
+.exam-q-html .text-sm { font-size: 13.5px; }
+.exam-q-html .leading-relaxed { line-height: 1.65; }

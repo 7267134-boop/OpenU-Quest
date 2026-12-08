@@ -489,3 +489,118 @@ body {
 .cm-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #2563eb, #10b981); transition: width 0.2s ease; }
 .cm-dl-stats { font-size: 13px; font-weight: 800; color: #1e40af; text-align: center; }
 .cm-modal-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; margin-top: 12px; }
+
+
+/* Compact Visual Square Course Tiles (v2.1 — more courses visible at once!) */
+.cm-course-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+@media (min-width: 640px), (orientation: landscape) {
+  .cm-course-grid {
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)) !important;
+    gap: 14px !important;
+  }
+}
+.cm-course-tile {
+  background: #ffffff;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  transition: transform .16s ease, box-shadow .16s ease, opacity .16s ease;
+}
+.cm-course-tile:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(15, 23, 42, 0.10); }
+.cm-course-tile.is-frozen { opacity: 0.72; border-style: dashed; border-color: #94A3B8; background: #F8FAFC; }
+.cm-tile-top {
+  position: relative;
+  padding: 14px 10px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 82px;
+}
+.cm-tile-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 2px solid #E2E8F0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+}
+.cm-tile-code {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  font-size: 10px;
+  font-weight: 800;
+  color: #475569;
+  background: rgba(255,255,255,0.88);
+  padding: 2px 6px;
+  border-radius: 999px;
+}
+.cm-tile-status {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #E0F2FE;
+  color: #0369A1;
+}
+.cm-tile-status.installed { background: #DCFCE7; color: #15803D; }
+.cm-tile-status.update { background: #FEF3C7; color: #B45309; }
+.cm-tile-status.frozen { background: #E2E8F0; color: #475569; }
+.cm-tile-body {
+  padding: 10px 10px 11px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 8px;
+}
+.cm-tile-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  color: #0F172A;
+  text-align: center;
+  line-height: 1.3;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cm-tile-prog {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cm-tile-pct { font-size: 10.5px; font-weight: 800; color: #475569; white-space: nowrap; }
+.cm-tile-actions {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.cm-tile-btn {
+  padding: 7px 8px !important;
+  font-size: 12px !important;
+  min-height: 36px !important;
+  border-radius: 11px !important;
+}
+.cm-freeze-btn {
+  background: #F1F5F9 !important;
+  color: #475569 !important;
+  border: 1px solid #CBD5E1 !important;
+}

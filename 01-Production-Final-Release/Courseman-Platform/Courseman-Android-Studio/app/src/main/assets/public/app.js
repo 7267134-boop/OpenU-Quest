@@ -4,18 +4,34 @@
   const API_STORAGE_KEY = 'courseman_api_base';
   const TOKEN_STORAGE_KEY = 'courseman_jwt_token';
   const USER_STORAGE_KEY = 'courseman_user_json';
+    const FROZEN_STORAGE_KEY = 'courseman_frozen_courses_v1';
+  function getFrozenMap() {
+    try { return JSON.parse(localStorage.getItem(FROZEN_STORAGE_KEY) || '{}') || {}; } catch (_) { return {}; }
+  }
+  function isCourseFrozen(courseId) { return !!getFrozenMap()[String(courseId)]; }
+  function toggleFreezeCourse(courseId) {
+    const m = getFrozenMap();
+    const k = String(courseId);
+    if (m[k]) delete m[k]; else m[k] = Date.now();
+    try { localStorage.setItem(FROZEN_STORAGE_KEY, JSON.stringify(m)); } catch (_) {}
+    if (typeof renderAllCourseViews === 'function') renderAllCourseViews();
+  }
+  function cleanCourseTitle(title) {
+    return String(title || '').replace(/\s*\(\d{4,6}\)\s*$/, '').trim();
+  }
+
   const DEFAULT_API_BASE = 'https://courseman-api.7267134.workers.dev';
 
   const FALLBACK_CATALOG = [
     {
       course_id: '20594',
       title_he: 'מערכות הפעלה (20594)',
-      subtitle_he: '10 פרקים • 71 יחידות • 961 קולות סטודיו (5.4 שעות) • מצב פודקאסט • 10 מעבדות • 36 מבחנים',
+      subtitle_he: '10 פרקים • 71 יחידות • 961 קולות סטודיו • מצב פודקאסט • 10 מעבדות • 17 מבחנים',
       category_he: 'מערכות ותשתית',
       icon_emoji: '🖥️',
       accent_color: '#2563EB',
-      latest_version: '20.0.0',
-      core_size_bytes: 2406156,
+      latest_version: '21.1.0',
+      core_size_bytes: 2115636,
       audio_size_bytes: 36599325,
       chapter_count: 10,
       total_nodes: 71,
@@ -25,27 +41,27 @@
     {
       course_id: '20940',
       title_he: 'מבוא לאבטחת המרחב המקוון (20940)',
-      subtitle_he: '8 פרקים • 57 יחידות • 742 קולות סטודיו (5 דמויות) • מצב פודקאסט • 8 מעבדות • 30 מבחנים',
+      subtitle_he: '8 פרקים • 57 יחידות • 799 קולות סטודיו • מצב פודקאסט • 8 מעבדות • 30 מבחנים',
       category_he: 'אבטחת מידע וסייבר',
       icon_emoji: '🛡️',
       accent_color: '#0D9488',
-      latest_version: '4.0.0',
-      core_size_bytes: 2143189,
+      latest_version: '5.1.0',
+      core_size_bytes: 2141589,
       audio_size_bytes: 31253711,
       chapter_count: 8,
       total_nodes: 57,
-      voice_clips: 742,
+      voice_clips: 799,
       status: 'available',
     },
     {
       course_id: '20906',
       title_he: 'תכנות מונחה עצמים (20906)',
-      subtitle_he: '9 פרקים • 75 יחידות • 660 קולות סטודיו (5 דמויות) • מצב פודקאסט • 9 מעבדות • 36 מבחנים',
+      subtitle_he: '9 פרקים • 75 יחידות • 660 קולות סטודיו • מצב פודקאסט • 9 מעבדות • 36 מבחנים',
       category_he: 'הנדסת תוכנה',
       icon_emoji: '🧩',
       accent_color: '#7C3AED',
-      latest_version: '1.1.0',
-      core_size_bytes: 1913505,
+      latest_version: '2.1.0',
+      core_size_bytes: 1928662,
       audio_size_bytes: 27764901,
       chapter_count: 9,
       total_nodes: 75,
@@ -55,12 +71,12 @@
     {
       course_id: '20551',
       title_he: 'מבוא לבינה מלאכותית (20551)',
-      subtitle_he: '11 פרקים • 58 יחידות • 846 קולות סטודיו (5 דמויות) • מצב פודקאסט • 11 מעבדות • 73 מבחנים',
+      subtitle_he: '11 פרקים • 58 יחידות • 846 קולות סטודיו • מצב פודקאסט • 11 מעבדות • 73 מבחנים',
       category_he: 'בינה מלאכותית',
       icon_emoji: '🧠',
       accent_color: '#EA580C',
-      latest_version: '1.1.0',
-      core_size_bytes: 2580438,
+      latest_version: '2.1.0',
+      core_size_bytes: 2587919,
       audio_size_bytes: 15648078,
       chapter_count: 11,
       total_nodes: 58,
@@ -70,16 +86,61 @@
     {
       course_id: '20948',
       title_he: 'רשתות תקשורת מחשבים (20948)',
-      subtitle_he: '7 פרקים • 51 יחידות • 660 קולות סטודיו (5 דמויות) • מצב פודקאסט • 7 מעבדות • 32 מבחנים',
+      subtitle_he: '7 פרקים • 51 יחידות • 660 קולות סטודיו • מצב פודקאסט • 7 מעבדות • 32 מבחנים',
       category_he: 'מערכות ותשתית',
       icon_emoji: '🌐',
       accent_color: '#0284C7',
-      latest_version: '1.1.0',
-      core_size_bytes: 1406180,
+      latest_version: '2.1.0',
+      core_size_bytes: 1421991,
       audio_size_bytes: 25620665,
       chapter_count: 7,
       total_nodes: 51,
       voice_clips: 660,
+      status: 'available',
+    },
+    {
+      course_id: '20604',
+      title_he: 'מודלים חישוביים (20604)',
+      subtitle_he: '7 פרקים • 34 יחידות • 405 קולות סטודיו • מצב פודקאסט • 7 מעבדות • 39 מבחנים',
+      category_he: 'תיאוריה וחישוביות',
+      icon_emoji: '⚙️',
+      accent_color: '#9333EA',
+      latest_version: '1.1.0',
+      core_size_bytes: 1765459,
+      audio_size_bytes: 11302594,
+      chapter_count: 7,
+      total_nodes: 34,
+      voice_clips: 405,
+      status: 'available',
+    },
+    {
+      course_id: '20109',
+      title_he: 'אלגברה לינארית 1 (20109)',
+      subtitle_he: '12 פרקים • 60 יחידות • 720 קולות סטודיו • מצב פודקאסט • 12 מעבדות • 24 מבחנים',
+      category_he: 'מתמטיקה',
+      icon_emoji: '📐',
+      accent_color: '#D97706',
+      latest_version: '1.1.0',
+      core_size_bytes: 1430268,
+      audio_size_bytes: 23261645,
+      chapter_count: 12,
+      total_nodes: 60,
+      voice_clips: 720,
+      status: 'available',
+    },
+    {
+      course_id: '20905',
+      title_he: 'שפות תכנות (20905)',
+      subtitle_he: '8 פרקים • 48 יחידות • 400 קולות סטודיו • מצב פודקאסט • 8 מעבדות • 8 מבחנים',
+      category_he: 'הנדסת תוכנה',
+      icon_emoji: 'λ',
+      accent_color: '#E11D48',
+      latest_version: '1.1.0',
+      core_size_bytes: 1492634,
+      audio_size_bytes: 14259656,
+      chapter_count: 8,
+      total_nodes: 48,
+      voice_clips: 400,
       status: 'available',
     },
   ];
@@ -96,7 +157,7 @@
     apiBase: (localStorage.getItem(API_STORAGE_KEY) || DEFAULT_API_BASE).replace(/\/+$/, ''),
     catalog: FALLBACK_CATALOG,
     appLatest: null,
-    appInfo: { versionName: '2.0.0', versionCode: 6 },
+    appInfo: { versionName: '3.0.0', versionCode: 7 },
     installedMap: Object.create(null),
     courseContentIndex: Object.create(null),
     catFilter: 'all',
@@ -143,7 +204,7 @@
       const p = JSON.parse(raw);
       const doneCount = p && p.completedNodes ? Object.keys(p.completedNodes).filter((k) => p.completedNodes[k]).length : 0;
       const cMeta = state.catalog.find((x) => x.course_id === courseId);
-      const fallbackTotals = { '20594': 71, '20940': 57, '20906': 75, '20551': 58, '20948': 51 };
+      const fallbackTotals = { '20594': 71, '20940': 57, '20906': 75, '20551': 58, '20948': 51, '20604': 34, '20109': 60, '20905': 48 };
       const totalApprox = Number((cMeta && cMeta.total_nodes) || fallbackTotals[courseId] || 60);
       const pct = Math.min(100, Math.round((doneCount / Math.max(1, totalApprox)) * 100));
       return {
@@ -277,7 +338,7 @@
       `);
     }
 
-    const outdatedCourses = state.catalog.filter((c) => {
+    const outdatedCourses = state.catalog.filter((c) => { if (isCourseFrozen(c.course_id)) return false;
       const inst = state.installedMap[c.course_id];
       return inst && c.status === 'available' && ((c.latest_version && inst.version !== c.latest_version) || !inst.includeAudio);
     });
@@ -317,7 +378,7 @@
     const shelf = document.getElementById('cm-active-shelf');
     const badge = document.getElementById('cm-active-count-badge');
     if (!wrap || !shelf) return;
-    const active = state.catalog.filter((c) => state.installedMap[c.course_id]);
+    const active = state.catalog.filter((c) => state.installedMap[c.course_id] && !isCourseFrozen(c.course_id));
     if (active.length < 2) {
       wrap.hidden = true;
       return;
@@ -340,12 +401,12 @@
           <div class="cm-course-prog-bar"><div class="cm-course-prog-fill" style="width:${prog.pct}%;"></div></div>
           <div class="cm-shelf-actions">
             <button type="button" class="cm-btn success cm-sh-open">▶ המשך</button>
-            <button type="button" class="cm-btn cm-sh-pod">🎧</button>
+            
           </div>
         </div>
       `;
       card.querySelector('.cm-sh-open').onclick = () => openInstalledCourse(c.course_id);
-      card.querySelector('.cm-sh-pod').onclick = () => openInstalledCourse(c.course_id, { podcast: true });
+      
       shelf.appendChild(card);
     });
   }
@@ -353,7 +414,7 @@
   function renderResumeBanner() {
     const box = document.getElementById('cm-resume-banner');
     if (!box) return;
-    const installedCourses = state.catalog.filter((c) => state.installedMap[c.course_id]);
+    const installedCourses = state.catalog.filter((c) => state.installedMap[c.course_id] && !isCourseFrozen(c.course_id));
     if (!installedCourses.length) {
       box.hidden = true;
       return;
@@ -382,11 +443,11 @@
       </div>
       <div class="cm-btn-row" style="margin-top:0;">
         <button type="button" class="cm-btn success" id="cm-resume-next-btn">▶ המשך לשיעור הבא</button>
-        <button type="button" class="cm-btn primary" id="cm-resume-pod-btn">🎧 פודקאסט</button>
+        
       </div>
     `;
     document.getElementById('cm-resume-next-btn').onclick = () => openInstalledCourse(best.course_id, { node: 'next' });
-    document.getElementById('cm-resume-pod-btn').onclick = () => openInstalledCourse(best.course_id, { podcast: true });
+    
   }
 
   async function checkCloudHealth() {
@@ -439,8 +500,10 @@
 
     const filtered = state.catalog.filter((c) => {
       const inst = !!state.installedMap[c.course_id];
-      if (state.catFilter === 'installed') return inst;
-      if (state.catFilter === 'available') return c.status === 'available';
+      const frozen = isCourseFrozen(c.course_id);
+      if (state.catFilter === 'installed') return inst && !frozen;
+      if (state.catFilter === 'frozen') return inst && frozen;
+      if (state.catFilter === 'available') return c.status === 'available' && !inst;
       if (state.catFilter === 'coming_soon') return c.status !== 'available';
       return true;
     });
@@ -455,74 +518,76 @@
 
     filtered.forEach((c) => {
       const inst = state.installedMap[c.course_id];
+      const frozen = inst && isCourseFrozen(c.course_id);
       const isAvail = c.status === 'available';
-      const hasUpdate = inst && c.latest_version && inst.version !== c.latest_version;
-      const totalBytes = (c.core_size_bytes || 0) + (c.audio_size_bytes || 0);
+      const hasUpdate = inst && !frozen && c.latest_version && inst.version !== c.latest_version;
       const prog = inst ? readLocalCourseProgress(c.course_id) : null;
       const accent = c.accent_color || '#2563EB';
+      const shortName = cleanCourseTitle(c.title_he);
 
       const card = document.createElement('article');
-      card.className = 'cm-course-card' + (isAvail ? '' : ' is-soon');
+      card.className = 'cm-course-tile' + (isAvail ? '' : ' is-soon') + (frozen ? ' is-frozen' : '');
       card.innerHTML = `
-        <div class="cm-course-banner" style="background:linear-gradient(135deg, ${accent}24 0%, ${accent}0c 100%);border-bottom:1px solid ${accent}28;">
-          <div class="cm-course-banner-right">
-            <div class="cm-course-icon">${c.icon_emoji || '📘'}</div>
-            <span class="cm-code-pill">${c.course_id}</span>
-          </div>
-          <span class="cm-badge ${inst ? (hasUpdate ? 'update' : 'installed') : (isAvail ? 'ready' : 'soon')}">
-            ${inst ? (hasUpdate ? `🔄 עדכון (${c.latest_version})` : `✓ מותקן • v${inst.version}`) : (isAvail ? 'זמין להורדה' : 'בקרוב')}
+        <div class="cm-tile-top" style="background:linear-gradient(135deg, ${accent}26 0%, ${accent}0d 100%);border-bottom:1px solid ${accent}26;">
+          <div class="cm-tile-icon" style="border-color:${accent}44;">${c.icon_emoji || '📘'}</div>
+          <span class="cm-tile-code">${c.course_id}</span>
+          <span class="cm-tile-status ${frozen ? 'frozen' : (inst ? (hasUpdate ? 'update' : 'installed') : (isAvail ? 'ready' : 'soon'))}">
+            ${frozen ? '❄️ מוקפא' : (inst ? (hasUpdate ? '🔄 עדכון' : '✓ מותקן') : (isAvail ? 'זמין' : 'בקרוב'))}
           </span>
         </div>
-        <div class="cm-course-body">
-          <h3 class="cm-course-title">${c.title_he}</h3>
-          <p class="cm-course-sub">${c.subtitle_he}</p>
-          ${prog ? `
-            <div class="cm-course-prog">
-              <div class="cm-course-prog-row">
-                <span>📈 ${prog.pct}% (${prog.doneCount}/${prog.totalApprox})</span>
-                <span>⚡ ${prog.xp} XP • 🔥 ${prog.streak}</span>
-              </div>
-              <div class="cm-course-prog-bar"><div class="cm-course-prog-fill" style="width:${prog.pct}%;"></div></div>
+        <div class="cm-tile-body">
+          <h3 class="cm-tile-title">${shortName}</h3>
+          ${prog && !frozen ? `
+            <div class="cm-tile-prog">
+              <div class="cm-course-prog-bar"><div class="cm-course-prog-fill" style="width:${prog.pct}%;background:${accent};"></div></div>
+              <span class="cm-tile-pct">${prog.pct}%</span>
             </div>
           ` : ''}
-          ${isAvail ? `<div class="cm-course-meta">📦 חבילת קורס מלאה כולל שמע אולפני: <strong>${fmtMb(totalBytes)}</strong></div>` : ''}
-          <div class="cm-btn-row"></div>
+          <div class="cm-tile-actions"></div>
         </div>
       `;
 
-      const row = card.querySelector('.cm-btn-row');
+      const row = card.querySelector('.cm-tile-actions');
       if (!isAvail) {
         const b = document.createElement('button');
-        b.className = 'cm-btn';
+        b.className = 'cm-btn cm-tile-btn';
         b.disabled = true;
-        b.textContent = 'יתווסף בקרוב';
+        b.textContent = 'בקרוב';
         row.appendChild(b);
       } else if (!inst) {
         const dlFull = document.createElement('button');
-        dlFull.className = 'cm-btn primary';
-        dlFull.style.flex = '1';
-        dlFull.textContent = `⬇️ הורד קורס מלא (${fmtMb(totalBytes)})`;
+        dlFull.className = 'cm-btn primary cm-tile-btn';
+        dlFull.style.width = '100%';
+        dlFull.textContent = '⬇️ הורד קורס';
         dlFull.onclick = () => triggerDownload(c, true, false);
         row.appendChild(dlFull);
+      } else if (frozen) {
+        const unfreezeBtn = document.createElement('button');
+        unfreezeBtn.className = 'cm-btn cm-tile-btn';
+        unfreezeBtn.style.width = '100%';
+        unfreezeBtn.textContent = '☀️ הפשר קורס';
+        unfreezeBtn.onclick = () => toggleFreezeCourse(c.course_id);
+        row.appendChild(unfreezeBtn);
       } else {
         const openBtn = document.createElement('button');
-        openBtn.className = 'cm-btn success';
+        openBtn.className = 'cm-btn success cm-tile-btn';
         openBtn.style.flex = '1';
-        openBtn.textContent = prog && prog.doneCount > 0 ? '▶ המשך קורס' : '▶ פתח קורס';
+        openBtn.textContent = '▶ פתח קורס';
         openBtn.onclick = () => openInstalledCourse(c.course_id);
         row.appendChild(openBtn);
 
-        const podBtn = document.createElement('button');
-        podBtn.className = 'cm-btn';
-        podBtn.textContent = '🎧 פודקאסט';
-        podBtn.onclick = () => openInstalledCourse(c.course_id, { podcast: true });
-        row.appendChild(podBtn);
+        const frzBtn = document.createElement('button');
+        frzBtn.className = 'cm-btn cm-tile-btn cm-freeze-btn';
+        frzBtn.title = 'הקפא קורס (עוצר התראות ומסתיר מרשימת הפעילים)';
+        frzBtn.textContent = '❄️ הקפא';
+        frzBtn.onclick = () => toggleFreezeCourse(c.course_id);
+        row.appendChild(frzBtn);
 
         if (hasUpdate || !inst.includeAudio) {
           const upBtn = document.createElement('button');
-          upBtn.className = 'cm-btn primary';
+          upBtn.className = 'cm-btn primary cm-tile-btn';
           upBtn.style.width = '100%';
-          upBtn.textContent = hasUpdate ? `🔄 עדכן לגרסה ${c.latest_version}` : '🔄 השלם קבצי קורס';
+          upBtn.textContent = hasUpdate ? `🔄 עדכן ל-v${c.latest_version}` : '🔄 השלם קבצים';
           upBtn.onclick = () => triggerDownload(c, true, false);
           row.appendChild(upBtn);
         }

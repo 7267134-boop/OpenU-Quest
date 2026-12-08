@@ -18,10 +18,10 @@
 const enc = new TextEncoder();
 
 const APP_LATEST = {
-  versionName: '2.0.0',
-  versionCode: 6,
+  versionName: '3.0.0',
+  versionCode: 7,
   minSupportedCode: 1,
-  releaseNotesHe: '5 קורסים מלאים עם 3,869 קולות אולפן (מערכות הפעלה, סייבר, OOP, בינה מלאכותית ורשתות תקשורת), מצב פודקאסט, מסך מלא לדיאגרמות ורישום קורסים דינמי.',
+  releaseNotesHe: '8 קורסים מלאים עם 5,451 קולות אולפן (מערכות הפעלה, סייבר, OOP, בינה מלאכותית, רשתות, מודלים חישוביים, אלגברה לינארית 1 ושפות תכנות), תצוגת אריחים קומפקטית + הקפאת קורסים, שיעורים ב-3 שלבים ותיקוני יציבות.',
   downloadUrl: 'https://play.google.com/store/apps/details?id=app.courseman.learn',
 };
 

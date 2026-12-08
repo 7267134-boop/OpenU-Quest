@@ -1,0 +1,11 @@
+{
+  "name": "קורסמן • אלגברה לינארית 1 (20109)",
+  "short_name": "לינארית 1",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F4F7FB",
+  "theme_color": "#4F46E5",
+  "dir": "rtl",
+  "lang": "he",
+  "description": "מערכת הלמידה האינטראקטיבית של קורסמן לקורס אלגברה לינארית 1 (20109)"
+}

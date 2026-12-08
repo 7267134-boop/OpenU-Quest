@@ -1,23 +1,23 @@
 {
   "schemaVersion": "1.0.0",
   "courseId": "20594",
-  "version": "20.0.0",
-  "publishedAt": "2026-12-08T06:17:39.909Z",
-  "coreSizeBytes": 2406156,
+  "version": "21.1.0",
+  "publishedAt": "2026-12-08T09:19:35.540Z",
+  "coreSizeBytes": 2115636,
   "audioSizeBytes": 36599325,
   "totalFiles": 21,
   "files": [
     {
       "path": "app/app.js",
       "tier": "core",
-      "sizeBytes": 107689,
-      "sha256": "28b948acc59ef5b94a97308f24e63d2ebfd74c5e5df9ae85343e4d46297c3fdc"
+      "sizeBytes": 117566,
+      "sha256": "10a032916b6c1ff8c638e3e51d20e97c6b5af9a2ff87588f88960942c3182c3d"
     },
     {
       "path": "app/styles.css",
       "tier": "core",
-      "sizeBytes": 21125,
-      "sha256": "72d7ab60f44a06a217fbf91eefd4447069e53ebf74e2feea4f02b0c827419c66"
+      "sizeBytes": 27349,
+      "sha256": "d2c65917e9c60818c2702fb2180ce55dd49adf5d2a9a5ce4eae40334f6febd85"
     },
     {
       "path": "bundles/chapterLabs.json.gz",
@@ -34,8 +34,8 @@
     {
       "path": "bundles/examsHub.json.gz",
       "tier": "core",
-      "sizeBytes": 789339,
-      "sha256": "dc36ec5237ccd4a4e6fabcdd03edfabf1efe0a4558b084fcd8e41b42dde48205"
+      "sizeBytes": 482718,
+      "sha256": "47e74d66dc2ede1e9b86a6a4941f641aea4c8dc0e18dc51aed433a336673cbcd"
     },
     {
       "path": "bundles/microSims.json.gz",
