@@ -60,6 +60,8 @@ const COURSE_DIRS = [
 ];
 
 for (const f of [
+  'scripts/release_shell_ota.mjs',
+  '01-Production-Final-Release/Courseman-Platform/cloudflare-backend/scripts/publish_shell_to_r2.mjs',
   '01-Production-Final-Release/Courseman-Platform/cloudflare-backend/src/index.js',
   '01-Production-Final-Release/Courseman-Platform/frontend/app.js',
   '01-Production-Final-Release/Courseman-Platform/frontend/coursePackManager.js',
@@ -163,6 +165,13 @@ check('Worker serves Google Play mandatory /privacy & /delete-account & DELETE /
 check('Worker embeds appLatest inside /api/catalog (1 single startup request)', workerSrc.includes('appLatest: APP_LATEST'));
 check('Worker supports In-App Shell/UI OTA (/api/shell/manifest & /api/shell/file)',
   workerSrc.includes("path === '/api/shell/manifest'") && workerSrc.includes('shellFileMatch'));
+const otaJava = fs.readFileSync(path.join(ANDROID, 'app', 'src', 'main', 'java', 'app', 'courseman', 'learn', 'OtaPackEngine.java'), 'utf8');
+const mainJava = fs.readFileSync(path.join(ANDROID, 'app', 'src', 'main', 'java', 'app', 'courseman', 'learn', 'MainActivity.java'), 'utf8');
+const packMgrJs = fs.readFileSync(path.join(FRONTEND, 'coursePackManager.js'), 'utf8');
+check('Permanent In-App Shell/UI OTA wired end-to-end (Android Java + Hub JS)',
+  otaJava.includes('installOrUpdateShell(') && otaJava.includes('resolveShellFile(') &&
+  mainJava.includes('installOrUpdateShell(') && mainJava.includes('resolveShellFile(') &&
+  packMgrJs.includes('installOrUpdateShell') && hubJs.includes('triggerShellUpdate('));
 check('Worker app update downloadUrl points to GitHub (zero Play Store links)', workerSrc.includes('github.com/7267134-boop/OpenU-Quest') && !workerSrc.includes('play.google.com'));
 check('Worker enforces D1 stateJson size safety cap (<= 128 KB)', workerSrc.includes('131072'));
 check('Hub enforces full-course-only downloads (no "ליבה מהירה")', !hubJs.includes('ליבה מהירה'));

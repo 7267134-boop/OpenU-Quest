@@ -87,3 +87,22 @@ node scripts/publish_course_to_r2.mjs --course 20594 --version 17.0.0 --dir ../v
    - מריצים `publish_course_to_r2.mjs --course 20109 --version 1.0.0 --dir ../linear_algebra_pwa`
    - משנים ב-D1 את `status='available'` ואת `latest_version='1.0.0'` לשורה של `20109`.
    - הכרטיסייה של אלגברה לינארית הופכת אוטומטית לזמינה להורדה אצל כל המשתמשים **בלי שום עדכון אפליקציה בחנות!**
+
+---
+
+## 5. עדכון ממשק האפליקציה הפנימי (In-App Shell/UI OTA — שיטת העדכון הקבועה!)
+
+החל מגרסה **`v3.0.1` (`versionCode 8`)**, עדכוני UI/UX, מסך הבית, תיקוני ממשק ופיצ'רים חדשים מופצים **ישירות מתוך האפליקציה בלחיצה אחת — ללא הורדת APK מחדש וללא יציאה לדפדפן** (בעלות `\$0` על Cloudflare R2 Free Tier):
+
+1. מבצעים את השינויים בתיקיית `frontend/` (`index.html`, `styles.css`, `app.js`, `coursePackManager.js`).
+2. מריצים פקודה אחת משורש הפרויקט:
+   ```bash
+   node scripts/release_shell_ota.mjs --version 3.0.2 --build 9 --notes "תיאור העדכון למשתמשים"
+   ```
+3. הסקריפט מבצע אוטומטית:
+   - עדכון מספר הגרסה ושכפול מלא ל-Android `assets/public/`.
+   - עדכון `APP_LATEST.shellVersion` ו-`shellBuild` ב-Cloudflare Worker.
+   - הרצת כל בדיקות ה-CI (`node scripts/ci_verify.mjs`).
+   - חישוב SHA-256 והעלאת `app-shell/*` (~524 KB) ל-Cloudflare R2 + פריסת Worker ואימות חי.
+4. בפעם הבאה שמשתמש פותח את האפליקציה, מופיע לו באנר **✨ עדכון ממשק לקורסמן זמין** עם כפתור **🔄 עדכן ממשק עכשיו** — לחיצה אחת מורידה רק את הקבצים שהשתנו, מאמתת SHA-256, מחליפה אטומית ומרעננת את האפליקציה תוך ~2 שניות!
+5. **מתי כן צריך APK חדש?** רק בשינוי נדיר בקוד Java נייטיבי (`MainActivity.java` / `OtaPackEngine.java` / הרשאות Android). בכל שאר המקרים משתמשים ב-Shell OTA!
