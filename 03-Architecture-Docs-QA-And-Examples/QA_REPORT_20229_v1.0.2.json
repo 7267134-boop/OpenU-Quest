@@ -1,0 +1,279 @@
+{
+  "course_id": "20229",
+  "course_name_he": "אלגברה לינארית 2",
+  "version": "1.0.0",
+  "timestamp": "2026-12-09T09:46:24Z",
+  "static_audit": {
+    "bundles": {
+      "courseContent.json.gz": {
+        "bytes": 99383,
+        "sha256": "631b23747acc973ce72626979a6243a2c6e5dc728726ff833d98ab522ca0dca5",
+        "keys_count": 7,
+        "forbidden_hits": {}
+      },
+      "visualAssets.json.gz": {
+        "bytes": 862285,
+        "sha256": "4a5ca82e16afbc3b51445f6af671637916ca4183cbedc492192fbcca6f525d3f",
+        "keys_count": 3,
+        "forbidden_hits": {}
+      },
+      "visualSummaries.json.gz": {
+        "bytes": 29358,
+        "sha256": "392e1fdb2f395a4ecdff58aae94a78983767b2042c1ef11f57cfa7b5b20631e7",
+        "keys_count": 2,
+        "forbidden_hits": {}
+      },
+      "topicMicroSims.json.gz": {
+        "bytes": 18979,
+        "sha256": "a7da1eb63c5e4055d1d0ce713e479ecca12d72ce1df1a222a4e0c068a69c755b",
+        "keys_count": 2,
+        "forbidden_hits": {}
+      },
+      "microSims.json.gz": {
+        "bytes": 11028,
+        "sha256": "1534379f4336349c5d80fe9543777539ed0cd4c683103abb19ffe0557a9df18b",
+        "keys_count": 2,
+        "forbidden_hits": {}
+      },
+      "chapterLabs.json.gz": {
+        "bytes": 8444,
+        "sha256": "7ba334fe36c7a9a546631388df42cfa40eda35378ac929511c5add0580342bd5",
+        "keys_count": 2,
+        "forbidden_hits": {}
+      },
+      "examsHub.json.gz": {
+        "bytes": 308599,
+        "sha256": "5fa4e8dfa55bf7eb3ea5ea4c16927d9e1b0cf5f012b3d06d2c6ce3ef47ecbcad",
+        "keys_count": 6,
+        "forbidden_hits": {}
+      }
+    },
+    "voice_bundles": {
+      "voiceCh01.json.gz": {
+        "bytes": 1054241,
+        "sha256": "32db8088c30c160484fb5a43d5f3de1c0166ff1e79c4767b8c23c3575d7b2baa",
+        "clips": 60
+      },
+      "voiceCh02.json.gz": {
+        "bytes": 1615267,
+        "sha256": "9e38eca1c72aa34dbb9ce9497f4ce433e752f8fa8d5a7891b98a76b2e30a9aed",
+        "clips": 60
+      },
+      "voiceCh03.json.gz": {
+        "bytes": 1505029,
+        "sha256": "e4dfb018e563c7bb82841a8a139438a8ea241d0026c38e04b5cadbc343c34d8c",
+        "clips": 60
+      },
+      "voiceCh04.json.gz": {
+        "bytes": 1453792,
+        "sha256": "663c5e0dd85624280f9b9cce51bda026be4dcacb45cec0a88b5b15c9b26dadf8",
+        "clips": 60
+      },
+      "voiceCh05.json.gz": {
+        "bytes": 1517715,
+        "sha256": "19343256ee1b55b0c95a22f016174043054280a40b95bbb58cd1f4d8030a17d0",
+        "clips": 60
+      },
+      "voiceCh06.json.gz": {
+        "bytes": 1458382,
+        "sha256": "0dfe0b484a474c56a273981c5b300eb8073a0ef043eb82541ecbade116616202",
+        "clips": 60
+      },
+      "voiceCh07.json.gz": {
+        "bytes": 1397962,
+        "sha256": "cd7ba2a5ce804f22477f75cc43d8d919322e7e3669ab3eadee8fdb0e15ea0bf3",
+        "clips": 60
+      },
+      "voiceCh08.json.gz": {
+        "bytes": 1425856,
+        "sha256": "597c829815580f4f76cfaed63c43141f0909488b1b46c305478e78006f74f9d5",
+        "clips": 60
+      },
+      "voiceCh09.json.gz": {
+        "bytes": 1499578,
+        "sha256": "508c1bae86113d9fd8c32982923234b27091c0026aeff2f30cc6f6b25118fb3e",
+        "clips": 60
+      },
+      "voiceCh10.json.gz": {
+        "bytes": 1526957,
+        "sha256": "6f7ec5b4dc48ff6b4bffc05cafdf621f226a9af8e196f095292ae3cc1ed6f6d3",
+        "clips": 60
+      },
+      "voiceCh11.json.gz": {
+        "bytes": 1619579,
+        "sha256": "37f17bc8b47eb5fef6307eeaf6af314dfd45b670e8d35b6b672f6ba6f7b0ea71",
+        "clips": 60
+      }
+    },
+    "forbidden_hits": 0,
+    "mcq_stats": {
+      "chapters": 11,
+      "topics": 132,
+      "dialogue_turns": 660,
+      "total_mcqs": 176,
+      "correctIndex_dist": {
+        "0": 44,
+        "1": 44,
+        "2": 44,
+        "3": 44
+      },
+      "mean_len_ratio": 1.099,
+      "median_len_ratio": 1.04
+    },
+    "total_voice_clips": 660
+  },
+  "playwright_qa": {
+    "portrait_390x844": {
+      "overflow": 0,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "imgCount": 57,
+      "brokenImgsCount": 0,
+      "hasRailTag": true,
+      "railTagText": "אלגברה לינארית 2",
+      "hasLin2Title": true
+    },
+    "landscape_844x390": {
+      "overflow": 0,
+      "scrollWidth": 844,
+      "innerWidth": 844
+    },
+    "console_errors": [],
+    "page_errors": [],
+    "chapter_labs_verified": [
+      {
+        "key": "1.F",
+        "err": null,
+        "hasInstructions": true,
+        "hasProgress": true,
+        "achieved": true
+      },
+      {
+        "key": "2.F",
+        "err": null,
+        "hasInstructions": true,
+        "hasProgress": true,
+        "achieved": true
+      },
+      {
+        "key": "3.F",
+        "err": null,
+        "hasInstructions": true,
+        "hasProgress": true,
+        "achieved": true
+      },
+      {
+        "key": "4.F",
+        "err": null,
+        "hasInstructions": true,
+        "hasProgress": true,
+        "achieved": true
+      },
+      {
+        "key": "5.F",
+        "err": null,
+        "hasInstructions": true,
+        "hasProgress": true,
+        "achieved": true
+      },
+      {
+        "key": "6.F",
+        "err": null,
+        "hasInstructions": true,
+        "hasProgress": true,
+        "achieved": true
+      },
+      {
+        "key": "7.F",
+        "err": null,
+        "hasInstructions": true,
+        "hasProgress": true,
+        "achieved": true
+      },
+      {
+        "key": "8.F",
+        "err": null,
+        "hasInstructions": true,
+        "hasProgress": true,
+        "achieved": true
+      },
+      {
+        "key": "9.F",
+        "err": null,
+        "hasInstructions": true,
+        "hasProgress": true,
+        "achieved": true
+      },
+      {
+        "key": "10.F",
+        "err": null,
+        "hasInstructions": true,
+        "hasProgress": true,
+        "achieved": true
+      },
+      {
+        "key": "11.F",
+        "err": null,
+        "hasInstructions": true,
+        "hasProgress": true,
+        "achieved": true
+      }
+    ],
+    "micro_sims_sampled": [
+      {
+        "key": "1.1",
+        "err": null,
+        "hasContent": true
+      },
+      {
+        "key": "3.2",
+        "err": null,
+        "hasContent": true
+      },
+      {
+        "key": "6.1",
+        "err": null,
+        "hasContent": true
+      },
+      {
+        "key": "9.2",
+        "err": null,
+        "hasContent": true
+      },
+      {
+        "key": "11.4",
+        "err": null,
+        "hasContent": true
+      }
+    ],
+    "topic_sims_sampled": [
+      {
+        "key": "1.1_t0",
+        "err": null,
+        "hasContent": true
+      },
+      {
+        "key": "4.2_t1",
+        "err": null,
+        "hasContent": true
+      },
+      {
+        "key": "7.3_t2",
+        "err": null,
+        "hasContent": true
+      },
+      {
+        "key": "10.1_t0",
+        "err": null,
+        "hasContent": true
+      },
+      {
+        "key": "11.4_t2",
+        "err": null,
+        "hasContent": true
+      }
+    ],
+    "exams_hub_verified": true,
+    "mcq_interaction_verified": false
+  }
+}

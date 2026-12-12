@@ -57,6 +57,11 @@ const COURSE_DIRS = [
   { id: '20604', dir: '01-Production-Final-Release/Courseman-Platform/courses_master/course_20604', minShards: 7 },
   { id: '20109', dir: '01-Production-Final-Release/Courseman-Platform/courses_master/course_20109', minShards: 12 },
   { id: '20905', dir: '01-Production-Final-Release/Courseman-Platform/courses_master/course_20905', minShards: 8 },
+  { id: '20229', dir: '01-Production-Final-Release/Courseman-Platform/courses_master/course_20229', minShards: 11 },
+  { id: '20474', dir: '01-Production-Final-Release/Courseman-Platform/courses_master/course_20474', minShards: 8 },
+  { id: '20475', dir: '01-Production-Final-Release/Courseman-Platform/courses_master/course_20475', minShards: 7 },
+  { id: 'gk_git', dir: '01-Production-Final-Release/Courseman-Platform/courses_master/course_gk_git', minShards: 1 },
+  { id: 'gk_linux', dir: '01-Production-Final-Release/Courseman-Platform/courses_master/course_gk_linux', minShards: 1 },
 ];
 
 for (const f of [
@@ -65,15 +70,19 @@ for (const f of [
   '01-Production-Final-Release/Courseman-Platform/cloudflare-backend/src/index.js',
   '01-Production-Final-Release/Courseman-Platform/frontend/app.js',
   '01-Production-Final-Release/Courseman-Platform/frontend/coursePackManager.js',
+  '01-Production-Final-Release/Courseman-Platform/frontend/gk_ui.js',
+  '01-Production-Final-Release/Courseman-Platform/frontend/gk_catalog.js',
   '01-Production-Final-Release/Courseman-Platform/Courseman-Android-Studio/app/src/main/assets/public/app.js',
   '01-Production-Final-Release/Courseman-Platform/Courseman-Android-Studio/app/src/main/assets/public/coursePackManager.js',
+  '01-Production-Final-Release/Courseman-Platform/Courseman-Android-Studio/app/src/main/assets/public/gk_ui.js',
+  '01-Production-Final-Release/Courseman-Platform/Courseman-Android-Studio/app/src/main/assets/public/gk_catalog.js',
   ...COURSE_DIRS.map((c) => `${c.dir}/app/app.js`),
 ]) {
   checkJsSyntax(f);
 }
 
-console.log('\n=== 2. Hub & Unified 8-Course Engine Parity ===');
-for (const f of ['index.html', 'styles.css', 'app.js', 'coursePackManager.js']) {
+console.log('\n=== 2. Hub & Unified 13-Course Engine Parity ===');
+for (const f of ['index.html', 'styles.css', 'app.js', 'coursePackManager.js', 'gk_catalog.js', 'gk_ui.js']) {
   const a = path.join(FRONTEND, f);
   const b = path.join(ANDROID_PUBLIC, f);
   check(`Hub parity (${f})`, fs.existsSync(a) && fs.existsSync(b) && sha256File(a) === sha256File(b));
@@ -89,7 +98,7 @@ for (const c of COURSE_DIRS.slice(1)) {
   check(`Unified engine parity 20594==${c.id} (styles.css)`, sha256File(path.join(ROOT, c.dir, 'app/styles.css')) === baseCssSha);
 }
 
-console.log('\n=== 3. All 8 Courses Content, 100% Studio Voice Coverage & R2 Free-Tier Size ===');
+console.log('\n=== 3. All 13 Courses Content, 100% Studio Voice Coverage & R2 Free-Tier Size ===');
 const COURSES = COURSE_DIRS.map((c) => ({ id: c.id, dir: path.join(ROOT, c.dir), minShards: c.minShards }));
 
 let totalR2Bytes = 0;
@@ -146,6 +155,14 @@ for (const c of COURSES) {
   }
   check(`Course ${c.id} 100% voice coverage`, totalTurns > 0 && matchedTurns === totalTurns, `${matchedTurns}/${totalTurns} turns matched`);
   check(`Course ${c.id} zero corrupt audio clips`, corruptClips === 0, `corrupt=${corruptClips}`);
+
+  const clObj = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(bundlesDir, 'chapterLabs.json.gz'))).toString('utf8'));
+  const labsMap = clObj.labs || {};
+  const labsOk = Object.keys(labsMap).length > 0 && Object.values(labsMap).every((l) => l && l.nodeId && (l.initJs || l.code));
+  check(`Course ${c.id} chapterLabs valid nodeId + JS`, labsOk, `${Object.keys(labsMap).length} labs`);
+
+  const ehObj = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(bundlesDir, 'examsHub.json.gz'))).toString('utf8'));
+  check(`Course ${c.id} examsHub has bank array`, Array.isArray(ehObj.bank) && ehObj.bank.length > 0, `bank=${(ehObj.bank || []).length}`);
 }
 
 const totalR2Mb = totalR2Bytes / (1024 * 1024);
@@ -162,6 +179,8 @@ const appGradle = fs.readFileSync(path.join(ANDROID, 'app', 'build.gradle'), 'ut
 check('Worker has ZERO R2 list() Class-A operations', !workerSrc.includes('CONTENT_BUCKET.list('));
 check('Worker serves Google Play mandatory /privacy & /delete-account & DELETE /api/auth/me',
   workerSrc.includes("path === '/privacy'") && workerSrc.includes("path === '/delete-account'") && workerSrc.includes("path === '/api/auth/me'"));
+check('Worker /api/tracks queries D1 tracks & track_topics tables',
+  workerSrc.includes("path === '/api/tracks'") && workerSrc.includes('FROM tracks') && workerSrc.includes('FROM track_topics') && !workerSrc.includes('specialization_tracks'));
 check('Worker embeds appLatest inside /api/catalog (1 single startup request)', workerSrc.includes('appLatest: APP_LATEST'));
 check('Worker supports In-App Shell/UI OTA (/api/shell/manifest & /api/shell/file)',
   workerSrc.includes("path === '/api/shell/manifest'") && workerSrc.includes('shellFileMatch'));

@@ -1,0 +1,88 @@
+{
+  "courseId": "20474",
+  "title": "חשבון אינפיניטסימלי 1 (אינפי 1)",
+  "version": "1.0.0",
+  "engineVersion": "3.1.0",
+  "timestampUtc": "2026-12-09T09:46:13Z",
+  "status": "PASS",
+  "zeroOpenUMentions": true,
+  "content": {
+    "chapters": 8,
+    "subchapters": 39,
+    "mapNodes": 47,
+    "topics": 117,
+    "voiceClips": 585,
+    "voiceDurationSec": 4892.2,
+    "lessonMcqs": 156
+  },
+  "examsHub": {
+    "bankMcqs": 359,
+    "archiveExams": 88,
+    "extraTheoremsAndModels": 33
+  },
+  "voiceBundles": {
+    "voiceCh01": {
+      "clips": 75,
+      "durationSec": 545.1,
+      "bytes": 1038315
+    },
+    "voiceCh02": {
+      "clips": 75,
+      "durationSec": 694.8,
+      "bytes": 1324005
+    },
+    "voiceCh03": {
+      "clips": 75,
+      "durationSec": 640.7,
+      "bytes": 1221336
+    },
+    "voiceCh04": {
+      "clips": 75,
+      "durationSec": 646.9,
+      "bytes": 1231438
+    },
+    "voiceCh05": {
+      "clips": 75,
+      "durationSec": 614.2,
+      "bytes": 1169577
+    },
+    "voiceCh06": {
+      "clips": 60,
+      "durationSec": 496.0,
+      "bytes": 943507
+    },
+    "voiceCh07": {
+      "clips": 75,
+      "durationSec": 625.1,
+      "bytes": 1189634
+    },
+    "voiceCh08": {
+      "clips": 75,
+      "durationSec": 629.3,
+      "bytes": 1199226
+    }
+  },
+  "deliverables": {
+    "coreAppPwaZip": {
+      "filename": "Courseman_Infi1_20474_v1_0_MASTER_Core_App_PWA.zip",
+      "bytes": 1978701,
+      "sha256": "556f521c4e95f1558c208d6765265c49ed47ce1e06c7067f07ced5c0c72296ba"
+    },
+    "r2VoiceAndOtaPackZip": {
+      "filename": "Courseman_Infi1_20474_v1_0_R2_Voice_And_OTA_Pack.zip",
+      "bytes": 9322779,
+      "sha256": "5fed9ebb78dc6a39b7af32d314479a329b0849841317129761665a7b13dd2689",
+      "splitParts": 2
+    },
+    "d1MigrationSql": {
+      "filename": "0007_add_course_20474.sql",
+      "bytes": 628,
+      "sha256": "24e78956b88a327f80f62cebd4f2172a0ea08c1ac270c4ab57ee9028a2f12b7f"
+    }
+  },
+  "browserE2E": {
+    "portrait390x844": "PASS (0px overflow, 0 JS errors, live Canvas 2D lab goal verified)",
+    "landscape844x390": "PASS (0px overflow, 0 JS errors)",
+    "voicePlaybackBundleCheck": "PENDING_NEXT_STEP"
+  }
+}

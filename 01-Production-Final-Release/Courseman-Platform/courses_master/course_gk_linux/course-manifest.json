@@ -1,0 +1,83 @@
+{
+  "schemaVersion": "1.0.0",
+  "courseId": "gk_linux",
+  "version": "1.0.0",
+  "publishedAt": "2026-12-12T19:34:33.430Z",
+  "coreSizeBytes": 428327,
+  "audioSizeBytes": 1042517,
+  "totalFiles": 12,
+  "files": [
+    {
+      "path": "app/app.js",
+      "tier": "core",
+      "sizeBytes": 118293,
+      "sha256": "678286d0fb1b6d5b86745b92e6061099c9972479b690922de9b0c2cfcf160ba3"
+    },
+    {
+      "path": "app/styles.css",
+      "tier": "core",
+      "sizeBytes": 27971,
+      "sha256": "cb601d929d2b0571ba0c4974409a022c9fa29b6ff03e2ca4f64aa4029a197a9c"
+    },
+    {
+      "path": "bundles/chapterLabs.json.gz",
+      "tier": "core",
+      "sizeBytes": 2100,
+      "sha256": "a703eb2bce41219ea761b34d8c195421420caabd129318c76a73dc8a7997b7e1"
+    },
+    {
+      "path": "bundles/courseContent.json.gz",
+      "tier": "core",
+      "sizeBytes": 10287,
+      "sha256": "463185ca436e338a22871867a0345bd900d43a71c0ba55d5debff67012a4c9c9"
+    },
+    {
+      "path": "bundles/examsHub.json.gz",
+      "tier": "core",
+      "sizeBytes": 5021,
+      "sha256": "e844a8c36ba80bdb4a9f0216b284b6c4c421762177a82ad9c294c03c97214070"
+    },
+    {
+      "path": "bundles/microSims.json.gz",
+      "tier": "core",
+      "sizeBytes": 4374,
+      "sha256": "4ef9d4ac00586f604d3b9f5dfb32afa7ec52aabd453c81dc7e440d6adc44dd74"
+    },
+    {
+      "path": "bundles/topicMicroSims.json.gz",
+      "tier": "core",
+      "sizeBytes": 4382,
+      "sha256": "9fc86318602ffd93c45c589115d5c731e032f527f73dbaf6183b3e91bccf0b97"
+    },
+    {
+      "path": "bundles/visualAssets.json.gz",
+      "tier": "core",
+      "sizeBytes": 253089,
+      "sha256": "edb33d6a313f941c12af7ac3a6907b1ee6b9637896f5c42b897036f0941dce58"
+    },
+    {
+      "path": "bundles/visualSummaries.json.gz",
+      "tier": "core",
+      "sizeBytes": 1866,
+      "sha256": "195ecc4a331820fceff1f5c65ba9e25233427fc90410087b94f2d1ab6cae3a32"
+    },
+    {
+      "path": "bundles/voiceCh01.json.gz",
+      "tier": "audio_ondemand",
+      "sizeBytes": 1042517,
+      "sha256": "50d7381f701bd29bd9ef9e1312739a47335940697c8330abbcd5a932b4f890e1"
+    },
+    {
+      "path": "index.html",
+      "tier": "core",
+      "sizeBytes": 714,
+      "sha256": "e353424cff6b7c47c9216f7eab94ea98da26123e3cf738d6044e6aa4aa4a7a69"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "tier": "core",
+      "sizeBytes": 230,
+      "sha256": "23feb4de82e5a705b4020cc88b66625f9a92c942d27ca8bff5b94309a121e077"
+    }
+  ]
+}

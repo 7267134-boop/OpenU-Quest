@@ -194,7 +194,8 @@
     if (btnEl) btnEl.textContent = '⏳...';
     const clips = await ensureVoiceChapter(chNum);
     const clip = clips[key];
-    if (!clip || !clip.dataUrl) {
+    const clipUrl = typeof clip === 'string' ? clip : (clip && clip.dataUrl);
+    if (!clipUrl) {
       const turnEl = btnEl ? btnEl.closest('.dialogue-turn') : null;
       const txt = turnEl && turnEl.querySelector('.bubble-text') ? turnEl.querySelector('.bubble-text').textContent.trim() : '';
       const _natTts = window.CoursemanNative || window.OpenUNative;
@@ -216,7 +217,7 @@
       if (onEnd) onEnd();
       return;
     }
-    const audio = new Audio(clip.dataUrl);
+    const audio = new Audio(clipUrl);
     // Clips are already mastered at 1.115x studio pace; settings rate adjusts smoothly on top
     audio.playbackRate = STATE.settings.playbackRate || 1.0;
     if ('preservesPitch' in audio) audio.preservesPitch = true;
@@ -576,7 +577,7 @@
   }
 
   function mountInteractiveWidget(container, html, initJs, extraCss) {
-    container.innerHTML = (extraCss ? `<style>${extraCss}</style>` : '') + (html || '<div style="padding:12px;color:#64748B;">אין תוכן סימולציה.</div>');
+    container.innerHTML = (extraCss ? `<style>${extraCss}</style>` : '') + (html || (initJs ? '' : '<div style="padding:12px;color:#64748B;">אין תוכן סימולציה.</div>'));
     if (initJs) {
       try {
         const trimmed = String(initJs).trim().replace(/;+\s*$/, '');
@@ -911,11 +912,11 @@
 
     root.querySelectorAll('.topic-sim-mount').forEach(el => {
       const tsObj = STATE.topicSims[el.dataset.tkey] || STATE.topicSims[`${sub.nodeId}_t${tIdx}`];
-      if (tsObj) mountInteractiveWidget(el, tsObj.html, tsObj.initJs, tsObj.css);
+      if (tsObj) mountInteractiveWidget(el, tsObj.html, tsObj.initJs || tsObj.code, tsObj.css);
     });
 
     const simMount = document.getElementById('microSimMount');
-    if (simMount && subSim) mountInteractiveWidget(simMount, subSim.html, subSim.initJs, subSim.css);
+    if (simMount && subSim) mountInteractiveWidget(simMount, subSim.html, subSim.initJs || subSim.code, subSim.css);
 
     const markCurrentTopicDone = () => {
       if (!STATE.progress.completedTopics) STATE.progress.completedTopics = {};
@@ -1030,7 +1031,7 @@
       STATE.activeLab = null;
       render();
     };
-    if (lab) mountInteractiveWidget(document.getElementById('chapterLabMount'), lab.html, lab.initJs, lab.css);
+    if (lab) mountInteractiveWidget(document.getElementById('chapterLabMount'), lab.html, lab.initJs || lab.code, lab.css);
   }
 
   function renderExamsView(root) {
@@ -1235,23 +1236,26 @@
   }
 
   function renderLabsGallery(root) {
-    const labs = Object.values(STATE.chapterLabs);
+    const labEntries = Object.entries(STATE.chapterLabs || {});
     root.innerHTML = `
       <div class="view-pad">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <h2 style="margin:0;font-size:18px;">🧪 ${labs.length} מעבדות פרקיות מקיפות</h2>
+          <h2 style="margin:0;font-size:18px;">🧪 ${labEntries.length} מעבדות פרקיות מקיפות</h2>
           <button class="btn-3d btn-ghost" id="backMapFromLabs" style="padding:6px 12px;font-size:12px;min-height:36px;">→ למפה</button>
         </div>
-        ${labs.map(lab => `
+        ${labEntries.map(([k, lab]) => {
+          const lid = (lab && lab.nodeId) || k;
+          return `
           <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
             <div>
-              <span class="badge-pill">מעבדה ${esc(lab.nodeId)}</span>
-              <div style="font-weight:800;font-size:15px;margin-top:4px;">${esc(lab.title || lab.titleHe || '')}</div>
-              <div style="font-size:12px;color:var(--muted);">${esc(lab.subtitle || lab.subtitleHe || '')}</div>
+              <span class="badge-pill">מעבדה ${esc(lid)}</span>
+              <div style="font-weight:800;font-size:15px;margin-top:4px;">${esc((lab && (lab.title || lab.titleHe)) || '')}</div>
+              <div style="font-size:12px;color:var(--muted);">${esc((lab && (lab.subtitle || lab.subtitleHe)) || '')}</div>
             </div>
-            <button class="btn-3d btn-blue open-lab-btn" data-lid="${esc(lab.nodeId)}" style="flex-shrink:0;">הפעל</button>
+            <button class="btn-3d btn-blue open-lab-btn" data-lid="${esc(lid)}" style="flex-shrink:0;">הפעל</button>
           </div>
-        `).join('')}
+        `;
+        }).join('')}
       </div>
     `;
     document.getElementById('backMapFromLabs').onclick = () => { STATE.view = 'map'; render(); };
@@ -1937,7 +1941,12 @@
       '20948': { title: 'רשתות תקשורת מחשבים (20948)', emoji: '🌐', tot: 51 },
       '20604': { title: 'מודלים חישוביים (20604)', emoji: '⚙️', tot: 34 },
       '20109': { title: 'אלגברה לינארית 1 (20109)', emoji: '📐', tot: 60 },
-      '20905': { title: 'שפות תכנות (20905)', emoji: 'λ', tot: 48 }
+      '20905': { title: 'שפות תכנות (20905)', emoji: 'λ', tot: 48 },
+      '20229': { title: 'אלגברה לינארית 2 (20229)', emoji: '💎', tot: 55 },
+      '20474': { title: 'חשבון אינפיניטסימלי 1 (20474)', emoji: '∑', tot: 47 },
+      '20475': { title: 'חשבון אינפיניטסימלי 2 (20475)', emoji: '∫', tot: 35 },
+      'gk_git': { title: 'ניהול גרסאות מתקדם ב-Git', emoji: '🌿', tot: 11 },
+      'gk_linux': { title: 'שליטה מוחלטת בלינוקס וקרנל', emoji: '🐧', tot: 11 }
     };
     const map = {};
     try {

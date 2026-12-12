@@ -28,15 +28,35 @@
     <!-- AUTOMATIC APP & COURSE UPDATE ALERTS (shown only when a newer version exists) -->
     <div id="cm-update-alerts" class="cm-update-alerts" hidden></div>
 
-    <!-- TAB 1: MULTI-COURSE FLAGSHIP HOME -->
+    <!-- TAB 1: MULTI-COURSE FLAGSHIP HOME (DUAL-MODE v4.0.0) -->
     <section id="tab-courses" class="cm-panel active">
+      <!-- DUAL-MODE HOME SWITCHER: ACADEMIC vs GENERAL KNOWLEDGE -->
+      <div id="cm-mode-switcher" class="cm-mode-switcher" role="group" aria-label="בחירת מצב למידה">
+        <button type="button" class="cm-mode-btn active" data-mode="academic" aria-pressed="true">
+          <span class="cm-mode-ic">🎓</span>
+          <span class="cm-mode-txt">
+            <strong>קורסים אקדמיים</strong>
+            <small>11 קורסי ליבה • מבחנים ומעבדות</small>
+          </span>
+        </button>
+        <button type="button" class="cm-mode-btn" data-mode="gk" aria-pressed="false">
+          <span class="cm-mode-ic">🚀</span>
+          <span class="cm-mode-txt">
+            <strong>ידע כללי ומסלולים</strong>
+            <small>55 נושאים • 16 מסלולי התמחות</small>
+          </span>
+        </button>
+      </div>
+
+      <!-- MODE A: ACADEMIC COURSES -->
+      <div id="cm-mode-academic">
       <!-- FLAGSHIP GRADIENT HERO + GLOBAL STATS -->
       <div class="cm-hero">
         <div class="cm-hero-orb cm-hero-orb-1"></div>
         <div class="cm-hero-orb cm-hero-orb-2"></div>
         <div class="cm-hero-top">
           <span class="cm-hero-kicker">✨ פלטפורמת למידה חכמה • אופליין מלא</span>
-          <span id="cm-app-ver-pill" class="cm-hero-ver">v3.0.1</span>
+          <span id="cm-app-ver-pill" class="cm-hero-ver">v4.0.0</span>
         </div>
         <h1>לומדים חכם יותר, בכל מקום.</h1>
         <p>קורסים אינטראקטיביים מלאים עם קריינות אולפן, סימולציות ובנקי מבחנים — הכל בכיס שלך ובאופליין מלא.</p>
@@ -72,7 +92,7 @@
       <div class="cm-search-box">
         <div class="cm-search-row">
           <span class="cm-search-ic">🔍</span>
-          <input type="search" id="cm-global-search-input" class="cm-search-input" placeholder="חיפוש מהיר בכל 8 הקורסים (Deadlock, RSA, A*, TCP, טיורינג, מטריצות, למבדה...)" autocomplete="off" />
+          <input type="search" id="cm-global-search-input" class="cm-search-input" placeholder="חיפוש מהיר בכל 11 הקורסים (Deadlock, RSA, A*, TCP, טיורינג, מטריצות, אינפי, למבדה...)" autocomplete="off" />
           <button type="button" id="cm-global-search-clear" class="cm-search-clear" hidden>✕</button>
         </div>
         <div id="cm-global-search-results" class="cm-search-results" hidden></div>
@@ -91,6 +111,70 @@
       </div>
 
       <div id="cm-course-grid" class="cm-course-grid"></div>
+      </div><!-- /#cm-mode-academic -->
+
+      <!-- MODE B: GENERAL KNOWLEDGE HUB & PROGRESSIVE SPECIALIZATION TRACKS -->
+      <div id="cm-mode-gk" hidden>
+        <div class="gk-hero">
+          <div class="gk-hero-top">
+            <span class="gk-hero-kicker">🚀 אקדמיית הידע הכללי • הבנה עמוקה ומדורגת</span>
+            <span class="gk-hero-ver">v4.0.0</span>
+          </div>
+          <h1>מסלולי התמחות מהיסודות ועד פרודקשן.</h1>
+          <p>כל מסלול נבנה מדורג מהבסיס למתקדם — כל עיגול כולל 10 תתי-פרקים מעמיקים ופותח את השלב הבא, עם סנכרון התקדמות משותף בין מסלולים.</p>
+          <div class="gk-hero-stats">
+            <div class="gk-hero-stat">
+              <span class="gk-hero-stat-val" id="gk-stat-tracks">16</span>
+              <span class="gk-hero-stat-lbl">מסלולי התמחות</span>
+            </div>
+            <div class="gk-hero-stat">
+              <span class="gk-hero-stat-val" id="gk-stat-topics">55</span>
+              <span class="gk-hero-stat-lbl">נושאי עומק (550 פרקים)</span>
+            </div>
+            <div class="gk-hero-stat">
+              <span class="gk-hero-stat-val" id="gk-stat-done">0/55</span>
+              <span class="gk-hero-stat-lbl">✅ הושלמו</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- SMART MULTI-FACET FILTER BAR -->
+        <div class="gk-filter-card">
+          <div class="gk-view-toggle" role="tablist">
+            <button type="button" class="gk-view-btn active" data-gk-view="tracks">🧭 מסלולי התמחות (16)</button>
+            <button type="button" class="gk-view-btn" data-gk-view="squares">🧩 כל הנושאים — ריבועים (55)</button>
+          </div>
+
+          <div class="gk-search-row">
+            <span class="cm-search-ic">🔍</span>
+            <input type="search" id="gk-search-input" class="cm-search-input" placeholder="סינון חכם לפי מסלול, תחום או מילת מפתח (Git, Linux, Docker, סייבר, DevOps, Python...)" autocomplete="off" />
+            <button type="button" id="gk-search-clear" class="cm-search-clear" hidden>✕</button>
+          </div>
+
+          <div id="gk-scope-row" class="gk-chip-row">
+            <span class="gk-chip-lbl">היקף:</span>
+            <button type="button" class="gk-chip active" data-gk-scope="all">הכל (16)</button>
+            <button type="button" class="gk-chip" data-gk-scope="mega">🏛️ מסלולי-על רחבים (6)</button>
+            <button type="button" class="gk-chip" data-gk-scope="focused">🎯 תתי-מסלולים ממוקדים (10)</button>
+          </div>
+
+          <div class="gk-chip-row">
+            <span class="gk-chip-lbl">תחום:</span>
+            <div id="gk-cat-chips" class="gk-cat-chips-inner"></div>
+          </div>
+        </div>
+
+        <div class="cm-section-head">
+          <h2 id="gk-result-count">16 מסלולי התמחות</h2>
+          <span class="cm-sec-pill">🔒 פתיחה מדורגת</span>
+        </div>
+
+        <!-- 16 SPECIALIZATION TRACKS -->
+        <div id="gk-tracks-grid" class="gk-tracks-grid"></div>
+
+        <!-- 55 COMPACT VISUAL SQUARES -->
+        <div id="gk-squares-grid" class="gk-squares-grid" hidden></div>
+      </div><!-- /#cm-mode-gk -->
     </section>
 
     <!-- TAB 2: MULTI-SCOPE, MULTI-PERIOD, MULTI-RULE LEADERBOARD -->
@@ -203,7 +287,34 @@
     </div>
   </div>
 
+  <!-- PROGRESSIVE TRACK WINDING CIRCLE PATH OVERLAY -->
+  <div id="gk-track-path-view" class="gk-path-overlay" hidden>
+    <div class="gk-path-header">
+      <button type="button" id="gk-path-back-btn" class="gk-back-btn">→ חזרה למסלולים</button>
+      <div class="gk-path-head-info">
+        <h2 id="gk-path-title">מסלול התמחות</h2>
+        <p id="gk-path-sub"></p>
+      </div>
+      <div class="gk-path-prog-bar-wrap">
+        <div class="gk-track-prog-bar"><div id="gk-path-prog-fill" class="gk-track-prog-fill" style="width:0%"></div></div>
+        <span id="gk-path-prog-txt" class="gk-path-prog-txt">0/0</span>
+      </div>
+    </div>
+    <div class="gk-path-scroll">
+      <div id="gk-winding-path" class="gk-winding-path"></div>
+    </div>
+  </div>
+
+  <!-- GK TOPIC DETAIL & LAUNCH MODAL -->
+  <div id="gk-topic-modal" class="cm-modal" hidden>
+    <div class="cm-modal-box gk-topic-modal-box">
+      <div id="gk-topic-modal-body"></div>
+    </div>
+  </div>
+
   <script src="./coursePackManager.js"></script>
   <script src="./app.js"></script>
+  <script src="./gk_catalog.js"></script>
+  <script src="./gk_ui.js"></script>
 </body>
 </html>

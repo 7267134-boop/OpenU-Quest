@@ -256,7 +256,7 @@ public class MainActivity extends AppCompatActivity {
                 }
 
                 webView.evaluateJavascript(
-                        "(function(){var m1=document.getElementById('cm-auth-modal');if(m1&&!m1.hidden){m1.hidden=true;return true;}var m2=document.getElementById('cm-dl-modal');if(m2&&!m2.hidden){m2.hidden=true;return true;}return false;})()",
+                        "(function(){if(window.CoursemanGKUI&&typeof window.CoursemanGKUI.handleBack==='function'&&window.CoursemanGKUI.handleBack())return true;var m1=document.getElementById('cm-auth-modal');if(m1&&!m1.hidden){m1.hidden=true;return true;}var m2=document.getElementById('cm-dl-modal');if(m2&&!m2.hidden){m2.hidden=true;return true;}return false;})()",
                         value -> {
                             if ("true".equals(value)) return;
                             long now = System.currentTimeMillis();

@@ -1,35 +1,35 @@
 {
   "schemaVersion": "1.0.0",
   "courseId": "20906",
-  "version": "2.1.0",
-  "publishedAt": "2026-12-08T09:21:37.823Z",
-  "coreSizeBytes": 1928662,
+  "version": "2.2.0",
+  "publishedAt": "2026-12-12T19:28:17.104Z",
+  "coreSizeBytes": 2328168,
   "audioSizeBytes": 27764901,
   "totalFiles": 20,
   "files": [
     {
       "path": "app/app.js",
       "tier": "core",
-      "sizeBytes": 117566,
-      "sha256": "10a032916b6c1ff8c638e3e51d20e97c6b5af9a2ff87588f88960942c3182c3d"
+      "sizeBytes": 118293,
+      "sha256": "678286d0fb1b6d5b86745b92e6061099c9972479b690922de9b0c2cfcf160ba3"
     },
     {
       "path": "app/styles.css",
       "tier": "core",
-      "sizeBytes": 27349,
-      "sha256": "d2c65917e9c60818c2702fb2180ce55dd49adf5d2a9a5ce4eae40334f6febd85"
+      "sizeBytes": 27971,
+      "sha256": "cb601d929d2b0571ba0c4974409a022c9fa29b6ff03e2ca4f64aa4029a197a9c"
     },
     {
       "path": "bundles/chapterLabs.json.gz",
       "tier": "core",
-      "sizeBytes": 24711,
-      "sha256": "a9ab1eece435d7442cd837d2b91ee9b4a01947846520bb39c28a352b581665b6"
+      "sizeBytes": 26346,
+      "sha256": "d9da1d67d1c9df4dbb9c0fdb26f5934ed8aa5ba8e03c4583368fe5ae351426b2"
     },
     {
       "path": "bundles/courseContent.json.gz",
       "tier": "core",
-      "sizeBytes": 208494,
-      "sha256": "a53e53395889ab27cc59787374f846722642ca253a65f181d6983cbe833fbff3"
+      "sizeBytes": 210422,
+      "sha256": "adb85125124da6e685d44080ebe3b7451f97a8f7805c6012bcce5fd0277ab667"
     },
     {
       "path": "bundles/examsHub.json.gz",
@@ -52,8 +52,8 @@
     {
       "path": "bundles/visualAssets.json.gz",
       "tier": "core",
-      "sizeBytes": 940640,
-      "sha256": "2f476702aa6ee7dff2f910074d8208317f38089001a8166c82f57aef9fe92742"
+      "sizeBytes": 1335234,
+      "sha256": "30b057d319933afdb386b1d3179a0840a5c1db16fdfe96200270ed383ccf7a54"
     },
     {
       "path": "bundles/visualSummaries.json.gz",

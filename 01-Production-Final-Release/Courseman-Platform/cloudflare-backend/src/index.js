@@ -18,13 +18,13 @@
 const enc = new TextEncoder();
 
 const APP_LATEST = {
-  versionName: '3.0.1',
-  versionCode: 8,
-  shellVersion: '3.0.1',
-  shellBuild: 8,
+  versionName: '4.0.0',
+  versionCode: 10,
+  shellVersion: '4.0.0',
+  shellBuild: 10,
   minSupportedCode: 1,
-  releaseNotesHe: 'עדכון ממשק פנימי (OTA) בלחיצה אחת מתוך האפליקציה ללא הורדת APK מחדש + 8 קורסים מלאים (5,394 קולות אולפן) ותצוגת אריחים קומפקטית.',
-  downloadUrl: 'https://github.com/7267134-boop/OpenU-Quest/raw/main/01-Production-Final-Release/Courseman_v3_0_1_Lean_8Courses_Debug.apk',
+  releaseNotesHe: 'מצב כפול v4.0.0: 11 קורסים אקדמיים מלאים + אקדמיית ידע כללי עם 16 מסלולי התמחות ו-2 קורסי דגל מלאים (Git ו-Linux)',
+  downloadUrl: 'https://github.com/7267134-boop/OpenU-Quest/raw/main/01-Production-Final-Release/Courseman_v4_0_0_Lean_DualMode_Debug.apk',
   repoUrl: 'https://github.com/7267134-boop/OpenU-Quest/tree/main/01-Production-Final-Release',
 };
 
@@ -224,19 +224,71 @@ export default {
         let rows = [];
         try {
           const { results } = await env.DB.prepare(
-            `SELECT course_id, title_he, subtitle_he, category_he, icon_emoji, accent_color, latest_version, manifest_key, core_size_bytes, audio_size_bytes, chapter_count, total_nodes, voice_clips, status, sort_order, created_at, updated_at
+            `SELECT course_id, title_he, subtitle_he, category_he, icon_emoji, accent_color, latest_version, manifest_key, core_size_bytes, audio_size_bytes, chapter_count, total_nodes, voice_clips, status, sort_order, mode, keywords_json, level_he, created_at, updated_at
              FROM courses WHERE status != 'hidden' ORDER BY sort_order ASC, course_id ASC`
           ).all();
           rows = results || [];
         } catch (_) {
-          const { results } = await env.DB.prepare(
-            `SELECT course_id, title_he, subtitle_he, icon_emoji, accent_color, latest_version, manifest_key, core_size_bytes, audio_size_bytes, status, updated_at
-             FROM courses ORDER BY sort_order ASC`
-          ).all();
-          rows = results || [];
+          try {
+            const { results } = await env.DB.prepare(
+              `SELECT course_id, title_he, subtitle_he, category_he, icon_emoji, accent_color, latest_version, manifest_key, core_size_bytes, audio_size_bytes, chapter_count, total_nodes, voice_clips, status, sort_order, created_at, updated_at
+               FROM courses WHERE status != 'hidden' ORDER BY sort_order ASC, course_id ASC`
+            ).all();
+            rows = results || [];
+          } catch (__) {
+            const { results } = await env.DB.prepare(
+              `SELECT course_id, title_he, subtitle_he, icon_emoji, accent_color, latest_version, manifest_key, core_size_bytes, audio_size_bytes, status, updated_at
+               FROM courses ORDER BY sort_order ASC`
+            ).all();
+            rows = results || [];
+          }
         }
         const catalogHash = rows.map((c) => `${c.course_id}@${c.latest_version}:${c.updated_at}`).join('|');
         return jsonResponse({ appLatest: APP_LATEST, catalogHash, courseCount: rows.length, courses: rows }, 200, origin, 'public, max-age=180');
+      }
+
+      // 5a. General Knowledge Specialization Tracks (GET /api/tracks & GET /api/tracks/:trackId)
+      if (path === '/api/tracks' && request.method === 'GET') {
+        const scope = url.searchParams.get('scope');
+        const category = url.searchParams.get('category');
+        try {
+          let sql = `SELECT track_id, title_he, subtitle_he, scope, category_he, accent_color, badge_key, progressive_lock, keywords_json, sort_order FROM tracks WHERE 1=1`;
+          const binds = [];
+          if (scope && (scope === 'mega' || scope === 'focused')) { sql += ` AND scope = ?`; binds.push(scope); }
+          if (category) { sql += ` AND category_he = ?`; binds.push(category); }
+          sql += ` ORDER BY sort_order ASC, track_id ASC`;
+          const { results: tracks } = await env.DB.prepare(sql).bind(...binds).all();
+          const { results: links } = await env.DB.prepare(
+            `SELECT track_id, course_id, order_index, tier_he FROM track_topics ORDER BY track_id ASC, order_index ASC`
+          ).all();
+          const byTrack = {};
+          for (const l of (links || [])) {
+            if (!byTrack[l.track_id]) byTrack[l.track_id] = [];
+            byTrack[l.track_id].push({ course_id: l.course_id, order_index: l.order_index, tier_he: l.tier_he });
+          }
+          const enriched = (tracks || []).map((t) => ({ ...t, nodes: byTrack[t.track_id] || [] }));
+          return jsonResponse({ trackCount: enriched.length, tracks: enriched }, 200, origin, 'public, max-age=180');
+        } catch (err) {
+          return jsonResponse({ error: 'Tracks table not initialized yet — apply migration 0009_general_knowledge_tracks.sql', detail: String(err) }, 500, origin);
+        }
+      }
+
+      if (path.startsWith('/api/tracks/') && request.method === 'GET') {
+        const trackId = decodeURIComponent(path.slice('/api/tracks/'.length));
+        try {
+          const track = await env.DB.prepare(
+            `SELECT track_id, title_he, subtitle_he, scope, category_he, accent_color, badge_key, progressive_lock, keywords_json, sort_order FROM tracks WHERE track_id = ?`
+          ).bind(trackId).first();
+          if (!track) return jsonResponse({ error: 'Track not found' }, 404, origin);
+          const { results: nodes } = await env.DB.prepare(
+            `SELECT tt.course_id, tt.order_index, tt.tier_he, c.title_he, c.subtitle_he, c.category_he, c.icon_emoji, c.accent_color, c.latest_version, c.status, c.mode, c.level_he
+             FROM track_topics tt LEFT JOIN courses c ON tt.course_id = c.course_id
+             WHERE tt.track_id = ? ORDER BY tt.order_index ASC`
+          ).bind(trackId).all();
+          return jsonResponse({ ...track, nodes: nodes || [] }, 200, origin, 'public, max-age=180');
+        } catch (err) {
+          return jsonResponse({ error: String(err) }, 500, origin);
+        }
       }
 
       // 5b. Admin Dynamic Course Registration / OTA Update (POST /api/admin/courses)

@@ -30,27 +30,29 @@
       category_he: 'מערכות ותשתית',
       icon_emoji: '🖥️',
       accent_color: '#2563EB',
-      latest_version: '21.1.0',
-      core_size_bytes: 2115636,
+      latest_version: '21.2.0',
+      core_size_bytes: 2121713,
       audio_size_bytes: 36599325,
       chapter_count: 10,
       total_nodes: 71,
       voice_clips: 961,
+      mode: 'academic',
       status: 'available',
     },
     {
       course_id: '20940',
       title_he: 'מבוא לאבטחת המרחב המקוון (20940)',
-      subtitle_he: '8 פרקים • 57 יחידות • 799 קולות סטודיו • מצב פודקאסט • 8 מעבדות • 30 מבחנים',
+      subtitle_he: '8 פרקים • 57 יחידות • 742 קולות סטודיו • מצב פודקאסט • 8 מעבדות • 30 מבחנים',
       category_he: 'אבטחת מידע וסייבר',
       icon_emoji: '🛡️',
       accent_color: '#0D9488',
-      latest_version: '5.1.0',
-      core_size_bytes: 2141589,
+      latest_version: '5.2.0',
+      core_size_bytes: 2154300,
       audio_size_bytes: 31253711,
       chapter_count: 8,
       total_nodes: 57,
-      voice_clips: 799,
+      voice_clips: 742,
+      mode: 'academic',
       status: 'available',
     },
     {
@@ -60,12 +62,13 @@
       category_he: 'הנדסת תוכנה',
       icon_emoji: '🧩',
       accent_color: '#7C3AED',
-      latest_version: '2.1.0',
-      core_size_bytes: 1928662,
+      latest_version: '2.2.0',
+      core_size_bytes: 2328168,
       audio_size_bytes: 27764901,
       chapter_count: 9,
       total_nodes: 75,
       voice_clips: 660,
+      mode: 'academic',
       status: 'available',
     },
     {
@@ -75,12 +78,13 @@
       category_he: 'בינה מלאכותית',
       icon_emoji: '🧠',
       accent_color: '#EA580C',
-      latest_version: '2.1.0',
-      core_size_bytes: 2587919,
+      latest_version: '2.2.0',
+      core_size_bytes: 2583363,
       audio_size_bytes: 15648078,
       chapter_count: 11,
       total_nodes: 58,
       voice_clips: 846,
+      mode: 'academic',
       status: 'available',
     },
     {
@@ -90,12 +94,13 @@
       category_he: 'מערכות ותשתית',
       icon_emoji: '🌐',
       accent_color: '#0284C7',
-      latest_version: '2.1.0',
-      core_size_bytes: 1421991,
+      latest_version: '2.2.0',
+      core_size_bytes: 1668155,
       audio_size_bytes: 25620665,
       chapter_count: 7,
       total_nodes: 51,
       voice_clips: 660,
+      mode: 'academic',
       status: 'available',
     },
     {
@@ -105,12 +110,13 @@
       category_he: 'תיאוריה וחישוביות',
       icon_emoji: '⚙️',
       accent_color: '#9333EA',
-      latest_version: '1.1.0',
-      core_size_bytes: 1765459,
+      latest_version: '1.2.0',
+      core_size_bytes: 1760456,
       audio_size_bytes: 11302594,
       chapter_count: 7,
       total_nodes: 34,
       voice_clips: 405,
+      mode: 'academic',
       status: 'available',
     },
     {
@@ -120,12 +126,13 @@
       category_he: 'מתמטיקה',
       icon_emoji: '📐',
       accent_color: '#D97706',
-      latest_version: '1.1.0',
-      core_size_bytes: 1430268,
+      latest_version: '1.2.0',
+      core_size_bytes: 1446825,
       audio_size_bytes: 23261645,
       chapter_count: 12,
       total_nodes: 60,
       voice_clips: 720,
+      mode: 'academic',
       status: 'available',
     },
     {
@@ -135,15 +142,100 @@
       category_he: 'הנדסת תוכנה',
       icon_emoji: 'λ',
       accent_color: '#E11D48',
-      latest_version: '1.1.0',
-      core_size_bytes: 1492634,
+      latest_version: '1.2.0',
+      core_size_bytes: 1575788,
       audio_size_bytes: 14259656,
       chapter_count: 8,
       total_nodes: 48,
       voice_clips: 400,
+      mode: 'academic',
+      status: 'available',
+    },
+    {
+      course_id: '20229',
+      title_he: 'אלגברה לינארית 2 (20229)',
+      subtitle_he: '11 פרקים • 55 יחידות • 660 קולות סטודיו • 11 מעבדות • 176 שאלות אבחון',
+      category_he: 'מתמטיקה',
+      icon_emoji: '💎',
+      accent_color: '#6366F1',
+      latest_version: '1.0.2',
+      core_size_bytes: 1485427,
+      audio_size_bytes: 16301616,
+      chapter_count: 11,
+      total_nodes: 55,
+      voice_clips: 660,
+      mode: 'academic',
+      status: 'available',
+    },
+    {
+      course_id: '20474',
+      title_he: 'חשבון אינפיניטסימלי 1 (20474)',
+      subtitle_he: '8 פרקים • 47 יחידות • 585 קולות סטודיו • 8 מעבדות • 117 נושאים',
+      category_he: 'מתמטיקה',
+      icon_emoji: '∑',
+      accent_color: '#0EA5E9',
+      latest_version: '1.0.1',
+      core_size_bytes: 2087833,
+      audio_size_bytes: 9405548,
+      chapter_count: 8,
+      total_nodes: 47,
+      voice_clips: 585,
+      mode: 'academic',
+      status: 'available',
+    },
+    {
+      course_id: '20475',
+      title_he: 'חשבון אינפיניטסימלי 2 (20475)',
+      subtitle_he: '7 פרקים • 35 יחידות • 420 קולות סטודיו • 7 מעבדות • 24 מבחנים פתורים',
+      category_he: 'מתמטיקה',
+      icon_emoji: '∫',
+      accent_color: '#10B981',
+      latest_version: '1.0.1',
+      core_size_bytes: 1111181,
+      audio_size_bytes: 9575204,
+      chapter_count: 7,
+      total_nodes: 35,
+      voice_clips: 420,
+      mode: 'academic',
+      status: 'available',
+    },
+    {
+      course_id: 'gk_git',
+      title_he: 'ניהול גרסאות מתקדם ב-Git',
+      subtitle_he: '10 תתי-פרקים • מעבדת משבר • 50 קולות אולפן',
+      category_he: 'פיתוח תוכנה',
+      icon_emoji: '🌿',
+      accent_color: '#F97316',
+      latest_version: '1.0.0',
+      core_size_bytes: 421862,
+      audio_size_bytes: 956027,
+      chapter_count: 1,
+      total_nodes: 11,
+      voice_clips: 50,
+      mode: 'general',
+      status: 'available',
+    },
+    {
+      course_id: 'gk_linux',
+      title_he: 'שליטה מוחלטת בלינוקס וקרנל',
+      subtitle_he: '10 תתי-פרקים • מעבדת משבר • 50 קולות אולפן',
+      category_he: 'רשתות ותשתיות',
+      icon_emoji: '🐧',
+      accent_color: '#0EA5E9',
+      latest_version: '1.0.0',
+      core_size_bytes: 428327,
+      audio_size_bytes: 1042517,
+      chapter_count: 1,
+      total_nodes: 11,
+      voice_clips: 50,
+      mode: 'general',
       status: 'available',
     },
   ];
+
+  function isAcademicCourse(c) {
+    return (c && c.mode ? c.mode : 'academic') !== 'general';
+  }
 
   const DEMO_LEADERBOARD = [
     { rank: 1, display_name: 'יאיר ק.', score: 4820, streak_days: 19, accuracy_pct: 94.5 },
@@ -157,7 +249,7 @@
     apiBase: (localStorage.getItem(API_STORAGE_KEY) || DEFAULT_API_BASE).replace(/\/+$/, ''),
     catalog: FALLBACK_CATALOG,
     appLatest: null,
-    appInfo: { versionName: '3.0.1', versionCode: 8, shellVersion: '3.0.1', shellBuild: 8, hasOtaShell: false, supportsShellOta: false },
+    appInfo: { versionName: '4.0.0', versionCode: 10, shellVersion: '4.0.0', shellBuild: 10, hasOtaShell: false, supportsShellOta: false },
     installedMap: Object.create(null),
     courseContentIndex: Object.create(null),
     catFilter: 'all',
@@ -208,7 +300,12 @@
       const p = JSON.parse(raw);
       const doneCount = p && p.completedNodes ? Object.keys(p.completedNodes).filter((k) => p.completedNodes[k]).length : 0;
       const cMeta = state.catalog.find((x) => x.course_id === courseId);
-      const fallbackTotals = { '20594': 71, '20940': 57, '20906': 75, '20551': 58, '20948': 51, '20604': 34, '20109': 60, '20905': 48 };
+      const fallbackTotals = {
+        '20594': 71, '20940': 57, '20906': 75, '20551': 58,
+        '20948': 51, '20604': 34, '20109': 60, '20905': 48,
+        '20229': 55, '20474': 47, '20475': 35,
+        'gk_git': 11, 'gk_linux': 11,
+      };
       const totalApprox = Number((cMeta && cMeta.total_nodes) || fallbackTotals[courseId] || 60);
       const pct = Math.min(100, Math.round((doneCount / Math.max(1, totalApprox)) * 100));
       return {
@@ -271,12 +368,15 @@
     renderActiveShelf();
     renderCourses();
     renderDynamicLeaderboardFilters();
+    if (window.CoursemanGKUI && typeof window.CoursemanGKUI.refresh === 'function') {
+      window.CoursemanGKUI.refresh();
+    }
   }
 
   function renderDynamicLeaderboardFilters() {
     const row = document.getElementById('cm-lb-course-filters');
     if (!row) return;
-    const avail = state.catalog.filter((c) => c.status === 'available');
+    const avail = state.catalog.filter((c) => isAcademicCourse(c) && c.status === 'available');
     row.innerHTML = '<span class="cm-filter-lbl">קורס:</span>';
     avail.forEach((c) => {
       const btn = document.createElement('button');
@@ -451,7 +551,7 @@
     const shelf = document.getElementById('cm-active-shelf');
     const badge = document.getElementById('cm-active-count-badge');
     if (!wrap || !shelf) return;
-    const active = state.catalog.filter((c) => state.installedMap[c.course_id] && !isCourseFrozen(c.course_id));
+    const active = state.catalog.filter((c) => isAcademicCourse(c) && state.installedMap[c.course_id] && !isCourseFrozen(c.course_id));
     if (active.length < 2) {
       wrap.hidden = true;
       return;
@@ -487,7 +587,7 @@
   function renderResumeBanner() {
     const box = document.getElementById('cm-resume-banner');
     if (!box) return;
-    const installedCourses = state.catalog.filter((c) => state.installedMap[c.course_id] && !isCourseFrozen(c.course_id));
+    const installedCourses = state.catalog.filter((c) => isAcademicCourse(c) && state.installedMap[c.course_id] && !isCourseFrozen(c.course_id));
     if (!installedCourses.length) {
       box.hidden = true;
       return;
@@ -572,6 +672,7 @@
     grid.innerHTML = '';
 
     const filtered = state.catalog.filter((c) => {
+      if (!isAcademicCourse(c)) return false;
       const inst = !!state.installedMap[c.course_id];
       const frozen = isCourseFrozen(c.course_id);
       if (state.catFilter === 'installed') return inst && !frozen;
@@ -846,11 +947,13 @@
     }
     el.innerHTML = '';
     list.forEach((m) => {
+      const cMeta = state.catalog.find((x) => x.course_id === m.courseId);
+      const label = cMeta ? `${cMeta.icon_emoji || '📘'} ${cMeta.title_he}` : `קורס ${m.courseId}`;
       const row = document.createElement('div');
       row.className = 'cm-lb-row';
       row.innerHTML = `
         <div>
-          <strong>קורס ${m.courseId}</strong> • גרסה <code>${m.version}</code>
+          <strong>${label}</strong> • גרסה <code>${m.version}</code>
           <div class="cm-muted">${(m.files || []).length} קבצים • חבילת קורס מלאה באופליין כולל שמע</div>
         </div>
         <button type="button" class="cm-btn">🗑️ הסר מהמכשיר</button>
@@ -1114,6 +1217,22 @@
       fetchCatalog(false);
     }
   });
+
+  window.CoursemanHub = {
+    isInstalled: (cid) => !!state.installedMap[cid],
+    getInstalled: (cid) => state.installedMap[cid] || null,
+    getCatalogEntry: (cid) => state.catalog.find((c) => c.course_id === cid) || null,
+    openInstalledCourse: (cid, opts) => openInstalledCourse(cid, opts),
+    openOrDownloadCourse: (cid, fallbackMeta) => {
+      if (state.installedMap[cid]) return openInstalledCourse(cid);
+      const entry = state.catalog.find((c) => c.course_id === cid) || fallbackMeta || {
+        course_id: cid,
+        title_he: cid,
+        status: 'available',
+      };
+      return triggerDownload(entry, true, false);
+    },
+  };
 
   syncNativeApiBase();
   loadNativeAppInfo();

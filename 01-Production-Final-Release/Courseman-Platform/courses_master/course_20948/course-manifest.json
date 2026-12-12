@@ -1,59 +1,59 @@
 {
   "schemaVersion": "1.0.0",
   "courseId": "20948",
-  "version": "2.1.0",
-  "publishedAt": "2026-12-08T09:23:25.716Z",
-  "coreSizeBytes": 1421991,
+  "version": "2.2.0",
+  "publishedAt": "2026-12-12T19:29:15.953Z",
+  "coreSizeBytes": 1668155,
   "audioSizeBytes": 25620665,
   "totalFiles": 18,
   "files": [
     {
       "path": "app/app.js",
       "tier": "core",
-      "sizeBytes": 117566,
-      "sha256": "10a032916b6c1ff8c638e3e51d20e97c6b5af9a2ff87588f88960942c3182c3d"
+      "sizeBytes": 118293,
+      "sha256": "678286d0fb1b6d5b86745b92e6061099c9972479b690922de9b0c2cfcf160ba3"
     },
     {
       "path": "app/styles.css",
       "tier": "core",
-      "sizeBytes": 27349,
-      "sha256": "d2c65917e9c60818c2702fb2180ce55dd49adf5d2a9a5ce4eae40334f6febd85"
+      "sizeBytes": 27971,
+      "sha256": "cb601d929d2b0571ba0c4974409a022c9fa29b6ff03e2ca4f64aa4029a197a9c"
     },
     {
       "path": "bundles/chapterLabs.json.gz",
       "tier": "core",
-      "sizeBytes": 18959,
-      "sha256": "813184287e523450eae3d2c4b8cb098ae74ee196d072c1cfb4c2db5101c5b09b"
+      "sizeBytes": 22550,
+      "sha256": "19074e8e7ac98e756da2e0ad5d4947b42aadae362d9443624cdaae70f3683b64"
     },
     {
       "path": "bundles/courseContent.json.gz",
       "tier": "core",
-      "sizeBytes": 156649,
-      "sha256": "165796749b57f7cc39f98e94c61358da99cd22a1b2e4ff39f98bc2d7015bcc26"
+      "sizeBytes": 155448,
+      "sha256": "3bbef6d86e00e1d9335d01f08b0af96e626d63d0b986b6bd22c43a24d7b8847f"
     },
     {
       "path": "bundles/examsHub.json.gz",
       "tier": "core",
-      "sizeBytes": 437782,
-      "sha256": "77d004840cd6262f4357f0327dc4bf291cfa815bc80b1ebd5a757f64625ea178"
+      "sizeBytes": 431724,
+      "sha256": "fac6a20a5e28b7354bac6c7cb2c702ea6dd611d60ef644415f28209a5f83ad7c"
     },
     {
       "path": "bundles/microSims.json.gz",
       "tier": "core",
-      "sizeBytes": 25283,
-      "sha256": "c27a16cf136186c3e3357c8fd780c462084240eb59144fc7694961df1d2783ff"
+      "sizeBytes": 25375,
+      "sha256": "4b1ef0a0063984d1b37d3c6674c2b401e9f0c3cb5846b77c96ee4c14af4544b0"
     },
     {
       "path": "bundles/topicMicroSims.json.gz",
       "tier": "core",
-      "sizeBytes": 44940,
-      "sha256": "764b74d8778bc88dca7cfc30af7fd98e4159a268357b938bb5eeeb3a9667e1b7"
+      "sizeBytes": 44955,
+      "sha256": "ac38db108f266b3ab5b01ee45b787668bd6aa265aecb09789bc2c29223183d4c"
     },
     {
       "path": "bundles/visualAssets.json.gz",
       "tier": "core",
-      "sizeBytes": 547568,
-      "sha256": "44f0dbdc5fa87f948db79f8e095b2cd0638579857ac630d78722b20464750230"
+      "sizeBytes": 795944,
+      "sha256": "31ab89e25ff6055976697a3f456add5d2c498cf04ea155dc49f9218563e099e6"
     },
     {
       "path": "bundles/visualSummaries.json.gz",

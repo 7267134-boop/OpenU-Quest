@@ -54,7 +54,7 @@ appJs = appJs.replace(
 fs.writeFileSync(appPath, appJs, 'utf8');
 
 // 2. Mirror frontend/* -> Android assets/public/* (guarantees 100% parity!)
-for (const f of ['index.html', 'styles.css', 'app.js', 'coursePackManager.js', 'manifest.webmanifest']) {
+for (const f of ['index.html', 'styles.css', 'app.js', 'coursePackManager.js', 'gk_catalog.js', 'gk_ui.js', 'manifest.webmanifest']) {
   fs.copyFileSync(path.join(FE, f), path.join(ANDROID_PUBLIC, f));
 }
 console.log(`✅ Updated frontend & mirrored to Android assets/public (v${cfg.version}, build ${cfg.build})`);

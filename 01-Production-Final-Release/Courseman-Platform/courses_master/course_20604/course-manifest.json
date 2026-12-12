@@ -1,41 +1,41 @@
 {
   "schemaVersion": "1.0.0",
   "courseId": "20604",
-  "version": "1.1.0",
-  "publishedAt": "2026-12-08T09:24:19.695Z",
-  "coreSizeBytes": 1765459,
+  "version": "1.2.0",
+  "publishedAt": "2026-12-12T19:29:42.532Z",
+  "coreSizeBytes": 1760456,
   "audioSizeBytes": 11302594,
   "totalFiles": 18,
   "files": [
     {
       "path": "app/app.js",
       "tier": "core",
-      "sizeBytes": 117566,
-      "sha256": "10a032916b6c1ff8c638e3e51d20e97c6b5af9a2ff87588f88960942c3182c3d"
+      "sizeBytes": 118293,
+      "sha256": "678286d0fb1b6d5b86745b92e6061099c9972479b690922de9b0c2cfcf160ba3"
     },
     {
       "path": "app/styles.css",
       "tier": "core",
-      "sizeBytes": 27349,
-      "sha256": "d2c65917e9c60818c2702fb2180ce55dd49adf5d2a9a5ce4eae40334f6febd85"
+      "sizeBytes": 27971,
+      "sha256": "cb601d929d2b0571ba0c4974409a022c9fa29b6ff03e2ca4f64aa4029a197a9c"
     },
     {
       "path": "bundles/chapterLabs.json.gz",
       "tier": "core",
-      "sizeBytes": 8924,
-      "sha256": "1c8bd886ddeba1b3b866c8c7aa0ec5cb7e4502ac44afb6ad60b220f37eb68d92"
+      "sizeBytes": 11334,
+      "sha256": "deaa7222029bc28aa9bf44113674ae08b3411fbaa6e896644938e4e08124aa98"
     },
     {
       "path": "bundles/courseContent.json.gz",
       "tier": "core",
-      "sizeBytes": 81186,
-      "sha256": "f0fd2862ba7808721781108d9ee63e1e060dce609055cbe805f69a5f03cea973"
+      "sizeBytes": 81167,
+      "sha256": "253918706751142fc83a9ec8a36ba9119c69b449795ecd59cf3e2787c8eec641"
     },
     {
       "path": "bundles/examsHub.json.gz",
       "tier": "core",
-      "sizeBytes": 364682,
-      "sha256": "6deb5a2a7c556689163d474e9100d2d748ef0b61147c351181e677653824721b"
+      "sizeBytes": 358129,
+      "sha256": "a089491a4227f27308ecfd33a39d54bb2b9aedd6dcdb6bbc226ac2bfe3338236"
     },
     {
       "path": "bundles/microSims.json.gz",
@@ -52,8 +52,8 @@
     {
       "path": "bundles/visualAssets.json.gz",
       "tier": "core",
-      "sizeBytes": 1093600,
-      "sha256": "e5c3e45558ed6a9e7e2c9f587b62a6eb95870a2b363add5cfab1eff4079666c6"
+      "sizeBytes": 1091410,
+      "sha256": "2a5a757c357e7a1e4f15f8a1698e608229f971c2260575d39a9904b68dc77f9d"
     },
     {
       "path": "bundles/visualSummaries.json.gz",

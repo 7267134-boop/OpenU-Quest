@@ -107,10 +107,11 @@ body.night-mode .topbar { background: rgba(19,29,49,0.95); }
 /* Floating Left Chapter Elevator (1 at bottom -> N at top!) */
 .chapter-elevator {
   position: fixed; left: max(6px, calc(50% - 234px)); top: 50%; transform: translateY(-50%);
-  z-index: 45; background: rgba(255,255,255,0.92); backdrop-filter: blur(8px);
+  z-index: 45; width: 34px; max-height: calc(100dvh - 150px);
+  background: rgba(255,255,255,0.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--border); border-radius: 999px;
-  padding: 6px 4px; display: flex; flex-direction: column; align-items: center; gap: 3px;
-  box-shadow: 0 6px 20px rgba(15,23,42,0.14);
+  padding: 8px 4px 7px; display: flex; flex-direction: column; align-items: center; gap: 3px;
+  box-shadow: 0 8px 24px rgba(15,23,42,0.14); overflow: hidden;
 }
 body.night-mode .chapter-elevator { background: rgba(19,29,49,0.92); }
 .elev-dot {
@@ -434,25 +435,47 @@ body.night-mode .pod-turn-card.pod-active { background: #172554; border-color: #
 
 /* === v21.0 / v5.0 / v2.0 UNIFIED UPGRADES === */
 
-/* 1. Side Chapter Rail Course Name Tag */
+/* 1. Side Chapter Rail Course Name Tag — Sleekly Integrated Inside Capsule */
 .elev-course-tag {
-  display: block;
-  max-width: 56px;
-  font-size: 9px;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-height: 92px;
+  width: 24px;
+  font-size: 9.5px;
   font-weight: 800;
-  line-height: 1.15;
-  text-align: center;
-  color: #0F172A;
-  background: #EFF6FF;
-  border: 1px solid #BFDBFE;
-  border-radius: 8px;
-  padding: 3px 4px;
-  margin-bottom: 4px;
-  word-break: break-word;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: var(--blue-dark, #1D4ED8);
+  background: transparent;
+  border: none;
+  border-left: none;
+  padding: 4px 0 6px;
+  margin: 0 0 2px;
+  white-space: nowrap;
   overflow: hidden;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+  text-overflow: ellipsis;
+  position: relative;
+}
+.elev-course-tag::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 1px;
+  background: var(--border, #CBD5E1);
+  opacity: 0.85;
+}
+body.night-mode .elev-course-tag {
+  color: #93C5FD;
+}
+body.night-mode .elev-course-tag::before {
+  background: rgba(148,163,184,0.35);
 }
 
 /* 2. Red-to-Green Segmented Progress Ring around Subchapter Circles */

@@ -1,20 +1,30 @@
 {
   "schemaVersion": "1.0.0",
-  "shellVersion": "3.0.1",
-  "shellBuild": 8,
-  "publishedAt": "2026-12-08T10:02:36.833Z",
-  "totalBytes": 536645,
-  "totalFiles": 7,
+  "shellVersion": "4.0.0",
+  "shellBuild": 10,
+  "publishedAt": "2026-12-12T19:36:25.383Z",
+  "totalBytes": 1052217,
+  "totalFiles": 9,
   "files": [
     {
       "path": "app.js",
-      "sizeBytes": 46731,
-      "sha256": "4ef66d43e3e516cdbeafa63847b85eb426aa5f0f1d517cf73ab178a4c0200a42"
+      "sizeBytes": 50884,
+      "sha256": "28d86328008f376d7fd53557404ff8e7d79681b21a1391367c2ef189413a1e49"
     },
     {
       "path": "coursePackManager.js",
       "sizeBytes": 10073,
       "sha256": "82196673494344088c77a219dbe0c7a8075f9c950e2cd138ded283878c57f84b"
+    },
+    {
+      "path": "gk_catalog.js",
+      "sizeBytes": 462093,
+      "sha256": "74f257637d9eaa0d1ac5e250ae5bea1cba815c61269eeab877aaf2de3f6a50ed"
+    },
+    {
+      "path": "gk_ui.js",
+      "sizeBytes": 28420,
+      "sha256": "e5acf549161d2043cd08f0fb835fc9926c260d138faa77e41d19b7c0675c3cc4"
     },
     {
       "path": "icons/courseman-192.png",
@@ -28,8 +38,8 @@
     },
     {
       "path": "index.html",
-      "sizeBytes": 11051,
-      "sha256": "b880f880715faf4152a58c257a4d2222523fc9987b8d8a8aedf916f5d0601f05"
+      "sizeBytes": 16562,
+      "sha256": "38264efbde09baa53f98b724e17fdaa0f535e701dd3447e5187d74892294ea00"
     },
     {
       "path": "manifest.webmanifest",
@@ -38,8 +48,8 @@
     },
     {
       "path": "styles.css",
-      "sizeBytes": 19642,
-      "sha256": "5b2049f2da04635121262693a09337e3927ec2bfc86b2b50d2d23c59d858d5e4"
+      "sizeBytes": 35037,
+      "sha256": "d8d3e7d3f3f42377ea708ab049246724205cce53b191a9d56369e580f8510c6c"
     }
   ]
 }
