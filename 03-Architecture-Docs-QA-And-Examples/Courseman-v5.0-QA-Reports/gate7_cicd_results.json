@@ -1,0 +1,331 @@
+{
+  "courseDryRuns": {
+    "20109": {
+      "ok": true,
+      "version": "2.0.0",
+      "totalFiles": 23,
+      "filesArrayLen": 23,
+      "coreSizeBytes": 2914930,
+      "audioSizeBytes": 21245401,
+      "hasNoV300Ref": true,
+      "hasNoPre": true,
+      "preDryRunManifest": {
+        "hadV300Ref": false,
+        "actualFilesArrayLen": 0,
+        "versionField": "2.0.0"
+      },
+      "stdout": "Generated C:\\Courseman_v5_Workspace\\r2-ready-packs\\course-20109\\course-manifest.json: 23 files (Core 2.78 MB, Audio 20.26 MB)\n[DRY RUN] Skipping wrangler r2 object put."
+    },
+    "20229": {
+      "ok": true,
+      "version": "2.1.0",
+      "totalFiles": 22,
+      "filesArrayLen": 22,
+      "coreSizeBytes": 2745603,
+      "audioSizeBytes": 18071892,
+      "hasNoV300Ref": true,
+      "hasNoPre": true,
+      "preDryRunManifest": {
+        "hadV300Ref": false,
+        "totalFilesField": 22,
+        "actualFilesArrayLen": 22,
+        "versionField": "2.1.0"
+      },
+      "stdout": "Generated C:\\Courseman_v5_Workspace\\r2-ready-packs\\course-20229\\course-manifest.json: 22 files (Core 2.62 MB, Audio 17.23 MB)\n[DRY RUN] Skipping wrangler r2 object put."
+    },
+    "20474": {
+      "ok": true,
+      "version": "2.3.0",
+      "totalFiles": 19,
+      "filesArrayLen": 19,
+      "coreSizeBytes": 2131949,
+      "audioSizeBytes": 12053681,
+      "hasNoV300Ref": true,
+      "hasNoPre": true,
+      "preDryRunManifest": {
+        "hadV300Ref": false,
+        "actualFilesArrayLen": 0,
+        "versionField": "2.3.0"
+      },
+      "stdout": "Generated C:\\Courseman_v5_Workspace\\r2-ready-packs\\course-20474\\course-manifest.json: 19 files (Core 2.03 MB, Audio 11.50 MB)\n[DRY RUN] Skipping wrangler r2 object put."
+    },
+    "20475": {
+      "ok": true,
+      "version": "2.2.0",
+      "totalFiles": 18,
+      "filesArrayLen": 18,
+      "coreSizeBytes": 2317872,
+      "audioSizeBytes": 9386990,
+      "hasNoV300Ref": true,
+      "hasNoPre": true,
+      "preDryRunManifest": {
+        "hadV300Ref": false,
+        "actualFilesArrayLen": 0,
+        "versionField": "2.2.0"
+      },
+      "stdout": "Generated C:\\Courseman_v5_Workspace\\r2-ready-packs\\course-20475\\course-manifest.json: 18 files (Core 2.21 MB, Audio 8.95 MB)\n[DRY RUN] Skipping wrangler r2 object put."
+    },
+    "20551": {
+      "ok": true,
+      "version": "3.1.0",
+      "totalFiles": 22,
+      "filesArrayLen": 22,
+      "coreSizeBytes": 2718085,
+      "audioSizeBytes": 25934925,
+      "hasNoV300Ref": true,
+      "hasNoPre": true,
+      "preDryRunManifest": {
+        "hadV300Ref": false,
+        "actualFilesArrayLen": 22,
+        "versionField": "3.0.0"
+      },
+      "stdout": "Generated C:\\Courseman_v5_Workspace\\r2-ready-packs\\course-20551\\course-manifest.json: 22 files (Core 2.59 MB, Audio 24.73 MB)\n[DRY RUN] Skipping wrangler r2 object put."
+    },
+    "20594": {
+      "ok": true,
+      "version": "22.2.0",
+      "totalFiles": 21,
+      "filesArrayLen": 21,
+      "coreSizeBytes": 3105098,
+      "audioSizeBytes": 37195299,
+      "hasNoV300Ref": true,
+      "hasNoPre": true,
+      "preDryRunManifest": {
+        "hadV300Ref": false,
+        "actualFilesArrayLen": 21,
+        "versionField": "22.2.0"
+      },
+      "stdout": "Generated C:\\Courseman_v5_Workspace\\r2-ready-packs\\course-20594\\course-manifest.json: 21 files (Core 2.96 MB, Audio 35.47 MB)\n[DRY RUN] Skipping wrangler r2 object put."
+    },
+    "20604": {
+      "ok": true,
+      "version": "2.0.2",
+      "totalFiles": 18,
+      "filesArrayLen": 18,
+      "coreSizeBytes": 2817876,
+      "audioSizeBytes": 13691131,
+      "hasNoV300Ref": true,
+      "hasNoPre": true,
+      "preDryRunManifest": {
+        "hadV300Ref": false,
+        "totalFilesField": 18,
+        "actualFilesArrayLen": 0,
+        "versionField": "2.0.2"
+      },
+      "stdout": "Generated C:\\Courseman_v5_Workspace\\r2-ready-packs\\course-20604\\course-manifest.json: 18 files (Core 2.69 MB, Audio 13.06 MB)\n[DRY RUN] Skipping wrangler r2 object put."
+    },
+    "20905": {
+      "ok": true,
+      "version": "2.2.0",
+      "totalFiles": 19,
+      "filesArrayLen": 19,
+      "coreSizeBytes": 1771438,
+      "audioSizeBytes": 16096284,
+      "hasNoV300Ref": true,
+      "hasNoPre": true,
+      "preDryRunManifest": {
+        "hadV300Ref": false,
+        "actualFilesArrayLen": 0,
+        "versionField": "2.2.0"
+      },
+      "stdout": "Generated C:\\Courseman_v5_Workspace\\r2-ready-packs\\course-20905\\course-manifest.json: 19 files (Core 1.69 MB, Audio 15.35 MB)\n[DRY RUN] Skipping wrangler r2 object put."
+    },
+    "20906": {
+      "ok": true,
+      "version": "3.1.0",
+      "totalFiles": 20,
+      "filesArrayLen": 20,
+      "coreSizeBytes": 2544689,
+      "audioSizeBytes": 30930172,
+      "hasNoV300Ref": true,
+      "hasNoPre": true,
+      "preDryRunManifest": {
+        "hadV300Ref": true,
+        "actualFilesArrayLen": 0,
+        "versionField": "3.1.0"
+      },
+      "stdout": "Generated C:\\Courseman_v5_Workspace\\r2-ready-packs\\course-20906\\course-manifest.json: 20 files (Core 2.43 MB, Audio 29.50 MB)\n[DRY RUN] Skipping wrangler r2 object put."
+    },
+    "20940": {
+      "ok": true,
+      "version": "6.2.0",
+      "totalFiles": 19,
+      "filesArrayLen": 19,
+      "coreSizeBytes": 2469054,
+      "audioSizeBytes": 34702356,
+      "hasNoV300Ref": true,
+      "hasNoPre": true,
+      "preDryRunManifest": {
+        "hadV300Ref": false,
+        "totalFilesField": 19,
+        "actualFilesArrayLen": 19,
+        "versionField": "6.2.0"
+      },
+      "stdout": "Generated C:\\Courseman_v5_Workspace\\r2-ready-packs\\course-20940\\course-manifest.json: 19 files (Core 2.35 MB, Audio 33.09 MB)\n[DRY RUN] Skipping wrangler r2 object put."
+    },
+    "20948": {
+      "ok": true,
+      "version": "3.1.0",
+      "totalFiles": 18,
+      "filesArrayLen": 18,
+      "coreSizeBytes": 1723015,
+      "audioSizeBytes": 26384454,
+      "hasNoV300Ref": true,
+      "hasNoPre": true,
+      "preDryRunManifest": {
+        "hadV300Ref": false,
+        "actualFilesArrayLen": 0,
+        "versionField": "3.1.0"
+      },
+      "stdout": "Generated C:\\Courseman_v5_Workspace\\r2-ready-packs\\course-20948\\course-manifest.json: 18 files (Core 1.64 MB, Audio 25.16 MB)\n[DRY RUN] Skipping wrangler r2 object put."
+    }
+  },
+  "shellDryRun": {
+    "ok": true,
+    "manifest": {
+      "schemaVersion": "1.0.0",
+      "shellVersion": "5.0.0",
+      "shellBuild": 11,
+      "publishedAt": "2026-12-25T12:10:19.070Z",
+      "totalBytes": 1053460,
+      "totalFiles": 9,
+      "files": [
+        {
+          "path": "app.js",
+          "sizeBytes": 52127,
+          "sha256": "2c8ecfae7a4a6991334bcb3d362067aeb273a3b8a44273766798ae5682116f28"
+        },
+        {
+          "path": "coursePackManager.js",
+          "sizeBytes": 10073,
+          "sha256": "82196673494344088c77a219dbe0c7a8075f9c950e2cd138ded283878c57f84b"
+        },
+        {
+          "path": "gk_catalog.js",
+          "sizeBytes": 462093,
+          "sha256": "74f257637d9eaa0d1ac5e250ae5bea1cba815c61269eeab877aaf2de3f6a50ed"
+        },
+        {
+          "path": "gk_ui.js",
+          "sizeBytes": 28420,
+          "sha256": "e5acf549161d2043cd08f0fb835fc9926c260d138faa77e41d19b7c0675c3cc4"
+        },
+        {
+          "path": "icons/courseman-192.png",
+          "sizeBytes": 67970,
+          "sha256": "872039c0c10a339099f07d572fe3d9c6661f0b4e5e79ebce6f1ba17411374824"
+        },
+        {
+          "path": "icons/courseman-512.png",
+          "sizeBytes": 380463,
+          "sha256": "d41f465254d3b8c422a8bf2a73753425572c486a0793cec4118d5fff46086698"
+        },
+        {
+          "path": "index.html",
+          "sizeBytes": 16562,
+          "sha256": "38264efbde09baa53f98b724e17fdaa0f535e701dd3447e5187d74892294ea00"
+        },
+        {
+          "path": "manifest.webmanifest",
+          "sizeBytes": 715,
+          "sha256": "0e712ff4189570c1cbc47fed06440578d88eb00eb5fd1295690d94861ac92d3e"
+        },
+        {
+          "path": "styles.css",
+          "sizeBytes": 35037,
+          "sha256": "d8d3e7d3f3f42377ea708ab049246724205cce53b191a9d56369e580f8510c6c"
+        }
+      ]
+    },
+    "stdout": "Generated C:\\Courseman_v5_Workspace\\platform\\frontend\\shell-manifest.json: v5.0.0 (build 11), 9 files (1028.8 KB)\n[DRY RUN] Skipping wrangler r2 object put."
+  },
+  "migrationSqlPath": "C:\\Courseman_v5_Workspace\\platform\\cloudflare-backend\\migrations\\0011_update_academic_v50.sql",
+  "localD1Verification": {
+    "ok": true,
+    "academicCount": 11,
+    "count20476": 0,
+    "gkBefore": 55,
+    "gkAfter": 55,
+    "gkUnchanged": true,
+    "academicRows": [
+      {
+        "course_id": "20109",
+        "latest_version": "2.0.0",
+        "core_size_bytes": 2914930,
+        "audio_size_bytes": 21245401,
+        "mode": "academic"
+      },
+      {
+        "course_id": "20229",
+        "latest_version": "2.1.0",
+        "core_size_bytes": 2745603,
+        "audio_size_bytes": 18071892,
+        "mode": "academic"
+      },
+      {
+        "course_id": "20474",
+        "latest_version": "2.3.0",
+        "core_size_bytes": 2131949,
+        "audio_size_bytes": 12053681,
+        "mode": "academic"
+      },
+      {
+        "course_id": "20475",
+        "latest_version": "2.2.0",
+        "core_size_bytes": 2317872,
+        "audio_size_bytes": 9386990,
+        "mode": "academic"
+      },
+      {
+        "course_id": "20551",
+        "latest_version": "3.1.0",
+        "core_size_bytes": 2718085,
+        "audio_size_bytes": 25934925,
+        "mode": "academic"
+      },
+      {
+        "course_id": "20594",
+        "latest_version": "22.2.0",
+        "core_size_bytes": 3105098,
+        "audio_size_bytes": 37195299,
+        "mode": "academic"
+      },
+      {
+        "course_id": "20604",
+        "latest_version": "2.0.2",
+        "core_size_bytes": 2817876,
+        "audio_size_bytes": 13691131,
+        "mode": "academic"
+      },
+      {
+        "course_id": "20905",
+        "latest_version": "2.2.0",
+        "core_size_bytes": 1771438,
+        "audio_size_bytes": 16096284,
+        "mode": "academic"
+      },
+      {
+        "course_id": "20906",
+        "latest_version": "3.1.0",
+        "core_size_bytes": 2544689,
+        "audio_size_bytes": 30930172,
+        "mode": "academic"
+      },
+      {
+        "course_id": "20940",
+        "latest_version": "6.2.0",
+        "core_size_bytes": 2469054,
+        "audio_size_bytes": 34702356,
+        "mode": "academic"
+      },
+      {
+        "course_id": "20948",
+        "latest_version": "3.1.0",
+        "core_size_bytes": 1723015,
+        "audio_size_bytes": 26384454,
+        "mode": "academic"
+      }
+    ],
+    "rowMismatches": []
+  }
+}

@@ -288,7 +288,7 @@ body.night-mode .bubble { color: #0F172A; }
   font-weight: 800; font-size: 14px; cursor: pointer; font-family: inherit; transition: transform 0.1s ease;
 }
 .btn-3d:active { transform: translateY(2px); }
-.btn-green { background: var(--green); color: #fff; box-shadow: 0 4px 0 var(--green-dark); }
+.btn-green { background: #15803D; color: #fff; box-shadow: 0 4px 0 #14532D; }
 .btn-blue { background: var(--blue); color: #fff; box-shadow: 0 4px 0 var(--blue-dark); }
 .btn-ghost { background: var(--surface-2); color: var(--ink); border: 1px solid var(--border); box-shadow: 0 3px 0 var(--border); }
 
@@ -625,3 +625,8 @@ body.night-mode .elev-course-tag::before {
 .exam-q-html .grid { display: grid; gap: 8px; }
 .exam-q-html .text-sm { font-size: 13.5px; }
 .exam-q-html .leading-relaxed { line-height: 1.65; }
+
+/* Courseman v5.0 Stage 3 & 4 Responsive Hardening */
+.table-scroll-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; margin: 8px 0; }
+.code-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; direction: ltr; text-align: left; margin: 8px 0; }
+.cm-vsum svg, .vsum-box svg, .modal-svg-wrap svg { max-width: 100% !important; height: auto !important; direction: ltr !important; }

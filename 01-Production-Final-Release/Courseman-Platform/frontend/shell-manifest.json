@@ -1,15 +1,15 @@
 {
   "schemaVersion": "1.0.0",
-  "shellVersion": "4.0.0",
-  "shellBuild": 10,
-  "publishedAt": "2026-12-12T19:36:25.383Z",
-  "totalBytes": 1052217,
+  "shellVersion": "5.0.0",
+  "shellBuild": 11,
+  "publishedAt": "2026-12-27T06:44:24.199Z",
+  "totalBytes": 1053460,
   "totalFiles": 9,
   "files": [
     {
       "path": "app.js",
-      "sizeBytes": 50884,
-      "sha256": "28d86328008f376d7fd53557404ff8e7d79681b21a1391367c2ef189413a1e49"
+      "sizeBytes": 52127,
+      "sha256": "c850244135184e992a812df28dc56d00fb0c7bb06b6168fe513ba1c1d216a262"
     },
     {
       "path": "coursePackManager.js",
@@ -39,7 +39,7 @@
     {
       "path": "index.html",
       "sizeBytes": 16562,
-      "sha256": "38264efbde09baa53f98b724e17fdaa0f535e701dd3447e5187d74892294ea00"
+      "sha256": "cc16d71e10fd59f9a2ccd173511c4e75d96abe482ea65d9539bb31dd7d8fdbe9"
     },
     {
       "path": "manifest.webmanifest",

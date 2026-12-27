@@ -1,0 +1,830 @@
+{
+  "hub": {
+    "mobile_portrait": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "notFound": [],
+      "overflow": {
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "overflowPx": 0
+      },
+      "ok": true
+    },
+    "mobile_landscape": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "notFound": [],
+      "overflow": {
+        "scrollWidth": 844,
+        "clientWidth": 844,
+        "overflowPx": 0
+      },
+      "ok": true
+    },
+    "desktop": {
+      "consoleErrors": [],
+      "pageErrors": [],
+      "notFound": [],
+      "overflow": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "overflowPx": 0
+      },
+      "ok": true
+    }
+  },
+  "perCourse": {
+    "20109": {
+      "status": "PASS",
+      "runs": {
+        "mobile_portrait_light": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20109_mobile_portrait_light.png"
+        },
+        "mobile_portrait_dark": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20109_mobile_portrait_dark.png"
+        },
+        "mobile_landscape_light": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20109_mobile_landscape_light.png"
+        },
+        "mobile_landscape_dark": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20109_mobile_landscape_dark.png"
+        },
+        "desktop_light": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20109_desktop_light.png"
+        },
+        "desktop_dark": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20109_desktop_dark.png"
+        }
+      },
+      "interactiveChecks": {
+        "lesson": {
+          "clicked": true,
+          "view": "lesson",
+          "overflowPx": 0
+        },
+        "lab1F": {
+          "mounted": true,
+          "hasLoadError": false,
+          "view": "lab",
+          "overflowPx": 0
+        },
+        "exams": {
+          "clicked": true,
+          "view": "exams",
+          "textLen": 516,
+          "overflowPx": 0
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "notFound": [],
+      "maxOverflowPx": 0
+    },
+    "20229": {
+      "status": "PASS",
+      "runs": {
+        "mobile_portrait_light": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20229_mobile_portrait_light.png"
+        },
+        "mobile_portrait_dark": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20229_mobile_portrait_dark.png"
+        },
+        "mobile_landscape_light": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20229_mobile_landscape_light.png"
+        },
+        "mobile_landscape_dark": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20229_mobile_landscape_dark.png"
+        },
+        "desktop_light": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20229_desktop_light.png"
+        },
+        "desktop_dark": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20229_desktop_dark.png"
+        }
+      },
+      "interactiveChecks": {
+        "lesson": {
+          "clicked": true,
+          "view": "lesson",
+          "overflowPx": 0
+        },
+        "lab1F": {
+          "mounted": true,
+          "hasLoadError": false,
+          "view": "lab",
+          "overflowPx": 0
+        },
+        "exams": {
+          "clicked": true,
+          "view": "exams",
+          "textLen": 601,
+          "overflowPx": 0
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "notFound": [],
+      "maxOverflowPx": 0
+    },
+    "20474": {
+      "status": "PASS",
+      "runs": {
+        "mobile_portrait_light": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20474_mobile_portrait_light.png"
+        },
+        "mobile_portrait_dark": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20474_mobile_portrait_dark.png"
+        },
+        "mobile_landscape_light": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20474_mobile_landscape_light.png"
+        },
+        "mobile_landscape_dark": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20474_mobile_landscape_dark.png"
+        },
+        "desktop_light": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20474_desktop_light.png"
+        },
+        "desktop_dark": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20474_desktop_dark.png"
+        }
+      },
+      "interactiveChecks": {
+        "lesson": {
+          "clicked": true,
+          "view": "lesson",
+          "overflowPx": 0
+        },
+        "lab1F": {
+          "mounted": true,
+          "hasLoadError": false,
+          "view": "lab",
+          "overflowPx": 0
+        },
+        "exams": {
+          "clicked": true,
+          "view": "exams",
+          "textLen": 730,
+          "overflowPx": 0
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "notFound": [],
+      "maxOverflowPx": 0
+    },
+    "20475": {
+      "status": "PASS",
+      "runs": {
+        "mobile_portrait_light": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20475_mobile_portrait_light.png"
+        },
+        "mobile_portrait_dark": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20475_mobile_portrait_dark.png"
+        },
+        "mobile_landscape_light": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20475_mobile_landscape_light.png"
+        },
+        "mobile_landscape_dark": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20475_mobile_landscape_dark.png"
+        },
+        "desktop_light": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20475_desktop_light.png"
+        },
+        "desktop_dark": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20475_desktop_dark.png"
+        }
+      },
+      "interactiveChecks": {
+        "lesson": {
+          "clicked": true,
+          "view": "lesson",
+          "overflowPx": 0
+        },
+        "lab1F": {
+          "mounted": true,
+          "hasLoadError": false,
+          "view": "lab",
+          "overflowPx": 0
+        },
+        "exams": {
+          "clicked": true,
+          "view": "exams",
+          "textLen": 669,
+          "overflowPx": 0
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "notFound": [],
+      "maxOverflowPx": 0
+    },
+    "20551": {
+      "status": "PASS",
+      "runs": {
+        "mobile_portrait_light": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20551_mobile_portrait_light.png"
+        },
+        "mobile_portrait_dark": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20551_mobile_portrait_dark.png"
+        },
+        "mobile_landscape_light": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20551_mobile_landscape_light.png"
+        },
+        "mobile_landscape_dark": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20551_mobile_landscape_dark.png"
+        },
+        "desktop_light": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20551_desktop_light.png"
+        },
+        "desktop_dark": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20551_desktop_dark.png"
+        }
+      },
+      "interactiveChecks": {
+        "lesson": {
+          "clicked": true,
+          "view": "lesson",
+          "overflowPx": 0
+        },
+        "lab1F": {
+          "mounted": true,
+          "hasLoadError": false,
+          "view": "lab",
+          "overflowPx": 0
+        },
+        "exams": {
+          "clicked": true,
+          "view": "exams",
+          "textLen": 1046,
+          "overflowPx": 0
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "notFound": [],
+      "maxOverflowPx": 0
+    },
+    "20594": {
+      "status": "PASS",
+      "runs": {
+        "mobile_portrait_light": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20594_mobile_portrait_light.png"
+        },
+        "mobile_portrait_dark": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20594_mobile_portrait_dark.png"
+        },
+        "mobile_landscape_light": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20594_mobile_landscape_light.png"
+        },
+        "mobile_landscape_dark": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20594_mobile_landscape_dark.png"
+        },
+        "desktop_light": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20594_desktop_light.png"
+        },
+        "desktop_dark": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20594_desktop_dark.png"
+        }
+      },
+      "interactiveChecks": {
+        "lesson": {
+          "clicked": true,
+          "view": "lesson",
+          "overflowPx": 0
+        },
+        "lab1F": {
+          "mounted": true,
+          "hasLoadError": false,
+          "view": "lab",
+          "overflowPx": 0
+        },
+        "exams": {
+          "clicked": true,
+          "view": "exams",
+          "textLen": 901,
+          "overflowPx": 0
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "notFound": [],
+      "maxOverflowPx": 0
+    },
+    "20604": {
+      "status": "PASS",
+      "runs": {
+        "mobile_portrait_light": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20604_mobile_portrait_light.png"
+        },
+        "mobile_portrait_dark": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20604_mobile_portrait_dark.png"
+        },
+        "mobile_landscape_light": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20604_mobile_landscape_light.png"
+        },
+        "mobile_landscape_dark": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20604_mobile_landscape_dark.png"
+        },
+        "desktop_light": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20604_desktop_light.png"
+        },
+        "desktop_dark": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20604_desktop_dark.png"
+        }
+      },
+      "interactiveChecks": {
+        "lesson": {
+          "clicked": true,
+          "view": "lesson",
+          "overflowPx": 0
+        },
+        "lab1F": {
+          "mounted": true,
+          "hasLoadError": false,
+          "view": "lab",
+          "overflowPx": 0
+        },
+        "exams": {
+          "clicked": true,
+          "view": "exams",
+          "textLen": 621,
+          "overflowPx": 0
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "notFound": [],
+      "maxOverflowPx": 0
+    },
+    "20905": {
+      "status": "PASS",
+      "runs": {
+        "mobile_portrait_light": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20905_mobile_portrait_light.png"
+        },
+        "mobile_portrait_dark": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20905_mobile_portrait_dark.png"
+        },
+        "mobile_landscape_light": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20905_mobile_landscape_light.png"
+        },
+        "mobile_landscape_dark": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20905_mobile_landscape_dark.png"
+        },
+        "desktop_light": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20905_desktop_light.png"
+        },
+        "desktop_dark": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20905_desktop_dark.png"
+        }
+      },
+      "interactiveChecks": {
+        "lesson": {
+          "clicked": true,
+          "view": "lesson",
+          "overflowPx": 0
+        },
+        "lab1F": {
+          "mounted": true,
+          "hasLoadError": false,
+          "view": "lab",
+          "overflowPx": 0
+        },
+        "exams": {
+          "clicked": true,
+          "view": "exams",
+          "textLen": 589,
+          "overflowPx": 0
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "notFound": [],
+      "maxOverflowPx": 0
+    },
+    "20906": {
+      "status": "PASS",
+      "runs": {
+        "mobile_portrait_light": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20906_mobile_portrait_light.png"
+        },
+        "mobile_portrait_dark": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20906_mobile_portrait_dark.png"
+        },
+        "mobile_landscape_light": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20906_mobile_landscape_light.png"
+        },
+        "mobile_landscape_dark": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20906_mobile_landscape_dark.png"
+        },
+        "desktop_light": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20906_desktop_light.png"
+        },
+        "desktop_dark": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20906_desktop_dark.png"
+        }
+      },
+      "interactiveChecks": {
+        "lesson": {
+          "clicked": true,
+          "view": "lesson",
+          "overflowPx": 0
+        },
+        "lab1F": {
+          "mounted": true,
+          "hasLoadError": false,
+          "view": "lab",
+          "overflowPx": 0
+        },
+        "exams": {
+          "clicked": true,
+          "view": "exams",
+          "textLen": 1010,
+          "overflowPx": 0
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "notFound": [],
+      "maxOverflowPx": 0
+    },
+    "20940": {
+      "status": "PASS",
+      "runs": {
+        "mobile_portrait_light": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20940_mobile_portrait_light.png"
+        },
+        "mobile_portrait_dark": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20940_mobile_portrait_dark.png"
+        },
+        "mobile_landscape_light": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20940_mobile_landscape_light.png"
+        },
+        "mobile_landscape_dark": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20940_mobile_landscape_dark.png"
+        },
+        "desktop_light": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20940_desktop_light.png"
+        },
+        "desktop_dark": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20940_desktop_dark.png"
+        }
+      },
+      "interactiveChecks": {
+        "lesson": {
+          "clicked": true,
+          "view": "lesson",
+          "overflowPx": 0
+        },
+        "lab1F": {
+          "mounted": true,
+          "hasLoadError": false,
+          "view": "lab",
+          "overflowPx": 0
+        },
+        "exams": {
+          "clicked": true,
+          "view": "exams",
+          "textLen": 925,
+          "overflowPx": 0
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "notFound": [],
+      "maxOverflowPx": 0
+    },
+    "20948": {
+      "status": "PASS",
+      "runs": {
+        "mobile_portrait_light": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20948_mobile_portrait_light.png"
+        },
+        "mobile_portrait_dark": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20948_mobile_portrait_dark.png"
+        },
+        "mobile_landscape_light": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20948_mobile_landscape_light.png"
+        },
+        "mobile_landscape_dark": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20948_mobile_landscape_dark.png"
+        },
+        "desktop_light": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20948_desktop_light.png"
+        },
+        "desktop_dark": {
+          "mapOverflowPx": 0,
+          "consoleErrors": 0,
+          "pageErrors": 0,
+          "notFound": 0,
+          "screenshot": "20948_desktop_dark.png"
+        }
+      },
+      "interactiveChecks": {
+        "lesson": {
+          "clicked": true,
+          "view": "lesson",
+          "overflowPx": 0
+        },
+        "lab1F": {
+          "mounted": true,
+          "hasLoadError": false,
+          "view": "lab",
+          "overflowPx": 0
+        },
+        "exams": {
+          "clicked": true,
+          "view": "exams",
+          "textLen": 2160,
+          "overflowPx": 0
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "notFound": [],
+      "maxOverflowPx": 0
+    }
+  },
+  "special20551_74t2": {
+    "desktop": {
+      "foundViaUi": false,
+      "strategyChanged": true,
+      "stepAdvanced": true,
+      "overflowPx": 0,
+      "detailAfterStrategy": "Set of Support (קבוצת תמיכה): כל צעד חייב לכלול לפחות פסוקית אחת מ-¬α או מצאצאיה. מונעת בז",
+      "consoleErrors": 0,
+      "pageErrors": 0
+    },
+    "mobile": {
+      "foundViaUi": false,
+      "strategyChanged": true,
+      "stepAdvanced": true,
+      "overflowPx": 0,
+      "detailAfterStrategy": "Set of Support (קבוצת תמיכה): כל צעד חייב לכלול לפחות פסוקית אחת מ-¬α או מצאצאיה. מונעת בז",
+      "consoleErrors": 0,
+      "pageErrors": 0
+    }
+  },
+  "screenshotsCount": 104
+}

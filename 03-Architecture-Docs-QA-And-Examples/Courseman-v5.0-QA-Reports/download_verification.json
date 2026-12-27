@@ -1,0 +1,120 @@
+{
+  "ok": true,
+  "totalFilesDownloaded": 153,
+  "platformFiles": 22,
+  "totalVoices": 98,
+  "hygieneViolations": [],
+  "elapsedSec": 55.55,
+  "zipChecks": [
+    {
+      "courseId": "20594",
+      "version": "22.2.0",
+      "zipName": "Courseman_OS20594_v22_2_0_MASTER_Core_App_PWA.zip",
+      "expectedSize": 3005014,
+      "actualSize": 3005014,
+      "expectedSha256": "f733b3d79c4819bc849579e1f5acf4748c7081cfca03d2c19ca24547f620842d",
+      "actualSha256": "f733b3d79c4819bc849579e1f5acf4748c7081cfca03d2c19ca24547f620842d",
+      "ok": true
+    },
+    {
+      "courseId": "20940",
+      "version": "6.2.0",
+      "zipName": "Courseman_Cyber20940_v6_2_0_MASTER_Core_App_PWA.zip",
+      "expectedSize": 2355347,
+      "actualSize": 2355347,
+      "expectedSha256": "f8e8eae18d1867a7d30eaa461fcda69ee3407a92e0ce9b478758b4d9ffacd058",
+      "actualSha256": "f8e8eae18d1867a7d30eaa461fcda69ee3407a92e0ce9b478758b4d9ffacd058",
+      "ok": true
+    },
+    {
+      "courseId": "20906",
+      "version": "3.1.0",
+      "zipName": "Courseman_OOP20906_v3_1_0_MASTER_Core_App_PWA.zip",
+      "expectedSize": 2433827,
+      "actualSize": 2433827,
+      "expectedSha256": "bb94480306a70b3d75607e3bf32fd2bb6d02923478c0d30992b6bbfb45b82631",
+      "actualSha256": "bb94480306a70b3d75607e3bf32fd2bb6d02923478c0d30992b6bbfb45b82631",
+      "ok": true
+    },
+    {
+      "courseId": "20905",
+      "version": "2.2.0",
+      "zipName": "Courseman_PL20905_v2_2_0_MASTER_Core_App_PWA.zip",
+      "expectedSize": 1650761,
+      "actualSize": 1650761,
+      "expectedSha256": "ec78a6efac32e829b0f517ba4c68f7b74757989628630276a21d591e7e8ac2e6",
+      "actualSha256": "ec78a6efac32e829b0f517ba4c68f7b74757989628630276a21d591e7e8ac2e6",
+      "ok": true
+    },
+    {
+      "courseId": "20948",
+      "version": "3.1.0",
+      "zipName": "Courseman_Net20948_v3_1_0_MASTER_Core_App_PWA.zip",
+      "expectedSize": 1611989,
+      "actualSize": 1611989,
+      "expectedSha256": "069aab30f0e358fd42b62d4eba0906c8307fa9edbc8ec24fc983d4efc0552e29",
+      "actualSha256": "069aab30f0e358fd42b62d4eba0906c8307fa9edbc8ec24fc983d4efc0552e29",
+      "ok": true
+    },
+    {
+      "courseId": "20604",
+      "version": "2.0.2",
+      "zipName": "Courseman_CompModels20604_v2_0_2_MASTER_Core_App_PWA.zip",
+      "expectedSize": 2704300,
+      "actualSize": 2704300,
+      "expectedSha256": "2eca9dba3df3c56061ff07f2fc2e70753ee77aed522d6905a1dfe0ae5ee82ef2",
+      "actualSha256": "2eca9dba3df3c56061ff07f2fc2e70753ee77aed522d6905a1dfe0ae5ee82ef2",
+      "ok": true
+    },
+    {
+      "courseId": "20474",
+      "version": "2.3.0",
+      "zipName": "Courseman_Infi1_20474_v2_3_0_MASTER_Core_App_PWA.zip",
+      "expectedSize": 2019234,
+      "actualSize": 2019234,
+      "expectedSha256": "6cb083acd296b8d0e527d9b5458063488664ea5e6fdebf748f71ae393511cd8a",
+      "actualSha256": "6cb083acd296b8d0e527d9b5458063488664ea5e6fdebf748f71ae393511cd8a",
+      "ok": true
+    },
+    {
+      "courseId": "20475",
+      "version": "2.2.0",
+      "zipName": "Courseman_Infi2_20475_v2_2_0_MASTER_Core_App_PWA.zip",
+      "expectedSize": 2201725,
+      "actualSize": 2201725,
+      "expectedSha256": "8d52cec2a7b3ca515c1154293da2f34456052f286fd2bc6b7f8bb1bde9c4ad87",
+      "actualSha256": "8d52cec2a7b3ca515c1154293da2f34456052f286fd2bc6b7f8bb1bde9c4ad87",
+      "ok": true
+    },
+    {
+      "courseId": "20229",
+      "version": "2.1.0",
+      "zipName": "Courseman_LinAlg2_20229_v2_1_0_MASTER_Core_App_PWA.zip",
+      "expectedSize": 2631021,
+      "actualSize": 2631021,
+      "expectedSha256": "4fc6a02c100418a2a4b20ab597b4c01fc9ed22f8c137c82a28f1af8854209f80",
+      "actualSha256": "4fc6a02c100418a2a4b20ab597b4c01fc9ed22f8c137c82a28f1af8854209f80",
+      "ok": true
+    },
+    {
+      "courseId": "20109",
+      "version": "2.0.0",
+      "zipName": "Courseman_LinAlg1_20109_v2_0_0_MASTER_Core_App_PWA.zip",
+      "expectedSize": 2803532,
+      "actualSize": 2803532,
+      "expectedSha256": "8a167619045b81691a23306fb9e459e3c560b692562f618a6243715bb8236e87",
+      "actualSha256": "8a167619045b81691a23306fb9e459e3c560b692562f618a6243715bb8236e87",
+      "ok": true
+    },
+    {
+      "courseId": "20551",
+      "version": "3.0.0",
+      "zipName": "Courseman_AI20551_v3_0_0_MASTER_Core_App_PWA.zip",
+      "expectedSize": 2424212,
+      "actualSize": 2424212,
+      "expectedSha256": "7822729210d1660edd6e5686bbc0229b1d8c214784b6f862200a65ec56680fb2",
+      "actualSha256": "7822729210d1660edd6e5686bbc0229b1d8c214784b6f862200a65ec56680fb2",
+      "ok": true
+    }
+  ]
+}

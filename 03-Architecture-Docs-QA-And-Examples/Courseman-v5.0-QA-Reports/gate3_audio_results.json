@@ -1,0 +1,232 @@
+{
+  "elapsedSec": 62.18,
+  "totalShards": 98,
+  "totalClips": 7006,
+  "totalCorrupt": 0,
+  "totalShort": 0,
+  "totalFast": 0,
+  "perCourse": {
+    "20594": {
+      "status": "PASS",
+      "shards": 10,
+      "shardErrors": [],
+      "clips": 915,
+      "corruptCount": 0,
+      "shortCount": 0,
+      "fastCount": 0,
+      "minDurationSec": 3.751,
+      "maxDurationSec": 72.226,
+      "totalDurationMin": 325.09,
+      "codecs": {
+        "mp3": 915
+      },
+      "sampleRates": {
+        "24000": 915
+      },
+      "fastClips": [],
+      "corruptClips": []
+    },
+    "20940": {
+      "status": "PASS",
+      "shards": 8,
+      "shardErrors": [],
+      "clips": 735,
+      "corruptCount": 0,
+      "shortCount": 0,
+      "fastCount": 0,
+      "minDurationSec": 4.799,
+      "maxDurationSec": 96.085,
+      "totalDurationMin": 304.15,
+      "codecs": {
+        "mp3": 735
+      },
+      "sampleRates": {
+        "24000": 735
+      },
+      "fastClips": [],
+      "corruptClips": []
+    },
+    "20906": {
+      "status": "PASS",
+      "shards": 9,
+      "shardErrors": [],
+      "clips": 660,
+      "corruptCount": 0,
+      "shortCount": 0,
+      "fastCount": 0,
+      "minDurationSec": 3.15,
+      "maxDurationSec": 88.957,
+      "totalDurationMin": 271.92,
+      "codecs": {
+        "mp3": 660
+      },
+      "sampleRates": {
+        "24000": 660
+      },
+      "fastClips": [],
+      "corruptClips": []
+    },
+    "20905": {
+      "status": "PASS",
+      "shards": 8,
+      "shardErrors": [],
+      "clips": 400,
+      "corruptCount": 0,
+      "shortCount": 0,
+      "fastCount": 0,
+      "minDurationSec": 4.318,
+      "maxDurationSec": 92.543,
+      "totalDurationMin": 141.21,
+      "codecs": {
+        "mp3": 400
+      },
+      "sampleRates": {
+        "24000": 400
+      },
+      "fastClips": [],
+      "corruptClips": []
+    },
+    "20948": {
+      "status": "PASS",
+      "shards": 7,
+      "shardErrors": [],
+      "clips": 660,
+      "corruptCount": 0,
+      "shortCount": 0,
+      "fastCount": 0,
+      "minDurationSec": 2.085,
+      "maxDurationSec": 80.118,
+      "totalDurationMin": 231.93,
+      "codecs": {
+        "mp3": 660
+      },
+      "sampleRates": {
+        "24000": 660
+      },
+      "fastClips": [],
+      "corruptClips": []
+    },
+    "20604": {
+      "status": "PASS",
+      "shards": 7,
+      "shardErrors": [],
+      "clips": 405,
+      "corruptCount": 0,
+      "shortCount": 0,
+      "fastCount": 0,
+      "minDurationSec": 3.463,
+      "maxDurationSec": 61.663,
+      "totalDurationMin": 120.12,
+      "codecs": {
+        "mp3": 405
+      },
+      "sampleRates": {
+        "24000": 405
+      },
+      "fastClips": [],
+      "corruptClips": []
+    },
+    "20474": {
+      "status": "PASS",
+      "shards": 8,
+      "shardErrors": [],
+      "clips": 585,
+      "corruptCount": 0,
+      "shortCount": 0,
+      "fastCount": 0,
+      "minDurationSec": 1.598,
+      "maxDurationSec": 32.184,
+      "totalDurationMin": 105.45,
+      "codecs": {
+        "mp3": 585
+      },
+      "sampleRates": {
+        "24000": 585
+      },
+      "fastClips": [],
+      "corruptClips": []
+    },
+    "20475": {
+      "status": "PASS",
+      "shards": 7,
+      "shardErrors": [],
+      "clips": 420,
+      "corruptCount": 0,
+      "shortCount": 0,
+      "fastCount": 0,
+      "minDurationSec": 1.61,
+      "maxDurationSec": 55.879,
+      "totalDurationMin": 82.22,
+      "codecs": {
+        "mp3": 420
+      },
+      "sampleRates": {
+        "24000": 420
+      },
+      "fastClips": [],
+      "corruptClips": []
+    },
+    "20229": {
+      "status": "PASS",
+      "shards": 11,
+      "shardErrors": [],
+      "clips": 660,
+      "corruptCount": 0,
+      "shortCount": 0,
+      "fastCount": 0,
+      "minDurationSec": 2.618,
+      "maxDurationSec": 54.895,
+      "totalDurationMin": 157.31,
+      "codecs": {
+        "mp3": 660
+      },
+      "sampleRates": {
+        "24000": 660
+      },
+      "fastClips": [],
+      "corruptClips": []
+    },
+    "20109": {
+      "status": "PASS",
+      "shards": 12,
+      "shardErrors": [],
+      "clips": 720,
+      "corruptCount": 0,
+      "shortCount": 0,
+      "fastCount": 0,
+      "minDurationSec": 3.528,
+      "maxDurationSec": 51.962,
+      "totalDurationMin": 187.78,
+      "codecs": {
+        "mp3": 720
+      },
+      "sampleRates": {
+        "24000": 720
+      },
+      "fastClips": [],
+      "corruptClips": []
+    },
+    "20551": {
+      "status": "PASS",
+      "shards": 11,
+      "shardErrors": [],
+      "clips": 846,
+      "corruptCount": 0,
+      "shortCount": 0,
+      "fastCount": 0,
+      "minDurationSec": 2.053,
+      "maxDurationSec": 79.385,
+      "totalDurationMin": 226.24,
+      "codecs": {
+        "mp3": 846
+      },
+      "sampleRates": {
+        "24000": 846
+      },
+      "fastClips": [],
+      "corruptClips": []
+    }
+  },
+  "allFastClips": [],
+  "allCorruptClips": []
+}

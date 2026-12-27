@@ -1,0 +1,447 @@
+{
+  "fix20475Bidi": {
+    "fixed": true,
+    "nodeCheck": true,
+    "regexTest": "REGEX_OK: [\"[0, 1]\",\"1/2\",\"f(x) = x^2\"]"
+  },
+  "ttsFastClips": {
+    "total": 19,
+    "resynthesized": 19,
+    "failed": [],
+    "updatedShards": [
+      [
+        "20109",
+        6
+      ],
+      [
+        "20109",
+        10
+      ],
+      [
+        "20229",
+        1
+      ],
+      [
+        "20229",
+        2
+      ],
+      [
+        "20229",
+        3
+      ],
+      [
+        "20229",
+        5
+      ],
+      [
+        "20229",
+        6
+      ],
+      [
+        "20229",
+        8
+      ],
+      [
+        "20551",
+        3
+      ],
+      [
+        "20551",
+        4
+      ],
+      [
+        "20551",
+        9
+      ]
+    ],
+    "resynthesizedClips": [
+      {
+        "courseId": "20109",
+        "shard": "voiceCh06.json.gz",
+        "audioKey": "6.3__t1__d1",
+        "speaker": "yair",
+        "voice": "Puck",
+        "before": {
+          "words": 90,
+          "duration": 17.424,
+          "wps": 5.17
+        },
+        "after": {
+          "words": 90,
+          "duration": 51.962,
+          "wps": 1.73
+        },
+        "attempts": 0,
+        "status": "RESYNTHESIZED_OK"
+      },
+      {
+        "courseId": "20109",
+        "shard": "voiceCh10.json.gz",
+        "audioKey": "10.3__t2__d2",
+        "speaker": "maayan",
+        "voice": "Zephyr",
+        "before": {
+          "words": 12,
+          "duration": 2.28,
+          "wps": 5.26
+        },
+        "after": {
+          "words": 12,
+          "duration": 5.772,
+          "wps": 2.08
+        },
+        "attempts": 0,
+        "status": "RESYNTHESIZED_OK"
+      },
+      {
+        "courseId": "20229",
+        "shard": "voiceCh01.json.gz",
+        "audioKey": "1.2__t0__d1",
+        "speaker": "yair",
+        "voice": "Puck",
+        "before": {
+          "words": 53,
+          "duration": 9.851,
+          "wps": 5.38
+        },
+        "after": {
+          "words": 53,
+          "duration": 49.442,
+          "wps": 1.07
+        },
+        "attempts": 0,
+        "status": "RESYNTHESIZED_OK"
+      },
+      {
+        "courseId": "20229",
+        "shard": "voiceCh01.json.gz",
+        "audioKey": "1.4__t2__d3",
+        "speaker": "yossi",
+        "voice": "Orus",
+        "before": {
+          "words": 30,
+          "duration": 5.717,
+          "wps": 5.25
+        },
+        "after": {
+          "words": 30,
+          "duration": 20.002,
+          "wps": 1.5
+        },
+        "attempts": 0,
+        "status": "RESYNTHESIZED_OK"
+      },
+      {
+        "courseId": "20229",
+        "shard": "voiceCh01.json.gz",
+        "audioKey": "1.1__t2__d1",
+        "speaker": "yair",
+        "voice": "Puck",
+        "before": {
+          "words": 36,
+          "duration": 7.512,
+          "wps": 4.79
+        },
+        "after": {
+          "words": 36,
+          "duration": 27.322,
+          "wps": 1.32
+        },
+        "attempts": 0,
+        "status": "RESYNTHESIZED_OK"
+      },
+      {
+        "courseId": "20229",
+        "shard": "voiceCh02.json.gz",
+        "audioKey": "2.4__t0__d4",
+        "speaker": "dino",
+        "voice": "Achird",
+        "before": {
+          "words": 23,
+          "duration": 1.832,
+          "wps": 12.56
+        },
+        "after": {
+          "words": 23,
+          "duration": 13.632,
+          "wps": 1.69
+        },
+        "attempts": 0,
+        "status": "RESYNTHESIZED_OK"
+      },
+      {
+        "courseId": "20229",
+        "shard": "voiceCh03.json.gz",
+        "audioKey": "3.2__t1__d0",
+        "speaker": "avital",
+        "voice": "Sulafat",
+        "before": {
+          "words": 17,
+          "duration": 2.075,
+          "wps": 8.19
+        },
+        "after": {
+          "words": 17,
+          "duration": 10.662,
+          "wps": 1.59
+        },
+        "attempts": 0,
+        "status": "RESYNTHESIZED_OK"
+      },
+      {
+        "courseId": "20229",
+        "shard": "voiceCh03.json.gz",
+        "audioKey": "3.3__t2__d3",
+        "speaker": "yossi",
+        "voice": "Orus",
+        "before": {
+          "words": 35,
+          "duration": 6.184,
+          "wps": 5.66
+        },
+        "after": {
+          "words": 35,
+          "duration": 16.142,
+          "wps": 2.17
+        },
+        "attempts": 0,
+        "status": "RESYNTHESIZED_OK"
+      },
+      {
+        "courseId": "20229",
+        "shard": "voiceCh03.json.gz",
+        "audioKey": "3.2__t2__d3",
+        "speaker": "yossi",
+        "voice": "Orus",
+        "before": {
+          "words": 50,
+          "duration": 10.133,
+          "wps": 4.93
+        },
+        "after": {
+          "words": 50,
+          "duration": 32.032,
+          "wps": 1.56
+        },
+        "attempts": 0,
+        "status": "RESYNTHESIZED_OK"
+      },
+      {
+        "courseId": "20229",
+        "shard": "voiceCh03.json.gz",
+        "audioKey": "3.3__t0__d1",
+        "speaker": "yair",
+        "voice": "Puck",
+        "before": {
+          "words": 59,
+          "duration": 12.863,
+          "wps": 4.59
+        },
+        "after": {
+          "words": 59,
+          "duration": 35.252,
+          "wps": 1.67
+        },
+        "attempts": 0,
+        "status": "RESYNTHESIZED_OK"
+      },
+      {
+        "courseId": "20229",
+        "shard": "voiceCh05.json.gz",
+        "audioKey": "5.3__t2__d4",
+        "speaker": "dino",
+        "voice": "Achird",
+        "before": {
+          "words": 14,
+          "duration": 1.91,
+          "wps": 7.33
+        },
+        "after": {
+          "words": 14,
+          "duration": 8.652,
+          "wps": 1.62
+        },
+        "attempts": 1,
+        "status": "RESYNTHESIZED_OK"
+      },
+      {
+        "courseId": "20229",
+        "shard": "voiceCh06.json.gz",
+        "audioKey": "6.3__t2__d3",
+        "speaker": "yossi",
+        "voice": "Orus",
+        "before": {
+          "words": 26,
+          "duration": 4.163,
+          "wps": 6.24
+        },
+        "after": {
+          "words": 26,
+          "duration": 13.872,
+          "wps": 1.87
+        },
+        "attempts": 1,
+        "status": "RESYNTHESIZED_OK"
+      },
+      {
+        "courseId": "20229",
+        "shard": "voiceCh06.json.gz",
+        "audioKey": "6.1__t1__d0",
+        "speaker": "avital",
+        "voice": "Sulafat",
+        "before": {
+          "words": 19,
+          "duration": 3.871,
+          "wps": 4.91
+        },
+        "after": {
+          "words": 19,
+          "duration": 11.112,
+          "wps": 1.71
+        },
+        "attempts": 1,
+        "status": "RESYNTHESIZED_OK"
+      },
+      {
+        "courseId": "20229",
+        "shard": "voiceCh08.json.gz",
+        "audioKey": "8.2__t1__d0",
+        "speaker": "avital",
+        "voice": "Sulafat",
+        "before": {
+          "words": 29,
+          "duration": 4.154,
+          "wps": 6.98
+        },
+        "after": {
+          "words": 29,
+          "duration": 20.062,
+          "wps": 1.45
+        },
+        "attempts": 1,
+        "status": "RESYNTHESIZED_OK"
+      },
+      {
+        "courseId": "20229",
+        "shard": "voiceCh08.json.gz",
+        "audioKey": "8.2__t0__d3",
+        "speaker": "yossi",
+        "voice": "Orus",
+        "before": {
+          "words": 26,
+          "duration": 4.106,
+          "wps": 6.33
+        },
+        "after": {
+          "words": 26,
+          "duration": 17.892,
+          "wps": 1.45
+        },
+        "attempts": 1,
+        "status": "RESYNTHESIZED_OK"
+      },
+      {
+        "courseId": "20551",
+        "shard": "voiceCh03.json.gz",
+        "audioKey": "3.4__t0__d2",
+        "speaker": "maayan",
+        "voice": "Zephyr",
+        "before": {
+          "words": 17,
+          "duration": 2.511,
+          "wps": 6.77
+        },
+        "after": {
+          "words": 17,
+          "duration": 7.692,
+          "wps": 2.21
+        },
+        "attempts": 1,
+        "status": "RESYNTHESIZED_OK"
+      },
+      {
+        "courseId": "20551",
+        "shard": "voiceCh03.json.gz",
+        "audioKey": "3.2__t0__d5",
+        "speaker": "avital",
+        "voice": "Sulafat",
+        "before": {
+          "words": 18,
+          "duration": 2.973,
+          "wps": 6.05
+        },
+        "after": {
+          "words": 18,
+          "duration": 11.692,
+          "wps": 1.54
+        },
+        "attempts": 1,
+        "status": "RESYNTHESIZED_OK"
+      },
+      {
+        "courseId": "20551",
+        "shard": "voiceCh04.json.gz",
+        "audioKey": "4.4__t1__d0",
+        "speaker": "avital",
+        "voice": "Sulafat",
+        "after": {
+          "words": 21,
+          "duration": 11.222,
+          "wps": 1.87
+        },
+        "model": "gemini-3.1-flash-tts-preview",
+        "status": "RESYNTHESIZED_OK"
+      },
+      {
+        "courseId": "20551",
+        "shard": "voiceCh09.json.gz",
+        "audioKey": "9.4__t0__d2",
+        "speaker": "maayan",
+        "voice": "Zephyr",
+        "after": {
+          "words": 17,
+          "duration": 10.582,
+          "wps": 1.61
+        },
+        "model": "gemini-3.1-flash-tts-preview",
+        "status": "RESYNTHESIZED_OK"
+      }
+    ]
+  },
+  "gate4Fixes": {
+    "preWrapped": {
+      "20906": 0,
+      "20905": 0
+    },
+    "latexSegmentsCleaned": {
+      "20594": 0,
+      "20940": 0,
+      "20906": 0,
+      "20474": 0,
+      "20109": 0,
+      "20551": 0
+    }
+  },
+  "gate5SvgFixes": {
+    "20594": {
+      "fixedCount": 0,
+      "remainingXmlErrors": 0
+    },
+    "20940": {
+      "fixedCount": 0,
+      "remainingXmlErrors": 0
+    },
+    "20906": {
+      "fixedCount": 0,
+      "remainingXmlErrors": 0
+    },
+    "20948": {
+      "fixedCount": 0,
+      "remainingXmlErrors": 0
+    },
+    "20551": {
+      "fixedCount": 0,
+      "remainingXmlErrors": 0
+    }
+  }
+}

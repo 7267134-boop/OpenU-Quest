@@ -236,34 +236,86 @@
   }
 
   function renderLatexExpr(expr) {
+    let m = String(expr == null ? '' : expr).trim();
+    // Convert LaTeX matrix/cases/aligned environments BEFORE escaping
+    const envTokens = [];
+    m = m.replace(/\\begin\{(pmatrix|bmatrix|vmatrix|Vmatrix|matrix|cases|aligned|array)\}(?:\{[^}]*\})?([\s\S]*?)\\end\{\1\}/g, (_, env, body) => {
+      const rows = body.trim().split(/\\\\/).map(r => r.trim()).filter(Boolean);
+      const cellRows = rows.map(r => {
+        const cols = r.split('&').map(c => `<td>${renderLatexInner(c.trim())}</td>`).join('');
+        return `<tr>${cols}</tr>`;
+      }).join('');
+      const cls = env === 'bmatrix' ? 'mat-b' : env === 'vmatrix' ? 'mat-v' : env === 'cases' ? 'mat-cases' : env === 'aligned' ? 'mat-aligned' : 'mat-p';
+      const tok = `@@ENV${envTokens.length}@@`;
+      envTokens.push(`<span class="math-mat ${cls}"><table>${cellRows}</table></span>`);
+      return tok;
+    });
+    m = renderLatexInner(m);
+    envTokens.forEach((html, idx) => { m = m.replace(`@@ENV${idx}@@`, html); });
+    return `<span class="math-ltr" dir="ltr">${m}</span>`;
+  }
+
+  function renderLatexInner(expr) {
     let m = esc(expr);
-    m = m.replace(/\\text\{([^}]*)\}/g, '$1').replace(/\\mathrm\{([^}]*)\}/g, '$1')
+    m = m.replace(/\\left\s*([(\[|{.|])/g, '$1').replace(/\\right\s*([)\]}|.|])/g, '$1')
+         .replace(/\\left\\\{/g, '{').replace(/\\right\\\}/g, '}')
+         .replace(/\\left\\\|/g, '‖').replace(/\\right\\\|/g, '‖')
+         .replace(/\\text\{([^}]*)\}/g, '$1').replace(/\\mathrm\{([^}]*)\}/g, '$1')
+         .replace(/\\operatorname\{([^}]*)\}/g, '$1')
          .replace(/\\mathbf\{([^}]*)\}/g, '<strong>$1</strong>')
-         .replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, '($1)/($2)')
-         .replace(/\\bmod|\\pmod/g, ' mod ')
-         .replace(/\\oplus/g, '⊕').replace(/\\cdot|\\times/g, '·')
+         .replace(/\\mathbb\{R\}/g, 'ℝ').replace(/\\mathbb\{C\}/g, 'ℂ')
+         .replace(/\\mathbb\{Q\}/g, 'ℚ').replace(/\\mathbb\{Z\}/g, 'ℤ')
+         .replace(/\\mathbb\{N\}/g, 'ℕ').replace(/\\mathbb\{F\}/g, '𝔽')
+         .replace(/\\mathbb\{([^}]*)\}/g, '$1')
+         .replace(/\\overline\{([^}]*)\}/g, '<span style="text-decoration:overline">$1</span>')
+         .replace(/\\hat\{([^}]*)\}/g, '$1̂').replace(/\\vec\{([^}]*)\}/g, '$1⃗')
+         .replace(/\\sqrt\{([^}]*)\}/g, '√($1)');
+    // Nested frac up to 2 levels
+    for (let i = 0; i < 2; i++) {
+      m = m.replace(/\\d?frac\{([^{}]*)\}\{([^{}]*)\}/g, '($1)/($2)');
+    }
+    m = m.replace(/\\bmod|\\pmod/g, ' mod ')
+         .replace(/\\oplus/g, '⊕').replace(/\\otimes/g, '⊗')
+         .replace(/\\cdot/g, '·').replace(/\\times/g, '×').replace(/\\circ/g, '∘')
+         .replace(/\\pm/g, '±').replace(/\\mp/g, '∓')
          .replace(/\\le|\\leq/g, '≤').replace(/\\ge|\\geq/g, '≥').replace(/\\neq|\\ne/g, '≠')
-         .replace(/\\equiv/g, '≡').replace(/\\approx/g, '≈').replace(/\\in/g, '∈')
-         .replace(/\\Rightarrow/g, '⇒').replace(/\\rightarrow|\\to/g, '→')
-         .replace(/\\alpha/g, 'α').replace(/\\beta/g, 'β').replace(/\\phi|\\varphi/g, 'φ')
-         .replace(/\\lambda/g, 'λ').replace(/\\sigma/g, 'σ').replace(/\\pi/g, 'π')
-         .replace(/\\infty/g, '∞').replace(/\\sum/g, '∑').replace(/\\log/g, 'log')
-         .replace(/\\gcd/g, 'gcd').replace(/\\([a-zA-Z]+)/g, '$1')
-         .replace(/\^\{([^}]+)\}/g, '<sup>$1</sup>').replace(/\^([A-Za-z0-9]+)/g, '<sup>$1</sup>')
+         .replace(/\\equiv/g, '≡').replace(/\\approx/g, '≈').replace(/\\sim/g, '∼').replace(/\\cong/g, '≅')
+         .replace(/\\notin/g, '∉').replace(/\\in/g, '∈')
+         .replace(/\\subseteq/g, '⊆').replace(/\\subset/g, '⊂').replace(/\\supseteq/g, '⊇')
+         .replace(/\\cup/g, '∪').replace(/\\cap/g, '∩').replace(/\\emptyset|\\varnothing/g, '∅').replace(/\\setminus/g, '∖')
+         .replace(/\\perp/g, '⊥').replace(/\\parallel/g, '∥')
+         .replace(/\\forall/g, '∀').replace(/\\exists/g, '∃')
+         .replace(/\\iff|\\Longleftrightarrow/g, '⟺').replace(/\\implies|\\Longrightarrow|\\Rightarrow/g, '⇒')
+         .replace(/\\mapsto/g, '↦').replace(/\\rightarrow|\\to/g, '→').replace(/\\leftarrow/g, '←')
+         .replace(/\\langle/g, '⟨').replace(/\\rangle/g, '⟩')
+         .replace(/\\ldots|\\cdots|\\dots/g, '…').replace(/\\vdots/g, '⋮').replace(/\\ddots/g, '⋱')
+         .replace(/\\alpha/g, 'α').replace(/\\beta/g, 'β').replace(/\\gamma/g, 'γ').replace(/\\delta/g, 'δ').replace(/\\Delta/g, 'Δ')
+         .replace(/\\epsilon|\\varepsilon/g, 'ε').replace(/\\theta/g, 'θ').replace(/\\phi|\\varphi/g, 'φ').replace(/\\Phi/g, 'Φ')
+         .replace(/\\lambda/g, 'λ').replace(/\\mu/g, 'μ').replace(/\\rho/g, 'ρ').replace(/\\sigma/g, 'σ').replace(/\\pi/g, 'π').replace(/\\omega/g, 'ω')
+         .replace(/\\infty/g, '∞').replace(/\\sum/g, '∑').replace(/\\prod/g, '∏').replace(/\\int/g, '∫')
+         .replace(/\\det/g, 'det').replace(/\\dim/g, 'dim').replace(/\\ker/g, 'ker').replace(/\\gcd/g, 'gcd')
+         .replace(/\\log/g, 'log').replace(/\\cos/g, 'cos').replace(/\\sin/g, 'sin').replace(/\\tan/g, 'tan')
+         .replace(/\\\{/g, '{').replace(/\\\}/g, '}').replace(/\\\|/g, '‖').replace(/\\[,;! ]/g, ' ')
+         .replace(/\\([a-zA-Z]+)/g, '$1')
+         .replace(/\^\{([^}]+)\}/g, '<sup>$1</sup>').replace(/\^([A-Za-z0-9*′']+)/g, '<sup>$1</sup>')
          .replace(/_\{([^}]+)\}/g, '<sub>$1</sub>').replace(/_([A-Za-z0-9]+)/g, '<sub>$1</sub>')
          .replace(/[{}]/g, '');
-    return `<span class="math-ltr" dir="ltr">${m}</span>`;
+    return m;
   }
 
   function formatRichText(s, isHtml) {
     const raw = String(s == null ? '' : s);
     if (isHtml) {
-      return raw.replace(/\$\$([^$]+)\$\$/g, (_, e) => renderLatexExpr(e.trim()))
-                .replace(/\$([^$\n]{1,120})\$/g, (_, e) => renderLatexExpr(e.trim()));
+      return raw
+        .replace(/\\\[([\s\S]+?)\\\]/g, (_, e) => renderLatexExpr(e.trim()))
+        .replace(/\\\(([\s\S]+?)\\\)/g, (_, e) => renderLatexExpr(e.trim()))
+        .replace(/\$\$([\s\S]+?)\$\$/g, (_, e) => renderLatexExpr(e.trim()))
+        .replace(/\$([^$\n]{1,1000})\$/g, (_, e) => renderLatexExpr(e.trim()));
     }
-    const parts = raw.split(/(\$\$[^$]+\$\$|\$[^$\n]{1,120}\$)/g);
+    const parts = raw.split(/(\\\[[\s\S]+?\\\]|\\\([\s\S]+?\\\)|\$\$[\s\S]+?\$\$|\$[^$\n]{1,1000}\$)/g);
     return parts.map(part => {
-      if (part.startsWith('$$') && part.endsWith('$$')) return renderLatexExpr(part.slice(2, -2).trim());
+      if ((part.startsWith('$$') && part.endsWith('$$')) || (part.startsWith('\\[') && part.endsWith('\\]'))) return renderLatexExpr(part.slice(2, -2).trim());
+      if (part.startsWith('\\(') && part.endsWith('\\)')) return renderLatexExpr(part.slice(2, -2).trim());
       if (part.startsWith('$') && part.endsWith('$') && part.length > 2) return renderLatexExpr(part.slice(1, -1).trim());
       let h = esc(part);
       h = h.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');

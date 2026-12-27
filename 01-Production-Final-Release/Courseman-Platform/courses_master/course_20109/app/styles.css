@@ -6,8 +6,8 @@
   --ink: #0F172A;
   --muted: #64748B;
   --border: #E2E8F0;
-  --green: #58CC02;
-  --green-dark: #46A302;
+  --green: #15803D;
+  --green-dark: #166534;
   --blue: #1CB0F6;
   --blue-dark: #1899D6;
   --teal: #0D9488;
@@ -288,7 +288,7 @@ body.night-mode .bubble { color: #0F172A; }
   font-weight: 800; font-size: 14px; cursor: pointer; font-family: inherit; transition: transform 0.1s ease;
 }
 .btn-3d:active { transform: translateY(2px); }
-.btn-green { background: var(--green); color: #fff; box-shadow: 0 4px 0 var(--green-dark); }
+.btn-green { background: #15803D; color: #fff; box-shadow: 0 4px 0 #166534; }
 .btn-blue { background: var(--blue); color: #fff; box-shadow: 0 4px 0 var(--blue-dark); }
 .btn-ghost { background: var(--surface-2); color: var(--ink); border: 1px solid var(--border); box-shadow: 0 3px 0 var(--border); }
 
@@ -625,3 +625,76 @@ body.night-mode .elev-course-tag::before {
 .exam-q-html .grid { display: grid; gap: 8px; }
 .exam-q-html .text-sm { font-size: 13.5px; }
 .exam-q-html .leading-relaxed { line-height: 1.65; }
+
+/* === v2.0.0 Responsive Tables, LaTeX Matrices & Full Night Mode === */
+.table-scroll-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 8px 0;
+}
+.table-scroll-wrap table {
+  border-collapse: collapse;
+  min-width: 100%;
+}
+.math-mat {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 3px;
+  padding: 2px 5px;
+  direction: ltr;
+}
+.math-mat.mat-p { border-left: 2px solid currentColor; border-right: 2px solid currentColor; border-radius: 6px; }
+.math-mat.mat-b { border-left: 2px solid currentColor; border-right: 2px solid currentColor; border-radius: 1px; }
+.math-mat.mat-v { border-left: 1.5px solid currentColor; border-right: 1.5px solid currentColor; }
+.math-mat.mat-cases { border-left: 2px solid currentColor; border-radius: 4px 0 0 4px; }
+.math-mat table { border-collapse: collapse; display: inline-table; }
+.math-mat td { padding: 1px 5px; text-align: center; border: none !important; background: transparent !important; font-size: 0.92em; }
+
+body.night-mode .card,
+body.night-mode .exam-card,
+body.night-mode .exam-acc,
+body.night-mode .modal-box,
+body.night-mode .quiz-card {
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  border-color: var(--border) !important;
+}
+body.night-mode .exam-q-html,
+body.night-mode .exam-q-body,
+body.night-mode .exp-box,
+body.night-mode .distractor-card {
+  background: var(--surface-2) !important;
+  color: var(--ink) !important;
+  border-color: var(--border) !important;
+}
+body.night-mode .quiz-opt,
+body.night-mode .option-btn {
+  background: var(--surface-2) !important;
+  color: var(--ink) !important;
+  border-color: var(--border) !important;
+}
+body.night-mode .quiz-opt:hover,
+body.night-mode .option-btn:hover {
+  background: #243554 !important;
+}
+body.night-mode table,
+body.night-mode th,
+body.night-mode td {
+  border-color: #334155 !important;
+  color: var(--ink) !important;
+}
+body.night-mode th {
+  background: #1E293B !important;
+}
+body.night-mode pre,
+body.night-mode code {
+  background: #0F172A !important;
+  color: #E2E8F0 !important;
+  border-color: #334155 !important;
+}
+body.night-mode .math-ltr {
+  color: #93C5FD;
+}

@@ -6,10 +6,10 @@
   --ink: #0F172A;
   --muted: #64748B;
   --border: #E2E8F0;
-  --green: #58CC02;
-  --green-dark: #46A302;
-  --blue: #1CB0F6;
-  --blue-dark: #1899D6;
+  --green: #15803D;
+  --green-dark: #166534;
+  --blue: #0369A1;
+  --blue-dark: #075985;
   --teal: #0D9488;
   --purple: #8B5CF6;
   --amber: #F59E0B;
@@ -168,7 +168,7 @@ body.night-mode .chapter-elevator { background: rgba(19,29,49,0.92); }
 .node-btn img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
 .node-check {
   position: absolute; top: -2px; left: -2px; width: 24px; height: 24px;
-  border-radius: 50%; background: #22C55E; color: #fff;
+  border-radius: 50%; background: #15803D; color: #fff;
   font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; border: 2px solid #fff;
 }
 .node-label {
@@ -321,7 +321,7 @@ body.night-mode .bubble { color: #0F172A; }
   border: 1px solid var(--border); background: var(--surface); color: var(--ink);
   border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit;
 }
-.chip-btn.active { background: #0EA5E9; color: #fff; border-color: #0284C7; }
+.chip-btn.active { background: #0369A1; color: #fff; border-color: #0284C7; }
 .search-input {
   width: 100%; padding: 11px 13px; border-radius: 12px; border: 1.5px solid var(--border);
   font-family: inherit; font-size: 14px; margin-bottom: 11px; background: var(--surface); color: var(--ink);
@@ -625,3 +625,24 @@ body.night-mode .elev-course-tag::before {
 .exam-q-html .grid { display: grid; gap: 8px; }
 .exam-q-html .text-sm { font-size: 13.5px; }
 .exam-q-html .leading-relaxed { line-height: 1.65; }
+
+/* === Courseman v5.0 WCAG AA, Math & Responsive Mobile Polish === */
+.math-inline { font-family: Cambria, 'Times New Roman', Georgia, serif; unicode-bidi: isolate; direction: ltr; display: inline-block; padding: 0 2px; }
+.math-block { font-family: Cambria, 'Times New Roman', Georgia, serif; direction: ltr; text-align: center; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; padding: 8px 10px; margin: 6px 0; overflow-x: auto; }
+.table-scroll-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 8px 0; }
+.deep-steps-list { margin: 6px 0; padding-inline-start: 20px; }
+.deep-steps-list li { margin-bottom: 4px; line-height: 1.55; }
+.q-preamble, .q-subpart { margin-bottom: 6px; line-height: 1.6; }
+.kt-line { margin-top: 6px; font-size: 0.9em; color: #0369A1; }
+body.night-mode .math-block { background: #1E293B; border-color: #334155; color: #F1F5F9; }
+body.night-mode .kt-line { color: #7DD3FC; }
+body.night-mode .stat-pill.xp { background: #422006; color: #FDE68A; }
+body.night-mode .stat-pill.streak { background: #431407; color: #FDBA74; }
+body.night-mode .quiz-opt.wrong { background: #450A0A; color: #FECACA; border-color: #991B1B; }
+body.night-mode .distractor-card.is-wrong { background: #450A0A; color: #FECACA; }
+body.night-mode .pod-turn-card { background: #1E293B; color: #F1F5F9; border-color: #334155; }
+@media (max-width: 420px) {
+  .subtabs { gap: 4px; }
+  .subtab-btn { font-size: 12px; padding: 8px 4px; }
+  .elev-lbl { font-size: 11px; }
+}

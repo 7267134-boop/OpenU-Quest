@@ -18,14 +18,14 @@
 const enc = new TextEncoder();
 
 const APP_LATEST = {
-  versionName: '4.0.0',
-  versionCode: 10,
-  shellVersion: '4.0.0',
-  shellBuild: 10,
+  versionName: '5.0.0',
+  versionCode: 11,
+  shellVersion: '5.0.0',
+  shellBuild: 11,
   minSupportedCode: 1,
-  releaseNotesHe: 'מצב כפול v4.0.0: 11 קורסים אקדמיים מלאים + אקדמיית ידע כללי עם 16 מסלולי התמחות ו-2 קורסי דגל מלאים (Git ו-Linux)',
-  downloadUrl: 'https://github.com/7267134-boop/OpenU-Quest/raw/main/01-Production-Final-Release/Courseman_v4_0_0_Lean_DualMode_Debug.apk',
-  repoUrl: 'https://github.com/7267134-boop/OpenU-Quest/tree/main/01-Production-Final-Release',
+  releaseNotesHe: 'גרסה v5.0.0 חתומה (77/77 QA): 11 קורסי או״פ מתוקנים ומאומתים (22/22 קליפי קול תוקנו, 790 בלוקי קוד נעטפו, 20475 bidiRe, 20551 v3.1.0, SVGs & LaTeX) + 55 נושאי ידע כללי (v4.2.0)',
+  downloadUrl: 'https://github.com/7267134-boop/OpenU-Quest/releases/download/v5.0.0/Courseman_v5_0_0_Lean_DualMode_Debug.apk',
+  repoUrl: 'https://github.com/7267134-boop/OpenU-Quest/releases/tag/v5.0.0',
 };
 
 function corsHeaders(origin = '*') {

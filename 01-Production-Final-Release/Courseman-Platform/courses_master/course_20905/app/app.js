@@ -255,22 +255,38 @@
     return `<span class="math-ltr" dir="ltr">${m}</span>`;
   }
 
+  function isolateLtrTokens(html) {
+    // Split on HTML tags and existing <code ...>...</code> or <bdi ...>...</bdi> so we never corrupt markup
+    const segs = html.split(/(<code\b[^>]*>[\s\S]*?<\/code>|<pre\b[^>]*>[\s\S]*?<\/pre>|<bdi\b[^>]*>[\s\S]*?<\/bdi>|<[^>]+>)/gi);
+    return segs.map((seg, idx) => {
+      if (idx % 2 === 1) return seg;
+      // Isolate bare Scheme s-expressions like -(x, 1), (num-val 4), zero?(x), type arrows t_1 -> t_2, and Latin identifiers with ?/!
+      let out = seg;
+      out = out.replace(/(?<![\w#&;])(-\([^()\u0590-\u05FF]{1,40}\)|[A-Za-z][A-Za-z0-9_-]*[?!]\([^()\u0590-\u05FF]{0,30}\)|\([A-Za-z_][A-Za-z0-9_\-+*?!<>=.,'\s]{1,42}\))/g, '<bdi dir="ltr">$1</bdi>');
+      out = out.replace(/(?<![\w>])([A-Za-z][A-Za-z0-9_-]*[?!])(?![\w<])/g, '<bdi dir="ltr">$1</bdi>');
+      out = out.replace(/(?<![\w>])([A-Za-z0-9_]+\s*(?:->|→)\s*[A-Za-z0-9_]+)(?![\w<])/g, '<bdi dir="ltr">$1</bdi>');
+      return out;
+    }).join('');
+  }
+
   function formatRichText(s, isHtml) {
     const raw = String(s == null ? '' : s);
     if (isHtml) {
-      return raw.replace(/\$\$([^$]+)\$\$/g, (_, e) => renderLatexExpr(e.trim()))
-                .replace(/\$([^$\n]{1,120})\$/g, (_, e) => renderLatexExpr(e.trim()));
+      const out = raw.replace(/\$\$([^$]+)\$\$/g, (_, e) => renderLatexExpr(e.trim()))
+                     .replace(/\$([^$\n]{1,120})\$/g, (_, e) => renderLatexExpr(e.trim()));
+      return isolateLtrTokens(out);
     }
     const parts = raw.split(/(\$\$[^$]+\$\$|\$[^$\n]{1,120}\$)/g);
-    return parts.map(part => {
+    const out = parts.map(part => {
       if (part.startsWith('$$') && part.endsWith('$$')) return renderLatexExpr(part.slice(2, -2).trim());
       if (part.startsWith('$') && part.endsWith('$') && part.length > 2) return renderLatexExpr(part.slice(1, -1).trim());
       let h = esc(part);
       h = h.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-      h = h.replace(/`([^`]+)`/g, '<code class="ltr" style="background:#F1F5F9;color:#0F172A;padding:1px 5px;border-radius:5px;font-size:12px;">$1</code>');
+      h = h.replace(/`([^`]+)`/g, '<code class="ltr" dir="ltr">$1</code>');
       h = h.replace(/\n+/g, '<br>');
       return h;
     }).join('');
+    return isolateLtrTokens(out);
   }
 
   function pickPose(charObj, turnIdx, text) {
@@ -416,6 +432,7 @@
       b.onclick = () => {
         const chNum = Number(b.dataset.jump);
         STATE.activeChapter = chNum;
+        STATE.elevLockUntil = Date.now() + 900;
         renderElevator();
         const target = document.getElementById('chapter-band-' + chNum);
         if (target) target.scrollIntoView({ behavior: 'smooth', block: 'end' });
@@ -511,7 +528,7 @@
                       </div>
                       <div class="node-label">
                         <span class="node-id-chip">${n.isLab ? '🧪 ' + esc(n.id) : esc(n.id)}</span>
-                        ${esc(n.title)}
+                        ${isolateLtrTokens(esc(n.title))}
                       </div>
                     </div>
                   `;
@@ -581,10 +598,18 @@
     if (initJs) {
       try {
         const trimmed = String(initJs).trim().replace(/;+\s*$/, '');
+        let ran = false;
         if (/^\(?\s*(async\s*)?(\([^)]*\)\s*=>|function\s*\()/.test(trimmed)) {
-          const factory = new Function('container', 'rootEl', 'root', 'el', 'return (' + trimmed + ')')(container, container, container, container);
-          if (typeof factory === 'function') factory(container, container, container, container);
-        } else {
+          try {
+            const compiled = new Function('container', 'rootEl', 'root', 'el', 'return (' + trimmed + ')');
+            const factory = compiled(container, container, container, container);
+            if (typeof factory === 'function') factory(container, container, container, container);
+            ran = true;
+          } catch (syntaxOrWrapErr) {
+            if (!(syntaxOrWrapErr instanceof SyntaxError)) throw syntaxOrWrapErr;
+          }
+        }
+        if (!ran) {
           const fn = new Function('container', 'rootEl', 'root', 'el', trimmed);
           fn(container, container, container, container);
         }
@@ -796,12 +821,12 @@
       const picked = STATE.activeLesson.quizState['t_' + tIdx];
       const ans = picked !== undefined;
       stageBodyHtml = `
-        <div class="card" style="border-color:#C7D2FE;background:#FFFFFF;">
+        <div class="card topic-quiz-card">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-            <span class="badge-pill" style="background:#EEF2FF;color:#3730A3;">❓ שאלת הבנה — נושא ${tIdx + 1} מתוך ${totalTopics}</span>
+            <span class="badge-pill topic-quiz-badge">❓ שאלת הבנה — נושא ${tIdx + 1} מתוך ${totalTopics}</span>
             <button class="btn-3d btn-ghost" id="backToTopicLearnBtn" style="padding:5px 10px;font-size:12px;min-height:32px;">→ חזרה לנושא</button>
           </div>
-          <div style="font-weight:800;font-size:15px;margin:8px 0 12px;color:#0F172A;line-height:1.5;">${formatRichText(tq.question, !!tq.isHtml)}</div>
+          <div class="topic-quiz-q">${formatRichText(tq.question, !!tq.isHtml)}</div>
           ${tq.options.map((opt, oi) => {
             let cls = 'quiz-opt topic-q-opt';
             if (ans) { if (oi === tq.correctIndex) cls += ' correct'; else if (oi === picked) cls += ' wrong'; }
@@ -995,6 +1020,7 @@
 
   window.addEventListener('scroll', () => {
     if (STATE.view !== 'map' || STATE.activeLesson || STATE.activeLab) return;
+    if (STATE.elevLockUntil && Date.now() < STATE.elevLockUntil) return;
     const bands = document.querySelectorAll('.chapter-band');
     let best = STATE.activeChapter;
     for (const b of bands) {
@@ -1088,6 +1114,7 @@
                   }).join('')}
                   ${cur.mindsetBefore ? `<div class="exp-box" style="border-right-color:#8B5CF6;"><strong>🧠 מודל מנטלי:</strong> ${formatRichText(cur.mindsetBefore, true)}</div>` : ''}
                   ${cur.formalAnswerHtml ? `<div class="exp-box" style="border-right-color:#22C55E;"><strong>✅ תשובה פורמלית:</strong><div class="exam-q-html">${formatRichText(cur.formalAnswerHtml, true)}</div></div>` : ''}
+                  ${cur.explanationHtml && cur.explanationHtml !== cur.deepSolutionHtml ? `<div class="exp-box" style="border-right-color:#1CB0F6;"><strong>💡 הסבר מפורט:</strong><div class="exam-q-html">${formatRichText(cur.explanationHtml, true)}</div></div>` : ''}
                   ${cur.deepSolutionHtml ? `<div class="exp-box"><strong>📖 הרחבה עמוקה:</strong><div class="exam-q-html">${formatRichText(cur.deepSolutionHtml, true)}</div></div>` : ''}
                 </div>
               ` : ''}
@@ -1095,6 +1122,7 @@
               ${!STATE.bankRevealed ? `<button class="btn-3d btn-blue" id="revealBankBtn" style="width:100%;">הצג פתרון 3 שלבים 💡</button>` : `
                 ${cur.mindsetBefore ? `<div class="exp-box" style="border-right-color:#8B5CF6;"><strong>🧠 מודל מנטלי:</strong> ${formatRichText(cur.mindsetBefore, true)}</div>` : ''}
                 ${cur.formalAnswerHtml ? `<div class="exp-box" style="border-right-color:#22C55E;"><strong>✅ תשובה פורמלית:</strong><div class="exam-q-html">${formatRichText(cur.formalAnswerHtml, true)}</div></div>` : ''}
+                ${cur.explanationHtml && cur.explanationHtml !== cur.deepSolutionHtml ? `<div class="exp-box" style="border-right-color:#1CB0F6;"><strong>💡 הסבר מפורט:</strong><div class="exam-q-html">${formatRichText(cur.explanationHtml, true)}</div></div>` : ''}
                 ${cur.deepSolutionHtml ? `<div class="exp-box" style="border-right-color:#1CB0F6;"><strong>📖 הרחבה עמוקה:</strong><div class="exam-q-html">${formatRichText(cur.deepSolutionHtml, true)}</div></div>` : ''}
               `}
             `}
@@ -1133,11 +1161,14 @@
                     let corrIdx = typeof eq.correctIndex === 'number' ? eq.correctIndex : opts.findIndex(o => o && typeof o === 'object' && o.isCorrect);
                     const picked = STATE.archivePicked[eqKey];
                     const answered = picked !== undefined;
-                    const solBody = eq.deepSolutionHtml || eq.solutionHtml || '';
+                    const solBody = eq.deepSolutionHtml || eq.solutionHtml || eq.explanationHtml || '';
+                    const mindBody = eq.mindsetBefore || eq.mentalModel || '';
+                    const rawTitle = String(eq.title || eq.topic || '').trim();
+                    const cleanTitle = pts ? rawTitle.replace(/\s*\(\s*\d+\s*נק['׳]?\s*\)/g, '').trim() : rawTitle;
                     return `
                       <details class="exam-q-card" ${idx === 0 ? 'open' : ''}>
                         <summary class="exam-q-summary">
-                          <span>שאלה ${esc(eq.num || (idx + 1))}${pts ? ` (${esc(pts)} נק׳)` : ''}${eq.title || eq.topic ? ` — ${esc(eq.title || eq.topic)}` : ''}</span>
+                          <span>שאלה ${esc(eq.num || (idx + 1))}${pts ? ` (${esc(pts)} נק׳)` : ''}${cleanTitle ? ` — ${esc(cleanTitle)}` : ''}</span>
                           <span class="exam-q-chev">▾</span>
                         </summary>
                         <div class="exam-q-body">
@@ -1160,7 +1191,7 @@
                           ` : ''}
                           <div class="exam-acc-stack">
                             ${eq.hintHtml ? `<details class="exam-acc acc-hint"><summary>💡 הצג רמז</summary><div class="exam-acc-body exam-q-html">${formatRichText(eq.hintHtml, true)}</div></details>` : ''}
-                            ${eq.mindsetBefore ? `<details class="exam-acc acc-mind"><summary>🧠 מודל מנטלי ודרך חשיבה</summary><div class="exam-acc-body exam-q-html">${formatRichText(eq.mindsetBefore, true)}</div></details>` : ''}
+                            ${mindBody ? `<details class="exam-acc acc-mind"><summary>🧠 מודל מנטלי ודרך חשיבה</summary><div class="exam-acc-body exam-q-html">${formatRichText(mindBody, true)}</div></details>` : ''}
                             ${eq.formalAnswerHtml ? `<details class="exam-acc acc-formal"><summary>✅ תשובה פורמלית למבחן</summary><div class="exam-acc-body exam-q-html">${formatRichText(eq.formalAnswerHtml, true)}</div></details>` : ''}
                             ${solBody ? `<details class="exam-acc acc-deep"><summary>📐 פתרון מורחב ומלא</summary><div class="exam-acc-body exam-q-html">${formatRichText(solBody, true)}</div></details>` : ''}
                           </div>
@@ -1186,7 +1217,7 @@
               ${g.tag || g.cat ? `<span class="badge-pill">${esc(g.tag || g.cat)}</span>` : ''}
             </div>
             <div class="exam-q-html" style="margin-top:6px;">${formatRichText(g.body || g.def || '', true)}</div>
-            ${g.example ? `<div style="font-size:12.5px;color:#0369A1;background:#F0F9FF;padding:7px 9px;border-radius:9px;margin-top:6px;"><strong>דוגמה:</strong> ${esc(g.example)}</div>` : ''}
+            ${g.example ? `<div class="dict-example"><strong>דוגמה:</strong> <code class="ltr" dir="ltr">${esc(g.example)}</code></div>` : ''}
           </div>
         `).join('')}
       `;
@@ -1219,7 +1250,7 @@
         STATE.bankPicked = oi;
         const qList = (STATE.examsData && STATE.examsData.bank) || [];
         const qTerm = STATE.examsQuery.trim().toLowerCase();
-        const flt = qList.filter(item => (STATE.bankTypeFilter === 'ALL' || item.type === STATE.bankTypeFilter) && (!qTerm || ((item.questionHtml || '') + ' ' + (item.topic || '') + ' ' + (item.title || '')).toLowerCase().includes(qTerm)));
+        const flt = qList.filter(item => (STATE.bankTypeFilter === 'ALL' || (item.qType || item.type) === STATE.bankTypeFilter) && (!qTerm || ((item.questionHtml || '') + ' ' + (item.topic || '') + ' ' + (item.title || '')).toLowerCase().includes(qTerm)));
         const curItem = flt[STATE.bankIdx % Math.max(1, flt.length)];
         if (curItem && typeof curItem.correctIndex === 'number') {
           recordQuizAttempt(oi === curItem.correctIndex, curItem.id || ('bank_' + STATE.bankIdx), 15);

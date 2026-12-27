@@ -240,6 +240,10 @@
     m = m.replace(/\\text\{([^}]*)\}/g, '$1').replace(/\\mathrm\{([^}]*)\}/g, '$1')
          .replace(/\\mathbf\{([^}]*)\}/g, '<strong>$1</strong>')
          .replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, '($1)/($2)')
+         .replace(/\\binom\{([^}]*)\}\{([^}]*)\}/g, 'C($1,$2)')
+         .replace(/\\binom([^{}\s&<>]+?)([^{}\s&<>])/g, 'C($1,$2)')
+         .replace(/\\implies/g, '⇒').replace(/\\epsilon/g, 'ε')
+         .replace(/\\≠/g, '≠').replace(/\\≤/g, '≤').replace(/\\≥/g, '≥')
          .replace(/\\bmod|\\pmod/g, ' mod ')
          .replace(/\\oplus/g, '⊕').replace(/\\cdot|\\times/g, '·')
          .replace(/\\le|\\leq/g, '≤').replace(/\\ge|\\geq/g, '≥').replace(/\\neq|\\ne/g, '≠')
@@ -267,7 +271,7 @@
       if (part.startsWith('$') && part.endsWith('$') && part.length > 2) return renderLatexExpr(part.slice(1, -1).trim());
       let h = esc(part);
       h = h.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-      h = h.replace(/`([^`]+)`/g, '<code class="ltr" style="background:#F1F5F9;color:#0F172A;padding:1px 5px;border-radius:5px;font-size:12px;">$1</code>');
+      h = h.replace(/`([^`]+)`/g, '<code class="ltr" style="background:var(--surface-2,#F1F5F9);color:var(--ink,#0F172A);padding:1px 5px;border-radius:5px;font-size:12px;">$1</code>');
       h = h.replace(/\n+/g, '<br>');
       return h;
     }).join('');
@@ -796,12 +800,12 @@
       const picked = STATE.activeLesson.quizState['t_' + tIdx];
       const ans = picked !== undefined;
       stageBodyHtml = `
-        <div class="card" style="border-color:#C7D2FE;background:#FFFFFF;">
+        <div class="card" style="border-color:var(--border,#C7D2FE);background:var(--surface,#FFFFFF);">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
             <span class="badge-pill" style="background:#EEF2FF;color:#3730A3;">❓ שאלת הבנה — נושא ${tIdx + 1} מתוך ${totalTopics}</span>
             <button class="btn-3d btn-ghost" id="backToTopicLearnBtn" style="padding:5px 10px;font-size:12px;min-height:32px;">→ חזרה לנושא</button>
           </div>
-          <div style="font-weight:800;font-size:15px;margin:8px 0 12px;color:#0F172A;line-height:1.5;">${formatRichText(tq.question, !!tq.isHtml)}</div>
+          <div style="font-weight:800;font-size:15px;margin:8px 0 12px;color:var(--ink,#0F172A);line-height:1.5;">${formatRichText(tq.question, !!tq.isHtml)}</div>
           ${tq.options.map((opt, oi) => {
             let cls = 'quiz-opt topic-q-opt';
             if (ans) { if (oi === tq.correctIndex) cls += ' correct'; else if (oi === picked) cls += ' wrong'; }

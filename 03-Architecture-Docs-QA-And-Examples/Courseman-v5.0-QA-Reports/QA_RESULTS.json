@@ -1,0 +1,3889 @@
+{
+  "generatedAtUtc": "2026-12-25T12:19:15.823879+00:00",
+  "productionDeployed": true,
+  "d1MigrationBookmark": "00000049-00000006-0000514c-149e92fc58316df34412df3a2455340e",
+  "purePassScore": "77/77",
+  "matrix": [
+    {
+      "courseId": "20594",
+      "name": "OS",
+      "version": "22.2.0",
+      "G1": "PASS",
+      "G2": "PASS",
+      "G3": "PASS",
+      "G4": "PASS",
+      "G5": "PASS",
+      "G6": "PASS",
+      "G7": "PASS",
+      "decision": "GO"
+    },
+    {
+      "courseId": "20940",
+      "name": "Cyber",
+      "version": "6.2.0",
+      "G1": "PASS",
+      "G2": "PASS",
+      "G3": "PASS",
+      "G4": "PASS",
+      "G5": "PASS",
+      "G6": "PASS",
+      "G7": "PASS",
+      "decision": "GO"
+    },
+    {
+      "courseId": "20906",
+      "name": "OOP",
+      "version": "3.1.0",
+      "G1": "PASS",
+      "G2": "PASS",
+      "G3": "PASS",
+      "G4": "PASS",
+      "G5": "PASS",
+      "G6": "PASS",
+      "G7": "PASS",
+      "decision": "GO"
+    },
+    {
+      "courseId": "20905",
+      "name": "PL",
+      "version": "2.2.0",
+      "G1": "PASS",
+      "G2": "PASS",
+      "G3": "PASS",
+      "G4": "PASS",
+      "G5": "PASS",
+      "G6": "PASS",
+      "G7": "PASS",
+      "decision": "GO"
+    },
+    {
+      "courseId": "20948",
+      "name": "Networks",
+      "version": "3.1.0",
+      "G1": "PASS",
+      "G2": "PASS",
+      "G3": "PASS",
+      "G4": "PASS",
+      "G5": "PASS",
+      "G6": "PASS",
+      "G7": "PASS",
+      "decision": "GO"
+    },
+    {
+      "courseId": "20604",
+      "name": "CompModels",
+      "version": "2.0.2",
+      "G1": "PASS",
+      "G2": "PASS",
+      "G3": "PASS",
+      "G4": "PASS",
+      "G5": "PASS",
+      "G6": "PASS",
+      "G7": "PASS",
+      "decision": "GO"
+    },
+    {
+      "courseId": "20474",
+      "name": "Infi1",
+      "version": "2.3.0",
+      "G1": "PASS",
+      "G2": "PASS",
+      "G3": "PASS",
+      "G4": "PASS",
+      "G5": "PASS",
+      "G6": "PASS",
+      "G7": "PASS",
+      "decision": "GO"
+    },
+    {
+      "courseId": "20475",
+      "name": "Infi2",
+      "version": "2.2.0",
+      "G1": "PASS",
+      "G2": "PASS",
+      "G3": "PASS",
+      "G4": "PASS",
+      "G5": "PASS",
+      "G6": "PASS",
+      "G7": "PASS",
+      "decision": "GO"
+    },
+    {
+      "courseId": "20229",
+      "name": "LinAlg2",
+      "version": "2.1.0",
+      "G1": "PASS",
+      "G2": "PASS",
+      "G3": "PASS",
+      "G4": "PASS",
+      "G5": "PASS",
+      "G6": "PASS",
+      "G7": "PASS",
+      "decision": "GO"
+    },
+    {
+      "courseId": "20109",
+      "name": "LinAlg1",
+      "version": "2.0.0",
+      "G1": "PASS",
+      "G2": "PASS",
+      "G3": "PASS",
+      "G4": "PASS",
+      "G5": "PASS",
+      "G6": "PASS",
+      "G7": "PASS",
+      "decision": "GO"
+    },
+    {
+      "courseId": "20551",
+      "name": "AI",
+      "version": "3.1.0",
+      "G1": "PASS",
+      "G2": "PASS",
+      "G3": "PASS",
+      "G4": "PASS",
+      "G5": "PASS",
+      "G6": "PASS",
+      "G7": "PASS",
+      "decision": "GO"
+    }
+  ],
+  "reconciliation4778f443": {
+    "duplicateConversationId": "4778f443-4325-4c0f-85b3-6368d13c2a16",
+    "authoritativeConversationId": "a5632982-5e78-48ad-a5aa-8649a5be2023",
+    "preDeployProductionWritesBy4778f443": 0,
+    "preDeployProductionWritesByAuthoritative": 0,
+    "issuesIn4778f443": [
+      "TTS resynthesis failed on deprecated model gemini-2.5-flash-preview-tts (22 fast clips left unfixed).",
+      "Gate 4 regex extractor bug caused false-positive renderLatexExpr compilation errors.",
+      "Gate 5 IIFE check caused false-positive widget errors.",
+      "Course 20475 bidiRe SyntaxError was left unresolved as NO-GO."
+    ],
+    "resolutionInAuthoritative": "Cleanly rebuilt C:\\Courseman_v5_Workspace from Drive, fixed all defects/warnings to 77/77 PURE PASS, and executed the single clean Production rollout."
+  },
+  "downloadVerification": {
+    "ok": true,
+    "totalFilesDownloaded": 153,
+    "platformFiles": 22,
+    "totalVoices": 98,
+    "hygieneViolations": [],
+    "elapsedSec": 55.55,
+    "zipChecks": [
+      {
+        "courseId": "20594",
+        "version": "22.2.0",
+        "zipName": "Courseman_OS20594_v22_2_0_MASTER_Core_App_PWA.zip",
+        "expectedSize": 3005014,
+        "actualSize": 3005014,
+        "expectedSha256": "f733b3d79c4819bc849579e1f5acf4748c7081cfca03d2c19ca24547f620842d",
+        "actualSha256": "f733b3d79c4819bc849579e1f5acf4748c7081cfca03d2c19ca24547f620842d",
+        "ok": true
+      },
+      {
+        "courseId": "20940",
+        "version": "6.2.0",
+        "zipName": "Courseman_Cyber20940_v6_2_0_MASTER_Core_App_PWA.zip",
+        "expectedSize": 2355347,
+        "actualSize": 2355347,
+        "expectedSha256": "f8e8eae18d1867a7d30eaa461fcda69ee3407a92e0ce9b478758b4d9ffacd058",
+        "actualSha256": "f8e8eae18d1867a7d30eaa461fcda69ee3407a92e0ce9b478758b4d9ffacd058",
+        "ok": true
+      },
+      {
+        "courseId": "20906",
+        "version": "3.1.0",
+        "zipName": "Courseman_OOP20906_v3_1_0_MASTER_Core_App_PWA.zip",
+        "expectedSize": 2433827,
+        "actualSize": 2433827,
+        "expectedSha256": "bb94480306a70b3d75607e3bf32fd2bb6d02923478c0d30992b6bbfb45b82631",
+        "actualSha256": "bb94480306a70b3d75607e3bf32fd2bb6d02923478c0d30992b6bbfb45b82631",
+        "ok": true
+      },
+      {
+        "courseId": "20905",
+        "version": "2.2.0",
+        "zipName": "Courseman_PL20905_v2_2_0_MASTER_Core_App_PWA.zip",
+        "expectedSize": 1650761,
+        "actualSize": 1650761,
+        "expectedSha256": "ec78a6efac32e829b0f517ba4c68f7b74757989628630276a21d591e7e8ac2e6",
+        "actualSha256": "ec78a6efac32e829b0f517ba4c68f7b74757989628630276a21d591e7e8ac2e6",
+        "ok": true
+      },
+      {
+        "courseId": "20948",
+        "version": "3.1.0",
+        "zipName": "Courseman_Net20948_v3_1_0_MASTER_Core_App_PWA.zip",
+        "expectedSize": 1611989,
+        "actualSize": 1611989,
+        "expectedSha256": "069aab30f0e358fd42b62d4eba0906c8307fa9edbc8ec24fc983d4efc0552e29",
+        "actualSha256": "069aab30f0e358fd42b62d4eba0906c8307fa9edbc8ec24fc983d4efc0552e29",
+        "ok": true
+      },
+      {
+        "courseId": "20604",
+        "version": "2.0.2",
+        "zipName": "Courseman_CompModels20604_v2_0_2_MASTER_Core_App_PWA.zip",
+        "expectedSize": 2704300,
+        "actualSize": 2704300,
+        "expectedSha256": "2eca9dba3df3c56061ff07f2fc2e70753ee77aed522d6905a1dfe0ae5ee82ef2",
+        "actualSha256": "2eca9dba3df3c56061ff07f2fc2e70753ee77aed522d6905a1dfe0ae5ee82ef2",
+        "ok": true
+      },
+      {
+        "courseId": "20474",
+        "version": "2.3.0",
+        "zipName": "Courseman_Infi1_20474_v2_3_0_MASTER_Core_App_PWA.zip",
+        "expectedSize": 2019234,
+        "actualSize": 2019234,
+        "expectedSha256": "6cb083acd296b8d0e527d9b5458063488664ea5e6fdebf748f71ae393511cd8a",
+        "actualSha256": "6cb083acd296b8d0e527d9b5458063488664ea5e6fdebf748f71ae393511cd8a",
+        "ok": true
+      },
+      {
+        "courseId": "20475",
+        "version": "2.2.0",
+        "zipName": "Courseman_Infi2_20475_v2_2_0_MASTER_Core_App_PWA.zip",
+        "expectedSize": 2201725,
+        "actualSize": 2201725,
+        "expectedSha256": "8d52cec2a7b3ca515c1154293da2f34456052f286fd2bc6b7f8bb1bde9c4ad87",
+        "actualSha256": "8d52cec2a7b3ca515c1154293da2f34456052f286fd2bc6b7f8bb1bde9c4ad87",
+        "ok": true
+      },
+      {
+        "courseId": "20229",
+        "version": "2.1.0",
+        "zipName": "Courseman_LinAlg2_20229_v2_1_0_MASTER_Core_App_PWA.zip",
+        "expectedSize": 2631021,
+        "actualSize": 2631021,
+        "expectedSha256": "4fc6a02c100418a2a4b20ab597b4c01fc9ed22f8c137c82a28f1af8854209f80",
+        "actualSha256": "4fc6a02c100418a2a4b20ab597b4c01fc9ed22f8c137c82a28f1af8854209f80",
+        "ok": true
+      },
+      {
+        "courseId": "20109",
+        "version": "2.0.0",
+        "zipName": "Courseman_LinAlg1_20109_v2_0_0_MASTER_Core_App_PWA.zip",
+        "expectedSize": 2803532,
+        "actualSize": 2803532,
+        "expectedSha256": "8a167619045b81691a23306fb9e459e3c560b692562f618a6243715bb8236e87",
+        "actualSha256": "8a167619045b81691a23306fb9e459e3c560b692562f618a6243715bb8236e87",
+        "ok": true
+      },
+      {
+        "courseId": "20551",
+        "version": "3.0.0",
+        "zipName": "Courseman_AI20551_v3_0_0_MASTER_Core_App_PWA.zip",
+        "expectedSize": 2424212,
+        "actualSize": 2424212,
+        "expectedSha256": "7822729210d1660edd6e5686bbc0229b1d8c214784b6f862200a65ec56680fb2",
+        "actualSha256": "7822729210d1660edd6e5686bbc0229b1d8c214784b6f862200a65ec56680fb2",
+        "ok": true
+      }
+    ]
+  },
+  "remediation20551": {
+    "courseId": "20551",
+    "targetVersion": "3.1.0",
+    "examsHubPreFix": {
+      "wrappedBefore": 24,
+      "unwrappedBefore": 0,
+      "fixedCount": 0,
+      "totalPreAfter": 24,
+      "unwrappedAfter": 0
+    },
+    "nodeBadgesUpgrade": {
+      "totalBadges": 58,
+      "upgradedCount": 0,
+      "beforeSizes": [
+        [
+          192,
+          192
+        ]
+      ],
+      "afterSizes": [
+        [
+          192,
+          192
+        ]
+      ]
+    },
+    "simAndDialogueFix": {
+      "sim74t2Validated": true,
+      "oldVersion": "3.1.0",
+      "newVersion": "3.1.0",
+      "totalTopics": 141,
+      "normalizedCount": 0,
+      "normalizedKeys": []
+    },
+    "fastClipsTts": {
+      "status": "RESYNTHESIZED_OK",
+      "model": "gemini-3.8-flash-tts",
+      "keySource": "GOOGLE_API_KEY",
+      "clips": [
+        {
+          "audioKey": "6.4__t1__d2",
+          "speaker": "maayan",
+          "voice": "Zephyr",
+          "before": {
+            "words": 14,
+            "duration": 2.361,
+            "wps": 5.93
+          },
+          "after": {
+            "words": 14,
+            "duration": 8.452,
+            "wps": 1.66
+          },
+          "status": "RESYNTHESIZED_OK"
+        },
+        {
+          "audioKey": "6.4__t2__d4",
+          "speaker": "dino",
+          "voice": "Achird",
+          "before": {
+            "words": 20,
+            "duration": 2.59,
+            "wps": 7.72
+          },
+          "after": {
+            "words": 20,
+            "duration": 11.262,
+            "wps": 1.78
+          },
+          "status": "RESYNTHESIZED_OK"
+        },
+        {
+          "audioKey": "11.2__t2__d5",
+          "speaker": "avital",
+          "voice": "Sulafat",
+          "before": {
+            "words": 14,
+            "duration": 2.26,
+            "wps": 6.19
+          },
+          "after": {
+            "words": 14,
+            "duration": 8.202,
+            "wps": 1.71
+          },
+          "status": "RESYNTHESIZED_OK"
+        }
+      ]
+    }
+  },
+  "perfectionFixes": {
+    "fix20475Bidi": {
+      "fixed": true,
+      "nodeCheck": true,
+      "regexTest": "REGEX_OK: [\"[0, 1]\",\"1/2\",\"f(x) = x^2\"]"
+    },
+    "ttsFastClips": {
+      "total": 19,
+      "resynthesized": 19,
+      "failed": [],
+      "updatedShards": [
+        [
+          "20109",
+          6
+        ],
+        [
+          "20109",
+          10
+        ],
+        [
+          "20229",
+          1
+        ],
+        [
+          "20229",
+          2
+        ],
+        [
+          "20229",
+          3
+        ],
+        [
+          "20229",
+          5
+        ],
+        [
+          "20229",
+          6
+        ],
+        [
+          "20229",
+          8
+        ],
+        [
+          "20551",
+          3
+        ],
+        [
+          "20551",
+          4
+        ],
+        [
+          "20551",
+          9
+        ]
+      ],
+      "resynthesizedClips": [
+        {
+          "courseId": "20109",
+          "shard": "voiceCh06.json.gz",
+          "audioKey": "6.3__t1__d1",
+          "speaker": "yair",
+          "voice": "Puck",
+          "before": {
+            "words": 90,
+            "duration": 17.424,
+            "wps": 5.17
+          },
+          "after": {
+            "words": 90,
+            "duration": 51.962,
+            "wps": 1.73
+          },
+          "attempts": 0,
+          "status": "RESYNTHESIZED_OK"
+        },
+        {
+          "courseId": "20109",
+          "shard": "voiceCh10.json.gz",
+          "audioKey": "10.3__t2__d2",
+          "speaker": "maayan",
+          "voice": "Zephyr",
+          "before": {
+            "words": 12,
+            "duration": 2.28,
+            "wps": 5.26
+          },
+          "after": {
+            "words": 12,
+            "duration": 5.772,
+            "wps": 2.08
+          },
+          "attempts": 0,
+          "status": "RESYNTHESIZED_OK"
+        },
+        {
+          "courseId": "20229",
+          "shard": "voiceCh01.json.gz",
+          "audioKey": "1.2__t0__d1",
+          "speaker": "yair",
+          "voice": "Puck",
+          "before": {
+            "words": 53,
+            "duration": 9.851,
+            "wps": 5.38
+          },
+          "after": {
+            "words": 53,
+            "duration": 49.442,
+            "wps": 1.07
+          },
+          "attempts": 0,
+          "status": "RESYNTHESIZED_OK"
+        },
+        {
+          "courseId": "20229",
+          "shard": "voiceCh01.json.gz",
+          "audioKey": "1.4__t2__d3",
+          "speaker": "yossi",
+          "voice": "Orus",
+          "before": {
+            "words": 30,
+            "duration": 5.717,
+            "wps": 5.25
+          },
+          "after": {
+            "words": 30,
+            "duration": 20.002,
+            "wps": 1.5
+          },
+          "attempts": 0,
+          "status": "RESYNTHESIZED_OK"
+        },
+        {
+          "courseId": "20229",
+          "shard": "voiceCh01.json.gz",
+          "audioKey": "1.1__t2__d1",
+          "speaker": "yair",
+          "voice": "Puck",
+          "before": {
+            "words": 36,
+            "duration": 7.512,
+            "wps": 4.79
+          },
+          "after": {
+            "words": 36,
+            "duration": 27.322,
+            "wps": 1.32
+          },
+          "attempts": 0,
+          "status": "RESYNTHESIZED_OK"
+        },
+        {
+          "courseId": "20229",
+          "shard": "voiceCh02.json.gz",
+          "audioKey": "2.4__t0__d4",
+          "speaker": "dino",
+          "voice": "Achird",
+          "before": {
+            "words": 23,
+            "duration": 1.832,
+            "wps": 12.56
+          },
+          "after": {
+            "words": 23,
+            "duration": 13.632,
+            "wps": 1.69
+          },
+          "attempts": 0,
+          "status": "RESYNTHESIZED_OK"
+        },
+        {
+          "courseId": "20229",
+          "shard": "voiceCh03.json.gz",
+          "audioKey": "3.2__t1__d0",
+          "speaker": "avital",
+          "voice": "Sulafat",
+          "before": {
+            "words": 17,
+            "duration": 2.075,
+            "wps": 8.19
+          },
+          "after": {
+            "words": 17,
+            "duration": 10.662,
+            "wps": 1.59
+          },
+          "attempts": 0,
+          "status": "RESYNTHESIZED_OK"
+        },
+        {
+          "courseId": "20229",
+          "shard": "voiceCh03.json.gz",
+          "audioKey": "3.3__t2__d3",
+          "speaker": "yossi",
+          "voice": "Orus",
+          "before": {
+            "words": 35,
+            "duration": 6.184,
+            "wps": 5.66
+          },
+          "after": {
+            "words": 35,
+            "duration": 16.142,
+            "wps": 2.17
+          },
+          "attempts": 0,
+          "status": "RESYNTHESIZED_OK"
+        },
+        {
+          "courseId": "20229",
+          "shard": "voiceCh03.json.gz",
+          "audioKey": "3.2__t2__d3",
+          "speaker": "yossi",
+          "voice": "Orus",
+          "before": {
+            "words": 50,
+            "duration": 10.133,
+            "wps": 4.93
+          },
+          "after": {
+            "words": 50,
+            "duration": 32.032,
+            "wps": 1.56
+          },
+          "attempts": 0,
+          "status": "RESYNTHESIZED_OK"
+        },
+        {
+          "courseId": "20229",
+          "shard": "voiceCh03.json.gz",
+          "audioKey": "3.3__t0__d1",
+          "speaker": "yair",
+          "voice": "Puck",
+          "before": {
+            "words": 59,
+            "duration": 12.863,
+            "wps": 4.59
+          },
+          "after": {
+            "words": 59,
+            "duration": 35.252,
+            "wps": 1.67
+          },
+          "attempts": 0,
+          "status": "RESYNTHESIZED_OK"
+        },
+        {
+          "courseId": "20229",
+          "shard": "voiceCh05.json.gz",
+          "audioKey": "5.3__t2__d4",
+          "speaker": "dino",
+          "voice": "Achird",
+          "before": {
+            "words": 14,
+            "duration": 1.91,
+            "wps": 7.33
+          },
+          "after": {
+            "words": 14,
+            "duration": 8.652,
+            "wps": 1.62
+          },
+          "attempts": 1,
+          "status": "RESYNTHESIZED_OK"
+        },
+        {
+          "courseId": "20229",
+          "shard": "voiceCh06.json.gz",
+          "audioKey": "6.3__t2__d3",
+          "speaker": "yossi",
+          "voice": "Orus",
+          "before": {
+            "words": 26,
+            "duration": 4.163,
+            "wps": 6.24
+          },
+          "after": {
+            "words": 26,
+            "duration": 13.872,
+            "wps": 1.87
+          },
+          "attempts": 1,
+          "status": "RESYNTHESIZED_OK"
+        },
+        {
+          "courseId": "20229",
+          "shard": "voiceCh06.json.gz",
+          "audioKey": "6.1__t1__d0",
+          "speaker": "avital",
+          "voice": "Sulafat",
+          "before": {
+            "words": 19,
+            "duration": 3.871,
+            "wps": 4.91
+          },
+          "after": {
+            "words": 19,
+            "duration": 11.112,
+            "wps": 1.71
+          },
+          "attempts": 1,
+          "status": "RESYNTHESIZED_OK"
+        },
+        {
+          "courseId": "20229",
+          "shard": "voiceCh08.json.gz",
+          "audioKey": "8.2__t1__d0",
+          "speaker": "avital",
+          "voice": "Sulafat",
+          "before": {
+            "words": 29,
+            "duration": 4.154,
+            "wps": 6.98
+          },
+          "after": {
+            "words": 29,
+            "duration": 20.062,
+            "wps": 1.45
+          },
+          "attempts": 1,
+          "status": "RESYNTHESIZED_OK"
+        },
+        {
+          "courseId": "20229",
+          "shard": "voiceCh08.json.gz",
+          "audioKey": "8.2__t0__d3",
+          "speaker": "yossi",
+          "voice": "Orus",
+          "before": {
+            "words": 26,
+            "duration": 4.106,
+            "wps": 6.33
+          },
+          "after": {
+            "words": 26,
+            "duration": 17.892,
+            "wps": 1.45
+          },
+          "attempts": 1,
+          "status": "RESYNTHESIZED_OK"
+        },
+        {
+          "courseId": "20551",
+          "shard": "voiceCh03.json.gz",
+          "audioKey": "3.4__t0__d2",
+          "speaker": "maayan",
+          "voice": "Zephyr",
+          "before": {
+            "words": 17,
+            "duration": 2.511,
+            "wps": 6.77
+          },
+          "after": {
+            "words": 17,
+            "duration": 7.692,
+            "wps": 2.21
+          },
+          "attempts": 1,
+          "status": "RESYNTHESIZED_OK"
+        },
+        {
+          "courseId": "20551",
+          "shard": "voiceCh03.json.gz",
+          "audioKey": "3.2__t0__d5",
+          "speaker": "avital",
+          "voice": "Sulafat",
+          "before": {
+            "words": 18,
+            "duration": 2.973,
+            "wps": 6.05
+          },
+          "after": {
+            "words": 18,
+            "duration": 11.692,
+            "wps": 1.54
+          },
+          "attempts": 1,
+          "status": "RESYNTHESIZED_OK"
+        },
+        {
+          "courseId": "20551",
+          "shard": "voiceCh04.json.gz",
+          "audioKey": "4.4__t1__d0",
+          "speaker": "avital",
+          "voice": "Sulafat",
+          "after": {
+            "words": 21,
+            "duration": 11.222,
+            "wps": 1.87
+          },
+          "model": "gemini-3.1-flash-tts-preview",
+          "status": "RESYNTHESIZED_OK"
+        },
+        {
+          "courseId": "20551",
+          "shard": "voiceCh09.json.gz",
+          "audioKey": "9.4__t0__d2",
+          "speaker": "maayan",
+          "voice": "Zephyr",
+          "after": {
+            "words": 17,
+            "duration": 10.582,
+            "wps": 1.61
+          },
+          "model": "gemini-3.1-flash-tts-preview",
+          "status": "RESYNTHESIZED_OK"
+        }
+      ]
+    },
+    "gate4Fixes": {
+      "preWrapped": {
+        "20906": 0,
+        "20905": 0
+      },
+      "latexSegmentsCleaned": {
+        "20594": 0,
+        "20940": 0,
+        "20906": 0,
+        "20474": 0,
+        "20109": 0,
+        "20551": 0
+      }
+    },
+    "gate5SvgFixes": {
+      "20594": {
+        "fixedCount": 0,
+        "remainingXmlErrors": 0
+      },
+      "20940": {
+        "fixedCount": 0,
+        "remainingXmlErrors": 0
+      },
+      "20906": {
+        "fixedCount": 0,
+        "remainingXmlErrors": 0
+      },
+      "20948": {
+        "fixedCount": 0,
+        "remainingXmlErrors": 0
+      },
+      "20551": {
+        "fixedCount": 0,
+        "remainingXmlErrors": 0
+      }
+    }
+  },
+  "productionVerification": {
+    "verifiedAtUtc": "2026-12-25T12:16:46.153229+00:00",
+    "overallOk": true,
+    "backupPath": "C:\\Courseman_v5_Workspace\\platform\\cloudflare-backend\\backup_pre_v50.sql",
+    "backupSizeBytes": 94307,
+    "liveD1": {
+      "academicCount": 11,
+      "mismatches": [],
+      "count20476": 0,
+      "gkStats": {
+        "cnt": 55,
+        "min_v": "0.9.0",
+        "max_v": "1.0.0"
+      },
+      "academicRows": [
+        {
+          "course_id": "20109",
+          "latest_version": "2.0.0",
+          "core_size_bytes": 2914930,
+          "audio_size_bytes": 21245401,
+          "mode": "academic"
+        },
+        {
+          "course_id": "20229",
+          "latest_version": "2.1.0",
+          "core_size_bytes": 2745603,
+          "audio_size_bytes": 18071892,
+          "mode": "academic"
+        },
+        {
+          "course_id": "20474",
+          "latest_version": "2.3.0",
+          "core_size_bytes": 2131949,
+          "audio_size_bytes": 12053681,
+          "mode": "academic"
+        },
+        {
+          "course_id": "20475",
+          "latest_version": "2.2.0",
+          "core_size_bytes": 2317872,
+          "audio_size_bytes": 9386990,
+          "mode": "academic"
+        },
+        {
+          "course_id": "20551",
+          "latest_version": "3.1.0",
+          "core_size_bytes": 2718085,
+          "audio_size_bytes": 25934925,
+          "mode": "academic"
+        },
+        {
+          "course_id": "20594",
+          "latest_version": "22.2.0",
+          "core_size_bytes": 3105098,
+          "audio_size_bytes": 37195299,
+          "mode": "academic"
+        },
+        {
+          "course_id": "20604",
+          "latest_version": "2.0.2",
+          "core_size_bytes": 2817876,
+          "audio_size_bytes": 13691131,
+          "mode": "academic"
+        },
+        {
+          "course_id": "20905",
+          "latest_version": "2.2.0",
+          "core_size_bytes": 1771438,
+          "audio_size_bytes": 16096284,
+          "mode": "academic"
+        },
+        {
+          "course_id": "20906",
+          "latest_version": "3.1.0",
+          "core_size_bytes": 2544689,
+          "audio_size_bytes": 30930172,
+          "mode": "academic"
+        },
+        {
+          "course_id": "20940",
+          "latest_version": "6.2.0",
+          "core_size_bytes": 2469054,
+          "audio_size_bytes": 34702356,
+          "mode": "academic"
+        },
+        {
+          "course_id": "20948",
+          "latest_version": "3.1.0",
+          "core_size_bytes": 1723015,
+          "audio_size_bytes": 26384454,
+          "mode": "academic"
+        }
+      ]
+    },
+    "liveShellManifest": {
+      "httpStatus": 200,
+      "ok": true,
+      "manifest": {
+        "schemaVersion": "1.0.0",
+        "shellVersion": "5.0.0",
+        "shellBuild": 11,
+        "publishedAt": "2026-12-25T12:14:43.794Z",
+        "totalBytes": 1053460,
+        "totalFiles": 9,
+        "files": [
+          {
+            "path": "app.js",
+            "sizeBytes": 52127,
+            "sha256": "2c8ecfae7a4a6991334bcb3d362067aeb273a3b8a44273766798ae5682116f28"
+          },
+          {
+            "path": "coursePackManager.js",
+            "sizeBytes": 10073,
+            "sha256": "82196673494344088c77a219dbe0c7a8075f9c950e2cd138ded283878c57f84b"
+          },
+          {
+            "path": "gk_catalog.js",
+            "sizeBytes": 462093,
+            "sha256": "74f257637d9eaa0d1ac5e250ae5bea1cba815c61269eeab877aaf2de3f6a50ed"
+          },
+          {
+            "path": "gk_ui.js",
+            "sizeBytes": 28420,
+            "sha256": "e5acf549161d2043cd08f0fb835fc9926c260d138faa77e41d19b7c0675c3cc4"
+          },
+          {
+            "path": "icons/courseman-192.png",
+            "sizeBytes": 67970,
+            "sha256": "872039c0c10a339099f07d572fe3d9c6661f0b4e5e79ebce6f1ba17411374824"
+          },
+          {
+            "path": "icons/courseman-512.png",
+            "sizeBytes": 380463,
+            "sha256": "d41f465254d3b8c422a8bf2a73753425572c486a0793cec4118d5fff46086698"
+          },
+          {
+            "path": "index.html",
+            "sizeBytes": 16562,
+            "sha256": "38264efbde09baa53f98b724e17fdaa0f535e701dd3447e5187d74892294ea00"
+          },
+          {
+            "path": "manifest.webmanifest",
+            "sizeBytes": 715,
+            "sha256": "0e712ff4189570c1cbc47fed06440578d88eb00eb5fd1295690d94861ac92d3e"
+          },
+          {
+            "path": "styles.css",
+            "sizeBytes": 35037,
+            "sha256": "d8d3e7d3f3f42377ea708ab049246724205cce53b191a9d56369e580f8510c6c"
+          }
+        ]
+      }
+    },
+    "liveCourseApis": {
+      "20594": {
+        "httpStatus": 200,
+        "version": "22.2.0",
+        "coreSizeBytes": 3105098,
+        "audioSizeBytes": 37195299,
+        "totalFiles": 21,
+        "ok": true
+      },
+      "20940": {
+        "httpStatus": 200,
+        "version": "6.2.0",
+        "coreSizeBytes": 2469054,
+        "audioSizeBytes": 34702356,
+        "totalFiles": 19,
+        "ok": true
+      },
+      "20906": {
+        "httpStatus": 200,
+        "version": "3.1.0",
+        "coreSizeBytes": 2544689,
+        "audioSizeBytes": 30930172,
+        "totalFiles": 20,
+        "ok": true
+      },
+      "20905": {
+        "httpStatus": 200,
+        "version": "2.2.0",
+        "coreSizeBytes": 1771438,
+        "audioSizeBytes": 16096284,
+        "totalFiles": 19,
+        "ok": true
+      },
+      "20948": {
+        "httpStatus": 200,
+        "version": "3.1.0",
+        "coreSizeBytes": 1723015,
+        "audioSizeBytes": 26384454,
+        "totalFiles": 18,
+        "ok": true
+      },
+      "20604": {
+        "httpStatus": 200,
+        "version": "2.0.2",
+        "coreSizeBytes": 2817876,
+        "audioSizeBytes": 13691131,
+        "totalFiles": 18,
+        "ok": true
+      },
+      "20474": {
+        "httpStatus": 200,
+        "version": "2.3.0",
+        "coreSizeBytes": 2131949,
+        "audioSizeBytes": 12053681,
+        "totalFiles": 19,
+        "ok": true
+      },
+      "20475": {
+        "httpStatus": 200,
+        "version": "2.2.0",
+        "coreSizeBytes": 2317872,
+        "audioSizeBytes": 9386990,
+        "totalFiles": 18,
+        "ok": true
+      },
+      "20229": {
+        "httpStatus": 200,
+        "version": "2.1.0",
+        "coreSizeBytes": 2745603,
+        "audioSizeBytes": 18071892,
+        "totalFiles": 22,
+        "ok": true
+      },
+      "20109": {
+        "httpStatus": 200,
+        "version": "2.0.0",
+        "coreSizeBytes": 2914930,
+        "audioSizeBytes": 21245401,
+        "totalFiles": 23,
+        "ok": true
+      },
+      "20551": {
+        "httpStatus": 200,
+        "version": "3.1.0",
+        "coreSizeBytes": 2718085,
+        "audioSizeBytes": 25934925,
+        "totalFiles": 22,
+        "ok": true
+      }
+    },
+    "localDiskSha256Mismatches": []
+  },
+  "gate1": {
+    "preFilesFound": [],
+    "unsanitizedFilesFound": [],
+    "refs20476": [],
+    "totalVoiceShards": 98,
+    "totalVoiceManifestCovered": 98,
+    "perCourse": {
+      "20594": {
+        "status": "PASS",
+        "zipOk": true,
+        "zipSize": 3005014,
+        "zipSha256": "f733b3d79c4819bc849579e1f5acf4748c7081cfca03d2c19ca24547f620842d",
+        "voiceShardCount": 10,
+        "voiceManifestCoverage": 10,
+        "voiceMismatches": [],
+        "voiceModifiedPostFix": [],
+        "refs20476": [],
+        "brandHitsInCourseContent": 0
+      },
+      "20940": {
+        "status": "PASS",
+        "zipOk": true,
+        "zipSize": 2355347,
+        "zipSha256": "f8e8eae18d1867a7d30eaa461fcda69ee3407a92e0ce9b478758b4d9ffacd058",
+        "voiceShardCount": 8,
+        "voiceManifestCoverage": 8,
+        "voiceMismatches": [],
+        "voiceModifiedPostFix": [],
+        "refs20476": [],
+        "brandHitsInCourseContent": 0
+      },
+      "20906": {
+        "status": "PASS",
+        "zipOk": true,
+        "zipSize": 2433827,
+        "zipSha256": "bb94480306a70b3d75607e3bf32fd2bb6d02923478c0d30992b6bbfb45b82631",
+        "voiceShardCount": 9,
+        "voiceManifestCoverage": 9,
+        "voiceMismatches": [],
+        "voiceModifiedPostFix": [],
+        "refs20476": [],
+        "brandHitsInCourseContent": 0
+      },
+      "20905": {
+        "status": "PASS",
+        "zipOk": true,
+        "zipSize": 1650761,
+        "zipSha256": "ec78a6efac32e829b0f517ba4c68f7b74757989628630276a21d591e7e8ac2e6",
+        "voiceShardCount": 8,
+        "voiceManifestCoverage": 8,
+        "voiceMismatches": [],
+        "voiceModifiedPostFix": [],
+        "refs20476": [],
+        "brandHitsInCourseContent": 0
+      },
+      "20948": {
+        "status": "PASS",
+        "zipOk": true,
+        "zipSize": 1611989,
+        "zipSha256": "069aab30f0e358fd42b62d4eba0906c8307fa9edbc8ec24fc983d4efc0552e29",
+        "voiceShardCount": 7,
+        "voiceManifestCoverage": 7,
+        "voiceMismatches": [],
+        "voiceModifiedPostFix": [],
+        "refs20476": [],
+        "brandHitsInCourseContent": 0
+      },
+      "20604": {
+        "status": "PASS",
+        "zipOk": true,
+        "zipSize": 2704300,
+        "zipSha256": "2eca9dba3df3c56061ff07f2fc2e70753ee77aed522d6905a1dfe0ae5ee82ef2",
+        "voiceShardCount": 7,
+        "voiceManifestCoverage": 7,
+        "voiceMismatches": [],
+        "voiceModifiedPostFix": [],
+        "refs20476": [],
+        "brandHitsInCourseContent": 0
+      },
+      "20474": {
+        "status": "PASS",
+        "zipOk": true,
+        "zipSize": 2019234,
+        "zipSha256": "6cb083acd296b8d0e527d9b5458063488664ea5e6fdebf748f71ae393511cd8a",
+        "voiceShardCount": 8,
+        "voiceManifestCoverage": 8,
+        "voiceMismatches": [],
+        "voiceModifiedPostFix": [],
+        "refs20476": [],
+        "brandHitsInCourseContent": 0
+      },
+      "20475": {
+        "status": "PASS",
+        "zipOk": true,
+        "zipSize": 2201725,
+        "zipSha256": "8d52cec2a7b3ca515c1154293da2f34456052f286fd2bc6b7f8bb1bde9c4ad87",
+        "voiceShardCount": 7,
+        "voiceManifestCoverage": 7,
+        "voiceMismatches": [],
+        "voiceModifiedPostFix": [],
+        "refs20476": [],
+        "brandHitsInCourseContent": 0
+      },
+      "20229": {
+        "status": "PASS",
+        "zipOk": true,
+        "zipSize": 2631021,
+        "zipSha256": "4fc6a02c100418a2a4b20ab597b4c01fc9ed22f8c137c82a28f1af8854209f80",
+        "voiceShardCount": 11,
+        "voiceManifestCoverage": 11,
+        "voiceMismatches": [],
+        "voiceModifiedPostFix": [
+          "voiceCh01.json.gz",
+          "voiceCh02.json.gz",
+          "voiceCh03.json.gz",
+          "voiceCh05.json.gz",
+          "voiceCh06.json.gz",
+          "voiceCh08.json.gz"
+        ],
+        "refs20476": [],
+        "brandHitsInCourseContent": 0
+      },
+      "20109": {
+        "status": "PASS",
+        "zipOk": true,
+        "zipSize": 2803532,
+        "zipSha256": "8a167619045b81691a23306fb9e459e3c560b692562f618a6243715bb8236e87",
+        "voiceShardCount": 12,
+        "voiceManifestCoverage": 12,
+        "voiceMismatches": [],
+        "voiceModifiedPostFix": [
+          "voiceCh06.json.gz",
+          "voiceCh10.json.gz"
+        ],
+        "refs20476": [],
+        "brandHitsInCourseContent": 0
+      },
+      "20551": {
+        "status": "PASS",
+        "zipOk": true,
+        "zipSize": 2424212,
+        "zipSha256": "7822729210d1660edd6e5686bbc0229b1d8c214784b6f862200a65ec56680fb2",
+        "voiceShardCount": 11,
+        "voiceManifestCoverage": 11,
+        "voiceMismatches": [],
+        "voiceModifiedPostFix": [
+          "voiceCh03.json.gz",
+          "voiceCh04.json.gz",
+          "voiceCh06.json.gz",
+          "voiceCh09.json.gz",
+          "voiceCh11.json.gz"
+        ],
+        "refs20476": [],
+        "brandHitsInCourseContent": 0
+      }
+    }
+  },
+  "gate2": {
+    "platformJsChecks": [
+      {
+        "file": "platform\\frontend\\app.js",
+        "ok": true,
+        "error": ""
+      },
+      {
+        "file": "platform\\frontend\\coursePackManager.js",
+        "ok": true,
+        "error": ""
+      },
+      {
+        "file": "platform\\frontend\\gk_catalog.js",
+        "ok": true,
+        "error": ""
+      },
+      {
+        "file": "platform\\frontend\\gk_ui.js",
+        "ok": true,
+        "error": ""
+      },
+      {
+        "file": "platform\\cloudflare-backend\\src\\index.js",
+        "ok": true,
+        "error": ""
+      },
+      {
+        "file": "platform\\cloudflare-backend\\scripts\\publish_course_to_r2.mjs",
+        "ok": true,
+        "error": ""
+      },
+      {
+        "file": "platform\\cloudflare-backend\\scripts\\publish_shell_to_r2.mjs",
+        "ok": true,
+        "error": ""
+      }
+    ],
+    "perCourse": {
+      "20594": {
+        "status": "PASS",
+        "jsSyntaxOk": true,
+        "jsSyntaxError": "",
+        "jsonErrors": [],
+        "versionInBundle": "22.2.0",
+        "chapters": 10,
+        "subchapters": 61,
+        "topics": 183,
+        "turns": 915,
+        "mentorsPresent": [
+          "avital",
+          "dino",
+          "maayan",
+          "yair",
+          "yossi"
+        ],
+        "speakerCounts": {
+          "avital": 183,
+          "yair": 183,
+          "maayan": 183,
+          "yossi": 183,
+          "dino": 183
+        },
+        "unknownSpeakers": [],
+        "maayanNoQuestionMark": 0,
+        "dominantPattern": "('avital', 'yair', 'maayan', 'yossi', 'dino')",
+        "patternCounts": {
+          "('avital', 'yair', 'maayan', 'yossi', 'dino')": 183
+        },
+        "missingAudioCount": 0,
+        "orphanAudioCount": 0,
+        "labsCount": 10,
+        "expectedLabsCount": 10,
+        "labsContinuityOk": true,
+        "labNodes": [
+          "1.F",
+          "10.F",
+          "2.F",
+          "3.F",
+          "4.F",
+          "5.F",
+          "6.F",
+          "7.F",
+          "8.F",
+          "9.F"
+        ]
+      },
+      "20940": {
+        "status": "PASS",
+        "jsSyntaxOk": true,
+        "jsSyntaxError": "",
+        "jsonErrors": [],
+        "versionInBundle": "6.2.0",
+        "chapters": 8,
+        "subchapters": 49,
+        "topics": 147,
+        "turns": 735,
+        "mentorsPresent": [
+          "avital",
+          "dino",
+          "maayan",
+          "yair",
+          "yossi"
+        ],
+        "speakerCounts": {
+          "avital": 147,
+          "yair": 147,
+          "maayan": 147,
+          "yossi": 147,
+          "dino": 147
+        },
+        "unknownSpeakers": [],
+        "maayanNoQuestionMark": 0,
+        "dominantPattern": "('avital', 'yair', 'maayan', 'yossi', 'dino')",
+        "patternCounts": {
+          "('avital', 'yair', 'maayan', 'yossi', 'dino')": 147
+        },
+        "missingAudioCount": 0,
+        "orphanAudioCount": 0,
+        "labsCount": 8,
+        "expectedLabsCount": 8,
+        "labsContinuityOk": true,
+        "labNodes": [
+          "1.F",
+          "2.F",
+          "3.F",
+          "4.F",
+          "5.F",
+          "6.F",
+          "7.F",
+          "8.F"
+        ]
+      },
+      "20906": {
+        "status": "PASS",
+        "jsSyntaxOk": true,
+        "jsSyntaxError": "",
+        "jsonErrors": [],
+        "versionInBundle": "3.1.0",
+        "chapters": 9,
+        "subchapters": 66,
+        "topics": 132,
+        "turns": 660,
+        "mentorsPresent": [
+          "avital",
+          "dino",
+          "maayan",
+          "yair",
+          "yossi"
+        ],
+        "speakerCounts": {
+          "avital": 132,
+          "yair": 132,
+          "maayan": 132,
+          "yossi": 132,
+          "dino": 132
+        },
+        "unknownSpeakers": [],
+        "maayanNoQuestionMark": 0,
+        "dominantPattern": "('avital', 'yair', 'maayan', 'yossi', 'dino')",
+        "patternCounts": {
+          "('avital', 'yair', 'maayan', 'yossi', 'dino')": 132
+        },
+        "missingAudioCount": 0,
+        "orphanAudioCount": 0,
+        "labsCount": 9,
+        "expectedLabsCount": 9,
+        "labsContinuityOk": true,
+        "labNodes": [
+          "1.F",
+          "2.F",
+          "3.F",
+          "4.F",
+          "5.F",
+          "6.F",
+          "7.F",
+          "8.F",
+          "9.F"
+        ]
+      },
+      "20905": {
+        "status": "PASS",
+        "jsSyntaxOk": true,
+        "jsSyntaxError": "",
+        "jsonErrors": [],
+        "versionInBundle": "2.2.0",
+        "chapters": 8,
+        "subchapters": 40,
+        "topics": 80,
+        "turns": 400,
+        "mentorsPresent": [
+          "avital",
+          "dino",
+          "maayan",
+          "yair",
+          "yossi"
+        ],
+        "speakerCounts": {
+          "avital": 80,
+          "yair": 80,
+          "maayan": 80,
+          "yossi": 80,
+          "dino": 80
+        },
+        "unknownSpeakers": [],
+        "maayanNoQuestionMark": 0,
+        "dominantPattern": "('avital', 'yair', 'maayan', 'yossi', 'dino')",
+        "patternCounts": {
+          "('avital', 'yair', 'maayan', 'yossi', 'dino')": 80
+        },
+        "missingAudioCount": 0,
+        "orphanAudioCount": 0,
+        "labsCount": 8,
+        "expectedLabsCount": 8,
+        "labsContinuityOk": true,
+        "labNodes": [
+          "1.F",
+          "2.F",
+          "3.F",
+          "4.F",
+          "5.F",
+          "6.F",
+          "7.F",
+          "8.F"
+        ]
+      },
+      "20948": {
+        "status": "PASS",
+        "jsSyntaxOk": true,
+        "jsSyntaxError": "",
+        "jsonErrors": [],
+        "versionInBundle": "3.1.0",
+        "chapters": 7,
+        "subchapters": 44,
+        "topics": 132,
+        "turns": 660,
+        "mentorsPresent": [
+          "avital",
+          "dino",
+          "maayan",
+          "yair",
+          "yossi"
+        ],
+        "speakerCounts": {
+          "avital": 132,
+          "yair": 132,
+          "maayan": 132,
+          "yossi": 132,
+          "dino": 132
+        },
+        "unknownSpeakers": [],
+        "maayanNoQuestionMark": 0,
+        "dominantPattern": "('avital', 'yair', 'maayan', 'yossi', 'dino')",
+        "patternCounts": {
+          "('avital', 'yair', 'maayan', 'yossi', 'dino')": 132
+        },
+        "missingAudioCount": 0,
+        "orphanAudioCount": 0,
+        "labsCount": 7,
+        "expectedLabsCount": 7,
+        "labsContinuityOk": true,
+        "labNodes": [
+          "1.F",
+          "2.F",
+          "3.F",
+          "4.F",
+          "5.F",
+          "6.F",
+          "7.F"
+        ]
+      },
+      "20604": {
+        "status": "PASS",
+        "jsSyntaxOk": true,
+        "jsSyntaxError": "",
+        "jsonErrors": [],
+        "versionInBundle": "2.0.2",
+        "chapters": 7,
+        "subchapters": 27,
+        "topics": 81,
+        "turns": 405,
+        "mentorsPresent": [
+          "avital",
+          "dino",
+          "maayan",
+          "yair",
+          "yossi"
+        ],
+        "speakerCounts": {
+          "avital": 81,
+          "yair": 81,
+          "maayan": 81,
+          "yossi": 81,
+          "dino": 81
+        },
+        "unknownSpeakers": [],
+        "maayanNoQuestionMark": 0,
+        "dominantPattern": "('avital', 'yair', 'maayan', 'yossi', 'dino')",
+        "patternCounts": {
+          "('avital', 'yair', 'maayan', 'yossi', 'dino')": 81
+        },
+        "missingAudioCount": 0,
+        "orphanAudioCount": 0,
+        "labsCount": 7,
+        "expectedLabsCount": 7,
+        "labsContinuityOk": true,
+        "labNodes": [
+          "1.F",
+          "2.F",
+          "3.F",
+          "4.F",
+          "5.F",
+          "6.F",
+          "7.F"
+        ]
+      },
+      "20474": {
+        "status": "PASS",
+        "jsSyntaxOk": true,
+        "jsSyntaxError": "",
+        "jsonErrors": [],
+        "versionInBundle": "2.3.0",
+        "chapters": 8,
+        "subchapters": 39,
+        "topics": 117,
+        "turns": 585,
+        "mentorsPresent": [
+          "avital",
+          "dino",
+          "maayan",
+          "yair",
+          "yossi"
+        ],
+        "speakerCounts": {
+          "avital": 117,
+          "yair": 117,
+          "maayan": 117,
+          "yossi": 117,
+          "dino": 117
+        },
+        "unknownSpeakers": [],
+        "maayanNoQuestionMark": 0,
+        "dominantPattern": "('avital', 'yair', 'maayan', 'yossi', 'dino')",
+        "patternCounts": {
+          "('avital', 'yair', 'maayan', 'yossi', 'dino')": 117
+        },
+        "missingAudioCount": 0,
+        "orphanAudioCount": 0,
+        "labsCount": 8,
+        "expectedLabsCount": 8,
+        "labsContinuityOk": true,
+        "labNodes": [
+          "1.F",
+          "2.F",
+          "3.F",
+          "4.F",
+          "5.F",
+          "6.F",
+          "7.F",
+          "8.F"
+        ]
+      },
+      "20475": {
+        "status": "PASS",
+        "jsSyntaxOk": true,
+        "jsSyntaxError": "",
+        "jsonErrors": [],
+        "versionInBundle": "2.2.0",
+        "chapters": 7,
+        "subchapters": 28,
+        "topics": 84,
+        "turns": 420,
+        "mentorsPresent": [
+          "avital",
+          "dino",
+          "maayan",
+          "yair",
+          "yossi"
+        ],
+        "speakerCounts": {
+          "avital": 84,
+          "yair": 84,
+          "maayan": 84,
+          "yossi": 84,
+          "dino": 84
+        },
+        "unknownSpeakers": [],
+        "maayanNoQuestionMark": 0,
+        "dominantPattern": "('avital', 'yair', 'maayan', 'yossi', 'dino')",
+        "patternCounts": {
+          "('avital', 'yair', 'maayan', 'yossi', 'dino')": 84
+        },
+        "missingAudioCount": 0,
+        "orphanAudioCount": 0,
+        "labsCount": 7,
+        "expectedLabsCount": 7,
+        "labsContinuityOk": true,
+        "labNodes": [
+          "1.F",
+          "2.F",
+          "3.F",
+          "4.F",
+          "5.F",
+          "6.F",
+          "7.F"
+        ]
+      },
+      "20229": {
+        "status": "PASS",
+        "jsSyntaxOk": true,
+        "jsSyntaxError": "",
+        "jsonErrors": [],
+        "versionInBundle": "2.1.0",
+        "chapters": 11,
+        "subchapters": 44,
+        "topics": 132,
+        "turns": 660,
+        "mentorsPresent": [
+          "avital",
+          "dino",
+          "maayan",
+          "yair",
+          "yossi"
+        ],
+        "speakerCounts": {
+          "avital": 132,
+          "yair": 132,
+          "maayan": 132,
+          "yossi": 132,
+          "dino": 132
+        },
+        "unknownSpeakers": [],
+        "maayanNoQuestionMark": 0,
+        "dominantPattern": "('avital', 'yair', 'maayan', 'yossi', 'dino')",
+        "patternCounts": {
+          "('avital', 'yair', 'maayan', 'yossi', 'dino')": 132
+        },
+        "missingAudioCount": 0,
+        "orphanAudioCount": 0,
+        "labsCount": 11,
+        "expectedLabsCount": 11,
+        "labsContinuityOk": true,
+        "labNodes": [
+          "1.F",
+          "10.F",
+          "11.F",
+          "2.F",
+          "3.F",
+          "4.F",
+          "5.F",
+          "6.F",
+          "7.F",
+          "8.F",
+          "9.F"
+        ]
+      },
+      "20109": {
+        "status": "PASS",
+        "jsSyntaxOk": true,
+        "jsSyntaxError": "",
+        "jsonErrors": [],
+        "versionInBundle": "2.0.0",
+        "chapters": 12,
+        "subchapters": 48,
+        "topics": 144,
+        "turns": 720,
+        "mentorsPresent": [
+          "avital",
+          "dino",
+          "maayan",
+          "yair",
+          "yossi"
+        ],
+        "speakerCounts": {
+          "avital": 144,
+          "yair": 144,
+          "maayan": 144,
+          "yossi": 144,
+          "dino": 144
+        },
+        "unknownSpeakers": [],
+        "maayanNoQuestionMark": 0,
+        "dominantPattern": "('avital', 'yair', 'maayan', 'yossi', 'dino')",
+        "patternCounts": {
+          "('avital', 'yair', 'maayan', 'yossi', 'dino')": 144
+        },
+        "missingAudioCount": 0,
+        "orphanAudioCount": 0,
+        "labsCount": 12,
+        "expectedLabsCount": 12,
+        "labsContinuityOk": true,
+        "labNodes": [
+          "1.F",
+          "10.F",
+          "11.F",
+          "12.F",
+          "2.F",
+          "3.F",
+          "4.F",
+          "5.F",
+          "6.F",
+          "7.F",
+          "8.F",
+          "9.F"
+        ]
+      },
+      "20551": {
+        "status": "PASS",
+        "jsSyntaxOk": true,
+        "jsSyntaxError": "",
+        "jsonErrors": [],
+        "versionInBundle": "3.1.0",
+        "chapters": 11,
+        "subchapters": 47,
+        "topics": 141,
+        "turns": 846,
+        "mentorsPresent": [
+          "avital",
+          "dino",
+          "maayan",
+          "yair",
+          "yossi"
+        ],
+        "speakerCounts": {
+          "avital": 282,
+          "yair": 141,
+          "maayan": 141,
+          "yossi": 141,
+          "dino": 141
+        },
+        "unknownSpeakers": [],
+        "maayanNoQuestionMark": 0,
+        "dominantPattern": "('avital', 'yair', 'maayan', 'yossi', 'dino', 'avital')",
+        "patternCounts": {
+          "('avital', 'yair', 'maayan', 'yossi', 'dino', 'avital')": 141
+        },
+        "missingAudioCount": 0,
+        "orphanAudioCount": 0,
+        "labsCount": 11,
+        "expectedLabsCount": 11,
+        "labsContinuityOk": true,
+        "labNodes": [
+          "1.F",
+          "10.F",
+          "11.F",
+          "2.F",
+          "3.F",
+          "4.F",
+          "5.F",
+          "6.F",
+          "7.F",
+          "8.F",
+          "9.F"
+        ]
+      }
+    }
+  },
+  "gate3": {
+    "elapsedSec": 62.18,
+    "totalShards": 98,
+    "totalClips": 7006,
+    "totalCorrupt": 0,
+    "totalShort": 0,
+    "totalFast": 0,
+    "perCourse": {
+      "20594": {
+        "status": "PASS",
+        "shards": 10,
+        "shardErrors": [],
+        "clips": 915,
+        "corruptCount": 0,
+        "shortCount": 0,
+        "fastCount": 0,
+        "minDurationSec": 3.751,
+        "maxDurationSec": 72.226,
+        "totalDurationMin": 325.09,
+        "codecs": {
+          "mp3": 915
+        },
+        "sampleRates": {
+          "24000": 915
+        },
+        "fastClips": [],
+        "corruptClips": []
+      },
+      "20940": {
+        "status": "PASS",
+        "shards": 8,
+        "shardErrors": [],
+        "clips": 735,
+        "corruptCount": 0,
+        "shortCount": 0,
+        "fastCount": 0,
+        "minDurationSec": 4.799,
+        "maxDurationSec": 96.085,
+        "totalDurationMin": 304.15,
+        "codecs": {
+          "mp3": 735
+        },
+        "sampleRates": {
+          "24000": 735
+        },
+        "fastClips": [],
+        "corruptClips": []
+      },
+      "20906": {
+        "status": "PASS",
+        "shards": 9,
+        "shardErrors": [],
+        "clips": 660,
+        "corruptCount": 0,
+        "shortCount": 0,
+        "fastCount": 0,
+        "minDurationSec": 3.15,
+        "maxDurationSec": 88.957,
+        "totalDurationMin": 271.92,
+        "codecs": {
+          "mp3": 660
+        },
+        "sampleRates": {
+          "24000": 660
+        },
+        "fastClips": [],
+        "corruptClips": []
+      },
+      "20905": {
+        "status": "PASS",
+        "shards": 8,
+        "shardErrors": [],
+        "clips": 400,
+        "corruptCount": 0,
+        "shortCount": 0,
+        "fastCount": 0,
+        "minDurationSec": 4.318,
+        "maxDurationSec": 92.543,
+        "totalDurationMin": 141.21,
+        "codecs": {
+          "mp3": 400
+        },
+        "sampleRates": {
+          "24000": 400
+        },
+        "fastClips": [],
+        "corruptClips": []
+      },
+      "20948": {
+        "status": "PASS",
+        "shards": 7,
+        "shardErrors": [],
+        "clips": 660,
+        "corruptCount": 0,
+        "shortCount": 0,
+        "fastCount": 0,
+        "minDurationSec": 2.085,
+        "maxDurationSec": 80.118,
+        "totalDurationMin": 231.93,
+        "codecs": {
+          "mp3": 660
+        },
+        "sampleRates": {
+          "24000": 660
+        },
+        "fastClips": [],
+        "corruptClips": []
+      },
+      "20604": {
+        "status": "PASS",
+        "shards": 7,
+        "shardErrors": [],
+        "clips": 405,
+        "corruptCount": 0,
+        "shortCount": 0,
+        "fastCount": 0,
+        "minDurationSec": 3.463,
+        "maxDurationSec": 61.663,
+        "totalDurationMin": 120.12,
+        "codecs": {
+          "mp3": 405
+        },
+        "sampleRates": {
+          "24000": 405
+        },
+        "fastClips": [],
+        "corruptClips": []
+      },
+      "20474": {
+        "status": "PASS",
+        "shards": 8,
+        "shardErrors": [],
+        "clips": 585,
+        "corruptCount": 0,
+        "shortCount": 0,
+        "fastCount": 0,
+        "minDurationSec": 1.598,
+        "maxDurationSec": 32.184,
+        "totalDurationMin": 105.45,
+        "codecs": {
+          "mp3": 585
+        },
+        "sampleRates": {
+          "24000": 585
+        },
+        "fastClips": [],
+        "corruptClips": []
+      },
+      "20475": {
+        "status": "PASS",
+        "shards": 7,
+        "shardErrors": [],
+        "clips": 420,
+        "corruptCount": 0,
+        "shortCount": 0,
+        "fastCount": 0,
+        "minDurationSec": 1.61,
+        "maxDurationSec": 55.879,
+        "totalDurationMin": 82.22,
+        "codecs": {
+          "mp3": 420
+        },
+        "sampleRates": {
+          "24000": 420
+        },
+        "fastClips": [],
+        "corruptClips": []
+      },
+      "20229": {
+        "status": "PASS",
+        "shards": 11,
+        "shardErrors": [],
+        "clips": 660,
+        "corruptCount": 0,
+        "shortCount": 0,
+        "fastCount": 0,
+        "minDurationSec": 2.618,
+        "maxDurationSec": 54.895,
+        "totalDurationMin": 157.31,
+        "codecs": {
+          "mp3": 660
+        },
+        "sampleRates": {
+          "24000": 660
+        },
+        "fastClips": [],
+        "corruptClips": []
+      },
+      "20109": {
+        "status": "PASS",
+        "shards": 12,
+        "shardErrors": [],
+        "clips": 720,
+        "corruptCount": 0,
+        "shortCount": 0,
+        "fastCount": 0,
+        "minDurationSec": 3.528,
+        "maxDurationSec": 51.962,
+        "totalDurationMin": 187.78,
+        "codecs": {
+          "mp3": 720
+        },
+        "sampleRates": {
+          "24000": 720
+        },
+        "fastClips": [],
+        "corruptClips": []
+      },
+      "20551": {
+        "status": "PASS",
+        "shards": 11,
+        "shardErrors": [],
+        "clips": 846,
+        "corruptCount": 0,
+        "shortCount": 0,
+        "fastCount": 0,
+        "minDurationSec": 2.053,
+        "maxDurationSec": 79.385,
+        "totalDurationMin": 226.24,
+        "codecs": {
+          "mp3": 846
+        },
+        "sampleRates": {
+          "24000": 846
+        },
+        "fastClips": [],
+        "corruptClips": []
+      }
+    },
+    "allFastClips": [],
+    "allCorruptClips": []
+  },
+  "gate4": {
+    "perCourse": {
+      "20594": {
+        "status": "PASS",
+        "hasRenderLatexExpr": true,
+        "preWrapped": 297,
+        "preUnwrapped": 0,
+        "bankTotal": 116,
+        "bankMcqCount": 116,
+        "bankBadSchema": 0,
+        "bankMissingExplanation": 0,
+        "bankAnswerDist": {
+          "0": 31,
+          "3": 32,
+          "1": 24,
+          "2": 29
+        },
+        "ccMcqCount": 366,
+        "ccBadSchema": 0,
+        "ccMissingExplanation": 0,
+        "ccAnswerDist": {
+          "2": 91,
+          "3": 91,
+          "0": 92,
+          "1": 92
+        },
+        "archiveExams": 36,
+        "archiveQuestions": 431,
+        "latexRuntimeCheck": {
+          "hasRenderLatexExpr": true,
+          "compileError": null,
+          "stringsChecked": 87,
+          "stringsWithRawLatex": 0,
+          "rawDoubleDollarStrings": 0,
+          "stringsWithPostLeak": 0,
+          "postDoubleDollarStrings": 0,
+          "runtimeErrors": 0,
+          "leakSamples": []
+        }
+      },
+      "20940": {
+        "status": "PASS",
+        "hasRenderLatexExpr": true,
+        "preWrapped": 42,
+        "preUnwrapped": 0,
+        "bankTotal": 107,
+        "bankMcqCount": 107,
+        "bankBadSchema": 0,
+        "bankMissingExplanation": 0,
+        "bankAnswerDist": {
+          "1": 54,
+          "0": 44,
+          "2": 5,
+          "3": 4
+        },
+        "ccMcqCount": 196,
+        "ccBadSchema": 0,
+        "ccMissingExplanation": 0,
+        "ccAnswerDist": {
+          "0": 49,
+          "1": 49,
+          "2": 49,
+          "3": 49
+        },
+        "archiveExams": 30,
+        "archiveQuestions": 316,
+        "latexRuntimeCheck": {
+          "hasRenderLatexExpr": true,
+          "compileError": null,
+          "stringsChecked": 191,
+          "stringsWithRawLatex": 0,
+          "rawDoubleDollarStrings": 0,
+          "stringsWithPostLeak": 0,
+          "postDoubleDollarStrings": 0,
+          "runtimeErrors": 0,
+          "leakSamples": []
+        }
+      },
+      "20906": {
+        "status": "PASS",
+        "hasRenderLatexExpr": true,
+        "preWrapped": 301,
+        "preUnwrapped": 0,
+        "bankTotal": 264,
+        "bankMcqCount": 264,
+        "bankBadSchema": 0,
+        "bankMissingExplanation": 0,
+        "bankAnswerDist": {
+          "0": 66,
+          "1": 66,
+          "2": 66,
+          "3": 66
+        },
+        "ccMcqCount": 264,
+        "ccBadSchema": 0,
+        "ccMissingExplanation": 0,
+        "ccAnswerDist": {
+          "0": 66,
+          "1": 66,
+          "2": 66,
+          "3": 66
+        },
+        "archiveExams": 36,
+        "archiveQuestions": 116,
+        "latexRuntimeCheck": {
+          "hasRenderLatexExpr": true,
+          "compileError": null,
+          "stringsChecked": 115,
+          "stringsWithRawLatex": 5,
+          "rawDoubleDollarStrings": 2,
+          "stringsWithPostLeak": 0,
+          "postDoubleDollarStrings": 0,
+          "runtimeErrors": 0,
+          "leakSamples": []
+        }
+      },
+      "20905": {
+        "status": "PASS",
+        "hasRenderLatexExpr": true,
+        "preWrapped": 479,
+        "preUnwrapped": 0,
+        "bankTotal": 120,
+        "bankMcqCount": 120,
+        "bankBadSchema": 0,
+        "bankMissingExplanation": 0,
+        "bankAnswerDist": {
+          "3": 30,
+          "1": 30,
+          "2": 30,
+          "0": 30
+        },
+        "ccMcqCount": 160,
+        "ccBadSchema": 0,
+        "ccMissingExplanation": 0,
+        "ccAnswerDist": {
+          "0": 40,
+          "1": 40,
+          "2": 40,
+          "3": 40
+        },
+        "archiveExams": 29,
+        "archiveQuestions": 85,
+        "latexRuntimeCheck": {
+          "hasRenderLatexExpr": true,
+          "compileError": null,
+          "stringsChecked": 9,
+          "stringsWithRawLatex": 0,
+          "rawDoubleDollarStrings": 0,
+          "stringsWithPostLeak": 0,
+          "postDoubleDollarStrings": 0,
+          "runtimeErrors": 0,
+          "leakSamples": []
+        }
+      },
+      "20948": {
+        "status": "PASS",
+        "hasRenderLatexExpr": true,
+        "preWrapped": 5,
+        "preUnwrapped": 0,
+        "bankTotal": 172,
+        "bankMcqCount": 172,
+        "bankBadSchema": 0,
+        "bankMissingExplanation": 0,
+        "bankAnswerDist": {
+          "1": 43,
+          "3": 51,
+          "2": 43,
+          "0": 35
+        },
+        "ccMcqCount": 176,
+        "ccBadSchema": 0,
+        "ccMissingExplanation": 0,
+        "ccAnswerDist": {
+          "0": 44,
+          "1": 44,
+          "2": 44,
+          "3": 44
+        },
+        "archiveExams": 32,
+        "archiveQuestions": 239,
+        "latexRuntimeCheck": {
+          "hasRenderLatexExpr": true,
+          "compileError": null,
+          "stringsChecked": 1036,
+          "stringsWithRawLatex": 535,
+          "rawDoubleDollarStrings": 79,
+          "stringsWithPostLeak": 0,
+          "postDoubleDollarStrings": 0,
+          "runtimeErrors": 0,
+          "leakSamples": []
+        }
+      },
+      "20604": {
+        "status": "PASS",
+        "hasRenderLatexExpr": true,
+        "preWrapped": 54,
+        "preUnwrapped": 0,
+        "bankTotal": 108,
+        "bankMcqCount": 108,
+        "bankBadSchema": 0,
+        "bankMissingExplanation": 0,
+        "bankAnswerDist": {
+          "0": 27,
+          "1": 27,
+          "2": 27,
+          "3": 27
+        },
+        "ccMcqCount": 108,
+        "ccBadSchema": 0,
+        "ccMissingExplanation": 0,
+        "ccAnswerDist": {
+          "0": 27,
+          "1": 27,
+          "2": 27,
+          "3": 27
+        },
+        "archiveExams": 165,
+        "archiveQuestions": 834,
+        "latexRuntimeCheck": {
+          "hasRenderLatexExpr": true,
+          "compileError": null,
+          "stringsChecked": 60,
+          "stringsWithRawLatex": 0,
+          "rawDoubleDollarStrings": 0,
+          "stringsWithPostLeak": 0,
+          "postDoubleDollarStrings": 0,
+          "runtimeErrors": 0,
+          "leakSamples": []
+        }
+      },
+      "20474": {
+        "status": "PASS",
+        "hasRenderLatexExpr": true,
+        "preWrapped": 0,
+        "preUnwrapped": 0,
+        "bankTotal": 497,
+        "bankMcqCount": 497,
+        "bankBadSchema": 0,
+        "bankMissingExplanation": 0,
+        "bankAnswerDist": {
+          "1": 153,
+          "3": 92,
+          "0": 135,
+          "2": 86,
+          "4": 19,
+          "7": 5,
+          "6": 3,
+          "5": 4
+        },
+        "ccMcqCount": 156,
+        "ccBadSchema": 0,
+        "ccMissingExplanation": 0,
+        "ccAnswerDist": {
+          "0": 39,
+          "1": 39,
+          "2": 39,
+          "3": 39
+        },
+        "archiveExams": 92,
+        "archiveQuestions": 703,
+        "latexRuntimeCheck": {
+          "hasRenderLatexExpr": true,
+          "compileError": null,
+          "stringsChecked": 115,
+          "stringsWithRawLatex": 0,
+          "rawDoubleDollarStrings": 0,
+          "stringsWithPostLeak": 0,
+          "postDoubleDollarStrings": 0,
+          "runtimeErrors": 0,
+          "leakSamples": []
+        }
+      },
+      "20475": {
+        "status": "PASS",
+        "hasRenderLatexExpr": true,
+        "preWrapped": 0,
+        "preUnwrapped": 0,
+        "bankTotal": 112,
+        "bankMcqCount": 112,
+        "bankBadSchema": 0,
+        "bankMissingExplanation": 0,
+        "bankAnswerDist": {
+          "0": 28,
+          "1": 28,
+          "2": 28,
+          "3": 28
+        },
+        "ccMcqCount": 112,
+        "ccBadSchema": 0,
+        "ccMissingExplanation": 0,
+        "ccAnswerDist": {
+          "0": 28,
+          "1": 28,
+          "2": 28,
+          "3": 28
+        },
+        "archiveExams": 101,
+        "archiveQuestions": 505,
+        "latexRuntimeCheck": {
+          "hasRenderLatexExpr": true,
+          "compileError": null,
+          "stringsChecked": 2031,
+          "stringsWithRawLatex": 2011,
+          "rawDoubleDollarStrings": 320,
+          "stringsWithPostLeak": 0,
+          "postDoubleDollarStrings": 0,
+          "runtimeErrors": 0,
+          "leakSamples": []
+        }
+      },
+      "20229": {
+        "status": "PASS",
+        "hasRenderLatexExpr": true,
+        "preWrapped": 0,
+        "preUnwrapped": 0,
+        "bankTotal": 120,
+        "bankMcqCount": 120,
+        "bankBadSchema": 0,
+        "bankMissingExplanation": 0,
+        "bankAnswerDist": {
+          "0": 38,
+          "1": 32,
+          "2": 24,
+          "3": 26
+        },
+        "ccMcqCount": 176,
+        "ccBadSchema": 0,
+        "ccMissingExplanation": 0,
+        "ccAnswerDist": {
+          "1": 44,
+          "2": 44,
+          "3": 44,
+          "0": 44
+        },
+        "archiveExams": 100,
+        "archiveQuestions": 553,
+        "latexRuntimeCheck": {
+          "hasRenderLatexExpr": true,
+          "compileError": null,
+          "stringsChecked": 396,
+          "stringsWithRawLatex": 0,
+          "rawDoubleDollarStrings": 0,
+          "stringsWithPostLeak": 0,
+          "postDoubleDollarStrings": 0,
+          "runtimeErrors": 0,
+          "leakSamples": []
+        }
+      },
+      "20109": {
+        "status": "PASS",
+        "hasRenderLatexExpr": true,
+        "preWrapped": 0,
+        "preUnwrapped": 0,
+        "bankTotal": 120,
+        "bankMcqCount": 120,
+        "bankBadSchema": 0,
+        "bankMissingExplanation": 0,
+        "bankAnswerDist": {
+          "0": 30,
+          "1": 30,
+          "2": 30,
+          "3": 30
+        },
+        "ccMcqCount": 192,
+        "ccBadSchema": 0,
+        "ccMissingExplanation": 0,
+        "ccAnswerDist": {
+          "0": 48,
+          "1": 48,
+          "2": 48,
+          "3": 48
+        },
+        "archiveExams": 92,
+        "archiveQuestions": 503,
+        "latexRuntimeCheck": {
+          "hasRenderLatexExpr": true,
+          "compileError": null,
+          "stringsChecked": 1028,
+          "stringsWithRawLatex": 803,
+          "rawDoubleDollarStrings": 175,
+          "stringsWithPostLeak": 0,
+          "postDoubleDollarStrings": 0,
+          "runtimeErrors": 0,
+          "leakSamples": []
+        }
+      },
+      "20551": {
+        "status": "PASS",
+        "hasRenderLatexExpr": true,
+        "preWrapped": 24,
+        "preUnwrapped": 0,
+        "bankTotal": 66,
+        "bankMcqCount": 66,
+        "bankBadSchema": 0,
+        "bankMissingExplanation": 0,
+        "bankAnswerDist": {
+          "0": 22,
+          "1": 17,
+          "2": 14,
+          "3": 13
+        },
+        "ccMcqCount": 188,
+        "ccBadSchema": 0,
+        "ccMissingExplanation": 0,
+        "ccAnswerDist": {
+          "0": 47,
+          "1": 47,
+          "2": 47,
+          "3": 47
+        },
+        "archiveExams": 73,
+        "archiveQuestions": 379,
+        "latexRuntimeCheck": {
+          "hasRenderLatexExpr": true,
+          "compileError": null,
+          "stringsChecked": 1413,
+          "stringsWithRawLatex": 1099,
+          "rawDoubleDollarStrings": 264,
+          "stringsWithPostLeak": 0,
+          "postDoubleDollarStrings": 0,
+          "runtimeErrors": 0,
+          "leakSamples": []
+        }
+      }
+    }
+  },
+  "gate5": {
+    "perCourse": {
+      "20594": {
+        "status": "PASS",
+        "hasMountInteractiveWidget": true,
+        "hasIifeSemicolonFix": true,
+        "widgetCompilerMode": "looksLikeFnExpr",
+        "svgTotal": 183,
+        "svgDuplicateAttrs": 0,
+        "svgMalformedXml": [],
+        "svgMalformedXmlCount": 0,
+        "svgMissingViewBox": 0,
+        "svgBidiMixed": 183,
+        "svgBidiMissingDir": 0,
+        "svgUnicodeBidiCount": 154,
+        "badgeCount": 81,
+        "badgeResolutions": {
+          "192x192": 81
+        },
+        "badgeErrors": 0,
+        "allBadges192": true,
+        "labsCount": 10,
+        "labJsErrors": [],
+        "microSimsCount": 61,
+        "microSimsJsErrors": [],
+        "topicMicroSimsCount": 183,
+        "topicMicroSimsJsErrors": []
+      },
+      "20940": {
+        "status": "PASS",
+        "hasMountInteractiveWidget": true,
+        "hasIifeSemicolonFix": true,
+        "widgetCompilerMode": "defaultFnTest",
+        "svgTotal": 147,
+        "svgDuplicateAttrs": 0,
+        "svgMalformedXml": [],
+        "svgMalformedXmlCount": 0,
+        "svgMissingViewBox": 0,
+        "svgBidiMixed": 146,
+        "svgBidiMissingDir": 0,
+        "svgUnicodeBidiCount": 91,
+        "badgeCount": 57,
+        "badgeResolutions": {
+          "192x192": 57
+        },
+        "badgeErrors": 0,
+        "allBadges192": true,
+        "labsCount": 8,
+        "labJsErrors": [],
+        "microSimsCount": 49,
+        "microSimsJsErrors": [],
+        "topicMicroSimsCount": 147,
+        "topicMicroSimsJsErrors": []
+      },
+      "20906": {
+        "status": "PASS",
+        "hasMountInteractiveWidget": true,
+        "hasIifeSemicolonFix": true,
+        "widgetCompilerMode": "isPureFn",
+        "svgTotal": 132,
+        "svgDuplicateAttrs": 0,
+        "svgMalformedXml": [],
+        "svgMalformedXmlCount": 0,
+        "svgMissingViewBox": 0,
+        "svgBidiMixed": 20,
+        "svgBidiMissingDir": 0,
+        "svgUnicodeBidiCount": 56,
+        "badgeCount": 75,
+        "badgeResolutions": {
+          "192x192": 75
+        },
+        "badgeErrors": 0,
+        "allBadges192": true,
+        "labsCount": 9,
+        "labJsErrors": [],
+        "microSimsCount": 66,
+        "microSimsJsErrors": [],
+        "topicMicroSimsCount": 132,
+        "topicMicroSimsJsErrors": []
+      },
+      "20905": {
+        "status": "PASS",
+        "hasMountInteractiveWidget": true,
+        "hasIifeSemicolonFix": true,
+        "widgetCompilerMode": "tryWrapFallback",
+        "svgTotal": 80,
+        "svgDuplicateAttrs": 0,
+        "svgMalformedXml": [],
+        "svgMalformedXmlCount": 0,
+        "svgMissingViewBox": 0,
+        "svgBidiMixed": 0,
+        "svgBidiMissingDir": 0,
+        "svgUnicodeBidiCount": 0,
+        "badgeCount": 48,
+        "badgeResolutions": {
+          "192x192": 48
+        },
+        "badgeErrors": 0,
+        "allBadges192": true,
+        "labsCount": 8,
+        "labJsErrors": [],
+        "microSimsCount": 40,
+        "microSimsJsErrors": [],
+        "topicMicroSimsCount": 80,
+        "topicMicroSimsJsErrors": []
+      },
+      "20948": {
+        "status": "PASS",
+        "hasMountInteractiveWidget": true,
+        "hasIifeSemicolonFix": true,
+        "widgetCompilerMode": "defaultFnTest",
+        "svgTotal": 132,
+        "svgDuplicateAttrs": 0,
+        "svgMalformedXml": [],
+        "svgMalformedXmlCount": 0,
+        "svgMissingViewBox": 0,
+        "svgBidiMixed": 25,
+        "svgBidiMissingDir": 0,
+        "svgUnicodeBidiCount": 0,
+        "badgeCount": 51,
+        "badgeResolutions": {
+          "192x192": 51
+        },
+        "badgeErrors": 0,
+        "allBadges192": true,
+        "labsCount": 7,
+        "labJsErrors": [],
+        "microSimsCount": 44,
+        "microSimsJsErrors": [],
+        "topicMicroSimsCount": 132,
+        "topicMicroSimsJsErrors": []
+      },
+      "20604": {
+        "status": "PASS",
+        "hasMountInteractiveWidget": true,
+        "hasIifeSemicolonFix": true,
+        "widgetCompilerMode": "defaultFnTest",
+        "svgTotal": 81,
+        "svgDuplicateAttrs": 0,
+        "svgMalformedXml": [],
+        "svgMalformedXmlCount": 0,
+        "svgMissingViewBox": 0,
+        "svgBidiMixed": 20,
+        "svgBidiMissingDir": 0,
+        "svgUnicodeBidiCount": 0,
+        "badgeCount": 34,
+        "badgeResolutions": {
+          "192x192": 34
+        },
+        "badgeErrors": 0,
+        "allBadges192": true,
+        "labsCount": 7,
+        "labJsErrors": [],
+        "microSimsCount": 27,
+        "microSimsJsErrors": [],
+        "topicMicroSimsCount": 81,
+        "topicMicroSimsJsErrors": []
+      },
+      "20474": {
+        "status": "PASS",
+        "hasMountInteractiveWidget": true,
+        "hasIifeSemicolonFix": true,
+        "widgetCompilerMode": "defaultFnTest",
+        "svgTotal": 117,
+        "svgDuplicateAttrs": 0,
+        "svgMalformedXml": [],
+        "svgMalformedXmlCount": 0,
+        "svgMissingViewBox": 0,
+        "svgBidiMixed": 41,
+        "svgBidiMissingDir": 0,
+        "svgUnicodeBidiCount": 77,
+        "badgeCount": 47,
+        "badgeResolutions": {
+          "192x192": 47
+        },
+        "badgeErrors": 0,
+        "allBadges192": true,
+        "labsCount": 8,
+        "labJsErrors": [],
+        "microSimsCount": 39,
+        "microSimsJsErrors": [],
+        "topicMicroSimsCount": 117,
+        "topicMicroSimsJsErrors": []
+      },
+      "20475": {
+        "status": "PASS",
+        "hasMountInteractiveWidget": true,
+        "hasIifeSemicolonFix": true,
+        "widgetCompilerMode": "defaultFnTest",
+        "svgTotal": 84,
+        "svgDuplicateAttrs": 0,
+        "svgMalformedXml": [],
+        "svgMalformedXmlCount": 0,
+        "svgMissingViewBox": 0,
+        "svgBidiMixed": 36,
+        "svgBidiMissingDir": 0,
+        "svgUnicodeBidiCount": 67,
+        "badgeCount": 35,
+        "badgeResolutions": {
+          "192x192": 35
+        },
+        "badgeErrors": 0,
+        "allBadges192": true,
+        "labsCount": 7,
+        "labJsErrors": [],
+        "microSimsCount": 28,
+        "microSimsJsErrors": [],
+        "topicMicroSimsCount": 84,
+        "topicMicroSimsJsErrors": []
+      },
+      "20229": {
+        "status": "PASS",
+        "hasMountInteractiveWidget": true,
+        "hasIifeSemicolonFix": true,
+        "widgetCompilerMode": "defaultFnTest",
+        "svgTotal": 132,
+        "svgDuplicateAttrs": 0,
+        "svgMalformedXml": [],
+        "svgMalformedXmlCount": 0,
+        "svgMissingViewBox": 0,
+        "svgBidiMixed": 30,
+        "svgBidiMissingDir": 0,
+        "svgUnicodeBidiCount": 0,
+        "badgeCount": 55,
+        "badgeResolutions": {
+          "192x192": 55
+        },
+        "badgeErrors": 0,
+        "allBadges192": true,
+        "labsCount": 11,
+        "labJsErrors": [],
+        "microSimsCount": 44,
+        "microSimsJsErrors": [],
+        "topicMicroSimsCount": 132,
+        "topicMicroSimsJsErrors": []
+      },
+      "20109": {
+        "status": "PASS",
+        "hasMountInteractiveWidget": true,
+        "hasIifeSemicolonFix": true,
+        "widgetCompilerMode": "defaultFnTest",
+        "svgTotal": 144,
+        "svgDuplicateAttrs": 0,
+        "svgMalformedXml": [],
+        "svgMalformedXmlCount": 0,
+        "svgMissingViewBox": 0,
+        "svgBidiMixed": 21,
+        "svgBidiMissingDir": 0,
+        "svgUnicodeBidiCount": 0,
+        "badgeCount": 60,
+        "badgeResolutions": {
+          "192x192": 60
+        },
+        "badgeErrors": 0,
+        "allBadges192": true,
+        "labsCount": 12,
+        "labJsErrors": [],
+        "microSimsCount": 48,
+        "microSimsJsErrors": [],
+        "topicMicroSimsCount": 144,
+        "topicMicroSimsJsErrors": []
+      },
+      "20551": {
+        "status": "PASS",
+        "hasMountInteractiveWidget": true,
+        "hasIifeSemicolonFix": true,
+        "widgetCompilerMode": "defaultFnTest",
+        "svgTotal": 141,
+        "svgDuplicateAttrs": 0,
+        "svgMalformedXml": [],
+        "svgMalformedXmlCount": 0,
+        "svgMissingViewBox": 0,
+        "svgBidiMixed": 85,
+        "svgBidiMissingDir": 0,
+        "svgUnicodeBidiCount": 0,
+        "badgeCount": 58,
+        "badgeResolutions": {
+          "192x192": 58
+        },
+        "badgeErrors": 0,
+        "allBadges192": true,
+        "labsCount": 11,
+        "labJsErrors": [],
+        "microSimsCount": 47,
+        "microSimsJsErrors": [],
+        "topicMicroSimsCount": 141,
+        "topicMicroSimsJsErrors": []
+      }
+    }
+  },
+  "gate6": {
+    "hub": {
+      "mobile_portrait": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "notFound": [],
+        "overflow": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "overflowPx": 0
+        },
+        "ok": true
+      },
+      "mobile_landscape": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "notFound": [],
+        "overflow": {
+          "scrollWidth": 844,
+          "clientWidth": 844,
+          "overflowPx": 0
+        },
+        "ok": true
+      },
+      "desktop": {
+        "consoleErrors": [],
+        "pageErrors": [],
+        "notFound": [],
+        "overflow": {
+          "scrollWidth": 1280,
+          "clientWidth": 1280,
+          "overflowPx": 0
+        },
+        "ok": true
+      }
+    },
+    "perCourse": {
+      "20109": {
+        "status": "PASS",
+        "runs": {
+          "mobile_portrait_light": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20109_mobile_portrait_light.png"
+          },
+          "mobile_portrait_dark": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20109_mobile_portrait_dark.png"
+          },
+          "mobile_landscape_light": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20109_mobile_landscape_light.png"
+          },
+          "mobile_landscape_dark": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20109_mobile_landscape_dark.png"
+          },
+          "desktop_light": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20109_desktop_light.png"
+          },
+          "desktop_dark": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20109_desktop_dark.png"
+          }
+        },
+        "interactiveChecks": {
+          "lesson": {
+            "clicked": true,
+            "view": "lesson",
+            "overflowPx": 0
+          },
+          "lab1F": {
+            "mounted": true,
+            "hasLoadError": false,
+            "view": "lab",
+            "overflowPx": 0
+          },
+          "exams": {
+            "clicked": true,
+            "view": "exams",
+            "textLen": 516,
+            "overflowPx": 0
+          }
+        },
+        "consoleErrors": [],
+        "pageErrors": [],
+        "notFound": [],
+        "maxOverflowPx": 0
+      },
+      "20229": {
+        "status": "PASS",
+        "runs": {
+          "mobile_portrait_light": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20229_mobile_portrait_light.png"
+          },
+          "mobile_portrait_dark": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20229_mobile_portrait_dark.png"
+          },
+          "mobile_landscape_light": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20229_mobile_landscape_light.png"
+          },
+          "mobile_landscape_dark": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20229_mobile_landscape_dark.png"
+          },
+          "desktop_light": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20229_desktop_light.png"
+          },
+          "desktop_dark": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20229_desktop_dark.png"
+          }
+        },
+        "interactiveChecks": {
+          "lesson": {
+            "clicked": true,
+            "view": "lesson",
+            "overflowPx": 0
+          },
+          "lab1F": {
+            "mounted": true,
+            "hasLoadError": false,
+            "view": "lab",
+            "overflowPx": 0
+          },
+          "exams": {
+            "clicked": true,
+            "view": "exams",
+            "textLen": 601,
+            "overflowPx": 0
+          }
+        },
+        "consoleErrors": [],
+        "pageErrors": [],
+        "notFound": [],
+        "maxOverflowPx": 0
+      },
+      "20474": {
+        "status": "PASS",
+        "runs": {
+          "mobile_portrait_light": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20474_mobile_portrait_light.png"
+          },
+          "mobile_portrait_dark": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20474_mobile_portrait_dark.png"
+          },
+          "mobile_landscape_light": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20474_mobile_landscape_light.png"
+          },
+          "mobile_landscape_dark": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20474_mobile_landscape_dark.png"
+          },
+          "desktop_light": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20474_desktop_light.png"
+          },
+          "desktop_dark": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20474_desktop_dark.png"
+          }
+        },
+        "interactiveChecks": {
+          "lesson": {
+            "clicked": true,
+            "view": "lesson",
+            "overflowPx": 0
+          },
+          "lab1F": {
+            "mounted": true,
+            "hasLoadError": false,
+            "view": "lab",
+            "overflowPx": 0
+          },
+          "exams": {
+            "clicked": true,
+            "view": "exams",
+            "textLen": 730,
+            "overflowPx": 0
+          }
+        },
+        "consoleErrors": [],
+        "pageErrors": [],
+        "notFound": [],
+        "maxOverflowPx": 0
+      },
+      "20475": {
+        "status": "PASS",
+        "runs": {
+          "mobile_portrait_light": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20475_mobile_portrait_light.png"
+          },
+          "mobile_portrait_dark": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20475_mobile_portrait_dark.png"
+          },
+          "mobile_landscape_light": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20475_mobile_landscape_light.png"
+          },
+          "mobile_landscape_dark": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20475_mobile_landscape_dark.png"
+          },
+          "desktop_light": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20475_desktop_light.png"
+          },
+          "desktop_dark": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20475_desktop_dark.png"
+          }
+        },
+        "interactiveChecks": {
+          "lesson": {
+            "clicked": true,
+            "view": "lesson",
+            "overflowPx": 0
+          },
+          "lab1F": {
+            "mounted": true,
+            "hasLoadError": false,
+            "view": "lab",
+            "overflowPx": 0
+          },
+          "exams": {
+            "clicked": true,
+            "view": "exams",
+            "textLen": 669,
+            "overflowPx": 0
+          }
+        },
+        "consoleErrors": [],
+        "pageErrors": [],
+        "notFound": [],
+        "maxOverflowPx": 0
+      },
+      "20551": {
+        "status": "PASS",
+        "runs": {
+          "mobile_portrait_light": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20551_mobile_portrait_light.png"
+          },
+          "mobile_portrait_dark": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20551_mobile_portrait_dark.png"
+          },
+          "mobile_landscape_light": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20551_mobile_landscape_light.png"
+          },
+          "mobile_landscape_dark": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20551_mobile_landscape_dark.png"
+          },
+          "desktop_light": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20551_desktop_light.png"
+          },
+          "desktop_dark": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20551_desktop_dark.png"
+          }
+        },
+        "interactiveChecks": {
+          "lesson": {
+            "clicked": true,
+            "view": "lesson",
+            "overflowPx": 0
+          },
+          "lab1F": {
+            "mounted": true,
+            "hasLoadError": false,
+            "view": "lab",
+            "overflowPx": 0
+          },
+          "exams": {
+            "clicked": true,
+            "view": "exams",
+            "textLen": 1046,
+            "overflowPx": 0
+          }
+        },
+        "consoleErrors": [],
+        "pageErrors": [],
+        "notFound": [],
+        "maxOverflowPx": 0
+      },
+      "20594": {
+        "status": "PASS",
+        "runs": {
+          "mobile_portrait_light": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20594_mobile_portrait_light.png"
+          },
+          "mobile_portrait_dark": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20594_mobile_portrait_dark.png"
+          },
+          "mobile_landscape_light": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20594_mobile_landscape_light.png"
+          },
+          "mobile_landscape_dark": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20594_mobile_landscape_dark.png"
+          },
+          "desktop_light": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20594_desktop_light.png"
+          },
+          "desktop_dark": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20594_desktop_dark.png"
+          }
+        },
+        "interactiveChecks": {
+          "lesson": {
+            "clicked": true,
+            "view": "lesson",
+            "overflowPx": 0
+          },
+          "lab1F": {
+            "mounted": true,
+            "hasLoadError": false,
+            "view": "lab",
+            "overflowPx": 0
+          },
+          "exams": {
+            "clicked": true,
+            "view": "exams",
+            "textLen": 901,
+            "overflowPx": 0
+          }
+        },
+        "consoleErrors": [],
+        "pageErrors": [],
+        "notFound": [],
+        "maxOverflowPx": 0
+      },
+      "20604": {
+        "status": "PASS",
+        "runs": {
+          "mobile_portrait_light": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20604_mobile_portrait_light.png"
+          },
+          "mobile_portrait_dark": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20604_mobile_portrait_dark.png"
+          },
+          "mobile_landscape_light": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20604_mobile_landscape_light.png"
+          },
+          "mobile_landscape_dark": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20604_mobile_landscape_dark.png"
+          },
+          "desktop_light": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20604_desktop_light.png"
+          },
+          "desktop_dark": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20604_desktop_dark.png"
+          }
+        },
+        "interactiveChecks": {
+          "lesson": {
+            "clicked": true,
+            "view": "lesson",
+            "overflowPx": 0
+          },
+          "lab1F": {
+            "mounted": true,
+            "hasLoadError": false,
+            "view": "lab",
+            "overflowPx": 0
+          },
+          "exams": {
+            "clicked": true,
+            "view": "exams",
+            "textLen": 621,
+            "overflowPx": 0
+          }
+        },
+        "consoleErrors": [],
+        "pageErrors": [],
+        "notFound": [],
+        "maxOverflowPx": 0
+      },
+      "20905": {
+        "status": "PASS",
+        "runs": {
+          "mobile_portrait_light": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20905_mobile_portrait_light.png"
+          },
+          "mobile_portrait_dark": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20905_mobile_portrait_dark.png"
+          },
+          "mobile_landscape_light": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20905_mobile_landscape_light.png"
+          },
+          "mobile_landscape_dark": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20905_mobile_landscape_dark.png"
+          },
+          "desktop_light": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20905_desktop_light.png"
+          },
+          "desktop_dark": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20905_desktop_dark.png"
+          }
+        },
+        "interactiveChecks": {
+          "lesson": {
+            "clicked": true,
+            "view": "lesson",
+            "overflowPx": 0
+          },
+          "lab1F": {
+            "mounted": true,
+            "hasLoadError": false,
+            "view": "lab",
+            "overflowPx": 0
+          },
+          "exams": {
+            "clicked": true,
+            "view": "exams",
+            "textLen": 589,
+            "overflowPx": 0
+          }
+        },
+        "consoleErrors": [],
+        "pageErrors": [],
+        "notFound": [],
+        "maxOverflowPx": 0
+      },
+      "20906": {
+        "status": "PASS",
+        "runs": {
+          "mobile_portrait_light": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20906_mobile_portrait_light.png"
+          },
+          "mobile_portrait_dark": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20906_mobile_portrait_dark.png"
+          },
+          "mobile_landscape_light": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20906_mobile_landscape_light.png"
+          },
+          "mobile_landscape_dark": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20906_mobile_landscape_dark.png"
+          },
+          "desktop_light": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20906_desktop_light.png"
+          },
+          "desktop_dark": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20906_desktop_dark.png"
+          }
+        },
+        "interactiveChecks": {
+          "lesson": {
+            "clicked": true,
+            "view": "lesson",
+            "overflowPx": 0
+          },
+          "lab1F": {
+            "mounted": true,
+            "hasLoadError": false,
+            "view": "lab",
+            "overflowPx": 0
+          },
+          "exams": {
+            "clicked": true,
+            "view": "exams",
+            "textLen": 1010,
+            "overflowPx": 0
+          }
+        },
+        "consoleErrors": [],
+        "pageErrors": [],
+        "notFound": [],
+        "maxOverflowPx": 0
+      },
+      "20940": {
+        "status": "PASS",
+        "runs": {
+          "mobile_portrait_light": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20940_mobile_portrait_light.png"
+          },
+          "mobile_portrait_dark": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20940_mobile_portrait_dark.png"
+          },
+          "mobile_landscape_light": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20940_mobile_landscape_light.png"
+          },
+          "mobile_landscape_dark": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20940_mobile_landscape_dark.png"
+          },
+          "desktop_light": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20940_desktop_light.png"
+          },
+          "desktop_dark": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20940_desktop_dark.png"
+          }
+        },
+        "interactiveChecks": {
+          "lesson": {
+            "clicked": true,
+            "view": "lesson",
+            "overflowPx": 0
+          },
+          "lab1F": {
+            "mounted": true,
+            "hasLoadError": false,
+            "view": "lab",
+            "overflowPx": 0
+          },
+          "exams": {
+            "clicked": true,
+            "view": "exams",
+            "textLen": 925,
+            "overflowPx": 0
+          }
+        },
+        "consoleErrors": [],
+        "pageErrors": [],
+        "notFound": [],
+        "maxOverflowPx": 0
+      },
+      "20948": {
+        "status": "PASS",
+        "runs": {
+          "mobile_portrait_light": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20948_mobile_portrait_light.png"
+          },
+          "mobile_portrait_dark": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20948_mobile_portrait_dark.png"
+          },
+          "mobile_landscape_light": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20948_mobile_landscape_light.png"
+          },
+          "mobile_landscape_dark": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20948_mobile_landscape_dark.png"
+          },
+          "desktop_light": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20948_desktop_light.png"
+          },
+          "desktop_dark": {
+            "mapOverflowPx": 0,
+            "consoleErrors": 0,
+            "pageErrors": 0,
+            "notFound": 0,
+            "screenshot": "20948_desktop_dark.png"
+          }
+        },
+        "interactiveChecks": {
+          "lesson": {
+            "clicked": true,
+            "view": "lesson",
+            "overflowPx": 0
+          },
+          "lab1F": {
+            "mounted": true,
+            "hasLoadError": false,
+            "view": "lab",
+            "overflowPx": 0
+          },
+          "exams": {
+            "clicked": true,
+            "view": "exams",
+            "textLen": 2160,
+            "overflowPx": 0
+          }
+        },
+        "consoleErrors": [],
+        "pageErrors": [],
+        "notFound": [],
+        "maxOverflowPx": 0
+      }
+    },
+    "special20551_74t2": {
+      "desktop": {
+        "foundViaUi": false,
+        "strategyChanged": true,
+        "stepAdvanced": true,
+        "overflowPx": 0,
+        "detailAfterStrategy": "Set of Support (קבוצת תמיכה): כל צעד חייב לכלול לפחות פסוקית אחת מ-¬α או מצאצאיה. מונעת בז",
+        "consoleErrors": 0,
+        "pageErrors": 0
+      },
+      "mobile": {
+        "foundViaUi": false,
+        "strategyChanged": true,
+        "stepAdvanced": true,
+        "overflowPx": 0,
+        "detailAfterStrategy": "Set of Support (קבוצת תמיכה): כל צעד חייב לכלול לפחות פסוקית אחת מ-¬α או מצאצאיה. מונעת בז",
+        "consoleErrors": 0,
+        "pageErrors": 0
+      }
+    },
+    "screenshotsCount": 104
+  },
+  "gate7": {
+    "courseDryRuns": {
+      "20109": {
+        "ok": true,
+        "version": "2.0.0",
+        "totalFiles": 23,
+        "filesArrayLen": 23,
+        "coreSizeBytes": 2914930,
+        "audioSizeBytes": 21245401,
+        "hasNoV300Ref": true,
+        "hasNoPre": true,
+        "preDryRunManifest": {
+          "hadV300Ref": false,
+          "actualFilesArrayLen": 0,
+          "versionField": "2.0.0"
+        },
+        "stdout": "Generated C:\\Courseman_v5_Workspace\\r2-ready-packs\\course-20109\\course-manifest.json: 23 files (Core 2.78 MB, Audio 20.26 MB)\n[DRY RUN] Skipping wrangler r2 object put."
+      },
+      "20229": {
+        "ok": true,
+        "version": "2.1.0",
+        "totalFiles": 22,
+        "filesArrayLen": 22,
+        "coreSizeBytes": 2745603,
+        "audioSizeBytes": 18071892,
+        "hasNoV300Ref": true,
+        "hasNoPre": true,
+        "preDryRunManifest": {
+          "hadV300Ref": false,
+          "totalFilesField": 22,
+          "actualFilesArrayLen": 22,
+          "versionField": "2.1.0"
+        },
+        "stdout": "Generated C:\\Courseman_v5_Workspace\\r2-ready-packs\\course-20229\\course-manifest.json: 22 files (Core 2.62 MB, Audio 17.23 MB)\n[DRY RUN] Skipping wrangler r2 object put."
+      },
+      "20474": {
+        "ok": true,
+        "version": "2.3.0",
+        "totalFiles": 19,
+        "filesArrayLen": 19,
+        "coreSizeBytes": 2131949,
+        "audioSizeBytes": 12053681,
+        "hasNoV300Ref": true,
+        "hasNoPre": true,
+        "preDryRunManifest": {
+          "hadV300Ref": false,
+          "actualFilesArrayLen": 0,
+          "versionField": "2.3.0"
+        },
+        "stdout": "Generated C:\\Courseman_v5_Workspace\\r2-ready-packs\\course-20474\\course-manifest.json: 19 files (Core 2.03 MB, Audio 11.50 MB)\n[DRY RUN] Skipping wrangler r2 object put."
+      },
+      "20475": {
+        "ok": true,
+        "version": "2.2.0",
+        "totalFiles": 18,
+        "filesArrayLen": 18,
+        "coreSizeBytes": 2317872,
+        "audioSizeBytes": 9386990,
+        "hasNoV300Ref": true,
+        "hasNoPre": true,
+        "preDryRunManifest": {
+          "hadV300Ref": false,
+          "actualFilesArrayLen": 0,
+          "versionField": "2.2.0"
+        },
+        "stdout": "Generated C:\\Courseman_v5_Workspace\\r2-ready-packs\\course-20475\\course-manifest.json: 18 files (Core 2.21 MB, Audio 8.95 MB)\n[DRY RUN] Skipping wrangler r2 object put."
+      },
+      "20551": {
+        "ok": true,
+        "version": "3.1.0",
+        "totalFiles": 22,
+        "filesArrayLen": 22,
+        "coreSizeBytes": 2718085,
+        "audioSizeBytes": 25934925,
+        "hasNoV300Ref": true,
+        "hasNoPre": true,
+        "preDryRunManifest": {
+          "hadV300Ref": false,
+          "actualFilesArrayLen": 22,
+          "versionField": "3.0.0"
+        },
+        "stdout": "Generated C:\\Courseman_v5_Workspace\\r2-ready-packs\\course-20551\\course-manifest.json: 22 files (Core 2.59 MB, Audio 24.73 MB)\n[DRY RUN] Skipping wrangler r2 object put."
+      },
+      "20594": {
+        "ok": true,
+        "version": "22.2.0",
+        "totalFiles": 21,
+        "filesArrayLen": 21,
+        "coreSizeBytes": 3105098,
+        "audioSizeBytes": 37195299,
+        "hasNoV300Ref": true,
+        "hasNoPre": true,
+        "preDryRunManifest": {
+          "hadV300Ref": false,
+          "actualFilesArrayLen": 21,
+          "versionField": "22.2.0"
+        },
+        "stdout": "Generated C:\\Courseman_v5_Workspace\\r2-ready-packs\\course-20594\\course-manifest.json: 21 files (Core 2.96 MB, Audio 35.47 MB)\n[DRY RUN] Skipping wrangler r2 object put."
+      },
+      "20604": {
+        "ok": true,
+        "version": "2.0.2",
+        "totalFiles": 18,
+        "filesArrayLen": 18,
+        "coreSizeBytes": 2817876,
+        "audioSizeBytes": 13691131,
+        "hasNoV300Ref": true,
+        "hasNoPre": true,
+        "preDryRunManifest": {
+          "hadV300Ref": false,
+          "totalFilesField": 18,
+          "actualFilesArrayLen": 0,
+          "versionField": "2.0.2"
+        },
+        "stdout": "Generated C:\\Courseman_v5_Workspace\\r2-ready-packs\\course-20604\\course-manifest.json: 18 files (Core 2.69 MB, Audio 13.06 MB)\n[DRY RUN] Skipping wrangler r2 object put."
+      },
+      "20905": {
+        "ok": true,
+        "version": "2.2.0",
+        "totalFiles": 19,
+        "filesArrayLen": 19,
+        "coreSizeBytes": 1771438,
+        "audioSizeBytes": 16096284,
+        "hasNoV300Ref": true,
+        "hasNoPre": true,
+        "preDryRunManifest": {
+          "hadV300Ref": false,
+          "actualFilesArrayLen": 0,
+          "versionField": "2.2.0"
+        },
+        "stdout": "Generated C:\\Courseman_v5_Workspace\\r2-ready-packs\\course-20905\\course-manifest.json: 19 files (Core 1.69 MB, Audio 15.35 MB)\n[DRY RUN] Skipping wrangler r2 object put."
+      },
+      "20906": {
+        "ok": true,
+        "version": "3.1.0",
+        "totalFiles": 20,
+        "filesArrayLen": 20,
+        "coreSizeBytes": 2544689,
+        "audioSizeBytes": 30930172,
+        "hasNoV300Ref": true,
+        "hasNoPre": true,
+        "preDryRunManifest": {
+          "hadV300Ref": true,
+          "actualFilesArrayLen": 0,
+          "versionField": "3.1.0"
+        },
+        "stdout": "Generated C:\\Courseman_v5_Workspace\\r2-ready-packs\\course-20906\\course-manifest.json: 20 files (Core 2.43 MB, Audio 29.50 MB)\n[DRY RUN] Skipping wrangler r2 object put."
+      },
+      "20940": {
+        "ok": true,
+        "version": "6.2.0",
+        "totalFiles": 19,
+        "filesArrayLen": 19,
+        "coreSizeBytes": 2469054,
+        "audioSizeBytes": 34702356,
+        "hasNoV300Ref": true,
+        "hasNoPre": true,
+        "preDryRunManifest": {
+          "hadV300Ref": false,
+          "totalFilesField": 19,
+          "actualFilesArrayLen": 19,
+          "versionField": "6.2.0"
+        },
+        "stdout": "Generated C:\\Courseman_v5_Workspace\\r2-ready-packs\\course-20940\\course-manifest.json: 19 files (Core 2.35 MB, Audio 33.09 MB)\n[DRY RUN] Skipping wrangler r2 object put."
+      },
+      "20948": {
+        "ok": true,
+        "version": "3.1.0",
+        "totalFiles": 18,
+        "filesArrayLen": 18,
+        "coreSizeBytes": 1723015,
+        "audioSizeBytes": 26384454,
+        "hasNoV300Ref": true,
+        "hasNoPre": true,
+        "preDryRunManifest": {
+          "hadV300Ref": false,
+          "actualFilesArrayLen": 0,
+          "versionField": "3.1.0"
+        },
+        "stdout": "Generated C:\\Courseman_v5_Workspace\\r2-ready-packs\\course-20948\\course-manifest.json: 18 files (Core 1.64 MB, Audio 25.16 MB)\n[DRY RUN] Skipping wrangler r2 object put."
+      }
+    },
+    "shellDryRun": {
+      "ok": true,
+      "manifest": {
+        "schemaVersion": "1.0.0",
+        "shellVersion": "5.0.0",
+        "shellBuild": 11,
+        "publishedAt": "2026-12-25T12:10:19.070Z",
+        "totalBytes": 1053460,
+        "totalFiles": 9,
+        "files": [
+          {
+            "path": "app.js",
+            "sizeBytes": 52127,
+            "sha256": "2c8ecfae7a4a6991334bcb3d362067aeb273a3b8a44273766798ae5682116f28"
+          },
+          {
+            "path": "coursePackManager.js",
+            "sizeBytes": 10073,
+            "sha256": "82196673494344088c77a219dbe0c7a8075f9c950e2cd138ded283878c57f84b"
+          },
+          {
+            "path": "gk_catalog.js",
+            "sizeBytes": 462093,
+            "sha256": "74f257637d9eaa0d1ac5e250ae5bea1cba815c61269eeab877aaf2de3f6a50ed"
+          },
+          {
+            "path": "gk_ui.js",
+            "sizeBytes": 28420,
+            "sha256": "e5acf549161d2043cd08f0fb835fc9926c260d138faa77e41d19b7c0675c3cc4"
+          },
+          {
+            "path": "icons/courseman-192.png",
+            "sizeBytes": 67970,
+            "sha256": "872039c0c10a339099f07d572fe3d9c6661f0b4e5e79ebce6f1ba17411374824"
+          },
+          {
+            "path": "icons/courseman-512.png",
+            "sizeBytes": 380463,
+            "sha256": "d41f465254d3b8c422a8bf2a73753425572c486a0793cec4118d5fff46086698"
+          },
+          {
+            "path": "index.html",
+            "sizeBytes": 16562,
+            "sha256": "38264efbde09baa53f98b724e17fdaa0f535e701dd3447e5187d74892294ea00"
+          },
+          {
+            "path": "manifest.webmanifest",
+            "sizeBytes": 715,
+            "sha256": "0e712ff4189570c1cbc47fed06440578d88eb00eb5fd1295690d94861ac92d3e"
+          },
+          {
+            "path": "styles.css",
+            "sizeBytes": 35037,
+            "sha256": "d8d3e7d3f3f42377ea708ab049246724205cce53b191a9d56369e580f8510c6c"
+          }
+        ]
+      },
+      "stdout": "Generated C:\\Courseman_v5_Workspace\\platform\\frontend\\shell-manifest.json: v5.0.0 (build 11), 9 files (1028.8 KB)\n[DRY RUN] Skipping wrangler r2 object put."
+    },
+    "migrationSqlPath": "C:\\Courseman_v5_Workspace\\platform\\cloudflare-backend\\migrations\\0011_update_academic_v50.sql",
+    "localD1Verification": {
+      "ok": true,
+      "academicCount": 11,
+      "count20476": 0,
+      "gkBefore": 55,
+      "gkAfter": 55,
+      "gkUnchanged": true,
+      "academicRows": [
+        {
+          "course_id": "20109",
+          "latest_version": "2.0.0",
+          "core_size_bytes": 2914930,
+          "audio_size_bytes": 21245401,
+          "mode": "academic"
+        },
+        {
+          "course_id": "20229",
+          "latest_version": "2.1.0",
+          "core_size_bytes": 2745603,
+          "audio_size_bytes": 18071892,
+          "mode": "academic"
+        },
+        {
+          "course_id": "20474",
+          "latest_version": "2.3.0",
+          "core_size_bytes": 2131949,
+          "audio_size_bytes": 12053681,
+          "mode": "academic"
+        },
+        {
+          "course_id": "20475",
+          "latest_version": "2.2.0",
+          "core_size_bytes": 2317872,
+          "audio_size_bytes": 9386990,
+          "mode": "academic"
+        },
+        {
+          "course_id": "20551",
+          "latest_version": "3.1.0",
+          "core_size_bytes": 2718085,
+          "audio_size_bytes": 25934925,
+          "mode": "academic"
+        },
+        {
+          "course_id": "20594",
+          "latest_version": "22.2.0",
+          "core_size_bytes": 3105098,
+          "audio_size_bytes": 37195299,
+          "mode": "academic"
+        },
+        {
+          "course_id": "20604",
+          "latest_version": "2.0.2",
+          "core_size_bytes": 2817876,
+          "audio_size_bytes": 13691131,
+          "mode": "academic"
+        },
+        {
+          "course_id": "20905",
+          "latest_version": "2.2.0",
+          "core_size_bytes": 1771438,
+          "audio_size_bytes": 16096284,
+          "mode": "academic"
+        },
+        {
+          "course_id": "20906",
+          "latest_version": "3.1.0",
+          "core_size_bytes": 2544689,
+          "audio_size_bytes": 30930172,
+          "mode": "academic"
+        },
+        {
+          "course_id": "20940",
+          "latest_version": "6.2.0",
+          "core_size_bytes": 2469054,
+          "audio_size_bytes": 34702356,
+          "mode": "academic"
+        },
+        {
+          "course_id": "20948",
+          "latest_version": "3.1.0",
+          "core_size_bytes": 1723015,
+          "audio_size_bytes": 26384454,
+          "mode": "academic"
+        }
+      ],
+      "rowMismatches": []
+    }
+  }
+}

@@ -1,3 +1,4 @@
+const APP_VERSION = 'v3.1.0';
 
 (function() {
   'use strict';
@@ -582,8 +583,13 @@
       try {
         const trimmed = String(initJs).trim().replace(/;+\s*$/, '');
         if (/^\(?\s*(async\s*)?(\([^)]*\)\s*=>|function\s*\()/.test(trimmed)) {
-          const factory = new Function('container', 'rootEl', 'root', 'el', 'return (' + trimmed + ')')(container, container, container, container);
-          if (typeof factory === 'function') factory(container, container, container, container);
+          try {
+            const factory = new Function('container', 'rootEl', 'root', 'el', 'return (' + trimmed + ')')(container, container, container, container);
+            if (typeof factory === 'function') factory(container, container, container, container);
+          } catch (_e) {
+            const fnFallback = new Function('container', 'rootEl', 'root', 'el', trimmed);
+            fnFallback(container, container, container, container);
+          }
         } else {
           const fn = new Function('container', 'rootEl', 'root', 'el', trimmed);
           fn(container, container, container, container);

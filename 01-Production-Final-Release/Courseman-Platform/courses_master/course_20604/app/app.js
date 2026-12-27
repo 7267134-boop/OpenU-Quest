@@ -510,7 +510,7 @@
                         </button>
                       </div>
                       <div class="node-label">
-                        <span class="node-id-chip">${n.isLab ? '🧪 ' + esc(n.id) : esc(n.id)}</span>
+                        <span class="node-id-chip" dir="ltr" style="unicode-bidi:isolate;">${n.isLab ? '🧪 ' + esc(n.id) : esc(n.id)}</span>
                         ${esc(n.title)}
                       </div>
                     </div>
@@ -576,6 +576,61 @@
     });
   }
 
+  
+  /* === v2.0.2 SYSTEMIC BIDI MATH ISOLATOR === */
+  const _BIDI_MATH_RE = /(?:\b[01a-zA-Z_]+[₀-₉⁰-⁹⁺⁻*']*\s+q[₀-₉0-9]+\s+[01a-zA-Z_x]+[₀-₉⁰-⁹⁺⁻*']*)|(?:[A-Za-z0-9_\u0100-\u024FΣΓΔΦΨΩ∅ε|(){}\[\]⟨⟩'′¬¯\u0304⁰-⁹₀-₉⁺⁻ⁿᵏᵐᵖ*·^]+\s*(?:∈|∉|≤ₘ|≤ₚ|≤|≥|⊂|⊆|⊃|⊇|≠|⇒|↔|→)\s*[A-Za-z0-9_\u0100-\u024FΣΓΔΦΨΩ∅ε|(){}\[\]⟨⟩'′¬¯\u0304⁰-⁹₀-₉⁺⁻ⁿᵏᵐᵖ*·^\s∩∪\\]+(?=[.,:;!?\s\u0590-\u05FF]|$))|(?:(?:∈|∉|≤ₘ|≤ₚ|≤|≥|⊂|⊆|⊃|⊇|≠)\s*[A-Za-z0-9_\u0100-\u024FΣΓΔΦΨΩ∅ε|(){}\[\]⟨⟩'′¬¯\u0304⁰-⁹₀-₉⁺⁻ⁿᵏᵐᵖ*·^]+(?:\s*[∩∪]\s*[A-Za-z0-9_\u0100-\u024FΣΓΔΦΨΩ∅ε()]+)*)|(?:\(\s*(?:≤ₘ|≤ₚ|≤|≥)\s*\))|(?:O\([^)]+\)\s*=\s*O\([^)]+\))|(?:[A-Za-z_][A-Za-z0-9_']*?\([^)]+\)\s*=\s*[∅Σ0-9a-zA-Z_⁰-⁹₀-₉*¬()]+)|(?:⇒\s*Σ\*)|(?:\(\|w\|,\s*w\^R)/g;
+  function isolateBidiMath(root) {
+    if (!root || typeof document === 'undefined') return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (!node.nodeValue || !/[∈∉≤≥⊂⊆⊃⊇≠⇒]|01\s+q|O\(|Σ\*|\|w\|/.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+        let p = node.parentElement;
+        while (p && p !== root) {
+          const tag = p.tagName;
+          if (tag === 'SVG' || tag === 'STYLE' || tag === 'SCRIPT' || tag === 'BDI' || tag === 'CODE' || p.getAttribute('dir') === 'ltr' || p.classList.contains('ltr') || p.classList.contains('cm-bidi-ltr')) {
+            return NodeFilter.FILTER_REJECT;
+          }
+          p = p.parentElement;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    const nodes = [];
+    let cur;
+    while ((cur = walker.nextNode())) nodes.push(cur);
+    nodes.forEach(textNode => {
+      const txt = textNode.nodeValue;
+      _BIDI_MATH_RE.lastIndex = 0;
+      if (!_BIDI_MATH_RE.test(txt)) return;
+      _BIDI_MATH_RE.lastIndex = 0;
+      const frag = document.createDocumentFragment();
+      let last = 0, m;
+      while ((m = _BIDI_MATH_RE.exec(txt)) !== null) {
+        if (m.index > last) frag.appendChild(document.createTextNode(txt.slice(last, m.index)));
+        const bdi = document.createElement('bdi');
+        bdi.dir = 'ltr';
+        bdi.className = 'cm-bidi-ltr';
+        bdi.textContent = m[0];
+        frag.appendChild(bdi);
+        last = m.index + m[0].length;
+      }
+      if (last < txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
+      textNode.parentNode.replaceChild(frag, textNode);
+    });
+  }
+  function attachBidiObserver(el) {
+    if (!el || el._cmBidiObserved) return;
+    el._cmBidiObserved = true;
+    isolateBidiMath(el);
+    let busy = false;
+    const obs = new MutationObserver(() => {
+      if (busy) return;
+      busy = true;
+      try { isolateBidiMath(el); } finally { busy = false; }
+    });
+    obs.observe(el, { childList: true, subtree: true, characterData: true });
+  }
+
   function mountInteractiveWidget(container, html, initJs, extraCss) {
     container.innerHTML = (extraCss ? `<style>${extraCss}</style>` : '') + (html || (initJs ? '' : '<div style="padding:12px;color:#64748B;">אין תוכן סימולציה.</div>'));
     if (initJs) {
@@ -592,6 +647,7 @@
         container.innerHTML += `<div style="color:#B91C1C;font-size:12px;margin-top:8px;">שגיאת טעינת סימולציה: ${esc(err.message)}</div>`;
       }
     }
+    attachBidiObserver(container);
   }
 
   function buildLessonBlocks(sub) {
@@ -827,7 +883,7 @@
       stageBodyHtml = `
         <div class="card" style="background:linear-gradient(135deg,#F0FDF4,#EFF6FF);border-color:#BBF7D0;">
           <span class="badge-pill" style="background:#DCFCE7;color:#15803D;">🏁 סיכום תת-פרק ${esc(sub.nodeId)}</span>
-          <div style="font-weight:800;font-size:16px;margin-top:5px;">סיימת את כל ${totalTopics} הנושאים של ${esc(sub.title)}!</div>
+          <div style="font-weight:800;font-size:16px;margin-top:5px;">${(() => { const _done = topics.filter((_, _i) => STATE.progress.completedTopics[sub.nodeId + '__t' + _i]).length; const _ct = esc(sub.title.replace(new RegExp('^' + sub.nodeId.replace('.', '\\.') + '\\s+'), '')); return _done >= totalTopics ? ('סיימת את כל ' + totalTopics + ' הנושאים של ' + _ct + '!') : ('התקדמות: ' + _done + ' מתוך ' + totalTopics + ' נושאים הושלמו ב-' + _ct); })()}</div>
         </div>
         ${subSim ? `
           <div class="micro-sim-card">
@@ -843,7 +899,7 @@
     root.innerHTML = `
       <div class="stage-header">
         <button class="back-dark-btn" id="backToMapBtn">→ חזרה למפה</button>
-        <div class="stage-title">${esc(sub.nodeId)} • ${esc(sub.title)}</div>
+        <div class="stage-title"><bdi dir="ltr">${esc(sub.nodeId)}</bdi> • ${esc(sub.title.replace(new RegExp('^' + sub.nodeId.replace('.', '\\.') + '\\s+'), ''))}</div>
         <span class="stat-pill xp">⚡ ${STATE.progress.xp}</span>
       </div>
       <div class="view-pad" id="linearLessonBody">

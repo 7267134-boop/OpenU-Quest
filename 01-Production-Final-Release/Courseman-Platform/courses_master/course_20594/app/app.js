@@ -522,7 +522,7 @@
               <div style="min-width:0;">
                 <span class="ch-pill">פרק ${chNum} מתוך ${STATE.course.chapterCount}</span>
                 <div style="font-weight:800;font-size:15px;margin-top:4px;">${esc(cleanChTitle(ch.title))}</div>
-                <div style="font-size:11.5px;color:#475569;">${ch.subchapters.length} תתי-פרקים • מעבדה פרקית • ${doneInCh}/${nodesAsc.length} הושלמו</div>
+                <div style="font-size:11.5px;color:#475569;">${ch.subchapters.length} תתי-פרקים • מעבדה פרקית • ${doneInCh}/${nodesAsc.length} הושלמו</div>${ch.summary ? `<details class="ch-summary-acc"><summary>📋 סיכום פרק ${chNum}</summary><div class="ch-summary-body">${formatRichText(ch.summary, false)}</div></details>` : ''}
               </div>
             </div>
           </div>
@@ -581,7 +581,8 @@
     if (initJs) {
       try {
         const trimmed = String(initJs).trim().replace(/;+\s*$/, '');
-        if (/^\(?\s*(async\s*)?(\([^)]*\)\s*=>|function\s*\()/.test(trimmed)) {
+        const looksLikeFnExpr = /^\(?\s*(async\s*)?(\([^)]*\)\s*=>|function\s*\()/.test(trimmed) && !/\)\s*$/.test(trimmed);
+        if (looksLikeFnExpr) {
           const factory = new Function('container', 'rootEl', 'root', 'el', 'return (' + trimmed + ')')(container, container, container, container);
           if (typeof factory === 'function') factory(container, container, container, container);
         } else {
@@ -1014,7 +1015,7 @@
       </div>
       <div class="view-pad">
         <div class="card">
-          <span class="badge-pill">🧪 מעבדת סימולציה מקיפה • ${esc(labId)}</span>
+          <span class="badge-pill">🧪 מעבדת סימולציה מקיפה • <bdi dir="ltr">${esc(labId)}</bdi></span>
           <h2 style="margin:6px 0 4px;font-size:18px;">${esc(lab?.title || lab?.titleHe || labId)}</h2>
           <p style="margin:0 0 10px;font-size:13px;color:var(--muted);">${esc(lab?.subtitle || lab?.subtitleHe || '')}</p>
           <div class="sim-surface" id="chapterLabMount" style="border:1.5px solid var(--border);border-radius:16px;"></div>
@@ -1082,7 +1083,7 @@
               ${STATE.bankPicked !== null ? `
                 <div style="margin-top:8px;">
                   ${cur.options.map((opt, oi) => {
-                    const ex = typeof opt === 'object' ? (opt.explanation || '') : ((cur.optionExplanations || [])[oi] || '');
+                    const ex = ((cur.optionExplanations || [])[oi]) || (typeof opt === 'object' ? (opt.explanation || '') : '');
                     if (!ex) return '';
                     return `<div class="distractor-card ${oi === cur.correctIndex ? 'is-right' : 'is-wrong'}"><strong>${HEB_LETTERS[oi] || (oi+1)}׳:</strong> ${formatRichText(ex, true)}</div>`;
                   }).join('')}
@@ -2097,3 +2098,40 @@
     });
   });
 })();
+
+// v22.2.0 Safe Global Handlers for Archive Exam Interactive Buttons
+window.checkAnswer = function(btn, isCorrect, feedback) {
+  try {
+    if (!btn || !btn.parentElement) return;
+    const ok = (isCorrect === true || isCorrect === 'true' || isCorrect === 1);
+    const wrap = btn.closest('.exam-q, .question-box, .mcq-box, details, div') || btn.parentElement;
+    Array.from(btn.parentElement.querySelectorAll('button')).forEach(b => {
+      b.style.outline = '';
+      b.style.backgroundColor = '';
+    });
+    btn.style.backgroundColor = ok ? '#DCFCE7' : '#FEE2E2';
+    btn.style.outline = ok ? '2px solid #16A34A' : '2px solid #DC2626';
+    let fb = wrap.querySelector('.cm-arch-feedback');
+    if (!fb) {
+      fb = document.createElement('div');
+      fb.className = 'cm-arch-feedback';
+      btn.parentElement.insertAdjacentElement('afterend', fb);
+    }
+    fb.className = 'cm-arch-feedback ' + (ok ? 'ok' : 'bad');
+    fb.textContent = (ok ? '✅ נכון! ' : '❌ לא מדויק. ') + (feedback ? String(feedback) : '');
+  } catch (e) {}
+};
+window.showTooltip = function(el, text) {
+  try {
+    const target = (el && el.nodeType === 1) ? el : null;
+    const msg = (typeof el === 'string') ? el : (text ? String(text) : (target ? (target.getAttribute('data-tip') || target.title || '') : ''));
+    if (!target || !msg) return;
+    let tip = target.parentElement ? target.parentElement.querySelector('.cm-arch-tooltip') : null;
+    if (!tip) {
+      tip = document.createElement('div');
+      tip.className = 'cm-arch-tooltip';
+      target.insertAdjacentElement('afterend', tip);
+    }
+    tip.textContent = '💡 ' + msg;
+  } catch (e) {}
+};

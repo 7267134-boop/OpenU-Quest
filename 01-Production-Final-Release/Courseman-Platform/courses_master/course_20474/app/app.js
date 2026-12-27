@@ -237,29 +237,64 @@
 
   function renderLatexExpr(expr) {
     let m = esc(expr);
-    m = m.replace(/\\text\{([^}]*)\}/g, '$1').replace(/\\mathrm\{([^}]*)\}/g, '$1')
-         .replace(/\\mathbf\{([^}]*)\}/g, '<strong>$1</strong>')
-         .replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, '($1)/($2)')
-         .replace(/\\bmod|\\pmod/g, ' mod ')
-         .replace(/\\oplus/g, '⊕').replace(/\\cdot|\\times/g, '·')
-         .replace(/\\le|\\leq/g, '≤').replace(/\\ge|\\geq/g, '≥').replace(/\\neq|\\ne/g, '≠')
-         .replace(/\\equiv/g, '≡').replace(/\\approx/g, '≈').replace(/\\in/g, '∈')
-         .replace(/\\Rightarrow/g, '⇒').replace(/\\rightarrow|\\to/g, '→')
-         .replace(/\\alpha/g, 'α').replace(/\\beta/g, 'β').replace(/\\phi|\\varphi/g, 'φ')
-         .replace(/\\lambda/g, 'λ').replace(/\\sigma/g, 'σ').replace(/\\pi/g, 'π')
-         .replace(/\\infty/g, '∞').replace(/\\sum/g, '∑').replace(/\\log/g, 'log')
-         .replace(/\\gcd/g, 'gcd').replace(/\\([a-zA-Z]+)/g, '$1')
-         .replace(/\^\{([^}]+)\}/g, '<sup>$1</sup>').replace(/\^([A-Za-z0-9]+)/g, '<sup>$1</sup>')
-         .replace(/_\{([^}]+)\}/g, '<sub>$1</sub>').replace(/_([A-Za-z0-9]+)/g, '<sub>$1</sub>')
-         .replace(/[{}]/g, '');
-    return `<span class="math-ltr" dir="ltr">${m}</span>`;
+    // Unwrap formatting wrappers
+    for (let i = 0; i < 3; i++) {
+      m = m.replace(/\\(?:text|mathrm|operatorname|mbox)\{([^{}]*)\}/g, '$1')
+           .replace(/\\mathbf\{([^{}]*)\}/g, '<strong>$1</strong>')
+           .replace(/\\mathbb\{([^{}]*)\}/g, (_, g) => ({R:'ℝ',N:'ℕ',Z:'ℤ',Q:'ℚ',C:'ℂ'}[g] || g))
+           .replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, '($1)/($2)')
+           .replace(/\\sqrt\[([^\]]+)\]\{([^{}]*)\}/g, '$1√($2)')
+           .replace(/\\sqrt\{([^{}]*)\}/g, '√($1)');
+    }
+    // Longest-token-first symbol table with negative lookahead (?![a-zA-Z]) so \le never hits \left and \in never hits \infty/\sin
+    const symMap = [
+      ['Longleftrightarrow','⇔'], ['Leftrightarrow','⇔'], ['Longrightarrow','⇒'], ['Rightarrow','⇒'],
+      ['longrightarrow','→'], ['rightarrow','→'], ['leftarrow','←'], ['mapsto','↦'],
+      ['subseteq','⊆'], ['supseteq','⊇'], ['subset','⊂'], ['supset','⊃'], ['notin','∉'],
+      ['varlimsup','lim sup'], ['varliminf','lim inf'], ['limsup','lim sup'], ['liminf','lim inf'],
+      ['varepsilon','ε'], ['varphi','φ'], ['infty','∞'], ['implies','⇒'], ['iff','⇔'],
+      ['approx','≈'], ['equiv','≡'], ['forall','∀'], ['exists','∃'], ['partial','∂'],
+      ['nabla','∇'], ['oplus','⊕'], ['times','×'], ['cdot','·'], ['cdots','⋯'], ['ldots','…'],
+      ['ddots','⋱'], ['vdots','⋮'], ['lfloor','⌊'], ['rfloor','⌋'], ['lceil','⌈'], ['rceil','⌉'],
+      ['langle','⟨'], ['rangle','⟩'], ['alpha','α'], ['beta','β'], ['gamma','γ'], ['delta','δ'],
+      ['Delta','Δ'], ['epsilon','ε'], ['theta','θ'], ['lambda','λ'], ['sigma','σ'], ['Sigma','Σ'],
+      ['omega','ω'], ['Omega','Ω'], ['Gamma','Γ'], ['Theta','Θ'], ['Lambda','Λ'], ['Pi','Π'],
+      ['Phi','Φ'], ['Psi','Ψ'], ['phi','φ'], ['psi','ψ'], ['eta','η'], ['rho','ρ'], ['tau','τ'],
+      ['mu','μ'], ['nu','ν'], ['xi','ξ'], ['pi','π'], ['leq','≤'], ['geq','≥'], ['neq','≠'],
+      ['le','≤'], ['ge','≥'], ['ne','≠'], ['pm','±'], ['mp','∓'], ['in','∈'], ['to','→'],
+      ['neg','¬'], ['land','∧'], ['lor','∨'], ['cap','∩'], ['cup','∪'], ['emptyset','∅'],
+      ['varnothing','∅'], ['sum','∑'], ['prod','∏'], ['int','∫'], ['lim','lim'], ['sin','sin'],
+      ['cos','cos'], ['tan','tan'], ['cot','cot'], ['sec','sec'], ['csc','csc'], ['arcsin','arcsin'],
+      ['arccos','arccos'], ['arctan','arctan'], ['sinh','sinh'], ['cosh','cosh'], ['tanh','tanh'],
+      ['ln','ln'], ['log','log'], ['exp','exp'], ['max','max'], ['min','min'], ['sup','sup'],
+      ['inf','inf'], ['gcd','gcd'], ['det','det'], ['bmod',' mod '], ['pmod',' mod '],
+      ['left',''], ['right',''], ['quad',' '], ['qquad','  '], ['big',''], ['Big',''], ['bigg','']
+    ];
+    for (const [tok, rep] of symMap) {
+      m = m.replace(new RegExp('\\\\' + tok + '(?![a-zA-Z])', 'g'), rep);
+    }
+    m = m.replace(/\\[,;:! ]/g, ' ').replace(/\\([{}|])/g, '$1');
+    m = m.replace(/([A-Za-z0-9)\]|Σ∑∏])_\{([^{}<>]{1,18})\}/g, '$1<sub>$2</sub>')
+         .replace(/([A-Za-z0-9)\]|Σ∑∏])\^\{([^{}<>]{1,18})\}/g, '$1<sup>$2</sup>')
+         .replace(/([A-Za-z0-9)\]|])_([A-Za-z0-9]{1,2})\b/g, '$1<sub>$2</sub>')
+         .replace(/([A-Za-z0-9)\]|])\^([A-Za-z0-9+\-]{1,2})(?![A-Za-z0-9])/g, '$1<sup>$2</sup>');
+    return '<bdi dir="ltr" class="math-inline">' + m.trim() + '</bdi>';
   }
 
   function formatRichText(s, isHtml) {
     const raw = String(s == null ? '' : s);
+    const applySubSup = (str) => str
+      .replace(/([A-Za-z0-9)\]|Σ∑∏])_\{([^{}<>]{1,18})\}/g, '$1<sub>$2</sub>')
+      .replace(/([A-Za-z0-9)\]|Σ∑∏])\^\{([^{}<>]{1,18})\}/g, '$1<sup>$2</sup>')
+      .replace(/([A-Za-z0-9)\]|])_([A-Za-z0-9]{1,2})\b/g, '$1<sub>$2</sub>')
+      .replace(/([A-Za-z0-9)\]|])\^([A-Za-z0-9+\-]{1,2})(?![A-Za-z0-9])/g, '$1<sup>$2</sup>');
+    const transformTextNodes = (htmlStr, fn) =>
+      htmlStr.split(/(<[^>]+>)/g).map((seg, i) => (i % 2 === 1 ? seg : fn(seg))).join('');
     if (isHtml) {
-      return raw.replace(/\$\$([^$]+)\$\$/g, (_, e) => renderLatexExpr(e.trim()))
-                .replace(/\$([^$\n]{1,120})\$/g, (_, e) => renderLatexExpr(e.trim()));
+      let out = raw.replace(/\$\$([^$]+)\$\$/g, (_, e) => renderLatexExpr(e.trim()))
+                   .replace(/\$([^$\n]{1,120})\$/g, (_, e) => renderLatexExpr(e.trim()));
+      out = out.replace(/<div class=['"]math-display['"]>/g, '<div class="math-display" dir="ltr">');
+      return transformTextNodes(out, applySubSup);
     }
     const parts = raw.split(/(\$\$[^$]+\$\$|\$[^$\n]{1,120}\$)/g);
     return parts.map(part => {
@@ -267,7 +302,14 @@
       if (part.startsWith('$') && part.endsWith('$') && part.length > 2) return renderLatexExpr(part.slice(1, -1).trim());
       let h = esc(part);
       h = h.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-      h = h.replace(/`([^`]+)`/g, '<code class="ltr" style="background:#F1F5F9;color:#0F172A;padding:1px 5px;border-radius:5px;font-size:12px;">$1</code>');
+      h = h.replace(/`([^`]+)`/g, (_, code) => '<code class="ltr" dir="ltr" style="background:var(--surface-2,#F1F5F9);color:var(--ink,#0F172A);padding:1px 5px;border-radius:5px;font-size:12px;">' + applySubSup(code) + '</code>');
+      h = transformTextNodes(h, (txt) => {
+        let t = txt.replace(/(?:[Σ∑∏¬∀∃]|(?:\blim\b)|[A-Za-z(|])(?:[A-Za-z0-9_^{}()\[\]|′'⁰¹²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉ₙₖ∞π√.,/+\-−·⋅]|(?:\s*[=≠≤≥<>→⇒⇔±+−\-·∈∉⊂⊆∧∨]\s*)){2,}(?<![.,;:\s])/g, (m) => {
+          if (!/[=≠≤≥<>→⇒⇔∈∉⊂⊆∧∨_^{}Σ∑∏¬∀∃√∞]/.test(m)) return m;
+          return '<bdi dir="ltr">' + applySubSup(m) + '</bdi>';
+        });
+        return transformTextNodes(t, applySubSup);
+      });
       h = h.replace(/\n+/g, '<br>');
       return h;
     }).join('');
@@ -796,12 +838,12 @@
       const picked = STATE.activeLesson.quizState['t_' + tIdx];
       const ans = picked !== undefined;
       stageBodyHtml = `
-        <div class="card" style="border-color:#C7D2FE;background:#FFFFFF;">
+        <div class="card" style="border-color:var(--border,#C7D2FE);background:var(--surface,#FFFFFF);">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
             <span class="badge-pill" style="background:#EEF2FF;color:#3730A3;">❓ שאלת הבנה — נושא ${tIdx + 1} מתוך ${totalTopics}</span>
             <button class="btn-3d btn-ghost" id="backToTopicLearnBtn" style="padding:5px 10px;font-size:12px;min-height:32px;">→ חזרה לנושא</button>
           </div>
-          <div style="font-weight:800;font-size:15px;margin:8px 0 12px;color:#0F172A;line-height:1.5;">${formatRichText(tq.question, !!tq.isHtml)}</div>
+          <div style="font-weight:800;font-size:15px;margin:8px 0 12px;color:var(--ink,#0F172A);line-height:1.5;">${formatRichText(tq.question, !!tq.isHtml)}</div>
           ${tq.options.map((opt, oi) => {
             let cls = 'quiz-opt topic-q-opt';
             if (ans) { if (oi === tq.correctIndex) cls += ' correct'; else if (oi === picked) cls += ' wrong'; }
@@ -1044,7 +1086,7 @@
     if (STATE.examsSubtab === 'bank') {
       const q = STATE.examsQuery.trim().toLowerCase();
       const filtered = (ed.bank || []).filter(item => {
-        if (STATE.bankTypeFilter !== 'ALL' && item.qType && item.qType !== STATE.bankTypeFilter) return false;
+        if (STATE.bankTypeFilter !== 'ALL' && (item.qType || 'mcq') !== STATE.bankTypeFilter) return false;
         if (!q) return true;
         return ((item.title || '') + ' ' + (item.topic || '') + ' ' + (item.questionHtml || '')).toLowerCase().includes(q);
       });
@@ -1062,7 +1104,7 @@
         ${cur ? `
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-              <span class="badge-pill">שאלה ${(STATE.bankIdx % filtered.length) + 1} מתוך ${filtered.length}</span>
+              <span class="badge-pill" style="white-space:nowrap;">שאלה ${(STATE.bankIdx % filtered.length) + 1} מתוך ${filtered.length}</span>
               <span style="font-size:11.5px;color:var(--muted);">${esc(cur.subtitle || cur.topic || '')}</span>
             </div>
             ${cur.title ? `<div style="font-weight:800;font-size:15.5px;margin-bottom:8px;">${esc(cur.title)}</div>` : ''}
@@ -1077,7 +1119,7 @@
                   else if (oi === STATE.bankPicked) cls += ' wrong';
                 }
                 const txt = typeof opt === 'string' ? opt : (opt.text || opt.label || '');
-                return `<button class="${cls} bank-opt-btn" data-oi="${oi}" ${STATE.bankPicked !== null ? 'disabled' : ''}>${/^[א-ו][\.׳')]/.test(txt.trim()) ? '' : ((HEB_LETTERS[oi] || (oi+1)) + '. ')}${formatRichText(txt, true)}</button>`;
+                return `<button class="${cls} bank-opt-btn" data-oi="${oi}" ${STATE.bankPicked !== null ? 'disabled' : ''}>${/^[א-ח][\.׳')]/.test(txt.trim()) ? '' : ((HEB_LETTERS[oi] || (oi+1)) + '. ')}${formatRichText(txt, true)}</button>`;
               }).join('')}
               ${STATE.bankPicked !== null ? `
                 <div style="margin-top:8px;">
@@ -1089,6 +1131,7 @@
                   ${cur.mindsetBefore ? `<div class="exp-box" style="border-right-color:#8B5CF6;"><strong>🧠 מודל מנטלי:</strong> ${formatRichText(cur.mindsetBefore, true)}</div>` : ''}
                   ${cur.formalAnswerHtml ? `<div class="exp-box" style="border-right-color:#22C55E;"><strong>✅ תשובה פורמלית:</strong><div class="exam-q-html">${formatRichText(cur.formalAnswerHtml, true)}</div></div>` : ''}
                   ${cur.deepSolutionHtml ? `<div class="exp-box"><strong>📖 הרחבה עמוקה:</strong><div class="exam-q-html">${formatRichText(cur.deepSolutionHtml, true)}</div></div>` : ''}
+                  ${(() => { if (!cur.explanationHtml) return ''; const _c = String((cur.optionExplanations||[])[cur.correctIndex]||'').replace(/<[^>]+>/g,'').trim(); const _e = String(cur.explanationHtml).replace(/<[^>]+>/g,'').trim(); if (_c.length > 25 && (_c.includes(_e.slice(0,45)) || _e.includes(_c.slice(0,45)))) return ''; return `<div class="bank-explanation" style="margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--surface-2,#F8FAFC);border:1px solid var(--border,#E2E8F0);font-size:13.5px;line-height:1.6;"><strong style="color:var(--accent,#0284C7);">💡 הסבר מלא:</strong><div style="margin-top:4px;">${formatRichText(cur.explanationHtml)}</div></div>`; })()}
                 </div>
               ` : ''}
             ` : `
@@ -1186,7 +1229,7 @@
               ${g.tag || g.cat ? `<span class="badge-pill">${esc(g.tag || g.cat)}</span>` : ''}
             </div>
             <div class="exam-q-html" style="margin-top:6px;">${formatRichText(g.body || g.def || '', true)}</div>
-            ${g.example ? `<div style="font-size:12.5px;color:#0369A1;background:#F0F9FF;padding:7px 9px;border-radius:9px;margin-top:6px;"><strong>דוגמה:</strong> ${esc(g.example)}</div>` : ''}
+            ${g.example ? `<div style="font-size:12.5px;color:#0369A1;background:#F0F9FF;padding:7px 9px;border-radius:9px;margin-top:6px;"><strong>דוגמה:</strong> ${formatRichText(g.example)}</div>` : ''}
           </div>
         `).join('')}
       `;

@@ -625,3 +625,14 @@ body.night-mode .elev-course-tag::before {
 .exam-q-html .grid { display: grid; gap: 8px; }
 .exam-q-html .text-sm { font-size: 13.5px; }
 .exam-q-html .leading-relaxed { line-height: 1.65; }
+
+/* v5.0 pre-line */
+.bubble-text,.turn-text,.dialogue-text,.chat-bubble p{white-space:pre-line;}
+.table-scroll-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;}
+
+/* v2.1.0 Shabbat Council Polish: responsive bottom start card on 390px mobile */
+@media (max-width: 420px) {
+  .start-hero-card { flex-wrap: wrap !important; gap: 10px !important; }
+  .start-hero-card > div:last-child { flex-direction: row !important; width: 100% !important; }
+  .start-hero-card > div:last-child > button { flex: 1 !important; }
+}

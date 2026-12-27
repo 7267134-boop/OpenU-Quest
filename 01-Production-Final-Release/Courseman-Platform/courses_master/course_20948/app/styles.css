@@ -6,8 +6,8 @@
   --ink: #0F172A;
   --muted: #64748B;
   --border: #E2E8F0;
-  --green: #58CC02;
-  --green-dark: #46A302;
+  --green: #15803D;
+  --green-dark: #166534;
   --blue: #1CB0F6;
   --blue-dark: #1899D6;
   --teal: #0D9488;
@@ -625,3 +625,32 @@ body.night-mode .elev-course-tag::before {
 .exam-q-html .grid { display: grid; gap: 8px; }
 .exam-q-html .text-sm { font-size: 13.5px; }
 .exam-q-html .leading-relaxed { line-height: 1.65; }
+
+/* === v3.1.0 WCAG & NIGHT MODE HARDENING === */
+.btn-green { background: #15803D; color: #FFFFFF; box-shadow: 0 4px 0 #166534; }
+.btn-green:hover { background: #166534; }
+body.night-mode .exam-q-card,
+body.night-mode .exam-q-summary,
+body.night-mode .exam-stem-box,
+body.night-mode .exam-acc,
+body.night-mode .exam-acc-body,
+body.night-mode .table-scroll-wrap,
+body.night-mode .topic-stepper {
+  background: #1E293B !important;
+  color: #F1F5F9 !important;
+  border-color: #334155 !important;
+}
+body.night-mode .exam-q-html th {
+  background: #0F172A !important;
+  color: #E2E8F0 !important;
+  border-color: #334155 !important;
+}
+body.night-mode .exam-q-html td {
+  border-color: #334155 !important;
+  color: #E2E8F0 !important;
+}
+body.night-mode .exam-q-html code,
+body.night-mode .exam-q-html pre {
+  background: #0F172A !important;
+  color: #93C5FD !important;
+}

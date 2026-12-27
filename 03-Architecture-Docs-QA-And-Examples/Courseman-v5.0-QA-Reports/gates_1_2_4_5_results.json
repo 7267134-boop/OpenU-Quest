@@ -1,0 +1,1432 @@
+{
+  "gate1": {
+    "preFilesFound": [],
+    "unsanitizedFilesFound": [],
+    "refs20476": [],
+    "totalVoiceShards": 98,
+    "totalVoiceManifestCovered": 98,
+    "perCourse": {
+      "20594": {
+        "status": "PASS",
+        "zipOk": true,
+        "zipSize": 3005014,
+        "zipSha256": "f733b3d79c4819bc849579e1f5acf4748c7081cfca03d2c19ca24547f620842d",
+        "voiceShardCount": 10,
+        "voiceManifestCoverage": 10,
+        "voiceMismatches": [],
+        "voiceModifiedPostFix": [],
+        "refs20476": [],
+        "brandHitsInCourseContent": 0
+      },
+      "20940": {
+        "status": "PASS",
+        "zipOk": true,
+        "zipSize": 2355347,
+        "zipSha256": "f8e8eae18d1867a7d30eaa461fcda69ee3407a92e0ce9b478758b4d9ffacd058",
+        "voiceShardCount": 8,
+        "voiceManifestCoverage": 8,
+        "voiceMismatches": [],
+        "voiceModifiedPostFix": [],
+        "refs20476": [],
+        "brandHitsInCourseContent": 0
+      },
+      "20906": {
+        "status": "PASS",
+        "zipOk": true,
+        "zipSize": 2433827,
+        "zipSha256": "bb94480306a70b3d75607e3bf32fd2bb6d02923478c0d30992b6bbfb45b82631",
+        "voiceShardCount": 9,
+        "voiceManifestCoverage": 9,
+        "voiceMismatches": [],
+        "voiceModifiedPostFix": [],
+        "refs20476": [],
+        "brandHitsInCourseContent": 0
+      },
+      "20905": {
+        "status": "PASS",
+        "zipOk": true,
+        "zipSize": 1650761,
+        "zipSha256": "ec78a6efac32e829b0f517ba4c68f7b74757989628630276a21d591e7e8ac2e6",
+        "voiceShardCount": 8,
+        "voiceManifestCoverage": 8,
+        "voiceMismatches": [],
+        "voiceModifiedPostFix": [],
+        "refs20476": [],
+        "brandHitsInCourseContent": 0
+      },
+      "20948": {
+        "status": "PASS",
+        "zipOk": true,
+        "zipSize": 1611989,
+        "zipSha256": "069aab30f0e358fd42b62d4eba0906c8307fa9edbc8ec24fc983d4efc0552e29",
+        "voiceShardCount": 7,
+        "voiceManifestCoverage": 7,
+        "voiceMismatches": [],
+        "voiceModifiedPostFix": [],
+        "refs20476": [],
+        "brandHitsInCourseContent": 0
+      },
+      "20604": {
+        "status": "PASS",
+        "zipOk": true,
+        "zipSize": 2704300,
+        "zipSha256": "2eca9dba3df3c56061ff07f2fc2e70753ee77aed522d6905a1dfe0ae5ee82ef2",
+        "voiceShardCount": 7,
+        "voiceManifestCoverage": 7,
+        "voiceMismatches": [],
+        "voiceModifiedPostFix": [],
+        "refs20476": [],
+        "brandHitsInCourseContent": 0
+      },
+      "20474": {
+        "status": "PASS",
+        "zipOk": true,
+        "zipSize": 2019234,
+        "zipSha256": "6cb083acd296b8d0e527d9b5458063488664ea5e6fdebf748f71ae393511cd8a",
+        "voiceShardCount": 8,
+        "voiceManifestCoverage": 8,
+        "voiceMismatches": [],
+        "voiceModifiedPostFix": [],
+        "refs20476": [],
+        "brandHitsInCourseContent": 0
+      },
+      "20475": {
+        "status": "PASS",
+        "zipOk": true,
+        "zipSize": 2201725,
+        "zipSha256": "8d52cec2a7b3ca515c1154293da2f34456052f286fd2bc6b7f8bb1bde9c4ad87",
+        "voiceShardCount": 7,
+        "voiceManifestCoverage": 7,
+        "voiceMismatches": [],
+        "voiceModifiedPostFix": [],
+        "refs20476": [],
+        "brandHitsInCourseContent": 0
+      },
+      "20229": {
+        "status": "PASS",
+        "zipOk": true,
+        "zipSize": 2631021,
+        "zipSha256": "4fc6a02c100418a2a4b20ab597b4c01fc9ed22f8c137c82a28f1af8854209f80",
+        "voiceShardCount": 11,
+        "voiceManifestCoverage": 11,
+        "voiceMismatches": [],
+        "voiceModifiedPostFix": [
+          "voiceCh01.json.gz",
+          "voiceCh02.json.gz",
+          "voiceCh03.json.gz",
+          "voiceCh05.json.gz",
+          "voiceCh06.json.gz",
+          "voiceCh08.json.gz"
+        ],
+        "refs20476": [],
+        "brandHitsInCourseContent": 0
+      },
+      "20109": {
+        "status": "PASS",
+        "zipOk": true,
+        "zipSize": 2803532,
+        "zipSha256": "8a167619045b81691a23306fb9e459e3c560b692562f618a6243715bb8236e87",
+        "voiceShardCount": 12,
+        "voiceManifestCoverage": 12,
+        "voiceMismatches": [],
+        "voiceModifiedPostFix": [
+          "voiceCh06.json.gz",
+          "voiceCh10.json.gz"
+        ],
+        "refs20476": [],
+        "brandHitsInCourseContent": 0
+      },
+      "20551": {
+        "status": "PASS",
+        "zipOk": true,
+        "zipSize": 2424212,
+        "zipSha256": "7822729210d1660edd6e5686bbc0229b1d8c214784b6f862200a65ec56680fb2",
+        "voiceShardCount": 11,
+        "voiceManifestCoverage": 11,
+        "voiceMismatches": [],
+        "voiceModifiedPostFix": [
+          "voiceCh03.json.gz",
+          "voiceCh04.json.gz",
+          "voiceCh06.json.gz",
+          "voiceCh09.json.gz",
+          "voiceCh11.json.gz"
+        ],
+        "refs20476": [],
+        "brandHitsInCourseContent": 0
+      }
+    }
+  },
+  "gate2": {
+    "platformJsChecks": [
+      {
+        "file": "platform\\frontend\\app.js",
+        "ok": true,
+        "error": ""
+      },
+      {
+        "file": "platform\\frontend\\coursePackManager.js",
+        "ok": true,
+        "error": ""
+      },
+      {
+        "file": "platform\\frontend\\gk_catalog.js",
+        "ok": true,
+        "error": ""
+      },
+      {
+        "file": "platform\\frontend\\gk_ui.js",
+        "ok": true,
+        "error": ""
+      },
+      {
+        "file": "platform\\cloudflare-backend\\src\\index.js",
+        "ok": true,
+        "error": ""
+      },
+      {
+        "file": "platform\\cloudflare-backend\\scripts\\publish_course_to_r2.mjs",
+        "ok": true,
+        "error": ""
+      },
+      {
+        "file": "platform\\cloudflare-backend\\scripts\\publish_shell_to_r2.mjs",
+        "ok": true,
+        "error": ""
+      }
+    ],
+    "perCourse": {
+      "20594": {
+        "status": "PASS",
+        "jsSyntaxOk": true,
+        "jsSyntaxError": "",
+        "jsonErrors": [],
+        "versionInBundle": "22.2.0",
+        "chapters": 10,
+        "subchapters": 61,
+        "topics": 183,
+        "turns": 915,
+        "mentorsPresent": [
+          "avital",
+          "dino",
+          "maayan",
+          "yair",
+          "yossi"
+        ],
+        "speakerCounts": {
+          "avital": 183,
+          "yair": 183,
+          "maayan": 183,
+          "yossi": 183,
+          "dino": 183
+        },
+        "unknownSpeakers": [],
+        "maayanNoQuestionMark": 0,
+        "dominantPattern": "('avital', 'yair', 'maayan', 'yossi', 'dino')",
+        "patternCounts": {
+          "('avital', 'yair', 'maayan', 'yossi', 'dino')": 183
+        },
+        "missingAudioCount": 0,
+        "orphanAudioCount": 0,
+        "labsCount": 10,
+        "expectedLabsCount": 10,
+        "labsContinuityOk": true,
+        "labNodes": [
+          "1.F",
+          "10.F",
+          "2.F",
+          "3.F",
+          "4.F",
+          "5.F",
+          "6.F",
+          "7.F",
+          "8.F",
+          "9.F"
+        ]
+      },
+      "20940": {
+        "status": "PASS",
+        "jsSyntaxOk": true,
+        "jsSyntaxError": "",
+        "jsonErrors": [],
+        "versionInBundle": "6.2.0",
+        "chapters": 8,
+        "subchapters": 49,
+        "topics": 147,
+        "turns": 735,
+        "mentorsPresent": [
+          "avital",
+          "dino",
+          "maayan",
+          "yair",
+          "yossi"
+        ],
+        "speakerCounts": {
+          "avital": 147,
+          "yair": 147,
+          "maayan": 147,
+          "yossi": 147,
+          "dino": 147
+        },
+        "unknownSpeakers": [],
+        "maayanNoQuestionMark": 0,
+        "dominantPattern": "('avital', 'yair', 'maayan', 'yossi', 'dino')",
+        "patternCounts": {
+          "('avital', 'yair', 'maayan', 'yossi', 'dino')": 147
+        },
+        "missingAudioCount": 0,
+        "orphanAudioCount": 0,
+        "labsCount": 8,
+        "expectedLabsCount": 8,
+        "labsContinuityOk": true,
+        "labNodes": [
+          "1.F",
+          "2.F",
+          "3.F",
+          "4.F",
+          "5.F",
+          "6.F",
+          "7.F",
+          "8.F"
+        ]
+      },
+      "20906": {
+        "status": "PASS",
+        "jsSyntaxOk": true,
+        "jsSyntaxError": "",
+        "jsonErrors": [],
+        "versionInBundle": "3.1.0",
+        "chapters": 9,
+        "subchapters": 66,
+        "topics": 132,
+        "turns": 660,
+        "mentorsPresent": [
+          "avital",
+          "dino",
+          "maayan",
+          "yair",
+          "yossi"
+        ],
+        "speakerCounts": {
+          "avital": 132,
+          "yair": 132,
+          "maayan": 132,
+          "yossi": 132,
+          "dino": 132
+        },
+        "unknownSpeakers": [],
+        "maayanNoQuestionMark": 0,
+        "dominantPattern": "('avital', 'yair', 'maayan', 'yossi', 'dino')",
+        "patternCounts": {
+          "('avital', 'yair', 'maayan', 'yossi', 'dino')": 132
+        },
+        "missingAudioCount": 0,
+        "orphanAudioCount": 0,
+        "labsCount": 9,
+        "expectedLabsCount": 9,
+        "labsContinuityOk": true,
+        "labNodes": [
+          "1.F",
+          "2.F",
+          "3.F",
+          "4.F",
+          "5.F",
+          "6.F",
+          "7.F",
+          "8.F",
+          "9.F"
+        ]
+      },
+      "20905": {
+        "status": "PASS",
+        "jsSyntaxOk": true,
+        "jsSyntaxError": "",
+        "jsonErrors": [],
+        "versionInBundle": "2.2.0",
+        "chapters": 8,
+        "subchapters": 40,
+        "topics": 80,
+        "turns": 400,
+        "mentorsPresent": [
+          "avital",
+          "dino",
+          "maayan",
+          "yair",
+          "yossi"
+        ],
+        "speakerCounts": {
+          "avital": 80,
+          "yair": 80,
+          "maayan": 80,
+          "yossi": 80,
+          "dino": 80
+        },
+        "unknownSpeakers": [],
+        "maayanNoQuestionMark": 0,
+        "dominantPattern": "('avital', 'yair', 'maayan', 'yossi', 'dino')",
+        "patternCounts": {
+          "('avital', 'yair', 'maayan', 'yossi', 'dino')": 80
+        },
+        "missingAudioCount": 0,
+        "orphanAudioCount": 0,
+        "labsCount": 8,
+        "expectedLabsCount": 8,
+        "labsContinuityOk": true,
+        "labNodes": [
+          "1.F",
+          "2.F",
+          "3.F",
+          "4.F",
+          "5.F",
+          "6.F",
+          "7.F",
+          "8.F"
+        ]
+      },
+      "20948": {
+        "status": "PASS",
+        "jsSyntaxOk": true,
+        "jsSyntaxError": "",
+        "jsonErrors": [],
+        "versionInBundle": "3.1.0",
+        "chapters": 7,
+        "subchapters": 44,
+        "topics": 132,
+        "turns": 660,
+        "mentorsPresent": [
+          "avital",
+          "dino",
+          "maayan",
+          "yair",
+          "yossi"
+        ],
+        "speakerCounts": {
+          "avital": 132,
+          "yair": 132,
+          "maayan": 132,
+          "yossi": 132,
+          "dino": 132
+        },
+        "unknownSpeakers": [],
+        "maayanNoQuestionMark": 0,
+        "dominantPattern": "('avital', 'yair', 'maayan', 'yossi', 'dino')",
+        "patternCounts": {
+          "('avital', 'yair', 'maayan', 'yossi', 'dino')": 132
+        },
+        "missingAudioCount": 0,
+        "orphanAudioCount": 0,
+        "labsCount": 7,
+        "expectedLabsCount": 7,
+        "labsContinuityOk": true,
+        "labNodes": [
+          "1.F",
+          "2.F",
+          "3.F",
+          "4.F",
+          "5.F",
+          "6.F",
+          "7.F"
+        ]
+      },
+      "20604": {
+        "status": "PASS",
+        "jsSyntaxOk": true,
+        "jsSyntaxError": "",
+        "jsonErrors": [],
+        "versionInBundle": "2.0.2",
+        "chapters": 7,
+        "subchapters": 27,
+        "topics": 81,
+        "turns": 405,
+        "mentorsPresent": [
+          "avital",
+          "dino",
+          "maayan",
+          "yair",
+          "yossi"
+        ],
+        "speakerCounts": {
+          "avital": 81,
+          "yair": 81,
+          "maayan": 81,
+          "yossi": 81,
+          "dino": 81
+        },
+        "unknownSpeakers": [],
+        "maayanNoQuestionMark": 0,
+        "dominantPattern": "('avital', 'yair', 'maayan', 'yossi', 'dino')",
+        "patternCounts": {
+          "('avital', 'yair', 'maayan', 'yossi', 'dino')": 81
+        },
+        "missingAudioCount": 0,
+        "orphanAudioCount": 0,
+        "labsCount": 7,
+        "expectedLabsCount": 7,
+        "labsContinuityOk": true,
+        "labNodes": [
+          "1.F",
+          "2.F",
+          "3.F",
+          "4.F",
+          "5.F",
+          "6.F",
+          "7.F"
+        ]
+      },
+      "20474": {
+        "status": "PASS",
+        "jsSyntaxOk": true,
+        "jsSyntaxError": "",
+        "jsonErrors": [],
+        "versionInBundle": "2.3.0",
+        "chapters": 8,
+        "subchapters": 39,
+        "topics": 117,
+        "turns": 585,
+        "mentorsPresent": [
+          "avital",
+          "dino",
+          "maayan",
+          "yair",
+          "yossi"
+        ],
+        "speakerCounts": {
+          "avital": 117,
+          "yair": 117,
+          "maayan": 117,
+          "yossi": 117,
+          "dino": 117
+        },
+        "unknownSpeakers": [],
+        "maayanNoQuestionMark": 0,
+        "dominantPattern": "('avital', 'yair', 'maayan', 'yossi', 'dino')",
+        "patternCounts": {
+          "('avital', 'yair', 'maayan', 'yossi', 'dino')": 117
+        },
+        "missingAudioCount": 0,
+        "orphanAudioCount": 0,
+        "labsCount": 8,
+        "expectedLabsCount": 8,
+        "labsContinuityOk": true,
+        "labNodes": [
+          "1.F",
+          "2.F",
+          "3.F",
+          "4.F",
+          "5.F",
+          "6.F",
+          "7.F",
+          "8.F"
+        ]
+      },
+      "20475": {
+        "status": "PASS",
+        "jsSyntaxOk": true,
+        "jsSyntaxError": "",
+        "jsonErrors": [],
+        "versionInBundle": "2.2.0",
+        "chapters": 7,
+        "subchapters": 28,
+        "topics": 84,
+        "turns": 420,
+        "mentorsPresent": [
+          "avital",
+          "dino",
+          "maayan",
+          "yair",
+          "yossi"
+        ],
+        "speakerCounts": {
+          "avital": 84,
+          "yair": 84,
+          "maayan": 84,
+          "yossi": 84,
+          "dino": 84
+        },
+        "unknownSpeakers": [],
+        "maayanNoQuestionMark": 0,
+        "dominantPattern": "('avital', 'yair', 'maayan', 'yossi', 'dino')",
+        "patternCounts": {
+          "('avital', 'yair', 'maayan', 'yossi', 'dino')": 84
+        },
+        "missingAudioCount": 0,
+        "orphanAudioCount": 0,
+        "labsCount": 7,
+        "expectedLabsCount": 7,
+        "labsContinuityOk": true,
+        "labNodes": [
+          "1.F",
+          "2.F",
+          "3.F",
+          "4.F",
+          "5.F",
+          "6.F",
+          "7.F"
+        ]
+      },
+      "20229": {
+        "status": "PASS",
+        "jsSyntaxOk": true,
+        "jsSyntaxError": "",
+        "jsonErrors": [],
+        "versionInBundle": "2.1.0",
+        "chapters": 11,
+        "subchapters": 44,
+        "topics": 132,
+        "turns": 660,
+        "mentorsPresent": [
+          "avital",
+          "dino",
+          "maayan",
+          "yair",
+          "yossi"
+        ],
+        "speakerCounts": {
+          "avital": 132,
+          "yair": 132,
+          "maayan": 132,
+          "yossi": 132,
+          "dino": 132
+        },
+        "unknownSpeakers": [],
+        "maayanNoQuestionMark": 0,
+        "dominantPattern": "('avital', 'yair', 'maayan', 'yossi', 'dino')",
+        "patternCounts": {
+          "('avital', 'yair', 'maayan', 'yossi', 'dino')": 132
+        },
+        "missingAudioCount": 0,
+        "orphanAudioCount": 0,
+        "labsCount": 11,
+        "expectedLabsCount": 11,
+        "labsContinuityOk": true,
+        "labNodes": [
+          "1.F",
+          "10.F",
+          "11.F",
+          "2.F",
+          "3.F",
+          "4.F",
+          "5.F",
+          "6.F",
+          "7.F",
+          "8.F",
+          "9.F"
+        ]
+      },
+      "20109": {
+        "status": "PASS",
+        "jsSyntaxOk": true,
+        "jsSyntaxError": "",
+        "jsonErrors": [],
+        "versionInBundle": "2.0.0",
+        "chapters": 12,
+        "subchapters": 48,
+        "topics": 144,
+        "turns": 720,
+        "mentorsPresent": [
+          "avital",
+          "dino",
+          "maayan",
+          "yair",
+          "yossi"
+        ],
+        "speakerCounts": {
+          "avital": 144,
+          "yair": 144,
+          "maayan": 144,
+          "yossi": 144,
+          "dino": 144
+        },
+        "unknownSpeakers": [],
+        "maayanNoQuestionMark": 0,
+        "dominantPattern": "('avital', 'yair', 'maayan', 'yossi', 'dino')",
+        "patternCounts": {
+          "('avital', 'yair', 'maayan', 'yossi', 'dino')": 144
+        },
+        "missingAudioCount": 0,
+        "orphanAudioCount": 0,
+        "labsCount": 12,
+        "expectedLabsCount": 12,
+        "labsContinuityOk": true,
+        "labNodes": [
+          "1.F",
+          "10.F",
+          "11.F",
+          "12.F",
+          "2.F",
+          "3.F",
+          "4.F",
+          "5.F",
+          "6.F",
+          "7.F",
+          "8.F",
+          "9.F"
+        ]
+      },
+      "20551": {
+        "status": "PASS",
+        "jsSyntaxOk": true,
+        "jsSyntaxError": "",
+        "jsonErrors": [],
+        "versionInBundle": "3.1.0",
+        "chapters": 11,
+        "subchapters": 47,
+        "topics": 141,
+        "turns": 846,
+        "mentorsPresent": [
+          "avital",
+          "dino",
+          "maayan",
+          "yair",
+          "yossi"
+        ],
+        "speakerCounts": {
+          "avital": 282,
+          "yair": 141,
+          "maayan": 141,
+          "yossi": 141,
+          "dino": 141
+        },
+        "unknownSpeakers": [],
+        "maayanNoQuestionMark": 0,
+        "dominantPattern": "('avital', 'yair', 'maayan', 'yossi', 'dino', 'avital')",
+        "patternCounts": {
+          "('avital', 'yair', 'maayan', 'yossi', 'dino', 'avital')": 141
+        },
+        "missingAudioCount": 0,
+        "orphanAudioCount": 0,
+        "labsCount": 11,
+        "expectedLabsCount": 11,
+        "labsContinuityOk": true,
+        "labNodes": [
+          "1.F",
+          "10.F",
+          "11.F",
+          "2.F",
+          "3.F",
+          "4.F",
+          "5.F",
+          "6.F",
+          "7.F",
+          "8.F",
+          "9.F"
+        ]
+      }
+    }
+  },
+  "gate4": {
+    "perCourse": {
+      "20594": {
+        "status": "PASS",
+        "hasRenderLatexExpr": true,
+        "preWrapped": 297,
+        "preUnwrapped": 0,
+        "bankTotal": 116,
+        "bankMcqCount": 116,
+        "bankBadSchema": 0,
+        "bankMissingExplanation": 0,
+        "bankAnswerDist": {
+          "0": 31,
+          "3": 32,
+          "1": 24,
+          "2": 29
+        },
+        "ccMcqCount": 366,
+        "ccBadSchema": 0,
+        "ccMissingExplanation": 0,
+        "ccAnswerDist": {
+          "2": 91,
+          "3": 91,
+          "0": 92,
+          "1": 92
+        },
+        "archiveExams": 36,
+        "archiveQuestions": 431,
+        "latexRuntimeCheck": {
+          "hasRenderLatexExpr": true,
+          "compileError": null,
+          "stringsChecked": 87,
+          "stringsWithRawLatex": 0,
+          "rawDoubleDollarStrings": 0,
+          "stringsWithPostLeak": 0,
+          "postDoubleDollarStrings": 0,
+          "runtimeErrors": 0,
+          "leakSamples": []
+        }
+      },
+      "20940": {
+        "status": "PASS",
+        "hasRenderLatexExpr": true,
+        "preWrapped": 42,
+        "preUnwrapped": 0,
+        "bankTotal": 107,
+        "bankMcqCount": 107,
+        "bankBadSchema": 0,
+        "bankMissingExplanation": 0,
+        "bankAnswerDist": {
+          "1": 54,
+          "0": 44,
+          "2": 5,
+          "3": 4
+        },
+        "ccMcqCount": 196,
+        "ccBadSchema": 0,
+        "ccMissingExplanation": 0,
+        "ccAnswerDist": {
+          "0": 49,
+          "1": 49,
+          "2": 49,
+          "3": 49
+        },
+        "archiveExams": 30,
+        "archiveQuestions": 316,
+        "latexRuntimeCheck": {
+          "hasRenderLatexExpr": true,
+          "compileError": null,
+          "stringsChecked": 191,
+          "stringsWithRawLatex": 0,
+          "rawDoubleDollarStrings": 0,
+          "stringsWithPostLeak": 0,
+          "postDoubleDollarStrings": 0,
+          "runtimeErrors": 0,
+          "leakSamples": []
+        }
+      },
+      "20906": {
+        "status": "PASS",
+        "hasRenderLatexExpr": true,
+        "preWrapped": 301,
+        "preUnwrapped": 0,
+        "bankTotal": 264,
+        "bankMcqCount": 264,
+        "bankBadSchema": 0,
+        "bankMissingExplanation": 0,
+        "bankAnswerDist": {
+          "0": 66,
+          "1": 66,
+          "2": 66,
+          "3": 66
+        },
+        "ccMcqCount": 264,
+        "ccBadSchema": 0,
+        "ccMissingExplanation": 0,
+        "ccAnswerDist": {
+          "0": 66,
+          "1": 66,
+          "2": 66,
+          "3": 66
+        },
+        "archiveExams": 36,
+        "archiveQuestions": 116,
+        "latexRuntimeCheck": {
+          "hasRenderLatexExpr": true,
+          "compileError": null,
+          "stringsChecked": 115,
+          "stringsWithRawLatex": 5,
+          "rawDoubleDollarStrings": 2,
+          "stringsWithPostLeak": 0,
+          "postDoubleDollarStrings": 0,
+          "runtimeErrors": 0,
+          "leakSamples": []
+        }
+      },
+      "20905": {
+        "status": "PASS",
+        "hasRenderLatexExpr": true,
+        "preWrapped": 479,
+        "preUnwrapped": 0,
+        "bankTotal": 120,
+        "bankMcqCount": 120,
+        "bankBadSchema": 0,
+        "bankMissingExplanation": 0,
+        "bankAnswerDist": {
+          "3": 30,
+          "1": 30,
+          "2": 30,
+          "0": 30
+        },
+        "ccMcqCount": 160,
+        "ccBadSchema": 0,
+        "ccMissingExplanation": 0,
+        "ccAnswerDist": {
+          "0": 40,
+          "1": 40,
+          "2": 40,
+          "3": 40
+        },
+        "archiveExams": 29,
+        "archiveQuestions": 85,
+        "latexRuntimeCheck": {
+          "hasRenderLatexExpr": true,
+          "compileError": null,
+          "stringsChecked": 9,
+          "stringsWithRawLatex": 0,
+          "rawDoubleDollarStrings": 0,
+          "stringsWithPostLeak": 0,
+          "postDoubleDollarStrings": 0,
+          "runtimeErrors": 0,
+          "leakSamples": []
+        }
+      },
+      "20948": {
+        "status": "PASS",
+        "hasRenderLatexExpr": true,
+        "preWrapped": 5,
+        "preUnwrapped": 0,
+        "bankTotal": 172,
+        "bankMcqCount": 172,
+        "bankBadSchema": 0,
+        "bankMissingExplanation": 0,
+        "bankAnswerDist": {
+          "1": 43,
+          "3": 51,
+          "2": 43,
+          "0": 35
+        },
+        "ccMcqCount": 176,
+        "ccBadSchema": 0,
+        "ccMissingExplanation": 0,
+        "ccAnswerDist": {
+          "0": 44,
+          "1": 44,
+          "2": 44,
+          "3": 44
+        },
+        "archiveExams": 32,
+        "archiveQuestions": 239,
+        "latexRuntimeCheck": {
+          "hasRenderLatexExpr": true,
+          "compileError": null,
+          "stringsChecked": 1036,
+          "stringsWithRawLatex": 535,
+          "rawDoubleDollarStrings": 79,
+          "stringsWithPostLeak": 0,
+          "postDoubleDollarStrings": 0,
+          "runtimeErrors": 0,
+          "leakSamples": []
+        }
+      },
+      "20604": {
+        "status": "PASS",
+        "hasRenderLatexExpr": true,
+        "preWrapped": 54,
+        "preUnwrapped": 0,
+        "bankTotal": 108,
+        "bankMcqCount": 108,
+        "bankBadSchema": 0,
+        "bankMissingExplanation": 0,
+        "bankAnswerDist": {
+          "0": 27,
+          "1": 27,
+          "2": 27,
+          "3": 27
+        },
+        "ccMcqCount": 108,
+        "ccBadSchema": 0,
+        "ccMissingExplanation": 0,
+        "ccAnswerDist": {
+          "0": 27,
+          "1": 27,
+          "2": 27,
+          "3": 27
+        },
+        "archiveExams": 165,
+        "archiveQuestions": 834,
+        "latexRuntimeCheck": {
+          "hasRenderLatexExpr": true,
+          "compileError": null,
+          "stringsChecked": 60,
+          "stringsWithRawLatex": 0,
+          "rawDoubleDollarStrings": 0,
+          "stringsWithPostLeak": 0,
+          "postDoubleDollarStrings": 0,
+          "runtimeErrors": 0,
+          "leakSamples": []
+        }
+      },
+      "20474": {
+        "status": "PASS",
+        "hasRenderLatexExpr": true,
+        "preWrapped": 0,
+        "preUnwrapped": 0,
+        "bankTotal": 497,
+        "bankMcqCount": 497,
+        "bankBadSchema": 0,
+        "bankMissingExplanation": 0,
+        "bankAnswerDist": {
+          "1": 153,
+          "3": 92,
+          "0": 135,
+          "2": 86,
+          "4": 19,
+          "7": 5,
+          "6": 3,
+          "5": 4
+        },
+        "ccMcqCount": 156,
+        "ccBadSchema": 0,
+        "ccMissingExplanation": 0,
+        "ccAnswerDist": {
+          "0": 39,
+          "1": 39,
+          "2": 39,
+          "3": 39
+        },
+        "archiveExams": 92,
+        "archiveQuestions": 703,
+        "latexRuntimeCheck": {
+          "hasRenderLatexExpr": true,
+          "compileError": null,
+          "stringsChecked": 115,
+          "stringsWithRawLatex": 0,
+          "rawDoubleDollarStrings": 0,
+          "stringsWithPostLeak": 0,
+          "postDoubleDollarStrings": 0,
+          "runtimeErrors": 0,
+          "leakSamples": []
+        }
+      },
+      "20475": {
+        "status": "PASS",
+        "hasRenderLatexExpr": true,
+        "preWrapped": 0,
+        "preUnwrapped": 0,
+        "bankTotal": 112,
+        "bankMcqCount": 112,
+        "bankBadSchema": 0,
+        "bankMissingExplanation": 0,
+        "bankAnswerDist": {
+          "0": 28,
+          "1": 28,
+          "2": 28,
+          "3": 28
+        },
+        "ccMcqCount": 112,
+        "ccBadSchema": 0,
+        "ccMissingExplanation": 0,
+        "ccAnswerDist": {
+          "0": 28,
+          "1": 28,
+          "2": 28,
+          "3": 28
+        },
+        "archiveExams": 101,
+        "archiveQuestions": 505,
+        "latexRuntimeCheck": {
+          "hasRenderLatexExpr": true,
+          "compileError": null,
+          "stringsChecked": 2031,
+          "stringsWithRawLatex": 2011,
+          "rawDoubleDollarStrings": 320,
+          "stringsWithPostLeak": 0,
+          "postDoubleDollarStrings": 0,
+          "runtimeErrors": 0,
+          "leakSamples": []
+        }
+      },
+      "20229": {
+        "status": "PASS",
+        "hasRenderLatexExpr": true,
+        "preWrapped": 0,
+        "preUnwrapped": 0,
+        "bankTotal": 120,
+        "bankMcqCount": 120,
+        "bankBadSchema": 0,
+        "bankMissingExplanation": 0,
+        "bankAnswerDist": {
+          "0": 38,
+          "1": 32,
+          "2": 24,
+          "3": 26
+        },
+        "ccMcqCount": 176,
+        "ccBadSchema": 0,
+        "ccMissingExplanation": 0,
+        "ccAnswerDist": {
+          "1": 44,
+          "2": 44,
+          "3": 44,
+          "0": 44
+        },
+        "archiveExams": 100,
+        "archiveQuestions": 553,
+        "latexRuntimeCheck": {
+          "hasRenderLatexExpr": true,
+          "compileError": null,
+          "stringsChecked": 396,
+          "stringsWithRawLatex": 0,
+          "rawDoubleDollarStrings": 0,
+          "stringsWithPostLeak": 0,
+          "postDoubleDollarStrings": 0,
+          "runtimeErrors": 0,
+          "leakSamples": []
+        }
+      },
+      "20109": {
+        "status": "PASS",
+        "hasRenderLatexExpr": true,
+        "preWrapped": 0,
+        "preUnwrapped": 0,
+        "bankTotal": 120,
+        "bankMcqCount": 120,
+        "bankBadSchema": 0,
+        "bankMissingExplanation": 0,
+        "bankAnswerDist": {
+          "0": 30,
+          "1": 30,
+          "2": 30,
+          "3": 30
+        },
+        "ccMcqCount": 192,
+        "ccBadSchema": 0,
+        "ccMissingExplanation": 0,
+        "ccAnswerDist": {
+          "0": 48,
+          "1": 48,
+          "2": 48,
+          "3": 48
+        },
+        "archiveExams": 92,
+        "archiveQuestions": 503,
+        "latexRuntimeCheck": {
+          "hasRenderLatexExpr": true,
+          "compileError": null,
+          "stringsChecked": 1028,
+          "stringsWithRawLatex": 803,
+          "rawDoubleDollarStrings": 175,
+          "stringsWithPostLeak": 0,
+          "postDoubleDollarStrings": 0,
+          "runtimeErrors": 0,
+          "leakSamples": []
+        }
+      },
+      "20551": {
+        "status": "PASS",
+        "hasRenderLatexExpr": true,
+        "preWrapped": 24,
+        "preUnwrapped": 0,
+        "bankTotal": 66,
+        "bankMcqCount": 66,
+        "bankBadSchema": 0,
+        "bankMissingExplanation": 0,
+        "bankAnswerDist": {
+          "0": 22,
+          "1": 17,
+          "2": 14,
+          "3": 13
+        },
+        "ccMcqCount": 188,
+        "ccBadSchema": 0,
+        "ccMissingExplanation": 0,
+        "ccAnswerDist": {
+          "0": 47,
+          "1": 47,
+          "2": 47,
+          "3": 47
+        },
+        "archiveExams": 73,
+        "archiveQuestions": 379,
+        "latexRuntimeCheck": {
+          "hasRenderLatexExpr": true,
+          "compileError": null,
+          "stringsChecked": 1413,
+          "stringsWithRawLatex": 1099,
+          "rawDoubleDollarStrings": 264,
+          "stringsWithPostLeak": 0,
+          "postDoubleDollarStrings": 0,
+          "runtimeErrors": 0,
+          "leakSamples": []
+        }
+      }
+    }
+  },
+  "gate5": {
+    "perCourse": {
+      "20594": {
+        "status": "PASS",
+        "hasMountInteractiveWidget": true,
+        "hasIifeSemicolonFix": true,
+        "widgetCompilerMode": "looksLikeFnExpr",
+        "svgTotal": 183,
+        "svgDuplicateAttrs": 0,
+        "svgMalformedXml": [],
+        "svgMalformedXmlCount": 0,
+        "svgMissingViewBox": 0,
+        "svgBidiMixed": 183,
+        "svgBidiMissingDir": 0,
+        "svgUnicodeBidiCount": 154,
+        "badgeCount": 81,
+        "badgeResolutions": {
+          "192x192": 81
+        },
+        "badgeErrors": 0,
+        "allBadges192": true,
+        "labsCount": 10,
+        "labJsErrors": [],
+        "microSimsCount": 61,
+        "microSimsJsErrors": [],
+        "topicMicroSimsCount": 183,
+        "topicMicroSimsJsErrors": []
+      },
+      "20940": {
+        "status": "PASS",
+        "hasMountInteractiveWidget": true,
+        "hasIifeSemicolonFix": true,
+        "widgetCompilerMode": "defaultFnTest",
+        "svgTotal": 147,
+        "svgDuplicateAttrs": 0,
+        "svgMalformedXml": [],
+        "svgMalformedXmlCount": 0,
+        "svgMissingViewBox": 0,
+        "svgBidiMixed": 146,
+        "svgBidiMissingDir": 0,
+        "svgUnicodeBidiCount": 91,
+        "badgeCount": 57,
+        "badgeResolutions": {
+          "192x192": 57
+        },
+        "badgeErrors": 0,
+        "allBadges192": true,
+        "labsCount": 8,
+        "labJsErrors": [],
+        "microSimsCount": 49,
+        "microSimsJsErrors": [],
+        "topicMicroSimsCount": 147,
+        "topicMicroSimsJsErrors": []
+      },
+      "20906": {
+        "status": "PASS",
+        "hasMountInteractiveWidget": true,
+        "hasIifeSemicolonFix": true,
+        "widgetCompilerMode": "isPureFn",
+        "svgTotal": 132,
+        "svgDuplicateAttrs": 0,
+        "svgMalformedXml": [],
+        "svgMalformedXmlCount": 0,
+        "svgMissingViewBox": 0,
+        "svgBidiMixed": 20,
+        "svgBidiMissingDir": 0,
+        "svgUnicodeBidiCount": 56,
+        "badgeCount": 75,
+        "badgeResolutions": {
+          "192x192": 75
+        },
+        "badgeErrors": 0,
+        "allBadges192": true,
+        "labsCount": 9,
+        "labJsErrors": [],
+        "microSimsCount": 66,
+        "microSimsJsErrors": [],
+        "topicMicroSimsCount": 132,
+        "topicMicroSimsJsErrors": []
+      },
+      "20905": {
+        "status": "PASS",
+        "hasMountInteractiveWidget": true,
+        "hasIifeSemicolonFix": true,
+        "widgetCompilerMode": "tryWrapFallback",
+        "svgTotal": 80,
+        "svgDuplicateAttrs": 0,
+        "svgMalformedXml": [],
+        "svgMalformedXmlCount": 0,
+        "svgMissingViewBox": 0,
+        "svgBidiMixed": 0,
+        "svgBidiMissingDir": 0,
+        "svgUnicodeBidiCount": 0,
+        "badgeCount": 48,
+        "badgeResolutions": {
+          "192x192": 48
+        },
+        "badgeErrors": 0,
+        "allBadges192": true,
+        "labsCount": 8,
+        "labJsErrors": [],
+        "microSimsCount": 40,
+        "microSimsJsErrors": [],
+        "topicMicroSimsCount": 80,
+        "topicMicroSimsJsErrors": []
+      },
+      "20948": {
+        "status": "PASS",
+        "hasMountInteractiveWidget": true,
+        "hasIifeSemicolonFix": true,
+        "widgetCompilerMode": "defaultFnTest",
+        "svgTotal": 132,
+        "svgDuplicateAttrs": 0,
+        "svgMalformedXml": [],
+        "svgMalformedXmlCount": 0,
+        "svgMissingViewBox": 0,
+        "svgBidiMixed": 25,
+        "svgBidiMissingDir": 0,
+        "svgUnicodeBidiCount": 0,
+        "badgeCount": 51,
+        "badgeResolutions": {
+          "192x192": 51
+        },
+        "badgeErrors": 0,
+        "allBadges192": true,
+        "labsCount": 7,
+        "labJsErrors": [],
+        "microSimsCount": 44,
+        "microSimsJsErrors": [],
+        "topicMicroSimsCount": 132,
+        "topicMicroSimsJsErrors": []
+      },
+      "20604": {
+        "status": "PASS",
+        "hasMountInteractiveWidget": true,
+        "hasIifeSemicolonFix": true,
+        "widgetCompilerMode": "defaultFnTest",
+        "svgTotal": 81,
+        "svgDuplicateAttrs": 0,
+        "svgMalformedXml": [],
+        "svgMalformedXmlCount": 0,
+        "svgMissingViewBox": 0,
+        "svgBidiMixed": 20,
+        "svgBidiMissingDir": 0,
+        "svgUnicodeBidiCount": 0,
+        "badgeCount": 34,
+        "badgeResolutions": {
+          "192x192": 34
+        },
+        "badgeErrors": 0,
+        "allBadges192": true,
+        "labsCount": 7,
+        "labJsErrors": [],
+        "microSimsCount": 27,
+        "microSimsJsErrors": [],
+        "topicMicroSimsCount": 81,
+        "topicMicroSimsJsErrors": []
+      },
+      "20474": {
+        "status": "PASS",
+        "hasMountInteractiveWidget": true,
+        "hasIifeSemicolonFix": true,
+        "widgetCompilerMode": "defaultFnTest",
+        "svgTotal": 117,
+        "svgDuplicateAttrs": 0,
+        "svgMalformedXml": [],
+        "svgMalformedXmlCount": 0,
+        "svgMissingViewBox": 0,
+        "svgBidiMixed": 41,
+        "svgBidiMissingDir": 0,
+        "svgUnicodeBidiCount": 77,
+        "badgeCount": 47,
+        "badgeResolutions": {
+          "192x192": 47
+        },
+        "badgeErrors": 0,
+        "allBadges192": true,
+        "labsCount": 8,
+        "labJsErrors": [],
+        "microSimsCount": 39,
+        "microSimsJsErrors": [],
+        "topicMicroSimsCount": 117,
+        "topicMicroSimsJsErrors": []
+      },
+      "20475": {
+        "status": "PASS",
+        "hasMountInteractiveWidget": true,
+        "hasIifeSemicolonFix": true,
+        "widgetCompilerMode": "defaultFnTest",
+        "svgTotal": 84,
+        "svgDuplicateAttrs": 0,
+        "svgMalformedXml": [],
+        "svgMalformedXmlCount": 0,
+        "svgMissingViewBox": 0,
+        "svgBidiMixed": 36,
+        "svgBidiMissingDir": 0,
+        "svgUnicodeBidiCount": 67,
+        "badgeCount": 35,
+        "badgeResolutions": {
+          "192x192": 35
+        },
+        "badgeErrors": 0,
+        "allBadges192": true,
+        "labsCount": 7,
+        "labJsErrors": [],
+        "microSimsCount": 28,
+        "microSimsJsErrors": [],
+        "topicMicroSimsCount": 84,
+        "topicMicroSimsJsErrors": []
+      },
+      "20229": {
+        "status": "PASS",
+        "hasMountInteractiveWidget": true,
+        "hasIifeSemicolonFix": true,
+        "widgetCompilerMode": "defaultFnTest",
+        "svgTotal": 132,
+        "svgDuplicateAttrs": 0,
+        "svgMalformedXml": [],
+        "svgMalformedXmlCount": 0,
+        "svgMissingViewBox": 0,
+        "svgBidiMixed": 30,
+        "svgBidiMissingDir": 0,
+        "svgUnicodeBidiCount": 0,
+        "badgeCount": 55,
+        "badgeResolutions": {
+          "192x192": 55
+        },
+        "badgeErrors": 0,
+        "allBadges192": true,
+        "labsCount": 11,
+        "labJsErrors": [],
+        "microSimsCount": 44,
+        "microSimsJsErrors": [],
+        "topicMicroSimsCount": 132,
+        "topicMicroSimsJsErrors": []
+      },
+      "20109": {
+        "status": "PASS",
+        "hasMountInteractiveWidget": true,
+        "hasIifeSemicolonFix": true,
+        "widgetCompilerMode": "defaultFnTest",
+        "svgTotal": 144,
+        "svgDuplicateAttrs": 0,
+        "svgMalformedXml": [],
+        "svgMalformedXmlCount": 0,
+        "svgMissingViewBox": 0,
+        "svgBidiMixed": 21,
+        "svgBidiMissingDir": 0,
+        "svgUnicodeBidiCount": 0,
+        "badgeCount": 60,
+        "badgeResolutions": {
+          "192x192": 60
+        },
+        "badgeErrors": 0,
+        "allBadges192": true,
+        "labsCount": 12,
+        "labJsErrors": [],
+        "microSimsCount": 48,
+        "microSimsJsErrors": [],
+        "topicMicroSimsCount": 144,
+        "topicMicroSimsJsErrors": []
+      },
+      "20551": {
+        "status": "PASS",
+        "hasMountInteractiveWidget": true,
+        "hasIifeSemicolonFix": true,
+        "widgetCompilerMode": "defaultFnTest",
+        "svgTotal": 141,
+        "svgDuplicateAttrs": 0,
+        "svgMalformedXml": [],
+        "svgMalformedXmlCount": 0,
+        "svgMissingViewBox": 0,
+        "svgBidiMixed": 85,
+        "svgBidiMissingDir": 0,
+        "svgUnicodeBidiCount": 0,
+        "badgeCount": 58,
+        "badgeResolutions": {
+          "192x192": 58
+        },
+        "badgeErrors": 0,
+        "allBadges192": true,
+        "labsCount": 11,
+        "labJsErrors": [],
+        "microSimsCount": 47,
+        "microSimsJsErrors": [],
+        "topicMicroSimsCount": 141,
+        "topicMicroSimsJsErrors": []
+      }
+    }
+  }
+}

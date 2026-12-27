@@ -39,7 +39,7 @@ svg text, svg tspan { unicode-bidi: plaintext; font-family: Arial, sans-serif; }
 
 .app-shell {
   max-width: 480px; margin: 0 auto; min-height: 100vh;
-  background: var(--bg); position: relative; padding-bottom: calc(94px + var(--cm-safe-bottom, 0px));
+  background: var(--bg); position: relative; padding-bottom: calc(148px + var(--cm-safe-bottom, 0px));
   box-shadow: 0 0 42px rgba(15,23,42,0.08);
 }
 
@@ -625,3 +625,78 @@ body.night-mode .elev-course-tag::before {
 .exam-q-html .grid { display: grid; gap: 8px; }
 .exam-q-html .text-sm { font-size: 13.5px; }
 .exam-q-html .leading-relaxed { line-height: 1.65; }
+
+/* v22.1.0 Chapter Summary Accordion & Bottom Dock Safe Clearance */
+.ch-summary-acc {
+  margin-top: 8px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 12px;
+  padding: 6px 10px;
+  font-size: 12.5px;
+  text-align: right;
+}
+.ch-summary-acc summary {
+  cursor: pointer;
+  font-weight: 800;
+  list-style: none;
+}
+.ch-summary-body {
+  margin-top: 6px;
+  line-height: 1.55;
+  font-size: 12px;
+  background: rgba(15, 23, 42, 0.22);
+  padding: 8px 10px;
+  border-radius: 9px;
+}
+.map-view, .view-pad {
+  padding-bottom: 36px;
+}
+
+/* v22.2.0 Mobile Landscape Chapter Elevator Rail Fix & Legacy Archive Exam Feedback */
+@media (max-height: 480px) {
+  .chapter-elevator {
+    top: 54px;
+    bottom: 66px;
+    transform: none;
+    max-height: none;
+    padding: 4px 3px;
+    gap: 2px;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .chapter-elevator::-webkit-scrollbar { display: none; }
+  .elev-dot {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    font-size: 10px;
+  }
+  .elev-lbl { font-size: 8px; flex-shrink: 0; }
+}
+.cm-arch-feedback {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+.cm-arch-feedback.ok { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
+.cm-arch-feedback.bad { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
+.cm-arch-tooltip {
+  margin-top: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #FEF3C7;
+  color: #92400E;
+  border: 1px solid #FCD34D;
+  font-size: 12.5px;
+}
+
+/* v22.2.0 node-id-chip BiDi fix */
+.node-id-chip {
+  display: inline-block !important;
+  direction: ltr !important;
+  unicode-bidi: isolate !important;
+}

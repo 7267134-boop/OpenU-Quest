@@ -252,7 +252,7 @@
          .replace(/\^\{([^}]+)\}/g, '<sup>$1</sup>').replace(/\^([A-Za-z0-9]+)/g, '<sup>$1</sup>')
          .replace(/_\{([^}]+)\}/g, '<sub>$1</sub>').replace(/_([A-Za-z0-9]+)/g, '<sub>$1</sub>')
          .replace(/[{}]/g, '');
-    return `<span class="math-ltr" dir="ltr">${m}</span>`;
+    return `<bdi class="math-ltr" dir="ltr">${m}</bdi>`;
   }
 
   function formatRichText(s, isHtml) {
@@ -267,7 +267,7 @@
       if (part.startsWith('$') && part.endsWith('$') && part.length > 2) return renderLatexExpr(part.slice(1, -1).trim());
       let h = esc(part);
       h = h.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-      h = h.replace(/`([^`]+)`/g, '<code class="ltr" style="background:#F1F5F9;color:#0F172A;padding:1px 5px;border-radius:5px;font-size:12px;">$1</code>');
+      h = h.replace(/`([^`]+)`/g, '<bdi dir="ltr"><code class="ltr" style="background:#F1F5F9;color:#0F172A;padding:1px 5px;border-radius:5px;font-size:12px;">$1</code></bdi>');
       h = h.replace(/\n+/g, '<br>');
       return h;
     }).join('');
@@ -582,8 +582,12 @@
       try {
         const trimmed = String(initJs).trim().replace(/;+\s*$/, '');
         if (/^\(?\s*(async\s*)?(\([^)]*\)\s*=>|function\s*\()/.test(trimmed)) {
-          const factory = new Function('container', 'rootEl', 'root', 'el', 'return (' + trimmed + ')')(container, container, container, container);
-          if (typeof factory === 'function') factory(container, container, container, container);
+          try {
+            const factory = new Function('container', 'rootEl', 'root', 'el', 'return (' + trimmed + ')')(container, container, container, container);
+            if (typeof factory === 'function') factory(container, container, container, container);
+          } catch (exprErr) {
+            new Function('container', 'rootEl', 'root', 'el', trimmed)(container, container, container, container);
+          }
         } else {
           const fn = new Function('container', 'rootEl', 'root', 'el', trimmed);
           fn(container, container, container, container);
@@ -1044,7 +1048,7 @@
     if (STATE.examsSubtab === 'bank') {
       const q = STATE.examsQuery.trim().toLowerCase();
       const filtered = (ed.bank || []).filter(item => {
-        if (STATE.bankTypeFilter !== 'ALL' && item.qType && item.qType !== STATE.bankTypeFilter) return false;
+        if (STATE.bankTypeFilter !== 'ALL' && (item.qType || 'mcq') !== STATE.bankTypeFilter) return false;
         if (!q) return true;
         return ((item.title || '') + ' ' + (item.topic || '') + ' ' + (item.questionHtml || '')).toLowerCase().includes(q);
       });

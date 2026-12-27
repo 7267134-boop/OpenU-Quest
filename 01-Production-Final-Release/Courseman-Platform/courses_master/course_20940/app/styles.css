@@ -343,7 +343,7 @@ body.night-mode .bubble { color: #0F172A; }
   background: rgba(14,165,233,0.09); padding: 1px 6px; border-radius: 6px;
   font-family: 'Cambria Math', 'Times New Roman', serif; font-size: 1.04em; font-weight: 600;
 }
-.badge-pill {
+.badge-pill { white-space: nowrap;
   display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 9px;
   border-radius: 999px; background: #E0F2FE; color: #0369A1;
 }
@@ -625,3 +625,78 @@ body.night-mode .elev-course-tag::before {
 .exam-q-html .grid { display: grid; gap: 8px; }
 .exam-q-html .text-sm { font-size: 13.5px; }
 .exam-q-html .leading-relaxed { line-height: 1.65; }
+
+/* === Courseman v6.2.0: Exams Tailwind-Compat, Night Mode Tables & Landscape Elevator === */
+body.night-mode .table-scroll-wrap {
+  background: #0F172A !important;
+  border-color: #334155 !important;
+  color: #E2E8F0 !important;
+}
+body.night-mode .table-scroll-wrap table,
+body.night-mode .table-scroll-wrap th,
+body.night-mode .table-scroll-wrap td {
+  background: #0F172A !important;
+  color: #E2E8F0 !important;
+  border-color: #334155 !important;
+}
+body.night-mode .table-scroll-wrap pre {
+  background: #020617 !important;
+  color: #F8FAFC !important;
+}
+@media (max-height: 460px) and (orientation: landscape) {
+  .chapter-elevator { padding: 4px 3px !important; gap: 2px !important; }
+  .elev-course-tag { display: none !important; }
+  .elev-dot { width: 22px !important; height: 22px !important; font-size: 10px !important; }
+}
+.bg-amber-50, .bg-amber-50\/70, .bg-amber-50\/80 { background-color: #FFFBEB; }
+.bg-blue-50, .bg-blue-50\/80, .bg-blue-50\/70 { background-color: #EFF6FF; }
+.bg-emerald-50, .bg-emerald-50\/40, .bg-emerald-50\/70 { background-color: #ECFDF5; }
+.bg-rose-50, .bg-red-50 { background-color: #FFF1F2; }
+.bg-indigo-50 { background-color: #EEF2FF; }
+.bg-purple-50 { background-color: #FAF5FF; }
+.bg-slate-50 { background-color: #F8FAFC; }
+.bg-slate-100 { background-color: #F1F5F9; }
+.bg-slate-800 { background-color: #1E293B; color: #F8FAFC; }
+.bg-slate-900 { background-color: #0F172A; color: #F8FAFC; }
+.bg-white, .bg-white\/90 { background-color: #FFFFFF; }
+.text-slate-900 { color: #0F172A; }
+.text-slate-800 { color: #1E293B; }
+.text-slate-700 { color: #334155; }
+.text-slate-600 { color: #475569; }
+.text-amber-800, .text-amber-900 { color: #92400E; }
+.text-blue-800, .text-blue-900 { color: #1E40AF; }
+.text-emerald-800, .text-emerald-900 { color: #065F46; }
+.text-rose-800, .text-red-700 { color: #9F1239; }
+.border-amber-200, .border-amber-300 { border-color: #FCD34D; }
+.border-blue-200, .border-blue-300 { border-color: #93C5FD; }
+.border-emerald-200, .border-emerald-300 { border-color: #6EE7B7; }
+.border-slate-200, .border-slate-300 { border-color: #CBD5E1; }
+.rounded-lg { border-radius: 0.5rem; }
+.rounded-xl { border-radius: 0.75rem; }
+.rounded-2xl { border-radius: 1rem; }
+.p-2 { padding: 0.5rem; }
+.p-3 { padding: 0.75rem; }
+.p-4 { padding: 1rem; }
+.px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+.px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+.py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+.py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-3 { margin-bottom: 0.75rem; }
+.mt-2 { margin-top: 0.5rem; }
+.mt-3 { margin-top: 0.75rem; }
+.space-y-2 > * + * { margin-top: 0.5rem; }
+.space-y-3 > * + * { margin-top: 0.75rem; }
+.font-bold { font-weight: 700; }
+.font-semibold { font-weight: 600; }
+.font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; direction: ltr; unicode-bidi: isolate; }
+.text-xs { font-size: 0.75rem; }
+.text-sm { font-size: 0.875rem; }
+.border { border-width: 1px; border-style: solid; }
+.border-r-4 { border-right-width: 4px; border-right-style: solid; }
+body.night-mode .bg-amber-50, body.night-mode .bg-amber-50\/70, body.night-mode .bg-amber-50\/80 { background-color: #292012 !important; color: #FDE68A !important; }
+body.night-mode .bg-blue-50, body.night-mode .bg-blue-50\/80, body.night-mode .bg-blue-50\/70 { background-color: #132238 !important; color: #BFDBFE !important; }
+body.night-mode .bg-emerald-50, body.night-mode .bg-emerald-50\/40, body.night-mode .bg-emerald-50\/70 { background-color: #0F291E !important; color: #A7F3D0 !important; }
+body.night-mode .bg-rose-50, body.night-mode .bg-red-50 { background-color: #2D151B !important; color: #FECDD3 !important; }
+body.night-mode .bg-slate-50, body.night-mode .bg-slate-100, body.night-mode .bg-white, body.night-mode .bg-white\/90 { background-color: #1E293B !important; color: #E2E8F0 !important; }
+body.night-mode .text-slate-900, body.night-mode .text-slate-800, body.night-mode .text-slate-700, body.night-mode .text-slate-600 { color: #E2E8F0 !important; }

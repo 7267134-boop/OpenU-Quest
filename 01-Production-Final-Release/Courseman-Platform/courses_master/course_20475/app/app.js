@@ -236,38 +236,98 @@
   }
 
   function renderLatexExpr(expr) {
-    let m = esc(expr);
-    m = m.replace(/\\text\{([^}]*)\}/g, '$1').replace(/\\mathrm\{([^}]*)\}/g, '$1')
+    let m = esc(String(expr || '').replace(/\\\\([A-Za-z]+)/g, '\\$1'));
+    // Normalize environments and spacing
+    m = m.replace(/\\begin\{cases\}/g, '{ ').replace(/\\end\{cases\}/g, ' }')
+         .replace(/\\begin\{[a-zA-Z*]+\}/g, '').replace(/\\end\{[a-zA-Z*]+\}/g, '')
+         .replace(/\\\\/g, ' ; ')
+         .replace(/\\left\s*([(\[{|\.])/g, (_, d) => d === '.' ? '' : d)
+         .replace(/\\right\s*([)\]}|\.])/g, (_, d) => d === '.' ? '' : d)
+         .replace(/\\(?:left|right|big|Big|bigg|Bigg|displaystyle|limits|nolimits)(?![a-zA-Z])/g, '')
+         .replace(/\\(?:quad|qquad|,|;|!| )(?![a-zA-Z])/g, ' ')
+         .replace(/\\text\{([^}]*)\}/g, '$1').replace(/\\mathrm\{([^}]*)\}/g, '$1')
+         .replace(/\\operatorname\{([^}]*)\}/g, '$1')
          .replace(/\\mathbf\{([^}]*)\}/g, '<strong>$1</strong>')
-         .replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, '($1)/($2)')
-         .replace(/\\bmod|\\pmod/g, ' mod ')
-         .replace(/\\oplus/g, '⊕').replace(/\\cdot|\\times/g, '·')
-         .replace(/\\le|\\leq/g, '≤').replace(/\\ge|\\geq/g, '≥').replace(/\\neq|\\ne/g, '≠')
-         .replace(/\\equiv/g, '≡').replace(/\\approx/g, '≈').replace(/\\in/g, '∈')
-         .replace(/\\Rightarrow/g, '⇒').replace(/\\rightarrow|\\to/g, '→')
-         .replace(/\\alpha/g, 'α').replace(/\\beta/g, 'β').replace(/\\phi|\\varphi/g, 'φ')
-         .replace(/\\lambda/g, 'λ').replace(/\\sigma/g, 'σ').replace(/\\pi/g, 'π')
-         .replace(/\\infty/g, '∞').replace(/\\sum/g, '∑').replace(/\\log/g, 'log')
-         .replace(/\\gcd/g, 'gcd').replace(/\\([a-zA-Z]+)/g, '$1')
-         .replace(/\^\{([^}]+)\}/g, '<sup>$1</sup>').replace(/\^([A-Za-z0-9]+)/g, '<sup>$1</sup>')
-         .replace(/_\{([^}]+)\}/g, '<sub>$1</sub>').replace(/_([A-Za-z0-9]+)/g, '<sub>$1</sub>')
+         .replace(/\\mathbb\{R\}/g, 'ℝ').replace(/\\mathbb\{N\}/g, 'ℕ')
+         .replace(/\\mathbb\{Z\}/g, 'ℤ').replace(/\\mathbb\{Q\}/g, 'ℚ')
+         .replace(/\\mathbb\{C\}/g, 'ℂ').replace(/\\mathbb\{([^}]*)\}/g, '$1');
+    // Convert ^{...} and _{...} first so \frac{1}{n^{1/3}} has no nested braces
+    m = m.replace(/\^\{([^{}]+)\}/g, '<sup>$1</sup>').replace(/_\{([^{}]+)\}/g, '<sub>$1</sub>');
+    // Iterative nested \frac and \sqrt expansion (handles nested braces cleanly)
+    for (let iter = 0; iter < 5; iter++) {
+      const prev = m;
+      m = m.replace(/\\(?:d|t)?frac\{([^{}]*)\}\{([^{}]*)\}/g, '($1)/($2)')
+           .replace(/\\sqrt\[([^\]]*)\]\{([^{}]*)\}/g, '<sup>$1</sup>√($2)')
+           .replace(/\\sqrt\{([^{}]*)\}/g, '√($1)');
+      if (m === prev) break;
+    }
+    // Longest-token-first with (?![a-zA-Z]) boundary so \le never corrupts \left and \in never corrupts \infty/\int
+    const TOKENS = [
+      ['\\Longleftrightarrow', '⟺'], ['\\Longrightarrow', '⟹'], ['\\leftrightarrow', '↔'],
+      ['\\Leftrightarrow', '⇔'], ['\\longrightarrow', '⟶'], ['\\Rightarrow', '⇒'],
+      ['\\rightarrow', '→'], ['\\implies', '⇒'], ['\\iff', '⇔'], ['\\mapsto', '↦'],
+      ['\\varepsilon', 'ε'], ['\\subseteq', '⊆'], ['\\supseteq', '⊇'], ['\\emptyset', '∅'],
+      ['\\varnothing', '∅'], ['\\partial', '∂'], ['\\epsilon', 'ε'], ['\\varphi', 'φ'],
+      ['\\lambda', 'λ'], ['\\approx', '≈'], ['\\forall', '∀'], ['\\exists', '∃'],
+      ['\\subset', '⊂'], ['\\supset', '⊃'], ['\\notin', '∉'], ['\\infty', '∞'],
+      ['\\equiv', '≡'], ['\\times', '×'], ['\\oplus', '⊕'], ['\\nabla', '∇'],
+      ['\\alpha', 'α'], ['\\gamma', 'γ'], ['\\delta', 'δ'], ['\\theta', 'θ'],
+      ['\\omega', 'ω'], ['\\sigma', 'σ'], ['\\Delta', 'Δ'], ['\\Sigma', 'Σ'],
+      ['\\Omega', 'Ω'], ['\\Gamma', 'Γ'], ['\\Theta', 'Θ'], ['\\cdots', '⋯'],
+      ['\\ldots', '…'], ['\\vdots', '⋮'], ['\\ddots', '⋱'], ['\\cdot', '·'],
+      ['\\beta', 'β'], ['\\prod', '∏'], ['\\iint', '∬'], ['\\iiint', '∭'],
+      ['\\oint', '∮'], ['\\leq', '≤'], ['\\geq', '≥'], ['\\neq', '≠'],
+      ['\\sum', '∑'], ['\\int', '∫'], ['\\cap', '∩'], ['\\cup', '∪'],
+      ['\\cup', '∪'], ['\\mid', '|'], ['\\sim', '∼'], ['\\eta', 'η'],
+      ['\\rho', 'ρ'], ['\\tau', 'τ'], ['\\phi', 'φ'], ['\\psi', 'ψ'],
+      ['\\lim', 'lim'], ['\\sup', 'sup'], ['\\inf', 'inf'], ['\\max', 'max'],
+      ['\\min', 'min'], ['\\sin', 'sin'], ['\\cos', 'cos'], ['\\tan', 'tan'],
+      ['\\cot', 'cot'], ['\\sec', 'sec'], ['\\csc', 'csc'], ['\\arctan', 'arctan'],
+      ['\\arcsin', 'arcsin'], ['\\arccos', 'arccos'], ['\\sinh', 'sinh'],
+      ['\\cosh', 'cosh'], ['\\tanh', 'tanh'], ['\\log', 'log'], ['\\ln', 'ln'],
+      ['\\exp', 'exp'], ['\\gcd', 'gcd'], ['\\det', 'det'], ['\\deg', 'deg'],
+      ['\\bmod', ' mod '], ['\\pmod', ' mod '], ['\\to', '→'], ['\\le', '≤ '],
+      ['\\ge', '≥ '], ['\\ne', '≠'], ['\\in', '∈'], ['\\pm', '±'],
+      ['\\mp', '∓'], ['\\pi', 'π'], ['\\mu', 'μ'], ['\\nu', 'ν'], ['\\xi', 'ξ']
+    ];
+    for (const [pat, rep] of TOKENS) {
+      m = m.replace(new RegExp('\\\\' + pat.replace(/^\\+/, '') + '(?![a-zA-Z])', 'g'), rep);
+    }
+    m = m.replace(/\\([a-zA-Z]+)/g, '$1')
+         .replace(/\^\{([^}]+)\}/g, '<sup>$1</sup>').replace(/\^([A-Za-z0-9∞±+-])/g, '<sup>$1</sup>')
+         .replace(/_\{([^}]+)\}/g, '<sub>$1</sub>').replace(/_([A-Za-z0-9∞])/g, '<sub>$1</sub>')
          .replace(/[{}]/g, '');
-    return `<span class="math-ltr" dir="ltr">${m}</span>`;
+    return `<bdi class="math-ltr" dir="ltr" style="unicode-bidi:isolate;">${m}</bdi>`;
   }
 
   function formatRichText(s, isHtml) {
     const raw = String(s == null ? '' : s);
     if (isHtml) {
       return raw.replace(/\$\$([^$]+)\$\$/g, (_, e) => renderLatexExpr(e.trim()))
-                .replace(/\$([^$\n]{1,120})\$/g, (_, e) => renderLatexExpr(e.trim()));
+                .replace(/\$([^$\n]{1,220})\$/g, (_, e) => renderLatexExpr(e.trim()));
     }
-    const parts = raw.split(/(\$\$[^$]+\$\$|\$[^$\n]{1,120}\$)/g);
+    const parts = raw.split(/(\$\$[^$]+\$\$|\$[^$\n]{1,220}\$)/g);
     return parts.map(part => {
       if (part.startsWith('$$') && part.endsWith('$$')) return renderLatexExpr(part.slice(2, -2).trim());
       if (part.startsWith('$') && part.endsWith('$') && part.length > 2) return renderLatexExpr(part.slice(1, -1).trim());
       let h = esc(part);
       h = h.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-      h = h.replace(/`([^`]+)`/g, '<code class="ltr" style="background:#F1F5F9;color:#0F172A;padding:1px 5px;border-radius:5px;font-size:12px;">$1</code>');
+      h = h.replace(/`([^`]+)`/g, '<code class="ltr" style="background:var(--surface-2,#F1F5F9);color:var(--ink,#0F172A);padding:1px 5px;border-radius:5px;font-size:12px;">$1</code>');
+      const MATH_CHARS = String.raw`A-Za-z0-9_\(\)\[\]\{\}\.,+\-−×·\/*^=<>≤≥≠≈∈∉⊆⊂∪∩→⇉⇒⇔|∥′'∗²³¹⁰⁴⁵⁶⁷⁸⁹⁺⁻ⁿˣʸᵏᵐᵖᵢⱼₖₘₙₚₐₑₒₓₕₖₗₘₙₚₛₜ₀₁₂₃₄₅₆₇₈₉∞πδαβελγθωσ∂∇∫∑√ℝℕℤℚℂ `;
+      const MATH_START = String.raw`A-Za-z0-9∇∫∑√∂λδαβεπ∞ℝℕℤℚℂ|∥\[\(\{`;
+      const MATH_END = String.raw`A-Za-z0-9\)\]\}|∥∗*′'²³¹⁰⁴⁵⁶⁷⁸⁹⁺⁻ⁿˣʸᵏᵐᵖᵢⱼₖₘₙₚₐₑₒₓₕₖₗₘₙₚₛₜ₀₁₂₃₄₅₆₇₈₉∞πℝℕℤℚℂ!`;
+      const bidiRe = new RegExp(String.raw`(?<![A-Za-z0-9_\[\(])(\[[A-Za-z0-9,\.\s\-+−∞₀₁₂₃₄₅₆₇₈₉ₐ-ₜ]+\]|\b\d+\/\d+\b|(?:[${MATH_START}][${MATH_CHARS}]*[${MATH_END}]))`, 'g');
+      h = h.replace(bidiRe, (m) => {
+        const trimmed = m.trim();
+        if (!/[=<>≤≥≠≈∈∉⊆⊂∪∩→⇉⇒⇔∫∑∇√∂∥∗*\[\]\(\)\{\}^_²³¹⁰⁴⁵⁶⁷⁸⁹⁺⁻ⁿˣʸₐ-ₜ₀-₉]|\d+\/\d+/.test(trimmed)) return m;
+        // Convert inline _{...} / ^{...} inside isolated math spans into clean <sub>/<sup>
+        const formatted = trimmed
+          .replace(/\^\{([^}]+)\}/g, '<sup>$1</sup>')
+          .replace(/_\{([^}]+)\}/g, '<sub>$1</sub>')
+          .replace(/([A-Za-z∫∑])_([A-Za-z0-9])/g, '$1<sub>$2</sub>')
+          .replace(/([A-Za-z0-9\)])\^([A-Za-z0-9∞])/g, '$1<sup>$2</sup>');
+        return m.replace(trimmed, `<bdi dir="ltr" style="unicode-bidi:isolate;">${formatted}</bdi>`);
+      });
       h = h.replace(/\n+/g, '<br>');
       return h;
     }).join('');
@@ -796,7 +856,7 @@
       const picked = STATE.activeLesson.quizState['t_' + tIdx];
       const ans = picked !== undefined;
       stageBodyHtml = `
-        <div class="card" style="border-color:#C7D2FE;background:#FFFFFF;">
+        <div class="card" style="border-color:var(--border,#C7D2FE);background:var(--surface,#FFFFFF);">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
             <span class="badge-pill" style="background:#EEF2FF;color:#3730A3;">❓ שאלת הבנה — נושא ${tIdx + 1} מתוך ${totalTopics}</span>
             <button class="btn-3d btn-ghost" id="backToTopicLearnBtn" style="padding:5px 10px;font-size:12px;min-height:32px;">→ חזרה לנושא</button>
@@ -1061,9 +1121,9 @@
         ` : ''}
         ${cur ? `
           <div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-              <span class="badge-pill">שאלה ${(STATE.bankIdx % filtered.length) + 1} מתוך ${filtered.length}</span>
-              <span style="font-size:11.5px;color:var(--muted);">${esc(cur.subtitle || cur.topic || '')}</span>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+              <span class="badge-pill" style="white-space:nowrap;flex-shrink:0;">שאלה ${(STATE.bankIdx % filtered.length) + 1} מתוך ${filtered.length}</span>
+              <span style="font-size:11.5px;color:var(--muted);text-align:left;">${esc(((cur.subtitle || cur.topic || '') === (cur.title || '')) ? (cur.chapter ? ('פרק ' + cur.chapter) : '') : (cur.subtitle || cur.topic || ''))}</span>
             </div>
             ${cur.title ? `<div style="font-weight:800;font-size:15.5px;margin-bottom:8px;">${esc(cur.title)}</div>` : ''}
             <div class="exam-q-html" style="background:var(--surface-2);padding:12px;border-radius:12px;border:1px solid var(--border);margin-bottom:11px;">
@@ -1087,6 +1147,7 @@
                     return `<div class="distractor-card ${oi === cur.correctIndex ? 'is-right' : 'is-wrong'}"><strong>${HEB_LETTERS[oi] || (oi+1)}׳:</strong> ${formatRichText(ex, true)}</div>`;
                   }).join('')}
                   ${cur.mindsetBefore ? `<div class="exp-box" style="border-right-color:#8B5CF6;"><strong>🧠 מודל מנטלי:</strong> ${formatRichText(cur.mindsetBefore, true)}</div>` : ''}
+                  ${(!cur.formalAnswerHtml && cur.explanationHtml && cur.explanationHtml.trim() !== ((cur.optionExplanations || [])[cur.correctIndex] || '').trim()) ? `<div class="exp-box" style="border-right-color:#22C55E;"><strong>💡 הסבר מסכם:</strong><div class="exam-q-html">${formatRichText(cur.explanationHtml, true)}</div></div>` : ''}
                   ${cur.formalAnswerHtml ? `<div class="exp-box" style="border-right-color:#22C55E;"><strong>✅ תשובה פורמלית:</strong><div class="exam-q-html">${formatRichText(cur.formalAnswerHtml, true)}</div></div>` : ''}
                   ${cur.deepSolutionHtml ? `<div class="exp-box"><strong>📖 הרחבה עמוקה:</strong><div class="exam-q-html">${formatRichText(cur.deepSolutionHtml, true)}</div></div>` : ''}
                 </div>
@@ -1137,7 +1198,7 @@
                     return `
                       <details class="exam-q-card" ${idx === 0 ? 'open' : ''}>
                         <summary class="exam-q-summary">
-                          <span>שאלה ${esc(eq.num || (idx + 1))}${pts ? ` (${esc(pts)} נק׳)` : ''}${eq.title || eq.topic ? ` — ${esc(eq.title || eq.topic)}` : ''}</span>
+                          <span>שאלה ${esc(eq.num || (idx + 1))}${pts ? ` (${esc(pts)} נק׳)` : ''}${(eq.title || eq.topic) ? ` — ${esc(String(eq.title || eq.topic).replace(/^(?:שאלה\s+\d+\s*(?:\([^)]*\))?\s*[:\-—–]?\s*)+/, '').trim())}` : ''}</span>
                           <span class="exam-q-chev">▾</span>
                         </summary>
                         <div class="exam-q-body">
@@ -1219,7 +1280,7 @@
         STATE.bankPicked = oi;
         const qList = (STATE.examsData && STATE.examsData.bank) || [];
         const qTerm = STATE.examsQuery.trim().toLowerCase();
-        const flt = qList.filter(item => (STATE.bankTypeFilter === 'ALL' || item.type === STATE.bankTypeFilter) && (!qTerm || ((item.questionHtml || '') + ' ' + (item.topic || '') + ' ' + (item.title || '')).toLowerCase().includes(qTerm)));
+        const flt = qList.filter(item => (STATE.bankTypeFilter === 'ALL' || !item.qType || item.qType === STATE.bankTypeFilter) && (!qTerm || ((item.questionHtml || '') + ' ' + (item.topic || '') + ' ' + (item.title || '')).toLowerCase().includes(qTerm)));
         const curItem = flt[STATE.bankIdx % Math.max(1, flt.length)];
         if (curItem && typeof curItem.correctIndex === 'number') {
           recordQuizAttempt(oi === curItem.correctIndex, curItem.id || ('bank_' + STATE.bankIdx), 15);
@@ -1986,6 +2047,7 @@
 
   function checkCourseUpdateInBackground() {
     try {
+      if (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost') return;
       const nowMs = Date.now();
       const lastMs = Number(localStorage.getItem('courseman_last_upd_check_ms') || '0');
       if (nowMs - lastMs < 600000) return; // Max 1 check per 10 minutes (zero free-tier waste)

@@ -1,0 +1,90 @@
+{
+  "courseId": "20551",
+  "targetVersion": "3.1.0",
+  "examsHubPreFix": {
+    "wrappedBefore": 24,
+    "unwrappedBefore": 0,
+    "fixedCount": 0,
+    "totalPreAfter": 24,
+    "unwrappedAfter": 0
+  },
+  "nodeBadgesUpgrade": {
+    "totalBadges": 58,
+    "upgradedCount": 0,
+    "beforeSizes": [
+      [
+        192,
+        192
+      ]
+    ],
+    "afterSizes": [
+      [
+        192,
+        192
+      ]
+    ]
+  },
+  "simAndDialogueFix": {
+    "sim74t2Validated": true,
+    "oldVersion": "3.1.0",
+    "newVersion": "3.1.0",
+    "totalTopics": 141,
+    "normalizedCount": 0,
+    "normalizedKeys": []
+  },
+  "fastClipsTts": {
+    "status": "RESYNTHESIZED_OK",
+    "model": "gemini-3.8-flash-tts",
+    "keySource": "GOOGLE_API_KEY",
+    "clips": [
+      {
+        "audioKey": "6.4__t1__d2",
+        "speaker": "maayan",
+        "voice": "Zephyr",
+        "before": {
+          "words": 14,
+          "duration": 2.361,
+          "wps": 5.93
+        },
+        "after": {
+          "words": 14,
+          "duration": 8.452,
+          "wps": 1.66
+        },
+        "status": "RESYNTHESIZED_OK"
+      },
+      {
+        "audioKey": "6.4__t2__d4",
+        "speaker": "dino",
+        "voice": "Achird",
+        "before": {
+          "words": 20,
+          "duration": 2.59,
+          "wps": 7.72
+        },
+        "after": {
+          "words": 20,
+          "duration": 11.262,
+          "wps": 1.78
+        },
+        "status": "RESYNTHESIZED_OK"
+      },
+      {
+        "audioKey": "11.2__t2__d5",
+        "speaker": "avital",
+        "voice": "Sulafat",
+        "before": {
+          "words": 14,
+          "duration": 2.26,
+          "wps": 6.19
+        },
+        "after": {
+          "words": 14,
+          "duration": 8.202,
+          "wps": 1.71
+        },
+        "status": "RESYNTHESIZED_OK"
+      }
+    ]
+  }
+}

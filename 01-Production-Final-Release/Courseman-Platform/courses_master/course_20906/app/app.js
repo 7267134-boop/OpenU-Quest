@@ -581,7 +581,8 @@
     if (initJs) {
       try {
         const trimmed = String(initJs).trim().replace(/;+\s*$/, '');
-        if (/^\(?\s*(async\s*)?(\([^)]*\)\s*=>|function\s*\()/.test(trimmed)) {
+        const isPureFn = /^(async\s*)?(\([^)]*\)\s*=>\s*\{[\s\S]*\}$|function\s*\([^)]*\)\s*\{[\s\S]*\}$)/.test(trimmed);
+        if (isPureFn) {
           const factory = new Function('container', 'rootEl', 'root', 'el', 'return (' + trimmed + ')')(container, container, container, container);
           if (typeof factory === 'function') factory(container, container, container, container);
         } else {
@@ -1044,7 +1045,7 @@
     if (STATE.examsSubtab === 'bank') {
       const q = STATE.examsQuery.trim().toLowerCase();
       const filtered = (ed.bank || []).filter(item => {
-        if (STATE.bankTypeFilter !== 'ALL' && item.qType && item.qType !== STATE.bankTypeFilter) return false;
+        if (STATE.bankTypeFilter !== 'ALL' && (item.qType || 'mcq') !== STATE.bankTypeFilter) return false;
         if (!q) return true;
         return ((item.title || '') + ' ' + (item.topic || '') + ' ' + (item.questionHtml || '')).toLowerCase().includes(q);
       });
